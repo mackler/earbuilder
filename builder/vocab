@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Personal Slovak vocabulary builder. All private records live under --home."""
+import argparse,fcntl,json,os,re,secrets,subprocess,sys
+from pathlib import Path
+from datetime import datetime,timezone
+from PIL import Image
+from io import BytesIO
+from hashlib import sha256
+from interchange import ROOT,SCHEMA,assess,check,exercises,obj,TEXT,enum
+from sources import inventory,publish,retrieve,KINDS,key
+sys.path.insert(0,str(ROOT.parent/'experiments/slice'))
+from storage import save
+
+def load(path):return json.loads(Path(path).read_text())
+def uid():return secrets.token_hex(10)
+def now():return datetime.now(timezone.utc).isoformat()
+def require(condition,message):
+    if not condition:raise ValueError(message)
+def write_new(path,value):
+    with Path(path).open('x') as f:json.dump(value,f,ensure_ascii=False,indent=2)
+
+def parser():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--home',type=Path,default=Path.home()/'.local/share/slovak-vocabulary')
+    commands=p.add_subparsers(dest='cmd',required=True)
+    def command(name,help,fields=''):
+        c=commands.add_parser(name,help=help)
+        for field in fields.split():c.add_argument(field)
+        return c
+    command('schema','Print version 1 proposal JSON schema')
+    command('status','List private requests and revisions')
+    command('inventory','Load the SNK lemma/form/raw-tag inventory','lemma xz')
+    command('import','Import one authorized published utterance','kind edition locator text usage')
+    command('retrieve','Import exact lemma and form from local CoNLL-U','corpus edition usage lemma form')
+    command('search','Find local source constructions by words in order','fragment')
+    command('picture','Import local PNG; strip metadata','file')
+    c=command('request','Select the target and export an agent request','lemma form sense pos features')
+    c.add_argument('--budget',type=int,default=4)
+    command('packet','Re-export an authoring request with current sources','request')
+    command('submit','Store a proposal and diagnostics as a new revision','file')
+    command('stop','Record an abstention or stop reason','request reason')
+    command('freeze','Freeze a mechanically valid revision','revision')
+    command('blind','Export unkeyed stimuli and opaque images to a new directory','revision directory')
+    command('answers','Checkpoint all unaided answers before key release','revision reviewer file')
+    command('reveal','Read private keys after checkpoint','revision reviewer')
+    command('judge','Record per-item and group judgments','revision reviewer kind file')
+    command('coverage','Show observed inventory, reviewed targets and gaps','lemma')
+    c=command('deck','Render reviewed revisions into a new shuffled deck','directory')
+    c.add_argument('revisions',nargs='+');c.add_argument('--pause',type=float,default=3)
+    c.add_argument('--piper',required=True);c.add_argument('--voice',required=True)
+    c=command('learn','Record response and self-assessment','deck clip assessment')
+    c.add_argument('--answer',default='');c.add_argument('--notes',default='')
+    c.add_argument('--owner-review',action='store_true')
+    command('progress','Show encountered and pending clips and response history','deck')
+    return p
+
+def packet(r,state):
+    return dict(**r,sources=state['sources'],pictures=list(state['pictures']),proposal_schema=SCHEMA,
+                instructions="Return version 1 proposal JSON. Read the strategy and failure catalogues. Record generator identity. Use source IDs and declare semantic assumptions, controlled differences, axes and targeted controls. Abstain if unsupported.")
+
+def handle(a,s,home):
+    cmd=a.cmd
+    if cmd=='schema':return SCHEMA
+    if cmd=='status':return dict(requests=s['requests'],revisions={i:r['status'] for i,r in s['revisions'].items()})
+    if cmd=='inventory':
+        forms=inventory(a.lemma,a.xz)
+        s['inventories'][a.lemma]=dict(forms=forms,source=str(Path(a.xz).resolve()))
+        return forms
+    if cmd=='import':return publish(s,a.kind,a.edition,a.locator,a.text,a.usage)
+    if cmd=='retrieve':return retrieve(s,a.corpus,a.edition,a.usage,a.lemma,a.form)
+    if cmd=='search':
+        words=re.findall(r'\w+',a.fragment.casefold());require(words,'Supply a phrase or words')
+        def matches(text):
+            it=iter(re.findall(r'\w+',text.casefold()))
+            return all(w in it for w in words)
+        return {i:v for i,v in s['sources'].items() if matches(v['text'])}
+    if cmd=='picture':
+        with Image.open(a.file,formats=['PNG']) as image:
+            buffer=BytesIO();image.convert('RGB').save(buffer,format='PNG')
+        data=buffer.getvalue();ident=sha256(data).hexdigest()
+        (home/(ident+'.png')).write_bytes(data);s['pictures'][ident]=True;return ident
+    if cmd=='request':
+        require(1<=a.budget<=100,'budget must be 1–100')
+        fields={k:getattr(a,k) for k in ('lemma','form','sense','pos','features')}
+        require(all(v.strip() and all(ord(c)>=32 for c in v) for v in fields.values()),'Invalid target fields')
+        r=dict(**fields,id=uid(),inventory=s['inventories'].get(a.lemma,{}).get('forms',{}),
+               budget=a.budget,revisions=[],stopped='')
+        s['requests'][r['id']]=r;return packet(r,s)
+    if cmd=='packet':return packet(s['requests'][a.request],s)
+    if cmd=='stop':
+        require(a.reason.strip(),'Give a reason');s['requests'][a.request]['stopped']=a.reason;return a.reason
+    if cmd=='submit':
+        p=load(a.file);check(p,SCHEMA);r=s['requests'][p['request']]
+        ident=key(p)
+        if ident in r['revisions']:return s['revisions'][ident]
+        require(not r['stopped'] and len(r['revisions'])<r['budget'],'Request stopped or repair budget exhausted')
+        diagnostics=assess(p,r,s)
+        rev=dict(id=ident,previous=(r['revisions'] or [None])[-1],created=now(),proposal=p,
+                 diagnostics=diagnostics,status='invalid' if diagnostics['errors'] else 'draft',reviews={})
+        r['revisions'].append(ident);s['revisions'][ident]=rev;return rev
+    if cmd=='coverage':
+        cells=s['inventories'].get(a.lemma,{}).get('forms',{})
+        rows=[]
+        for r in s['requests'].values():
+            if r['lemma']!=a.lemma:continue
+            for i in r['revisions']:
+                rev=s['revisions'][i];p=rev['proposal']
+                rows.append(dict(form=r['form'],features=r['features'],sense=r['sense'],competence=p['competence'],
+                                 status=rev['status'],revision=i,owner_reviewed=any(o['owner_review'] and o['revision']==i for o in s['observations'])))
+        def attests(source,form,tag):
+            return any(t[1]==form and t[2]==a.lemma and t[4]==tag for t in source.get('tokens',[]))
+        table=[dict(form=f,raw_tag=t,attested=any(attests(src,f,t) for src in s['sources'].values()),
+                    reviewed_competences=sorted({r['competence'] for r in rows if r['form']==f and r['features']==t and r['status']=='reviewed'}))
+               for f,tags in cells.items() for t in tags]
+        return dict(cells=table,requests=[r for r in s['requests'].values() if r['lemma']==a.lemma],revisions=rows,
+                    unresolved="Raw tag cells only. Analytic constructions and sense-specific applicability require explicit target requests and review.")
+    if cmd=='deck':
+        from media import deck
+        return deck(a,s,home)
+    if cmd in ('learn','progress'):
+        mapping=s['decks'][a.deck];obs=[o for o in s['observations'] if o['deck']==a.deck]
+        if cmd=='progress':
+            seen={o['clip'] for o in obs}
+            return dict(encountered=sorted(seen),pending=sorted(set(mapping)-seen),responses=obs)
+        require(a.clip in mapping,'Unknown clip')
+        require(a.assessment in ('correct','incorrect','uncertain','not-understood','unassessed'),'Unknown self-assessment')
+        record=dict(deck=a.deck,clip=a.clip,revision=mapping[a.clip]['revision'],item=mapping[a.clip]['item'],time=now(),
+                    assessment=a.assessment,answer=a.answer,notes=a.notes,owner_review=a.owner_review)
+        s['observations'].append(record);return record
+    rev=s['revisions'][a.revision];p=rev['proposal']
+    if cmd=='freeze':
+        require(rev['status']!='invalid','Repair mechanical errors first')
+        if 'aliases' not in rev:
+            rev['aliases']={uid():e['id'] for e in exercises(p)};rev['status']='frozen'
+        return list(sorted(rev['aliases']))
+    require('aliases' in rev,'Freeze this revision first')
+    lookup={e['id']:e for e in exercises(p)}
+    if cmd=='blind':
+        out=Path(a.directory);out.mkdir()
+        rows=[]
+        for alias,i in sorted(rev['aliases'].items()):
+            e=lookup[i];pic=None
+            if e['picture']:
+                pic=uid()+'.png';(out/pic).write_bytes((home/(e['picture']+'.png')).read_bytes())
+            rows.append(dict(id=alias,statement=e['statement'],question=e['question'],image=pic))
+        write_new(out/'blind.json',rows);return str(out)
+    who=a.reviewer.strip()
+    require(who and who.casefold()!=p['generator'].strip().casefold(),'Final reviewer must identify a separate context')
+    reviews=rev['reviews']
+    if cmd=='answers':
+        require(who not in reviews,'Reviewer already checkpointed')
+        replies=load(a.file)
+        require(isinstance(replies,dict) and set(replies)==set(rev['aliases']) and all(isinstance(x,str) and x.strip() for x in replies.values()),'Answer every blind ID; uncertainty is allowed')
+        reviews[who]=dict(answers=replies,checkpoint=now());return 'checkpointed'
+    record=reviews[who]
+    if cmd=='reveal':
+        record.setdefault('revealed',now())
+        return dict(group=p,diagnostics=rev['diagnostics'],items={alias:lookup[i] for alias,i in rev['aliases'].items()},
+                    sources={f['source']:s['sources'][f['source']] for f in p['families']},
+                    rubric="Judge every item for grammar, naturalness, meaning, keys and paraphrases, target necessity, source, contrast and visual clarity. Judge shortcuts and purposeful controls across the group. A semantic use of one word is legitimate.")
+    require(cmd=='judge' and 'revealed' in record and 'judgment' not in record,'Reveal keys after checkpoint; each judgment is final')
+    require(a.kind in ('model','human'),'Reviewer kind must be model or human')
+    j=load(a.file);rating=obj(verdict=enum('pass','fail','uncertain'),reason=TEXT)
+    require(isinstance(j,dict) and set(j)=={'items','group'} and isinstance(j['items'],dict) and set(j['items'])==set(rev['aliases']),'Judge all blind IDs and group')
+    for v in [j['group'],*j['items'].values()]:check(v,rating)
+    record.update(kind=a.kind,judgment=j,judged=now())
+    decisions={'pass':'Passed','fail':'Failed','uncertain':'Unsure'}
+    evaluations=[]
+    for entry in reviews.values():
+        if 'judgment' in entry:
+            j=entry['judgment']
+            items=','.join(decisions[v['verdict']] for v in j['items'].values())
+            evaluations.append(f"Independent {entry['kind'].title()} {decisions[j['group']['verdict']]} [{items}]")
+    result=subprocess.run(['runghc',f'-i{ROOT}',f'-i{ROOT.parent}/experiments/slice',str(ROOT/'Main.hs'),'adjudicate'],
+            input='['+','.join(evaluations)+']',text=True,capture_output=True,check=True)
+    rev['status']={'Reviewed':'reviewed','NeedsRepair':'needs-repair'}[result.stdout.strip()]
+    return rev['status']
+
+def main():
+    a=parser().parse_args();home=a.home.resolve();home.mkdir(parents=True,exist_ok=True)
+    with (home/'lock').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        file=home/'state.json'
+        state=load(file) if file.exists() else {k:{} for k in ('inventories','requests','sources','pictures','revisions','decks')}
+        state.setdefault('observations',[])
+        result=handle(a,state,home);save(file,state)
+    print(json.dumps(result,ensure_ascii=False,indent=2))
+if __name__=='__main__':
+    try:main()
+    except (OSError,ValueError,KeyError,TypeError,subprocess.SubprocessError) as error:
+        sys.exit(f'vocab: {error}')

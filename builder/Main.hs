@@ -1,11 +1,21 @@
 module Main where
 import Core
+import Lifecycle
+import System.Environment (getArgs)
 import Text.Read (readMaybe)
 import System.Exit (die)
 import Data.List (intercalate)
 main :: IO ()
 main = do
   input <- getContents
+  args <- getArgs
+  case args of
+    ["adjudicate"] -> maybe (die "Invalid evaluation record") (print . adjudicate) (readMaybe input)
+    [] -> checkGroup input
+    _ -> die "Unknown core operation"
+
+checkGroup :: String -> IO ()
+checkGroup input =
   case readMaybe input of
     Nothing -> die "Invalid typed group at the interchange boundary"
     Just g -> do
