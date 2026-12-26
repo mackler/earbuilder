@@ -22,23 +22,11 @@ word matching or redundant contextual clues.
 | examples/ | Synthetic positive/negative evaluation fixtures |
 | PLANS.md | Proposed phased development plan |
 
-These files are an initial, unapproved-for-implementation specification
+These files started as a specification
 baseline. The requirements distinguish the user's expressed goals from
 proposed methods; the examples are illustrative, not sourced dictionary
 quotations or certified Slovak-language evaluation data.
 
-## Start a Codex session
+## Use the experimental application
 
-Extract this directory, initialize a Git repository if desired, and start Codex
-from its root. Review and commit the documents as the initial baseline. A
-suggested first prompt:
-
-> Read AGENTS.md, all four specification documents, PLANS.md, the decision
-> records, and the example corpus. Act as a requirements analyst, not an
-> implementer. Identify ambiguities, contradictions, missing requirements,
-> invalid assumptions and foreseeable failure modes. Ask me prioritized,
-> specific questions with alternatives, consequences and a recommendation.
-> Propose a small first validation experiment and its acceptance criteria.
-> Do not modify files or implement the application until I approve the scope.
-
-No application, audio files, credentials, or external corpus data are included.
+Open the [clinical listening deck](builder/demo/clinical-deck/index.html), or use the [authoring and learning guide](builder/README.md) to enter a word, inspect its forms, request a proposal and record practice. The local CLI supports independent review and retains rejected revisions. [Milestone results](docs/experiments/experimental-vocabulary-builder-results.md)

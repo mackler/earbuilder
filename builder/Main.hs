@@ -10,6 +10,10 @@ main = do
   input <- getContents
   args <- getArgs
   case args of
+    ["progress"] -> case readMaybe input of
+      Just (deck, observations) -> let (seen,pending)=progress deck observations
+                                  in mapM_ (putStrLn . unwords) [seen,pending]
+      Nothing -> die "Invalid learning deck or observation"
     ["adjudicate"] -> maybe (die "Invalid evaluation record") (print . adjudicate) (readMaybe input)
     [] -> checkGroup input
     _ -> die "Unknown core operation"

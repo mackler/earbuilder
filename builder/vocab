@@ -6,8 +6,8 @@ from datetime import datetime,timezone
 from PIL import Image
 from io import BytesIO
 from hashlib import sha256
-from interchange import ROOT,SCHEMA,assess,check,exercises,obj,TEXT,enum
-from sources import inventory,publish,retrieve,KINDS,key
+from interchange import run_core,ROOT,SCHEMA,assess,check,exercises,obj,TEXT,enum
+from sources import senses,inventory,publish,retrieve,KINDS,key
 sys.path.insert(0,str(ROOT.parent/'experiments/slice'))
 from storage import save
 
@@ -28,7 +28,10 @@ def parser():
         for field in fields.split():c.add_argument(field)
         return c
     command('schema','Print version 1 proposal JSON schema')
+    command('init-demo','Initialize an empty personal store from the two worked examples')
+    command('audit','Re-run current validators on an immutable revision','revision')
     command('status','List private requests and revisions')
+    command('senses','Inspect a local Kaikki Slovak JSONL extract','lemma jsonl')
     command('inventory','Load the SNK lemma/form/raw-tag inventory','lemma xz')
     command('import','Import one authorized published utterance','kind edition locator text usage')
     command('retrieve','Import exact lemma and form from local CoNLL-U','corpus edition usage lemma form')
@@ -61,7 +64,18 @@ def packet(r,state):
 def handle(a,s,home):
     cmd=a.cmd
     if cmd=='schema':return SCHEMA
-    if cmd=='status':return dict(requests=s['requests'],revisions={i:r['status'] for i,r in s['revisions'].items()})
+    if cmd=='init-demo':
+        require(not any(s.values()),'Select an empty personal store for the demo')
+        seed=ROOT/'demo'/'seed'
+        imported=load(seed/'state.json')
+        for ident in imported['pictures']:
+            data=(seed/(ident+'.png')).read_bytes()
+            require(sha256(data).hexdigest()==ident,'Demo picture digest mismatch')
+            (home/(ident+'.png')).write_bytes(data)
+        s.update(imported)
+        return {'decks':list(s['decks']),'targets':list(s['inventories'])}
+    if cmd=='status':return dict(requests=s['requests'],revisions={i:r['status'] for i,r in s['revisions'].items()},decks={i:len(clips) for i,clips in s['decks'].items()})
+    if cmd=='senses':return senses(a.lemma,a.jsonl)
     if cmd=='inventory':
         forms=inventory(a.lemma,a.xz)
         s['inventories'][a.lemma]=dict(forms=forms,source=str(Path(a.xz).resolve()))
@@ -106,13 +120,18 @@ def handle(a,s,home):
             for i in r['revisions']:
                 rev=s['revisions'][i];p=rev['proposal']
                 rows.append(dict(form=r['form'],features=r['features'],sense=r['sense'],competence=p['competence'],
-                                 status=rev['status'],revision=i,owner_reviewed=any(o['owner_review'] and o['revision']==i for o in s['observations'])))
+                                 status=rev['status'],revision=i,owner_reviewed=any(o['owner_review'] and o['revision']==i
+                                 and o['item'] in {pair['original']['id'] for f in p['families'] for pair in f['pairs']} for o in s['observations'])))
         def attests(source,form,tag):
             return any(t[1]==form and t[2]==a.lemma and t[4]==tag for t in source.get('tokens',[]))
         table=[dict(form=f,raw_tag=t,attested=any(attests(src,f,t) for src in s['sources'].values()),
                     reviewed_competences=sorted({r['competence'] for r in rows if r['form']==f and r['features']==t and r['status']=='reviewed'}))
                for f,tags in cells.items() for t in tags]
-        return dict(cells=table,requests=[r for r in s['requests'].values() if r['lemma']==a.lemma],revisions=rows,
+        for cell in table:
+            cell['owner_reviewed']=any(r['owner_reviewed'] and r['form']==cell['form'] and r['features']==cell['raw_tag'] for r in rows)
+            cell['requires_lexical_exercise']=not any(c in ('Lexical','Joint') for c in cell['reviewed_competences'])
+        return dict(cells=table,manual_spelling_hits={f:[i for i,src in s['sources'].items() if
+                    not src.get('tokens') and f.casefold() in re.findall(r'\w+',src['text'].casefold())] for f in cells},requests=[r for r in s['requests'].values() if r['lemma']==a.lemma],revisions=rows,
                     unresolved="Raw tag cells only. Analytic constructions and sense-specific applicability require explicit target requests and review.")
     if cmd=='deck':
         from media import deck
@@ -120,14 +139,19 @@ def handle(a,s,home):
     if cmd in ('learn','progress'):
         mapping=s['decks'][a.deck];obs=[o for o in s['observations'] if o['deck']==a.deck]
         if cmd=='progress':
-            seen={o['clip'] for o in obs}
-            return dict(encountered=sorted(seen),pending=sorted(set(mapping)-seen),responses=obs)
+            names={'correct':'CorrectAnswer','incorrect':'IncorrectAnswer','uncertain':'UncertainAnswer',
+                   'not-understood':'NotUnderstood','unassessed':'Unassessed'}
+            events=','.join('('+json.dumps(o['clip'])+','+names[o['assessment']]+')' for o in obs)
+            deck='(Deck '+json.dumps(list(mapping))+',['+events+'])'
+            seen,pending=run_core(deck,'progress').splitlines()
+            return dict(encountered=seen.split(),pending=pending.split(),responses=obs)
         require(a.clip in mapping,'Unknown clip')
         require(a.assessment in ('correct','incorrect','uncertain','not-understood','unassessed'),'Unknown self-assessment')
         record=dict(deck=a.deck,clip=a.clip,revision=mapping[a.clip]['revision'],item=mapping[a.clip]['item'],time=now(),
                     assessment=a.assessment,answer=a.answer,notes=a.notes,owner_review=a.owner_review)
         s['observations'].append(record);return record
     rev=s['revisions'][a.revision];p=rev['proposal']
+    if cmd=='audit':return assess(p,s['requests'][p['request']],s)
     if cmd=='freeze':
         require(rev['status']!='invalid','Repair mechanical errors first')
         if 'aliases' not in rev:
@@ -171,9 +195,8 @@ def handle(a,s,home):
             j=entry['judgment']
             items=','.join(decisions[v['verdict']] for v in j['items'].values())
             evaluations.append(f"Independent {entry['kind'].title()} {decisions[j['group']['verdict']]} [{items}]")
-    result=subprocess.run(['runghc',f'-i{ROOT}',f'-i{ROOT.parent}/experiments/slice',str(ROOT/'Main.hs'),'adjudicate'],
-            input='['+','.join(evaluations)+']',text=True,capture_output=True,check=True)
-    rev['status']={'Reviewed':'reviewed','NeedsRepair':'needs-repair'}[result.stdout.strip()]
+    disposition=run_core('['+','.join(evaluations)+']','adjudicate').strip()
+    rev['status']={'Reviewed':'reviewed','NeedsRepair':'needs-repair'}[disposition]
     return rev['status']
 
 def main():

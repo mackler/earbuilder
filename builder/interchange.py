@@ -1,5 +1,6 @@
 """Versioned proposal boundary. Describe, validate, and translate the same contract."""
 import json
+import os
 from pathlib import Path
 import subprocess
 
@@ -46,6 +47,14 @@ def exercises(proposal):
     for control in proposal['controls']:
         yield control['exercise']
 
+def run_core(value,*args):
+    executable=os.environ.get("VOCAB_CORE")
+    cmd=[executable] if executable else ['runghc',f'-i{ROOT}',f'-i{ROOT.parent}/experiments/slice',str(ROOT/'Main.hs')]
+    result=subprocess.run(cmd+list(args),input=value,text=True,capture_output=True)
+    if result.returncode:
+        raise ValueError("Haskell validation failed: "+result.stderr.strip())
+    return result.stdout
+
 def assess(proposal,request,state):
     check(proposal,SCHEMA)
     def quote(s):return json.dumps(s,ensure_ascii=False)
@@ -68,10 +77,9 @@ def assess(proposal,request,state):
                 proposal['competence'],quote(proposal['justification']))
     group=node('Group',target,quote(proposal['strategy']),strings(request['inventory']),
                seq(map(family,proposal['families'])),seq(node('Control',exercise(c['exercise']),quote(c['purpose'])) for c in proposal['controls']))
-    result=subprocess.run(['runghc',f'-i{ROOT}',f'-i{ROOT.parent}/experiments/slice',str(ROOT/'Main.hs')],
-                          input=group,capture_output=True,text=True,check=True)
+    output=run_core(group)
     report={'errors':[],'review':[],'probes':{}}
-    for line in result.stdout.splitlines():
+    for line in output.splitlines():
         kind,*fields=line.split('\t')
         if kind=='probe':
             solver,item,outcome,prediction=fields
@@ -80,4 +88,6 @@ def assess(proposal,request,state):
     for solver,results in report['probes'].items():
         report.setdefault('shortcut_status',{})[solver]=('counterexample' if 'Wrong' in results else
                'consistent on group' if set(results)=={'Correct'} else 'partial or unresolved')
+    from sources import check_agreement
+    report['errors'].extend(check_agreement(proposal,request,state.get('inventories',{})))
     return report

@@ -47,6 +47,12 @@ class Gates(unittest.TestCase):
         f['pairs'].append(b);f['modality']='Complementary'
         v=assess(p,r,s);self.assertIn('modality',[k for k,_ in v['errors']])
         self.assertTrue({'F03','F01'}<={k for k,_ in v['review']})
+    def test_known_adjective_disagreement(self):
+        from sources import check_agreement
+        p,r,_=fixture();r.update(pos='ADJ',features='AAfp1x');p['families'][0]['alternative']='dobrú'
+        inventories={'dobrý':{'forms':{'dobrú':['AAfs4x']}}}
+        self.assertTrue(check_agreement(p,r,inventories))
+        self.assertEqual(check_agreement(p,r,{}),[])
     def test_picture_side_channel(self):
         p,r,s=fixture();p['controls'][0]['exercise']['picture']='v001.png'
         with self.assertRaisesRegex(ValueError,'Unknown imported picture'):assess(p,r,s)

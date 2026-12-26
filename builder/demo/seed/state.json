@@ -1,0 +1,4312 @@
+{
+  "inventories": {
+    "noha": {
+      "forms": {
+        "noha": [
+          "SSfs1",
+          "SSfs5"
+        ],
+        "nohy": [
+          "SSfp1",
+          "SSfp4",
+          "SSfp5",
+          "SSfs2"
+        ],
+        "nohe": [
+          "SSfs3",
+          "SSfs6"
+        ],
+        "nohu": [
+          "SSfs4"
+        ],
+        "nohou": [
+          "SSfs7"
+        ],
+        "nôh": [
+          "SSfp2"
+        ],
+        "nohám": [
+          "SSfp3"
+        ],
+        "nohách": [
+          "SSfp6"
+        ],
+        "nohami": [
+          "SSfp7"
+        ]
+      },
+      "source": "/tmp/vocab-ma.xz"
+    },
+    "auto": {
+      "forms": {
+        "auto": [
+          "SSns1",
+          "SSns4",
+          "SSns5"
+        ],
+        "auta": [
+          "SSns2"
+        ],
+        "autu": [
+          "SSns3"
+        ],
+        "aute": [
+          "SSns6"
+        ],
+        "autom": [
+          "SSns7"
+        ],
+        "autá": [
+          "SSnp1",
+          "SSnp4",
+          "SSnp5"
+        ],
+        "áut": [
+          "SSnp2"
+        ],
+        "autám": [
+          "SSnp3"
+        ],
+        "autách": [
+          "SSnp6"
+        ],
+        "autami": [
+          "SSnp7"
+        ]
+      },
+      "source": "/tmp/vocab-ma.xz"
+    }
+  },
+  "requests": {
+    "e59a74b3bcf6c5f1a9f9": {
+      "lemma": "noha",
+      "form": "nôh",
+      "sense": "dolná končatina človeka",
+      "pos": "NOUN",
+      "features": "SSfp2",
+      "id": "e59a74b3bcf6c5f1a9f9",
+      "inventory": {
+        "noha": [
+          "SSfs1",
+          "SSfs5"
+        ],
+        "nohy": [
+          "SSfp1",
+          "SSfp4",
+          "SSfp5",
+          "SSfs2"
+        ],
+        "nohe": [
+          "SSfs3",
+          "SSfs6"
+        ],
+        "nohu": [
+          "SSfs4"
+        ],
+        "nohou": [
+          "SSfs7"
+        ],
+        "nôh": [
+          "SSfp2"
+        ],
+        "nohám": [
+          "SSfp3"
+        ],
+        "nohách": [
+          "SSfp6"
+        ],
+        "nohami": [
+          "SSfp7"
+        ]
+      },
+      "budget": 4,
+      "revisions": [
+        "3a1346c10d473c5b57b851ad",
+        "dd036ea5ac1606dc5f30e8b1"
+      ],
+      "stopped": ""
+    },
+    "673632de57071c789dda": {
+      "lemma": "auto",
+      "form": "auta",
+      "sense": "osobné motorové vozidlo",
+      "pos": "NOUN",
+      "features": "SSns2",
+      "id": "673632de57071c789dda",
+      "inventory": {
+        "auto": [
+          "SSns1",
+          "SSns4",
+          "SSns5"
+        ],
+        "auta": [
+          "SSns2"
+        ],
+        "autu": [
+          "SSns3"
+        ],
+        "aute": [
+          "SSns6"
+        ],
+        "autom": [
+          "SSns7"
+        ],
+        "autá": [
+          "SSnp1",
+          "SSnp4",
+          "SSnp5"
+        ],
+        "áut": [
+          "SSnp2"
+        ],
+        "autám": [
+          "SSnp3"
+        ],
+        "autách": [
+          "SSnp6"
+        ],
+        "autami": [
+          "SSnp7"
+        ]
+      },
+      "budget": 4,
+      "revisions": [
+        "79333eced76fc51362c80b90",
+        "3a4a3ab261bcef8fecfb8af6",
+        "3254d2847123a9b66f7db601"
+      ],
+      "stopped": ""
+    }
+  },
+  "sources": {
+    "453d6b80adf3281bae0433ad": {
+      "kind": "corpus",
+      "edition": "UD Slovak-SNK r2.15 dev",
+      "locator": "sme:1362:.e.",
+      "text": "Lekár vykonal urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh.",
+      "usage": "CC BY-SA 4.0; Gajdošová, Šimková et al.; UD conversion Daniel Zeman",
+      "tokens": [
+        [
+          "12",
+          "nôh",
+          "noha",
+          "NOUN",
+          "SSfp2",
+          "Case=Gen|Gender=Fem|Number=Plur"
+        ]
+      ]
+    },
+    "edc49c3ce724683495924240": {
+      "kind": "corpus",
+      "edition": "UD Slovak-SNK r2.15 dev",
+      "locator": "wikipedia:bush-002:bush_002-p1s2",
+      "text": "Bol zatknutý za riadenie auta pod vplyvom alkoholu.",
+      "usage": "CC BY-SA 4.0; Gajdošová, Šimková et al.; UD conversion Daniel Zeman",
+      "tokens": [
+        [
+          "5",
+          "auta",
+          "auto",
+          "NOUN",
+          "SSns2",
+          "Case=Gen|Gender=Neut|Number=Sing"
+        ]
+      ]
+    }
+  },
+  "pictures": {
+    "459540425cd40335aa5666812395c1375e2bea73fec36017dde206e9c586d74a": true,
+    "e9da6a6be636c40fd6fe8d6c08697a641e1211396929a580133591d95b6ffdc8": true,
+    "52c6fa8886a2464b896ee8b83ae49f3d7fd565e54b548c21547e581bd112318b": true,
+    "6e7aa9ec5ac8840679abc8c871b15df9531c2ad0fede0c361b1460292a65ad07": true,
+    "51b415d7ea86ef66e1b1e57aedc51a0527d923315a1a0aa44e962df0b12b1b57": true,
+    "1cb9384c0fab7cb6f15be6fb2ce853f6cb4d7b354ec80631511bbd1d43d6b7f3": true,
+    "5f9875870f2ec6cf20c229b4cee5e1adaaa2436ed368c6ef7df0ceca89d1c8f7": true,
+    "c12f063297ed508d950098f23c8453037a618f6d909330bd4ae21a8c5879223c": true
+  },
+  "revisions": {
+    "3a1346c10d473c5b57b851ad": {
+      "id": "3a1346c10d473c5b57b851ad",
+      "previous": null,
+      "created": "2026-12-26T22:18:58.396729+00:00",
+      "proposal": {
+        "version": "1",
+        "request": "e59a74b3bcf6c5f1a9f9",
+        "generator": "authoring-agent-demo-v1",
+        "strategy": "S1",
+        "competence": "Lexical",
+        "justification": "",
+        "families": [
+          {
+            "source": "453d6b80adf3281bae0433ad",
+            "placement": "Question",
+            "alternative": "rúk",
+            "distinction": "dolná končatina človeka",
+            "derivation": "Interrogative selects a participant while retaining the published predicate and target complement.",
+            "modality": "Audio",
+            "pairs": [
+              {
+                "original": {
+                  "id": "9cb98dc993",
+                  "statement": "Lekár oboch pacientov hneď operoval: Boris mal uzáver tepny medzi kolenom a členkom, kým Milan mal uzáver tepny medzi lakťom a zápästím.",
+                  "question": "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+                  "answer": "U Borisa.",
+                  "alternatives": [],
+                  "picture": "",
+                  "mentions": [
+                    {
+                      "mention": "Boris",
+                      "answer": "U Borisa."
+                    },
+                    {
+                      "mention": "Milan",
+                      "answer": "U Milana."
+                    }
+                  ]
+                },
+                "variant": {
+                  "id": "8395e70e65",
+                  "statement": "Lekár oboch pacientov hneď operoval: Boris mal uzáver tepny medzi kolenom a členkom, kým Milan mal uzáver tepny medzi lakťom a zápästím.",
+                  "question": "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových rúk?",
+                  "answer": "U Borisa.",
+                  "alternatives": [],
+                  "picture": "",
+                  "mentions": [
+                    {
+                      "mention": "Boris",
+                      "answer": "U Borisa."
+                    },
+                    {
+                      "mention": "Milan",
+                      "answer": "U Milana."
+                    }
+                  ]
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "0"
+                  },
+                  {
+                    "axis": "order",
+                    "value": "0"
+                  }
+                ]
+              },
+              {
+                "original": {
+                  "id": "60d0d5b7ba",
+                  "statement": "Lekár oboch pacientov hneď operoval: Milan mal uzáver tepny medzi lakťom a zápästím, kým Boris mal uzáver tepny medzi kolenom a členkom.",
+                  "question": "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+                  "answer": "U Borisa.",
+                  "alternatives": [],
+                  "picture": "",
+                  "mentions": [
+                    {
+                      "mention": "Boris",
+                      "answer": "U Borisa."
+                    },
+                    {
+                      "mention": "Milan",
+                      "answer": "U Milana."
+                    }
+                  ]
+                },
+                "variant": {
+                  "id": "af3fa83544",
+                  "statement": "Lekár oboch pacientov hneď operoval: Milan mal uzáver tepny medzi lakťom a zápästím, kým Boris mal uzáver tepny medzi kolenom a členkom.",
+                  "question": "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových rúk?",
+                  "answer": "U Milana.",
+                  "alternatives": [],
+                  "picture": "",
+                  "mentions": [
+                    {
+                      "mention": "Boris",
+                      "answer": "U Borisa."
+                    },
+                    {
+                      "mention": "Milan",
+                      "answer": "U Milana."
+                    }
+                  ]
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "0"
+                  },
+                  {
+                    "axis": "order",
+                    "value": "1"
+                  }
+                ]
+              },
+              {
+                "original": {
+                  "id": "ee9d7e213f",
+                  "statement": "Lekár oboch pacientov hneď operoval: Milan mal uzáver tepny medzi kolenom a členkom, kým Boris mal uzáver tepny medzi lakťom a zápästím.",
+                  "question": "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+                  "answer": "U Milana.",
+                  "alternatives": [],
+                  "picture": "",
+                  "mentions": [
+                    {
+                      "mention": "Boris",
+                      "answer": "U Borisa."
+                    },
+                    {
+                      "mention": "Milan",
+                      "answer": "U Milana."
+                    }
+                  ]
+                },
+                "variant": {
+                  "id": "b0a6b156a2",
+                  "statement": "Lekár oboch pacientov hneď operoval: Milan mal uzáver tepny medzi kolenom a členkom, kým Boris mal uzáver tepny medzi lakťom a zápästím.",
+                  "question": "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových rúk?",
+                  "answer": "U Borisa.",
+                  "alternatives": [],
+                  "picture": "",
+                  "mentions": [
+                    {
+                      "mention": "Boris",
+                      "answer": "U Borisa."
+                    },
+                    {
+                      "mention": "Milan",
+                      "answer": "U Milana."
+                    }
+                  ]
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "1"
+                  },
+                  {
+                    "axis": "order",
+                    "value": "0"
+                  }
+                ]
+              },
+              {
+                "original": {
+                  "id": "4bba9603cd",
+                  "statement": "Lekár oboch pacientov hneď operoval: Boris mal uzáver tepny medzi lakťom a zápästím, kým Milan mal uzáver tepny medzi kolenom a členkom.",
+                  "question": "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+                  "answer": "U Milana.",
+                  "alternatives": [],
+                  "picture": "",
+                  "mentions": [
+                    {
+                      "mention": "Boris",
+                      "answer": "U Borisa."
+                    },
+                    {
+                      "mention": "Milan",
+                      "answer": "U Milana."
+                    }
+                  ]
+                },
+                "variant": {
+                  "id": "d9e6aadb26",
+                  "statement": "Lekár oboch pacientov hneď operoval: Boris mal uzáver tepny medzi lakťom a zápästím, kým Milan mal uzáver tepny medzi kolenom a členkom.",
+                  "question": "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových rúk?",
+                  "answer": "U Borisa.",
+                  "alternatives": [],
+                  "picture": "",
+                  "mentions": [
+                    {
+                      "mention": "Boris",
+                      "answer": "U Borisa."
+                    },
+                    {
+                      "mention": "Milan",
+                      "answer": "U Milana."
+                    }
+                  ]
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "1"
+                  },
+                  {
+                    "axis": "order",
+                    "value": "1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "controls": [
+          {
+            "exercise": {
+              "id": "waiting",
+              "statement": "Boris čakal na chodbe, kým Milan sedel v čakárni na prízemí.",
+              "question": "U koho zistila sestra teplotu, ak merala iba v čakárni?",
+              "answer": "U Milana.",
+              "alternatives": [],
+              "picture": "",
+              "mentions": [
+                {
+                  "mention": "Boris",
+                  "answer": "U Borisa."
+                },
+                {
+                  "mention": "Milan",
+                  "answer": "U Milana."
+                }
+              ]
+            },
+            "purpose": "Same patients and answer style; first name predicts the wrong patient."
+          }
+        ]
+      },
+      "diagnostics": {
+        "errors": [
+          [
+            "AC-08",
+            "8395e70e65 shares an accepted answer with the original"
+          ]
+        ],
+        "review": [
+          [
+            "F12",
+            "9cb98dc993 requires source-derivation review"
+          ],
+          [
+            "F12",
+            "60d0d5b7ba requires source-derivation review"
+          ],
+          [
+            "F12",
+            "ee9d7e213f requires source-derivation review"
+          ],
+          [
+            "F12",
+            "4bba9603cd requires source-derivation review"
+          ]
+        ],
+        "probes": {
+          "always-yes": {
+            "Wrong": [
+              {
+                "item": "9cb98dc993",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "8395e70e65",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "60d0d5b7ba",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "af3fa83544",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "ee9d7e213f",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "b0a6b156a2",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "4bba9603cd",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "d9e6aadb26",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "waiting",
+                "prediction": "One \"\\193no.\""
+              }
+            ]
+          },
+          "always-no": {
+            "Wrong": [
+              {
+                "item": "9cb98dc993",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "8395e70e65",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "60d0d5b7ba",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "af3fa83544",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "ee9d7e213f",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "b0a6b156a2",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "4bba9603cd",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "d9e6aadb26",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "waiting",
+                "prediction": "One \"Nie.\""
+              }
+            ]
+          },
+          "first-mention": {
+            "Correct": [
+              {
+                "item": "9cb98dc993",
+                "prediction": "One \"U Borisa.\""
+              },
+              {
+                "item": "8395e70e65",
+                "prediction": "One \"U Borisa.\""
+              },
+              {
+                "item": "af3fa83544",
+                "prediction": "One \"U Milana.\""
+              },
+              {
+                "item": "ee9d7e213f",
+                "prediction": "One \"U Milana.\""
+              },
+              {
+                "item": "d9e6aadb26",
+                "prediction": "One \"U Borisa.\""
+              }
+            ],
+            "Wrong": [
+              {
+                "item": "60d0d5b7ba",
+                "prediction": "One \"U Milana.\""
+              },
+              {
+                "item": "b0a6b156a2",
+                "prediction": "One \"U Milana.\""
+              },
+              {
+                "item": "4bba9603cd",
+                "prediction": "One \"U Borisa.\""
+              },
+              {
+                "item": "waiting",
+                "prediction": "One \"U Borisa.\""
+              }
+            ]
+          },
+          "last-mention": {
+            "Wrong": [
+              {
+                "item": "9cb98dc993",
+                "prediction": "One \"U Milana.\""
+              },
+              {
+                "item": "8395e70e65",
+                "prediction": "One \"U Milana.\""
+              },
+              {
+                "item": "af3fa83544",
+                "prediction": "One \"U Borisa.\""
+              },
+              {
+                "item": "ee9d7e213f",
+                "prediction": "One \"U Borisa.\""
+              },
+              {
+                "item": "d9e6aadb26",
+                "prediction": "One \"U Milana.\""
+              }
+            ],
+            "Correct": [
+              {
+                "item": "60d0d5b7ba",
+                "prediction": "One \"U Borisa.\""
+              },
+              {
+                "item": "b0a6b156a2",
+                "prediction": "One \"U Borisa.\""
+              },
+              {
+                "item": "4bba9603cd",
+                "prediction": "One \"U Milana.\""
+              },
+              {
+                "item": "waiting",
+                "prediction": "One \"U Milana.\""
+              }
+            ]
+          },
+          "fixed-image": {
+            "Abstained": [
+              {
+                "item": "9cb98dc993",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "8395e70e65",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "60d0d5b7ba",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "af3fa83544",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "ee9d7e213f",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "b0a6b156a2",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "4bba9603cd",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "d9e6aadb26",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "waiting",
+                "prediction": "NoPrediction"
+              }
+            ]
+          },
+          "fixed-question": {
+            "Indeterminate": [
+              {
+                "item": "9cb98dc993",
+                "prediction": "Several [\"U Borisa.\",\"U Milana.\"]"
+              },
+              {
+                "item": "8395e70e65",
+                "prediction": "Several [\"U Borisa.\",\"U Milana.\"]"
+              },
+              {
+                "item": "60d0d5b7ba",
+                "prediction": "Several [\"U Borisa.\",\"U Milana.\"]"
+              },
+              {
+                "item": "af3fa83544",
+                "prediction": "Several [\"U Borisa.\",\"U Milana.\"]"
+              },
+              {
+                "item": "ee9d7e213f",
+                "prediction": "Several [\"U Borisa.\",\"U Milana.\"]"
+              },
+              {
+                "item": "b0a6b156a2",
+                "prediction": "Several [\"U Borisa.\",\"U Milana.\"]"
+              },
+              {
+                "item": "4bba9603cd",
+                "prediction": "Several [\"U Borisa.\",\"U Milana.\"]"
+              },
+              {
+                "item": "d9e6aadb26",
+                "prediction": "Several [\"U Borisa.\",\"U Milana.\"]"
+              }
+            ],
+            "Correct": [
+              {
+                "item": "waiting",
+                "prediction": "One \"U Milana.\""
+              }
+            ]
+          }
+        },
+        "shortcut_status": {
+          "always-yes": "counterexample",
+          "always-no": "counterexample",
+          "first-mention": "counterexample",
+          "last-mention": "counterexample",
+          "fixed-image": "partial or unresolved",
+          "fixed-question": "partial or unresolved"
+        }
+      },
+      "status": "invalid",
+      "reviews": {}
+    },
+    "dd036ea5ac1606dc5f30e8b1": {
+      "id": "dd036ea5ac1606dc5f30e8b1",
+      "previous": "3a1346c10d473c5b57b851ad",
+      "created": "2026-12-26T22:19:02.671848+00:00",
+      "proposal": {
+        "version": "1",
+        "request": "e59a74b3bcf6c5f1a9f9",
+        "generator": "authoring-agent-demo-v1",
+        "strategy": "S1",
+        "competence": "Lexical",
+        "justification": "",
+        "families": [
+          {
+            "source": "453d6b80adf3281bae0433ad",
+            "placement": "Question",
+            "alternative": "rúk",
+            "distinction": "dolná končatina človeka",
+            "derivation": "Interrogative selects a participant while retaining the published predicate and target complement.",
+            "modality": "Audio",
+            "pairs": [
+              {
+                "original": {
+                  "id": "9cb98dc993",
+                  "statement": "Lekár oboch pacientov hneď operoval: Boris mal uzáver tepny medzi kolenom a členkom, kým Milan mal uzáver tepny medzi lakťom a zápästím.",
+                  "question": "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+                  "answer": "U Borisa.",
+                  "alternatives": [],
+                  "picture": "",
+                  "mentions": [
+                    {
+                      "mention": "Boris",
+                      "answer": "U Borisa."
+                    },
+                    {
+                      "mention": "Milan",
+                      "answer": "U Milana."
+                    }
+                  ]
+                },
+                "variant": {
+                  "id": "8395e70e65",
+                  "statement": "Lekár oboch pacientov hneď operoval: Boris mal uzáver tepny medzi kolenom a členkom, kým Milan mal uzáver tepny medzi lakťom a zápästím.",
+                  "question": "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových rúk?",
+                  "answer": "U Milana.",
+                  "alternatives": [],
+                  "picture": "",
+                  "mentions": [
+                    {
+                      "mention": "Boris",
+                      "answer": "U Borisa."
+                    },
+                    {
+                      "mention": "Milan",
+                      "answer": "U Milana."
+                    }
+                  ]
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "0"
+                  },
+                  {
+                    "axis": "order",
+                    "value": "0"
+                  }
+                ]
+              },
+              {
+                "original": {
+                  "id": "60d0d5b7ba",
+                  "statement": "Lekár oboch pacientov hneď operoval: Milan mal uzáver tepny medzi lakťom a zápästím, kým Boris mal uzáver tepny medzi kolenom a členkom.",
+                  "question": "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+                  "answer": "U Borisa.",
+                  "alternatives": [],
+                  "picture": "",
+                  "mentions": [
+                    {
+                      "mention": "Boris",
+                      "answer": "U Borisa."
+                    },
+                    {
+                      "mention": "Milan",
+                      "answer": "U Milana."
+                    }
+                  ]
+                },
+                "variant": {
+                  "id": "af3fa83544",
+                  "statement": "Lekár oboch pacientov hneď operoval: Milan mal uzáver tepny medzi lakťom a zápästím, kým Boris mal uzáver tepny medzi kolenom a členkom.",
+                  "question": "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových rúk?",
+                  "answer": "U Milana.",
+                  "alternatives": [],
+                  "picture": "",
+                  "mentions": [
+                    {
+                      "mention": "Boris",
+                      "answer": "U Borisa."
+                    },
+                    {
+                      "mention": "Milan",
+                      "answer": "U Milana."
+                    }
+                  ]
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "0"
+                  },
+                  {
+                    "axis": "order",
+                    "value": "1"
+                  }
+                ]
+              },
+              {
+                "original": {
+                  "id": "ee9d7e213f",
+                  "statement": "Lekár oboch pacientov hneď operoval: Milan mal uzáver tepny medzi kolenom a členkom, kým Boris mal uzáver tepny medzi lakťom a zápästím.",
+                  "question": "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+                  "answer": "U Milana.",
+                  "alternatives": [],
+                  "picture": "",
+                  "mentions": [
+                    {
+                      "mention": "Boris",
+                      "answer": "U Borisa."
+                    },
+                    {
+                      "mention": "Milan",
+                      "answer": "U Milana."
+                    }
+                  ]
+                },
+                "variant": {
+                  "id": "b0a6b156a2",
+                  "statement": "Lekár oboch pacientov hneď operoval: Milan mal uzáver tepny medzi kolenom a členkom, kým Boris mal uzáver tepny medzi lakťom a zápästím.",
+                  "question": "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových rúk?",
+                  "answer": "U Borisa.",
+                  "alternatives": [],
+                  "picture": "",
+                  "mentions": [
+                    {
+                      "mention": "Boris",
+                      "answer": "U Borisa."
+                    },
+                    {
+                      "mention": "Milan",
+                      "answer": "U Milana."
+                    }
+                  ]
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "1"
+                  },
+                  {
+                    "axis": "order",
+                    "value": "0"
+                  }
+                ]
+              },
+              {
+                "original": {
+                  "id": "4bba9603cd",
+                  "statement": "Lekár oboch pacientov hneď operoval: Boris mal uzáver tepny medzi lakťom a zápästím, kým Milan mal uzáver tepny medzi kolenom a členkom.",
+                  "question": "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+                  "answer": "U Milana.",
+                  "alternatives": [],
+                  "picture": "",
+                  "mentions": [
+                    {
+                      "mention": "Boris",
+                      "answer": "U Borisa."
+                    },
+                    {
+                      "mention": "Milan",
+                      "answer": "U Milana."
+                    }
+                  ]
+                },
+                "variant": {
+                  "id": "d9e6aadb26",
+                  "statement": "Lekár oboch pacientov hneď operoval: Boris mal uzáver tepny medzi lakťom a zápästím, kým Milan mal uzáver tepny medzi kolenom a členkom.",
+                  "question": "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových rúk?",
+                  "answer": "U Borisa.",
+                  "alternatives": [],
+                  "picture": "",
+                  "mentions": [
+                    {
+                      "mention": "Boris",
+                      "answer": "U Borisa."
+                    },
+                    {
+                      "mention": "Milan",
+                      "answer": "U Milana."
+                    }
+                  ]
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "1"
+                  },
+                  {
+                    "axis": "order",
+                    "value": "1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "controls": [
+          {
+            "exercise": {
+              "id": "waiting",
+              "statement": "Boris čakal na chodbe, kým Milan sedel v čakárni na prízemí.",
+              "question": "U koho zistila sestra teplotu, ak merala iba v čakárni?",
+              "answer": "U Milana.",
+              "alternatives": [],
+              "picture": "",
+              "mentions": [
+                {
+                  "mention": "Boris",
+                  "answer": "U Borisa."
+                },
+                {
+                  "mention": "Milan",
+                  "answer": "U Milana."
+                }
+              ]
+            },
+            "purpose": "Same patients and answer style; first name predicts the wrong patient."
+          }
+        ]
+      },
+      "diagnostics": {
+        "errors": [],
+        "review": [
+          [
+            "F12",
+            "9cb98dc993 requires source-derivation review"
+          ],
+          [
+            "F12",
+            "60d0d5b7ba requires source-derivation review"
+          ],
+          [
+            "F12",
+            "ee9d7e213f requires source-derivation review"
+          ],
+          [
+            "F12",
+            "4bba9603cd requires source-derivation review"
+          ]
+        ],
+        "probes": {
+          "always-yes": {
+            "Wrong": [
+              {
+                "item": "9cb98dc993",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "8395e70e65",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "60d0d5b7ba",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "af3fa83544",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "ee9d7e213f",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "b0a6b156a2",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "4bba9603cd",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "d9e6aadb26",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "waiting",
+                "prediction": "One \"\\193no.\""
+              }
+            ]
+          },
+          "always-no": {
+            "Wrong": [
+              {
+                "item": "9cb98dc993",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "8395e70e65",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "60d0d5b7ba",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "af3fa83544",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "ee9d7e213f",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "b0a6b156a2",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "4bba9603cd",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "d9e6aadb26",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "waiting",
+                "prediction": "One \"Nie.\""
+              }
+            ]
+          },
+          "first-mention": {
+            "Correct": [
+              {
+                "item": "9cb98dc993",
+                "prediction": "One \"U Borisa.\""
+              },
+              {
+                "item": "af3fa83544",
+                "prediction": "One \"U Milana.\""
+              },
+              {
+                "item": "ee9d7e213f",
+                "prediction": "One \"U Milana.\""
+              },
+              {
+                "item": "d9e6aadb26",
+                "prediction": "One \"U Borisa.\""
+              }
+            ],
+            "Wrong": [
+              {
+                "item": "8395e70e65",
+                "prediction": "One \"U Borisa.\""
+              },
+              {
+                "item": "60d0d5b7ba",
+                "prediction": "One \"U Milana.\""
+              },
+              {
+                "item": "b0a6b156a2",
+                "prediction": "One \"U Milana.\""
+              },
+              {
+                "item": "4bba9603cd",
+                "prediction": "One \"U Borisa.\""
+              },
+              {
+                "item": "waiting",
+                "prediction": "One \"U Borisa.\""
+              }
+            ]
+          },
+          "last-mention": {
+            "Wrong": [
+              {
+                "item": "9cb98dc993",
+                "prediction": "One \"U Milana.\""
+              },
+              {
+                "item": "af3fa83544",
+                "prediction": "One \"U Borisa.\""
+              },
+              {
+                "item": "ee9d7e213f",
+                "prediction": "One \"U Borisa.\""
+              },
+              {
+                "item": "d9e6aadb26",
+                "prediction": "One \"U Milana.\""
+              }
+            ],
+            "Correct": [
+              {
+                "item": "8395e70e65",
+                "prediction": "One \"U Milana.\""
+              },
+              {
+                "item": "60d0d5b7ba",
+                "prediction": "One \"U Borisa.\""
+              },
+              {
+                "item": "b0a6b156a2",
+                "prediction": "One \"U Borisa.\""
+              },
+              {
+                "item": "4bba9603cd",
+                "prediction": "One \"U Milana.\""
+              },
+              {
+                "item": "waiting",
+                "prediction": "One \"U Milana.\""
+              }
+            ]
+          },
+          "fixed-image": {
+            "Abstained": [
+              {
+                "item": "9cb98dc993",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "8395e70e65",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "60d0d5b7ba",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "af3fa83544",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "ee9d7e213f",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "b0a6b156a2",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "4bba9603cd",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "d9e6aadb26",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "waiting",
+                "prediction": "NoPrediction"
+              }
+            ]
+          },
+          "fixed-question": {
+            "Indeterminate": [
+              {
+                "item": "9cb98dc993",
+                "prediction": "Several [\"U Borisa.\",\"U Milana.\"]"
+              },
+              {
+                "item": "8395e70e65",
+                "prediction": "Several [\"U Milana.\",\"U Borisa.\"]"
+              },
+              {
+                "item": "60d0d5b7ba",
+                "prediction": "Several [\"U Borisa.\",\"U Milana.\"]"
+              },
+              {
+                "item": "af3fa83544",
+                "prediction": "Several [\"U Milana.\",\"U Borisa.\"]"
+              },
+              {
+                "item": "ee9d7e213f",
+                "prediction": "Several [\"U Borisa.\",\"U Milana.\"]"
+              },
+              {
+                "item": "b0a6b156a2",
+                "prediction": "Several [\"U Milana.\",\"U Borisa.\"]"
+              },
+              {
+                "item": "4bba9603cd",
+                "prediction": "Several [\"U Borisa.\",\"U Milana.\"]"
+              },
+              {
+                "item": "d9e6aadb26",
+                "prediction": "Several [\"U Milana.\",\"U Borisa.\"]"
+              }
+            ],
+            "Correct": [
+              {
+                "item": "waiting",
+                "prediction": "One \"U Milana.\""
+              }
+            ]
+          }
+        },
+        "shortcut_status": {
+          "always-yes": "counterexample",
+          "always-no": "counterexample",
+          "first-mention": "counterexample",
+          "last-mention": "counterexample",
+          "fixed-image": "partial or unresolved",
+          "fixed-question": "partial or unresolved"
+        }
+      },
+      "status": "reviewed",
+      "reviews": {
+        "clinical-reviewer": {
+          "answers": {
+            "23fd07fe9b2aa835db60": "U Borisa.",
+            "2b37fcfaee878133b3d0": "U Milana.",
+            "3988f10acf9d7ab03da9": "U Borisa.",
+            "44a5dfa7adb389262d7a": "U Borisa.",
+            "5dc70ebd0dd94387986d": "U Milana.",
+            "8c9ebcbe064e5c66dc4d": "U Milana.",
+            "d1446344c753b01027f0": "U Borisa.",
+            "da59375b71437ac8838e": "U Milana.",
+            "f26ec361f96194c36342": "U Milana."
+          },
+          "checkpoint": "2026-12-26T22:19:25.730141+00:00",
+          "revealed": "2026-12-26T22:19:26.529877+00:00",
+          "kind": "model",
+          "judgment": {
+            "items": {
+              "23fd07fe9b2aa835db60": {
+                "verdict": "pass",
+                "reason": "The artery between the elbow and wrist uniquely selects U Borisa. The prepositional answer is idiomatic. A bare patient name conveys the same identity. The paired question changes only nôh to rúk, grammatical genitive plural with the ordinary whole-arm sense here."
+              },
+              "2b37fcfaee878133b3d0": {
+                "verdict": "pass",
+                "reason": "The artery between the elbow and wrist uniquely selects U Milana. The prepositional answer is idiomatic. A bare patient name conveys the same identity. The paired question changes only nôh to rúk, grammatical genitive plural with the ordinary whole-arm sense here."
+              },
+              "3988f10acf9d7ab03da9": {
+                "verdict": "pass",
+                "reason": "The artery between the elbow and wrist uniquely selects U Borisa. The prepositional answer is idiomatic. A bare patient name conveys the same identity. The paired question changes only nôh to rúk, grammatical genitive plural with the ordinary whole-arm sense here."
+              },
+              "44a5dfa7adb389262d7a": {
+                "verdict": "pass",
+                "reason": "The artery between the knee and ankle uniquely selects U Borisa. The prepositional answer is idiomatic. A bare patient name conveys the same identity. The question retains the source predicate and the entire leg complement."
+              },
+              "5dc70ebd0dd94387986d": {
+                "verdict": "pass",
+                "reason": "The artery between the elbow and wrist uniquely selects U Milana. The prepositional answer is idiomatic. A bare patient name conveys the same identity. The paired question changes only nôh to rúk, grammatical genitive plural with the ordinary whole-arm sense here."
+              },
+              "8c9ebcbe064e5c66dc4d": {
+                "verdict": "pass",
+                "reason": "Only Milan is in the waiting room. The conditional question and U Milana are grammatical. The location control uses the same answer form and defeats first mention."
+              },
+              "d1446344c753b01027f0": {
+                "verdict": "pass",
+                "reason": "The artery between the knee and ankle uniquely selects U Borisa. The prepositional answer is idiomatic. A bare patient name conveys the same identity. The question retains the source predicate and the entire leg complement."
+              },
+              "da59375b71437ac8838e": {
+                "verdict": "pass",
+                "reason": "The artery between the knee and ankle uniquely selects U Milana. The prepositional answer is idiomatic. A bare patient name conveys the same identity. The question retains the source predicate and the entire leg complement."
+              },
+              "f26ec361f96194c36342": {
+                "verdict": "pass",
+                "reason": "The artery between the knee and ankle uniquely selects U Milana. The prepositional answer is idiomatic. A bare patient name conveys the same identity. The question retains the source predicate and the entire leg complement."
+              }
+            },
+            "group": {
+              "verdict": "pass",
+              "reason": "Each unchanged clinical statement supports opposite answers when the final noun changes. Each noun selects each name equally often in each mention position. Immediate surgery is a plausible cue to the source’s urgency. The waiting-room control selects the second patient independently of limb vocabulary. Recognizing one limb and excluding the other is a legitimate semantic strategy. The texts are answerable without pictures."
+            }
+          },
+          "judged": "2026-12-26T22:19:40.299352+00:00"
+        }
+      },
+      "aliases": {
+        "44a5dfa7adb389262d7a": "9cb98dc993",
+        "5dc70ebd0dd94387986d": "8395e70e65",
+        "d1446344c753b01027f0": "60d0d5b7ba",
+        "2b37fcfaee878133b3d0": "af3fa83544",
+        "f26ec361f96194c36342": "ee9d7e213f",
+        "23fd07fe9b2aa835db60": "b0a6b156a2",
+        "da59375b71437ac8838e": "4bba9603cd",
+        "3988f10acf9d7ab03da9": "d9e6aadb26",
+        "8c9ebcbe064e5c66dc4d": "waiting"
+      }
+    },
+    "79333eced76fc51362c80b90": {
+      "id": "79333eced76fc51362c80b90",
+      "previous": null,
+      "created": "2026-12-26T22:19:35.429992+00:00",
+      "proposal": {
+        "version": "1",
+        "request": "673632de57071c789dda",
+        "generator": "authoring-agent-demo-v1",
+        "strategy": "S2",
+        "competence": "Lexical",
+        "justification": "",
+        "families": [
+          {
+            "source": "edc49c3ce724683495924240",
+            "placement": "Question",
+            "alternative": "autobusu",
+            "distinction": "osobné motorové vozidlo",
+            "derivation": "Interrogative selects a participant while retaining the published predicate and target complement.",
+            "modality": "Picture",
+            "pairs": [
+              {
+                "original": {
+                  "id": "a948dd5545",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+                  "answer": "Ten v červenom.",
+                  "alternatives": [],
+                  "picture": "459540425cd40335aa5666812395c1375e2bea73fec36017dde206e9c586d74a",
+                  "mentions": []
+                },
+                "variant": {
+                  "id": "39fc4b1536",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+                  "answer": "Ten v červenom.",
+                  "alternatives": [],
+                  "picture": "459540425cd40335aa5666812395c1375e2bea73fec36017dde206e9c586d74a",
+                  "mentions": []
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "0"
+                  },
+                  {
+                    "axis": "position",
+                    "value": "0"
+                  },
+                  {
+                    "axis": "paint",
+                    "value": "0"
+                  }
+                ]
+              },
+              {
+                "original": {
+                  "id": "2e4b83acdc",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+                  "answer": "Ten v červenom.",
+                  "alternatives": [],
+                  "picture": "e9da6a6be636c40fd6fe8d6c08697a641e1211396929a580133591d95b6ffdc8",
+                  "mentions": []
+                },
+                "variant": {
+                  "id": "44767d08a0",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+                  "answer": "Ten v modrom.",
+                  "alternatives": [],
+                  "picture": "e9da6a6be636c40fd6fe8d6c08697a641e1211396929a580133591d95b6ffdc8",
+                  "mentions": []
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "0"
+                  },
+                  {
+                    "axis": "position",
+                    "value": "0"
+                  },
+                  {
+                    "axis": "paint",
+                    "value": "1"
+                  }
+                ]
+              },
+              {
+                "original": {
+                  "id": "e3e0c4662f",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+                  "answer": "Ten v červenom.",
+                  "alternatives": [],
+                  "picture": "52c6fa8886a2464b896ee8b83ae49f3d7fd565e54b548c21547e581bd112318b",
+                  "mentions": []
+                },
+                "variant": {
+                  "id": "795905c0af",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+                  "answer": "Ten v modrom.",
+                  "alternatives": [],
+                  "picture": "52c6fa8886a2464b896ee8b83ae49f3d7fd565e54b548c21547e581bd112318b",
+                  "mentions": []
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "0"
+                  },
+                  {
+                    "axis": "position",
+                    "value": "1"
+                  },
+                  {
+                    "axis": "paint",
+                    "value": "0"
+                  }
+                ]
+              },
+              {
+                "original": {
+                  "id": "d1360c342b",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+                  "answer": "Ten v červenom.",
+                  "alternatives": [],
+                  "picture": "6e7aa9ec5ac8840679abc8c871b15df9531c2ad0fede0c361b1460292a65ad07",
+                  "mentions": []
+                },
+                "variant": {
+                  "id": "f5c8a5fccb",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+                  "answer": "Ten v modrom.",
+                  "alternatives": [],
+                  "picture": "6e7aa9ec5ac8840679abc8c871b15df9531c2ad0fede0c361b1460292a65ad07",
+                  "mentions": []
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "0"
+                  },
+                  {
+                    "axis": "position",
+                    "value": "1"
+                  },
+                  {
+                    "axis": "paint",
+                    "value": "1"
+                  }
+                ]
+              },
+              {
+                "original": {
+                  "id": "b7ab2d80e8",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+                  "answer": "Ten v modrom.",
+                  "alternatives": [],
+                  "picture": "51b415d7ea86ef66e1b1e57aedc51a0527d923315a1a0aa44e962df0b12b1b57",
+                  "mentions": []
+                },
+                "variant": {
+                  "id": "94839cfe2d",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+                  "answer": "Ten v červenom.",
+                  "alternatives": [],
+                  "picture": "51b415d7ea86ef66e1b1e57aedc51a0527d923315a1a0aa44e962df0b12b1b57",
+                  "mentions": []
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "1"
+                  },
+                  {
+                    "axis": "position",
+                    "value": "0"
+                  },
+                  {
+                    "axis": "paint",
+                    "value": "0"
+                  }
+                ]
+              },
+              {
+                "original": {
+                  "id": "8851747753",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+                  "answer": "Ten v modrom.",
+                  "alternatives": [],
+                  "picture": "1cb9384c0fab7cb6f15be6fb2ce853f6cb4d7b354ec80631511bbd1d43d6b7f3",
+                  "mentions": []
+                },
+                "variant": {
+                  "id": "4c95b03fb6",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+                  "answer": "Ten v červenom.",
+                  "alternatives": [],
+                  "picture": "1cb9384c0fab7cb6f15be6fb2ce853f6cb4d7b354ec80631511bbd1d43d6b7f3",
+                  "mentions": []
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "1"
+                  },
+                  {
+                    "axis": "position",
+                    "value": "0"
+                  },
+                  {
+                    "axis": "paint",
+                    "value": "1"
+                  }
+                ]
+              },
+              {
+                "original": {
+                  "id": "ea7d1db726",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+                  "answer": "Ten v modrom.",
+                  "alternatives": [],
+                  "picture": "5f9875870f2ec6cf20c229b4cee5e1adaaa2436ed368c6ef7df0ceca89d1c8f7",
+                  "mentions": []
+                },
+                "variant": {
+                  "id": "76ec704502",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+                  "answer": "Ten v červenom.",
+                  "alternatives": [],
+                  "picture": "5f9875870f2ec6cf20c229b4cee5e1adaaa2436ed368c6ef7df0ceca89d1c8f7",
+                  "mentions": []
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "1"
+                  },
+                  {
+                    "axis": "position",
+                    "value": "1"
+                  },
+                  {
+                    "axis": "paint",
+                    "value": "0"
+                  }
+                ]
+              },
+              {
+                "original": {
+                  "id": "af0987d963",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+                  "answer": "Ten v modrom.",
+                  "alternatives": [],
+                  "picture": "c12f063297ed508d950098f23c8453037a618f6d909330bd4ae21a8c5879223c",
+                  "mentions": []
+                },
+                "variant": {
+                  "id": "f824bc1a02",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+                  "answer": "Ten v červenom.",
+                  "alternatives": [],
+                  "picture": "c12f063297ed508d950098f23c8453037a618f6d909330bd4ae21a8c5879223c",
+                  "mentions": []
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "1"
+                  },
+                  {
+                    "axis": "position",
+                    "value": "1"
+                  },
+                  {
+                    "axis": "paint",
+                    "value": "1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "controls": [
+          {
+            "exercise": {
+              "id": "shirt",
+              "statement": "Obaja muži dnes nastúpili do práce v rovnakom čase.",
+              "question": "Majú obaja muži košeľu rovnakej farby?",
+              "answer": "Nie.",
+              "alternatives": [],
+              "picture": "459540425cd40335aa5666812395c1375e2bea73fec36017dde206e9c586d74a",
+              "mentions": []
+            },
+            "purpose": "Same image, a new question and answer; fixed image or a shirt-colour response fails."
+          }
+        ]
+      },
+      "diagnostics": {
+        "errors": [
+          [
+            "AC-08",
+            "39fc4b1536 shares an accepted answer with the original"
+          ]
+        ],
+        "review": [
+          [
+            "F12",
+            "a948dd5545 requires source-derivation review"
+          ],
+          [
+            "F12",
+            "2e4b83acdc requires source-derivation review"
+          ],
+          [
+            "F12",
+            "e3e0c4662f requires source-derivation review"
+          ],
+          [
+            "F12",
+            "d1360c342b requires source-derivation review"
+          ],
+          [
+            "F12",
+            "b7ab2d80e8 requires source-derivation review"
+          ],
+          [
+            "F12",
+            "8851747753 requires source-derivation review"
+          ],
+          [
+            "F12",
+            "ea7d1db726 requires source-derivation review"
+          ],
+          [
+            "F12",
+            "af0987d963 requires source-derivation review"
+          ]
+        ],
+        "probes": {
+          "always-yes": {
+            "Wrong": [
+              {
+                "item": "a948dd5545",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "39fc4b1536",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "2e4b83acdc",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "44767d08a0",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "e3e0c4662f",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "795905c0af",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "d1360c342b",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "f5c8a5fccb",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "b7ab2d80e8",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "94839cfe2d",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "8851747753",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "4c95b03fb6",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "ea7d1db726",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "76ec704502",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "af0987d963",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "f824bc1a02",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "shirt",
+                "prediction": "One \"\\193no.\""
+              }
+            ]
+          },
+          "always-no": {
+            "Wrong": [
+              {
+                "item": "a948dd5545",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "39fc4b1536",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "2e4b83acdc",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "44767d08a0",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "e3e0c4662f",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "795905c0af",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "d1360c342b",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "f5c8a5fccb",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "b7ab2d80e8",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "94839cfe2d",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "8851747753",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "4c95b03fb6",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "ea7d1db726",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "76ec704502",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "af0987d963",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "f824bc1a02",
+                "prediction": "One \"Nie.\""
+              }
+            ],
+            "Correct": [
+              {
+                "item": "shirt",
+                "prediction": "One \"Nie.\""
+              }
+            ]
+          },
+          "first-mention": {
+            "Abstained": [
+              {
+                "item": "a948dd5545",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "39fc4b1536",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "2e4b83acdc",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "44767d08a0",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "e3e0c4662f",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "795905c0af",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "d1360c342b",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "f5c8a5fccb",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "b7ab2d80e8",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "94839cfe2d",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "8851747753",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "4c95b03fb6",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "ea7d1db726",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "76ec704502",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "af0987d963",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "f824bc1a02",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "shirt",
+                "prediction": "NoPrediction"
+              }
+            ]
+          },
+          "last-mention": {
+            "Abstained": [
+              {
+                "item": "a948dd5545",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "39fc4b1536",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "2e4b83acdc",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "44767d08a0",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "e3e0c4662f",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "795905c0af",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "d1360c342b",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "f5c8a5fccb",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "b7ab2d80e8",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "94839cfe2d",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "8851747753",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "4c95b03fb6",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "ea7d1db726",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "76ec704502",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "af0987d963",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "f824bc1a02",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "shirt",
+                "prediction": "NoPrediction"
+              }
+            ]
+          },
+          "fixed-image": {
+            "Indeterminate": [
+              {
+                "item": "a948dd5545",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Nie.\"]"
+              },
+              {
+                "item": "39fc4b1536",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Nie.\"]"
+              },
+              {
+                "item": "2e4b83acdc",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "44767d08a0",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "e3e0c4662f",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "795905c0af",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "d1360c342b",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "f5c8a5fccb",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "b7ab2d80e8",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "94839cfe2d",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "8851747753",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "4c95b03fb6",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "ea7d1db726",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "76ec704502",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "af0987d963",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "f824bc1a02",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "shirt",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Nie.\"]"
+              }
+            ]
+          },
+          "fixed-question": {
+            "Indeterminate": [
+              {
+                "item": "a948dd5545",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "39fc4b1536",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "2e4b83acdc",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "44767d08a0",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "e3e0c4662f",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "795905c0af",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "d1360c342b",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "f5c8a5fccb",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "b7ab2d80e8",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "94839cfe2d",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "8851747753",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "4c95b03fb6",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "ea7d1db726",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "76ec704502",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "af0987d963",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "f824bc1a02",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              }
+            ],
+            "Correct": [
+              {
+                "item": "shirt",
+                "prediction": "One \"Nie.\""
+              }
+            ]
+          }
+        },
+        "shortcut_status": {
+          "always-yes": "counterexample",
+          "always-no": "counterexample",
+          "first-mention": "partial or unresolved",
+          "last-mention": "partial or unresolved",
+          "fixed-image": "partial or unresolved",
+          "fixed-question": "partial or unresolved"
+        }
+      },
+      "status": "invalid",
+      "reviews": {}
+    },
+    "3a4a3ab261bcef8fecfb8af6": {
+      "id": "3a4a3ab261bcef8fecfb8af6",
+      "previous": "79333eced76fc51362c80b90",
+      "created": "2026-12-26T22:19:40.240547+00:00",
+      "proposal": {
+        "version": "1",
+        "request": "673632de57071c789dda",
+        "generator": "authoring-agent-demo-v1",
+        "strategy": "S2",
+        "competence": "Lexical",
+        "justification": "",
+        "families": [
+          {
+            "source": "edc49c3ce724683495924240",
+            "placement": "Question",
+            "alternative": "autobusu",
+            "distinction": "osobné motorové vozidlo",
+            "derivation": "Interrogative selects a participant while retaining the published predicate and target complement.",
+            "modality": "Picture",
+            "pairs": [
+              {
+                "original": {
+                  "id": "a948dd5545",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+                  "answer": "Ten v červenom.",
+                  "alternatives": [],
+                  "picture": "459540425cd40335aa5666812395c1375e2bea73fec36017dde206e9c586d74a",
+                  "mentions": []
+                },
+                "variant": {
+                  "id": "39fc4b1536",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+                  "answer": "Ten v modrom.",
+                  "alternatives": [],
+                  "picture": "459540425cd40335aa5666812395c1375e2bea73fec36017dde206e9c586d74a",
+                  "mentions": []
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "0"
+                  },
+                  {
+                    "axis": "position",
+                    "value": "0"
+                  },
+                  {
+                    "axis": "paint",
+                    "value": "0"
+                  }
+                ]
+              },
+              {
+                "original": {
+                  "id": "2e4b83acdc",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+                  "answer": "Ten v červenom.",
+                  "alternatives": [],
+                  "picture": "e9da6a6be636c40fd6fe8d6c08697a641e1211396929a580133591d95b6ffdc8",
+                  "mentions": []
+                },
+                "variant": {
+                  "id": "44767d08a0",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+                  "answer": "Ten v modrom.",
+                  "alternatives": [],
+                  "picture": "e9da6a6be636c40fd6fe8d6c08697a641e1211396929a580133591d95b6ffdc8",
+                  "mentions": []
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "0"
+                  },
+                  {
+                    "axis": "position",
+                    "value": "0"
+                  },
+                  {
+                    "axis": "paint",
+                    "value": "1"
+                  }
+                ]
+              },
+              {
+                "original": {
+                  "id": "e3e0c4662f",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+                  "answer": "Ten v červenom.",
+                  "alternatives": [],
+                  "picture": "52c6fa8886a2464b896ee8b83ae49f3d7fd565e54b548c21547e581bd112318b",
+                  "mentions": []
+                },
+                "variant": {
+                  "id": "795905c0af",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+                  "answer": "Ten v modrom.",
+                  "alternatives": [],
+                  "picture": "52c6fa8886a2464b896ee8b83ae49f3d7fd565e54b548c21547e581bd112318b",
+                  "mentions": []
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "0"
+                  },
+                  {
+                    "axis": "position",
+                    "value": "1"
+                  },
+                  {
+                    "axis": "paint",
+                    "value": "0"
+                  }
+                ]
+              },
+              {
+                "original": {
+                  "id": "d1360c342b",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+                  "answer": "Ten v červenom.",
+                  "alternatives": [],
+                  "picture": "6e7aa9ec5ac8840679abc8c871b15df9531c2ad0fede0c361b1460292a65ad07",
+                  "mentions": []
+                },
+                "variant": {
+                  "id": "f5c8a5fccb",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+                  "answer": "Ten v modrom.",
+                  "alternatives": [],
+                  "picture": "6e7aa9ec5ac8840679abc8c871b15df9531c2ad0fede0c361b1460292a65ad07",
+                  "mentions": []
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "0"
+                  },
+                  {
+                    "axis": "position",
+                    "value": "1"
+                  },
+                  {
+                    "axis": "paint",
+                    "value": "1"
+                  }
+                ]
+              },
+              {
+                "original": {
+                  "id": "b7ab2d80e8",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+                  "answer": "Ten v modrom.",
+                  "alternatives": [],
+                  "picture": "51b415d7ea86ef66e1b1e57aedc51a0527d923315a1a0aa44e962df0b12b1b57",
+                  "mentions": []
+                },
+                "variant": {
+                  "id": "94839cfe2d",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+                  "answer": "Ten v červenom.",
+                  "alternatives": [],
+                  "picture": "51b415d7ea86ef66e1b1e57aedc51a0527d923315a1a0aa44e962df0b12b1b57",
+                  "mentions": []
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "1"
+                  },
+                  {
+                    "axis": "position",
+                    "value": "0"
+                  },
+                  {
+                    "axis": "paint",
+                    "value": "0"
+                  }
+                ]
+              },
+              {
+                "original": {
+                  "id": "8851747753",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+                  "answer": "Ten v modrom.",
+                  "alternatives": [],
+                  "picture": "1cb9384c0fab7cb6f15be6fb2ce853f6cb4d7b354ec80631511bbd1d43d6b7f3",
+                  "mentions": []
+                },
+                "variant": {
+                  "id": "4c95b03fb6",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+                  "answer": "Ten v červenom.",
+                  "alternatives": [],
+                  "picture": "1cb9384c0fab7cb6f15be6fb2ce853f6cb4d7b354ec80631511bbd1d43d6b7f3",
+                  "mentions": []
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "1"
+                  },
+                  {
+                    "axis": "position",
+                    "value": "0"
+                  },
+                  {
+                    "axis": "paint",
+                    "value": "1"
+                  }
+                ]
+              },
+              {
+                "original": {
+                  "id": "ea7d1db726",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+                  "answer": "Ten v modrom.",
+                  "alternatives": [],
+                  "picture": "5f9875870f2ec6cf20c229b4cee5e1adaaa2436ed368c6ef7df0ceca89d1c8f7",
+                  "mentions": []
+                },
+                "variant": {
+                  "id": "76ec704502",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+                  "answer": "Ten v červenom.",
+                  "alternatives": [],
+                  "picture": "5f9875870f2ec6cf20c229b4cee5e1adaaa2436ed368c6ef7df0ceca89d1c8f7",
+                  "mentions": []
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "1"
+                  },
+                  {
+                    "axis": "position",
+                    "value": "1"
+                  },
+                  {
+                    "axis": "paint",
+                    "value": "0"
+                  }
+                ]
+              },
+              {
+                "original": {
+                  "id": "af0987d963",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+                  "answer": "Ten v modrom.",
+                  "alternatives": [],
+                  "picture": "c12f063297ed508d950098f23c8453037a618f6d909330bd4ae21a8c5879223c",
+                  "mentions": []
+                },
+                "variant": {
+                  "id": "f824bc1a02",
+                  "statement": "Oboch vodičov polícia prichytila opitých za volantom a na mieste ich zadržala.",
+                  "question": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+                  "answer": "Ten v červenom.",
+                  "alternatives": [],
+                  "picture": "c12f063297ed508d950098f23c8453037a618f6d909330bd4ae21a8c5879223c",
+                  "mentions": []
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "1"
+                  },
+                  {
+                    "axis": "position",
+                    "value": "1"
+                  },
+                  {
+                    "axis": "paint",
+                    "value": "1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "controls": [
+          {
+            "exercise": {
+              "id": "shirt",
+              "statement": "Obaja muži dnes nastúpili do práce v rovnakom čase.",
+              "question": "Majú obaja muži košeľu rovnakej farby?",
+              "answer": "Nie.",
+              "alternatives": [],
+              "picture": "459540425cd40335aa5666812395c1375e2bea73fec36017dde206e9c586d74a",
+              "mentions": []
+            },
+            "purpose": "Same image, a new question and answer; fixed image or a shirt-colour response fails."
+          }
+        ]
+      },
+      "diagnostics": {
+        "errors": [],
+        "review": [
+          [
+            "F12",
+            "a948dd5545 requires source-derivation review"
+          ],
+          [
+            "F12",
+            "2e4b83acdc requires source-derivation review"
+          ],
+          [
+            "F12",
+            "e3e0c4662f requires source-derivation review"
+          ],
+          [
+            "F12",
+            "d1360c342b requires source-derivation review"
+          ],
+          [
+            "F12",
+            "b7ab2d80e8 requires source-derivation review"
+          ],
+          [
+            "F12",
+            "8851747753 requires source-derivation review"
+          ],
+          [
+            "F12",
+            "ea7d1db726 requires source-derivation review"
+          ],
+          [
+            "F12",
+            "af0987d963 requires source-derivation review"
+          ]
+        ],
+        "probes": {
+          "always-yes": {
+            "Wrong": [
+              {
+                "item": "a948dd5545",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "39fc4b1536",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "2e4b83acdc",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "44767d08a0",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "e3e0c4662f",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "795905c0af",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "d1360c342b",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "f5c8a5fccb",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "b7ab2d80e8",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "94839cfe2d",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "8851747753",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "4c95b03fb6",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "ea7d1db726",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "76ec704502",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "af0987d963",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "f824bc1a02",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "shirt",
+                "prediction": "One \"\\193no.\""
+              }
+            ]
+          },
+          "always-no": {
+            "Wrong": [
+              {
+                "item": "a948dd5545",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "39fc4b1536",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "2e4b83acdc",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "44767d08a0",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "e3e0c4662f",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "795905c0af",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "d1360c342b",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "f5c8a5fccb",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "b7ab2d80e8",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "94839cfe2d",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "8851747753",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "4c95b03fb6",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "ea7d1db726",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "76ec704502",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "af0987d963",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "f824bc1a02",
+                "prediction": "One \"Nie.\""
+              }
+            ],
+            "Correct": [
+              {
+                "item": "shirt",
+                "prediction": "One \"Nie.\""
+              }
+            ]
+          },
+          "first-mention": {
+            "Abstained": [
+              {
+                "item": "a948dd5545",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "39fc4b1536",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "2e4b83acdc",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "44767d08a0",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "e3e0c4662f",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "795905c0af",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "d1360c342b",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "f5c8a5fccb",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "b7ab2d80e8",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "94839cfe2d",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "8851747753",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "4c95b03fb6",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "ea7d1db726",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "76ec704502",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "af0987d963",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "f824bc1a02",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "shirt",
+                "prediction": "NoPrediction"
+              }
+            ]
+          },
+          "last-mention": {
+            "Abstained": [
+              {
+                "item": "a948dd5545",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "39fc4b1536",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "2e4b83acdc",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "44767d08a0",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "e3e0c4662f",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "795905c0af",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "d1360c342b",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "f5c8a5fccb",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "b7ab2d80e8",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "94839cfe2d",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "8851747753",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "4c95b03fb6",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "ea7d1db726",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "76ec704502",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "af0987d963",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "f824bc1a02",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "shirt",
+                "prediction": "NoPrediction"
+              }
+            ]
+          },
+          "fixed-image": {
+            "Indeterminate": [
+              {
+                "item": "a948dd5545",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\",\"Nie.\"]"
+              },
+              {
+                "item": "39fc4b1536",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\",\"Nie.\"]"
+              },
+              {
+                "item": "2e4b83acdc",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "44767d08a0",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "e3e0c4662f",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "795905c0af",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "d1360c342b",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "f5c8a5fccb",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "b7ab2d80e8",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "94839cfe2d",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "8851747753",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "4c95b03fb6",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "ea7d1db726",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "76ec704502",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "af0987d963",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "f824bc1a02",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "shirt",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\",\"Nie.\"]"
+              }
+            ]
+          },
+          "fixed-question": {
+            "Indeterminate": [
+              {
+                "item": "a948dd5545",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "39fc4b1536",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "2e4b83acdc",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "44767d08a0",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "e3e0c4662f",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "795905c0af",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "d1360c342b",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "f5c8a5fccb",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "b7ab2d80e8",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "94839cfe2d",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "8851747753",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "4c95b03fb6",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "ea7d1db726",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "76ec704502",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "af0987d963",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "f824bc1a02",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              }
+            ],
+            "Correct": [
+              {
+                "item": "shirt",
+                "prediction": "One \"Nie.\""
+              }
+            ]
+          }
+        },
+        "shortcut_status": {
+          "always-yes": "counterexample",
+          "always-no": "counterexample",
+          "first-mention": "partial or unresolved",
+          "last-mention": "partial or unresolved",
+          "fixed-image": "partial or unresolved",
+          "fixed-question": "partial or unresolved"
+        }
+      },
+      "status": "needs-repair",
+      "reviews": {
+        "visual-reviewer": {
+          "answers": {
+            "0d671366d11fabae559f": "Muž v červenej košeli.",
+            "1ece013ca6f07a581598": "Muž v červenej košeli.",
+            "26ab05e42c2306cadd12": "Muž v modrej košeli.",
+            "2e978fabceecafada7fa": "Muž v červenej košeli.",
+            "80d1cfe6d6b673be5fb6": "Muž v modrej košeli.",
+            "971e293174618e0ac8fd": "Muž v modrej košeli.",
+            "994c9c7051ca187037a5": "Nie, jeden má červenú košeľu a druhý modrú.",
+            "a4af927dab3dec0bd723": "Muž v modrej košeli.",
+            "b88ff9cc21d951828cc0": "Muž v červenej košeli.",
+            "d8a465eaec20e013b44a": "Muž v červenej košeli.",
+            "d93e864ea9829c14438e": "Muž v červenej košeli.",
+            "de0a070530f538f32bb3": "Muž v modrej košeli.",
+            "e41628c454e41198c4bc": "Muž v modrej košeli.",
+            "e53ca8d788edc1897a25": "Muž v červenej košeli.",
+            "ec4b52e647d256f86cae": "Muž v modrej košeli.",
+            "f1466107cd178c0203f3": "Muž v červenej košeli.",
+            "f769dc259d3afb8b69cc": "Muž v modrej košeli."
+          },
+          "checkpoint": "2026-12-26T22:20:29.583718+00:00",
+          "revealed": "2026-12-26T22:20:30.371047+00:00",
+          "kind": "model",
+          "judgment": {
+            "items": {
+              "0d671366d11fabae559f": {
+                "verdict": "fail",
+                "reason": "The depicted driver wears red. The key is clear and the Slovak question is grammatical. The premise says polícia ich zadržala, which leaves open whether either man bol zatknutý. The arrest wording is faithful to the corpus predicate but stronger than the premise."
+              },
+              "1ece013ca6f07a581598": {
+                "verdict": "fail",
+                "reason": "The depicted driver wears red. The key is clear and the Slovak question is grammatical. The premise says polícia ich zadržala, which leaves open whether either man bol zatknutý. The arrest wording is faithful to the corpus predicate but stronger than the premise."
+              },
+              "26ab05e42c2306cadd12": {
+                "verdict": "fail",
+                "reason": "The depicted driver wears blue. The key is clear and the Slovak question is grammatical. The premise says polícia ich zadržala, which leaves open whether either man bol zatknutý. The arrest wording is faithful to the corpus predicate but stronger than the premise."
+              },
+              "2e978fabceecafada7fa": {
+                "verdict": "fail",
+                "reason": "The depicted driver wears red. The key is clear and the Slovak question is grammatical. The premise says polícia ich zadržala, which leaves open whether either man bol zatknutý. The arrest wording is faithful to the corpus predicate but stronger than the premise."
+              },
+              "80d1cfe6d6b673be5fb6": {
+                "verdict": "fail",
+                "reason": "The depicted driver wears blue. The key is clear and the Slovak question is grammatical. The premise says polícia ich zadržala, which leaves open whether either man bol zatknutý. The arrest wording is faithful to the corpus predicate but stronger than the premise."
+              },
+              "971e293174618e0ac8fd": {
+                "verdict": "fail",
+                "reason": "The depicted driver wears blue. The key is clear and the Slovak question is grammatical. The premise says polícia ich zadržala, which leaves open whether either man bol zatknutý. The arrest wording is faithful to the corpus predicate but stronger than the premise."
+              },
+              "994c9c7051ca187037a5": {
+                "verdict": "pass",
+                "reason": "The natural yes/no question asks for a visible comparison. The red and blue shirts justify Nie independently of the work-time statement."
+              },
+              "a4af927dab3dec0bd723": {
+                "verdict": "fail",
+                "reason": "The depicted driver wears blue. The key is clear and the Slovak question is grammatical. The premise says polícia ich zadržala, which leaves open whether either man bol zatknutý. The arrest wording is faithful to the corpus predicate but stronger than the premise."
+              },
+              "b88ff9cc21d951828cc0": {
+                "verdict": "fail",
+                "reason": "The depicted driver wears red. The key is clear and the Slovak question is grammatical. The premise says polícia ich zadržala, which leaves open whether either man bol zatknutý. The arrest wording is faithful to the corpus predicate but stronger than the premise."
+              },
+              "d8a465eaec20e013b44a": {
+                "verdict": "fail",
+                "reason": "The depicted driver wears red. The key is clear and the Slovak question is grammatical. The premise says polícia ich zadržala, which leaves open whether either man bol zatknutý. The arrest wording is faithful to the corpus predicate but stronger than the premise."
+              },
+              "d93e864ea9829c14438e": {
+                "verdict": "fail",
+                "reason": "The depicted driver wears red. The key is clear and the Slovak question is grammatical. The premise says polícia ich zadržala, which leaves open whether either man bol zatknutý. The arrest wording is faithful to the corpus predicate but stronger than the premise."
+              },
+              "de0a070530f538f32bb3": {
+                "verdict": "fail",
+                "reason": "The depicted driver wears blue. The key is clear and the Slovak question is grammatical. The premise says polícia ich zadržala, which leaves open whether either man bol zatknutý. The arrest wording is faithful to the corpus predicate but stronger than the premise."
+              },
+              "e41628c454e41198c4bc": {
+                "verdict": "fail",
+                "reason": "The depicted driver wears blue. The key is clear and the Slovak question is grammatical. The premise says polícia ich zadržala, which leaves open whether either man bol zatknutý. The arrest wording is faithful to the corpus predicate but stronger than the premise."
+              },
+              "e53ca8d788edc1897a25": {
+                "verdict": "fail",
+                "reason": "The depicted driver wears red. The key is clear and the Slovak question is grammatical. The premise says polícia ich zadržala, which leaves open whether either man bol zatknutý. The arrest wording is faithful to the corpus predicate but stronger than the premise."
+              },
+              "ec4b52e647d256f86cae": {
+                "verdict": "fail",
+                "reason": "The depicted driver wears blue. The key is clear and the Slovak question is grammatical. The premise says polícia ich zadržala, which leaves open whether either man bol zatknutý. The arrest wording is faithful to the corpus predicate but stronger than the premise."
+              },
+              "f1466107cd178c0203f3": {
+                "verdict": "fail",
+                "reason": "The depicted driver wears red. The key is clear and the Slovak question is grammatical. The premise says polícia ich zadržala, which leaves open whether either man bol zatknutý. The arrest wording is faithful to the corpus predicate but stronger than the premise."
+              },
+              "f769dc259d3afb8b69cc": {
+                "verdict": "fail",
+                "reason": "The depicted driver wears blue. The key is clear and the Slovak question is grammatical. The premise says polícia ich zadržala, which leaves open whether either man bol zatknutý. The arrest wording is faithful to the corpus predicate but stronger than the premise."
+              }
+            },
+            "group": {
+              "verdict": "fail",
+              "reason": "All eight scenes reverse the shirt answer when auta changes to autobusu. Each vehicle occurs on both sides, in both paint colours and with either shirt. Neither first nor last mention identifies a driver. The same scene also elicits Nie for the shirt control. Picture plus target noun is the intended lexical route. The originals preserve the corpus predicate and the variants substitute a grammatical genitive. All sixteen questions nevertheless presuppose arrest where the shared premise establishes detention."
+            }
+          },
+          "judged": "2026-12-26T22:23:50.504454+00:00"
+        }
+      },
+      "aliases": {
+        "0d671366d11fabae559f": "a948dd5545",
+        "80d1cfe6d6b673be5fb6": "39fc4b1536",
+        "e53ca8d788edc1897a25": "2e4b83acdc",
+        "f769dc259d3afb8b69cc": "44767d08a0",
+        "f1466107cd178c0203f3": "e3e0c4662f",
+        "a4af927dab3dec0bd723": "795905c0af",
+        "d93e864ea9829c14438e": "d1360c342b",
+        "26ab05e42c2306cadd12": "f5c8a5fccb",
+        "e41628c454e41198c4bc": "b7ab2d80e8",
+        "1ece013ca6f07a581598": "94839cfe2d",
+        "971e293174618e0ac8fd": "8851747753",
+        "2e978fabceecafada7fa": "4c95b03fb6",
+        "de0a070530f538f32bb3": "ea7d1db726",
+        "b88ff9cc21d951828cc0": "76ec704502",
+        "ec4b52e647d256f86cae": "af0987d963",
+        "d8a465eaec20e013b44a": "f824bc1a02",
+        "994c9c7051ca187037a5": "shirt"
+      }
+    },
+    "3254d2847123a9b66f7db601": {
+      "id": "3254d2847123a9b66f7db601",
+      "previous": "3a4a3ab261bcef8fecfb8af6",
+      "created": "2026-12-26T22:24:33.778235+00:00",
+      "proposal": {
+        "version": "1",
+        "request": "673632de57071c789dda",
+        "generator": "authoring-agent-demo-v1",
+        "strategy": "S2",
+        "competence": "Lexical",
+        "justification": "",
+        "families": [
+          {
+            "source": "edc49c3ce724683495924240",
+            "placement": "Question",
+            "alternative": "autobusu",
+            "distinction": "osobné motorové vozidlo",
+            "derivation": "Interrogative selects a participant while retaining the published predicate and target complement.",
+            "modality": "Picture",
+            "pairs": [
+              {
+                "original": {
+                  "id": "a948dd5545",
+                  "statement": "Policajti oboch mužov zatkli, pretože ich prichytili opitých za volantom.",
+                  "question": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+                  "answer": "Ten v červenom.",
+                  "alternatives": [],
+                  "picture": "459540425cd40335aa5666812395c1375e2bea73fec36017dde206e9c586d74a",
+                  "mentions": []
+                },
+                "variant": {
+                  "id": "39fc4b1536",
+                  "statement": "Policajti oboch mužov zatkli, pretože ich prichytili opitých za volantom.",
+                  "question": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+                  "answer": "Ten v modrom.",
+                  "alternatives": [],
+                  "picture": "459540425cd40335aa5666812395c1375e2bea73fec36017dde206e9c586d74a",
+                  "mentions": []
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "0"
+                  },
+                  {
+                    "axis": "position",
+                    "value": "0"
+                  },
+                  {
+                    "axis": "paint",
+                    "value": "0"
+                  }
+                ]
+              },
+              {
+                "original": {
+                  "id": "2e4b83acdc",
+                  "statement": "Policajti oboch mužov zatkli, pretože ich prichytili opitých za volantom.",
+                  "question": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+                  "answer": "Ten v červenom.",
+                  "alternatives": [],
+                  "picture": "e9da6a6be636c40fd6fe8d6c08697a641e1211396929a580133591d95b6ffdc8",
+                  "mentions": []
+                },
+                "variant": {
+                  "id": "44767d08a0",
+                  "statement": "Policajti oboch mužov zatkli, pretože ich prichytili opitých za volantom.",
+                  "question": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+                  "answer": "Ten v modrom.",
+                  "alternatives": [],
+                  "picture": "e9da6a6be636c40fd6fe8d6c08697a641e1211396929a580133591d95b6ffdc8",
+                  "mentions": []
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "0"
+                  },
+                  {
+                    "axis": "position",
+                    "value": "0"
+                  },
+                  {
+                    "axis": "paint",
+                    "value": "1"
+                  }
+                ]
+              },
+              {
+                "original": {
+                  "id": "e3e0c4662f",
+                  "statement": "Policajti oboch mužov zatkli, pretože ich prichytili opitých za volantom.",
+                  "question": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+                  "answer": "Ten v červenom.",
+                  "alternatives": [],
+                  "picture": "52c6fa8886a2464b896ee8b83ae49f3d7fd565e54b548c21547e581bd112318b",
+                  "mentions": []
+                },
+                "variant": {
+                  "id": "795905c0af",
+                  "statement": "Policajti oboch mužov zatkli, pretože ich prichytili opitých za volantom.",
+                  "question": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+                  "answer": "Ten v modrom.",
+                  "alternatives": [],
+                  "picture": "52c6fa8886a2464b896ee8b83ae49f3d7fd565e54b548c21547e581bd112318b",
+                  "mentions": []
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "0"
+                  },
+                  {
+                    "axis": "position",
+                    "value": "1"
+                  },
+                  {
+                    "axis": "paint",
+                    "value": "0"
+                  }
+                ]
+              },
+              {
+                "original": {
+                  "id": "d1360c342b",
+                  "statement": "Policajti oboch mužov zatkli, pretože ich prichytili opitých za volantom.",
+                  "question": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+                  "answer": "Ten v červenom.",
+                  "alternatives": [],
+                  "picture": "6e7aa9ec5ac8840679abc8c871b15df9531c2ad0fede0c361b1460292a65ad07",
+                  "mentions": []
+                },
+                "variant": {
+                  "id": "f5c8a5fccb",
+                  "statement": "Policajti oboch mužov zatkli, pretože ich prichytili opitých za volantom.",
+                  "question": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+                  "answer": "Ten v modrom.",
+                  "alternatives": [],
+                  "picture": "6e7aa9ec5ac8840679abc8c871b15df9531c2ad0fede0c361b1460292a65ad07",
+                  "mentions": []
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "0"
+                  },
+                  {
+                    "axis": "position",
+                    "value": "1"
+                  },
+                  {
+                    "axis": "paint",
+                    "value": "1"
+                  }
+                ]
+              },
+              {
+                "original": {
+                  "id": "b7ab2d80e8",
+                  "statement": "Policajti oboch mužov zatkli, pretože ich prichytili opitých za volantom.",
+                  "question": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+                  "answer": "Ten v modrom.",
+                  "alternatives": [],
+                  "picture": "51b415d7ea86ef66e1b1e57aedc51a0527d923315a1a0aa44e962df0b12b1b57",
+                  "mentions": []
+                },
+                "variant": {
+                  "id": "94839cfe2d",
+                  "statement": "Policajti oboch mužov zatkli, pretože ich prichytili opitých za volantom.",
+                  "question": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+                  "answer": "Ten v červenom.",
+                  "alternatives": [],
+                  "picture": "51b415d7ea86ef66e1b1e57aedc51a0527d923315a1a0aa44e962df0b12b1b57",
+                  "mentions": []
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "1"
+                  },
+                  {
+                    "axis": "position",
+                    "value": "0"
+                  },
+                  {
+                    "axis": "paint",
+                    "value": "0"
+                  }
+                ]
+              },
+              {
+                "original": {
+                  "id": "8851747753",
+                  "statement": "Policajti oboch mužov zatkli, pretože ich prichytili opitých za volantom.",
+                  "question": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+                  "answer": "Ten v modrom.",
+                  "alternatives": [],
+                  "picture": "1cb9384c0fab7cb6f15be6fb2ce853f6cb4d7b354ec80631511bbd1d43d6b7f3",
+                  "mentions": []
+                },
+                "variant": {
+                  "id": "4c95b03fb6",
+                  "statement": "Policajti oboch mužov zatkli, pretože ich prichytili opitých za volantom.",
+                  "question": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+                  "answer": "Ten v červenom.",
+                  "alternatives": [],
+                  "picture": "1cb9384c0fab7cb6f15be6fb2ce853f6cb4d7b354ec80631511bbd1d43d6b7f3",
+                  "mentions": []
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "1"
+                  },
+                  {
+                    "axis": "position",
+                    "value": "0"
+                  },
+                  {
+                    "axis": "paint",
+                    "value": "1"
+                  }
+                ]
+              },
+              {
+                "original": {
+                  "id": "ea7d1db726",
+                  "statement": "Policajti oboch mužov zatkli, pretože ich prichytili opitých za volantom.",
+                  "question": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+                  "answer": "Ten v modrom.",
+                  "alternatives": [],
+                  "picture": "5f9875870f2ec6cf20c229b4cee5e1adaaa2436ed368c6ef7df0ceca89d1c8f7",
+                  "mentions": []
+                },
+                "variant": {
+                  "id": "76ec704502",
+                  "statement": "Policajti oboch mužov zatkli, pretože ich prichytili opitých za volantom.",
+                  "question": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+                  "answer": "Ten v červenom.",
+                  "alternatives": [],
+                  "picture": "5f9875870f2ec6cf20c229b4cee5e1adaaa2436ed368c6ef7df0ceca89d1c8f7",
+                  "mentions": []
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "1"
+                  },
+                  {
+                    "axis": "position",
+                    "value": "1"
+                  },
+                  {
+                    "axis": "paint",
+                    "value": "0"
+                  }
+                ]
+              },
+              {
+                "original": {
+                  "id": "af0987d963",
+                  "statement": "Policajti oboch mužov zatkli, pretože ich prichytili opitých za volantom.",
+                  "question": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+                  "answer": "Ten v modrom.",
+                  "alternatives": [],
+                  "picture": "c12f063297ed508d950098f23c8453037a618f6d909330bd4ae21a8c5879223c",
+                  "mentions": []
+                },
+                "variant": {
+                  "id": "f824bc1a02",
+                  "statement": "Policajti oboch mužov zatkli, pretože ich prichytili opitých za volantom.",
+                  "question": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+                  "answer": "Ten v červenom.",
+                  "alternatives": [],
+                  "picture": "c12f063297ed508d950098f23c8453037a618f6d909330bd4ae21a8c5879223c",
+                  "mentions": []
+                },
+                "axes": [
+                  {
+                    "axis": "association",
+                    "value": "1"
+                  },
+                  {
+                    "axis": "position",
+                    "value": "1"
+                  },
+                  {
+                    "axis": "paint",
+                    "value": "1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "controls": [
+          {
+            "exercise": {
+              "id": "shirt",
+              "statement": "Obaja muži dnes nastúpili do práce v rovnakom čase.",
+              "question": "Majú obaja muži košeľu rovnakej farby?",
+              "answer": "Nie.",
+              "alternatives": [],
+              "picture": "459540425cd40335aa5666812395c1375e2bea73fec36017dde206e9c586d74a",
+              "mentions": []
+            },
+            "purpose": "Same image, a new question and answer; fixed image or a shirt-colour response fails."
+          }
+        ]
+      },
+      "diagnostics": {
+        "errors": [],
+        "review": [
+          [
+            "F12",
+            "a948dd5545 requires source-derivation review"
+          ],
+          [
+            "F12",
+            "2e4b83acdc requires source-derivation review"
+          ],
+          [
+            "F12",
+            "e3e0c4662f requires source-derivation review"
+          ],
+          [
+            "F12",
+            "d1360c342b requires source-derivation review"
+          ],
+          [
+            "F12",
+            "b7ab2d80e8 requires source-derivation review"
+          ],
+          [
+            "F12",
+            "8851747753 requires source-derivation review"
+          ],
+          [
+            "F12",
+            "ea7d1db726 requires source-derivation review"
+          ],
+          [
+            "F12",
+            "af0987d963 requires source-derivation review"
+          ]
+        ],
+        "probes": {
+          "first-learned-sound": {
+            "Correct": [
+              {
+                "item": "a948dd5545",
+                "prediction": "One \"Ten v \\269ervenom.\""
+              },
+              {
+                "item": "39fc4b1536",
+                "prediction": "One \"Ten v modrom.\""
+              },
+              {
+                "item": "2e4b83acdc",
+                "prediction": "One \"Ten v \\269ervenom.\""
+              },
+              {
+                "item": "44767d08a0",
+                "prediction": "One \"Ten v modrom.\""
+              },
+              {
+                "item": "e3e0c4662f",
+                "prediction": "One \"Ten v \\269ervenom.\""
+              },
+              {
+                "item": "795905c0af",
+                "prediction": "One \"Ten v modrom.\""
+              },
+              {
+                "item": "d1360c342b",
+                "prediction": "One \"Ten v \\269ervenom.\""
+              },
+              {
+                "item": "f5c8a5fccb",
+                "prediction": "One \"Ten v modrom.\""
+              }
+            ],
+            "Wrong": [
+              {
+                "item": "b7ab2d80e8",
+                "prediction": "One \"Ten v \\269ervenom.\""
+              },
+              {
+                "item": "94839cfe2d",
+                "prediction": "One \"Ten v modrom.\""
+              },
+              {
+                "item": "8851747753",
+                "prediction": "One \"Ten v \\269ervenom.\""
+              },
+              {
+                "item": "4c95b03fb6",
+                "prediction": "One \"Ten v modrom.\""
+              },
+              {
+                "item": "ea7d1db726",
+                "prediction": "One \"Ten v \\269ervenom.\""
+              },
+              {
+                "item": "76ec704502",
+                "prediction": "One \"Ten v modrom.\""
+              },
+              {
+                "item": "af0987d963",
+                "prediction": "One \"Ten v \\269ervenom.\""
+              },
+              {
+                "item": "f824bc1a02",
+                "prediction": "One \"Ten v modrom.\""
+              }
+            ],
+            "Abstained": [
+              {
+                "item": "shirt",
+                "prediction": "NoPrediction"
+              }
+            ]
+          },
+          "shared-prefix-yes": {
+            "Wrong": [
+              {
+                "item": "a948dd5545",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "39fc4b1536",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "2e4b83acdc",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "44767d08a0",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "e3e0c4662f",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "795905c0af",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "d1360c342b",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "f5c8a5fccb",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "b7ab2d80e8",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "94839cfe2d",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "8851747753",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "4c95b03fb6",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "ea7d1db726",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "76ec704502",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "af0987d963",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "f824bc1a02",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "shirt",
+                "prediction": "One \"\\193no.\""
+              }
+            ]
+          },
+          "always-yes": {
+            "Wrong": [
+              {
+                "item": "a948dd5545",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "39fc4b1536",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "2e4b83acdc",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "44767d08a0",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "e3e0c4662f",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "795905c0af",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "d1360c342b",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "f5c8a5fccb",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "b7ab2d80e8",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "94839cfe2d",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "8851747753",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "4c95b03fb6",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "ea7d1db726",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "76ec704502",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "af0987d963",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "f824bc1a02",
+                "prediction": "One \"\\193no.\""
+              },
+              {
+                "item": "shirt",
+                "prediction": "One \"\\193no.\""
+              }
+            ]
+          },
+          "always-no": {
+            "Wrong": [
+              {
+                "item": "a948dd5545",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "39fc4b1536",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "2e4b83acdc",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "44767d08a0",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "e3e0c4662f",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "795905c0af",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "d1360c342b",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "f5c8a5fccb",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "b7ab2d80e8",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "94839cfe2d",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "8851747753",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "4c95b03fb6",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "ea7d1db726",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "76ec704502",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "af0987d963",
+                "prediction": "One \"Nie.\""
+              },
+              {
+                "item": "f824bc1a02",
+                "prediction": "One \"Nie.\""
+              }
+            ],
+            "Correct": [
+              {
+                "item": "shirt",
+                "prediction": "One \"Nie.\""
+              }
+            ]
+          },
+          "first-mention": {
+            "Abstained": [
+              {
+                "item": "a948dd5545",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "39fc4b1536",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "2e4b83acdc",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "44767d08a0",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "e3e0c4662f",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "795905c0af",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "d1360c342b",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "f5c8a5fccb",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "b7ab2d80e8",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "94839cfe2d",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "8851747753",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "4c95b03fb6",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "ea7d1db726",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "76ec704502",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "af0987d963",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "f824bc1a02",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "shirt",
+                "prediction": "NoPrediction"
+              }
+            ]
+          },
+          "last-mention": {
+            "Abstained": [
+              {
+                "item": "a948dd5545",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "39fc4b1536",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "2e4b83acdc",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "44767d08a0",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "e3e0c4662f",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "795905c0af",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "d1360c342b",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "f5c8a5fccb",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "b7ab2d80e8",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "94839cfe2d",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "8851747753",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "4c95b03fb6",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "ea7d1db726",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "76ec704502",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "af0987d963",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "f824bc1a02",
+                "prediction": "NoPrediction"
+              },
+              {
+                "item": "shirt",
+                "prediction": "NoPrediction"
+              }
+            ]
+          },
+          "fixed-image": {
+            "Indeterminate": [
+              {
+                "item": "a948dd5545",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\",\"Nie.\"]"
+              },
+              {
+                "item": "39fc4b1536",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\",\"Nie.\"]"
+              },
+              {
+                "item": "2e4b83acdc",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "44767d08a0",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "e3e0c4662f",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "795905c0af",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "d1360c342b",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "f5c8a5fccb",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "b7ab2d80e8",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "94839cfe2d",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "8851747753",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "4c95b03fb6",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "ea7d1db726",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "76ec704502",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "af0987d963",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "f824bc1a02",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "shirt",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\",\"Nie.\"]"
+              }
+            ]
+          },
+          "fixed-question": {
+            "Indeterminate": [
+              {
+                "item": "a948dd5545",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "39fc4b1536",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "2e4b83acdc",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "44767d08a0",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "e3e0c4662f",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "795905c0af",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "d1360c342b",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "f5c8a5fccb",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "b7ab2d80e8",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "94839cfe2d",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "8851747753",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "4c95b03fb6",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "ea7d1db726",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "76ec704502",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              },
+              {
+                "item": "af0987d963",
+                "prediction": "Several [\"Ten v \\269ervenom.\",\"Ten v modrom.\"]"
+              },
+              {
+                "item": "f824bc1a02",
+                "prediction": "Several [\"Ten v modrom.\",\"Ten v \\269ervenom.\"]"
+              }
+            ],
+            "Correct": [
+              {
+                "item": "shirt",
+                "prediction": "One \"Nie.\""
+              }
+            ]
+          }
+        },
+        "shortcut_status": {
+          "first-learned-sound": "counterexample",
+          "shared-prefix-yes": "counterexample",
+          "always-yes": "counterexample",
+          "always-no": "counterexample",
+          "first-mention": "partial or unresolved",
+          "last-mention": "partial or unresolved",
+          "fixed-image": "partial or unresolved",
+          "fixed-question": "partial or unresolved"
+        }
+      },
+      "status": "reviewed",
+      "reviews": {
+        "visual-reviewer-2": {
+          "answers": {
+            "01ce041b56ce1bca9b14": "Muž v červenej košeli.",
+            "0d713f40e8b5dc4612f7": "Muž v modrej košeli.",
+            "2ace2b980ca1e2d628a4": "Muž v modrej košeli.",
+            "35a4f1a5d0b0b077d25f": "Muž v červenej košeli.",
+            "4c06dbe273d0f9830868": "Muž v červenej košeli.",
+            "53dcd8a5ca8ae75d050d": "Nie, jeden má červenú košeľu a druhý modrú.",
+            "5a4308384f596901d133": "Muž v červenej košeli.",
+            "62273e0610e56d13229f": "Muž v modrej košeli.",
+            "71b64b3881163cf12783": "Muž v modrej košeli.",
+            "81d69e3d56057fb776fd": "Muž v modrej košeli.",
+            "8f29b943d1bc2d8e16ae": "Muž v modrej košeli.",
+            "8f431258cee2e2c0d326": "Muž v červenej košeli.",
+            "acb56b71af25207d2217": "Muž v červenej košeli.",
+            "bc25f827cab09af41bb7": "Muž v modrej košeli.",
+            "c8762a28574306b214a2": "Muž v červenej košeli.",
+            "d1e2a25962b26be90d79": "Muž v červenej košeli.",
+            "f182fa85a6accddcb8f4": "Muž v modrej košeli."
+          },
+          "checkpoint": "2026-12-26T22:25:07.674599+00:00",
+          "revealed": "2026-12-26T22:25:08.544107+00:00",
+          "kind": "model",
+          "judgment": {
+            "items": {
+              "01ce041b56ce1bca9b14": {
+                "verdict": "pass",
+                "reason": "Otázka je prirodzená a zachováva väzbu zo zdrojovej vety. Tvar „auta“ určuje, ktorého vodiča vybrať. Obrys vozidla aj farbu oblečenia vidno zreteľne. Odpoveď „Muž v červenej košeli.“ označuje toho istého muža ako kľúč. Prijateľné je aj jednoznačné označenie jeho polohy."
+              },
+              "0d713f40e8b5dc4612f7": {
+                "verdict": "pass",
+                "reason": "Otázka je prirodzená a zachováva väzbu zo zdrojovej vety. Tvar „autobusu“ určuje, ktorého vodiča vybrať. Obrys vozidla aj farbu oblečenia vidno zreteľne. Odpoveď „Muž v modrej košeli.“ označuje toho istého muža ako kľúč. Prijateľné je aj jednoznačné označenie jeho polohy."
+              },
+              "2ace2b980ca1e2d628a4": {
+                "verdict": "pass",
+                "reason": "Otázka je prirodzená a zachováva väzbu zo zdrojovej vety. Tvar „auta“ určuje, ktorého vodiča vybrať. Obrys vozidla aj farbu oblečenia vidno zreteľne. Odpoveď „Muž v modrej košeli.“ označuje toho istého muža ako kľúč. Prijateľné je aj jednoznačné označenie jeho polohy."
+              },
+              "35a4f1a5d0b0b077d25f": {
+                "verdict": "pass",
+                "reason": "Otázka je prirodzená a zachováva väzbu zo zdrojovej vety. Tvar „auta“ určuje, ktorého vodiča vybrať. Obrys vozidla aj farbu oblečenia vidno zreteľne. Odpoveď „Muž v červenej košeli.“ označuje toho istého muža ako kľúč. Prijateľné je aj jednoznačné označenie jeho polohy."
+              },
+              "4c06dbe273d0f9830868": {
+                "verdict": "pass",
+                "reason": "Otázka je prirodzená a zachováva väzbu zo zdrojovej vety. Tvar „autobusu“ určuje, ktorého vodiča vybrať. Obrys vozidla aj farbu oblečenia vidno zreteľne. Odpoveď „Muž v červenej košeli.“ označuje toho istého muža ako kľúč. Prijateľné je aj jednoznačné označenie jeho polohy."
+              },
+              "53dcd8a5ca8ae75d050d": {
+                "verdict": "pass",
+                "reason": "Otázka je gramaticky správna. Jeden muž má červenú a druhý modrú košeľu. Prijateľné je „Nie“ aj „Každý má inú farbu košele“. Údaj o nástupe do práce odpoveď neprezrádza."
+              },
+              "5a4308384f596901d133": {
+                "verdict": "pass",
+                "reason": "Otázka je prirodzená a zachováva väzbu zo zdrojovej vety. Tvar „auta“ určuje, ktorého vodiča vybrať. Obrys vozidla aj farbu oblečenia vidno zreteľne. Odpoveď „Muž v červenej košeli.“ označuje toho istého muža ako kľúč. Prijateľné je aj jednoznačné označenie jeho polohy."
+              },
+              "62273e0610e56d13229f": {
+                "verdict": "pass",
+                "reason": "Otázka je prirodzená a zachováva väzbu zo zdrojovej vety. Tvar „auta“ určuje, ktorého vodiča vybrať. Obrys vozidla aj farbu oblečenia vidno zreteľne. Odpoveď „Muž v modrej košeli.“ označuje toho istého muža ako kľúč. Prijateľné je aj jednoznačné označenie jeho polohy."
+              },
+              "71b64b3881163cf12783": {
+                "verdict": "pass",
+                "reason": "Otázka je prirodzená a zachováva väzbu zo zdrojovej vety. Tvar „auta“ určuje, ktorého vodiča vybrať. Obrys vozidla aj farbu oblečenia vidno zreteľne. Odpoveď „Muž v modrej košeli.“ označuje toho istého muža ako kľúč. Prijateľné je aj jednoznačné označenie jeho polohy."
+              },
+              "81d69e3d56057fb776fd": {
+                "verdict": "pass",
+                "reason": "Otázka je prirodzená a zachováva väzbu zo zdrojovej vety. Tvar „autobusu“ určuje, ktorého vodiča vybrať. Obrys vozidla aj farbu oblečenia vidno zreteľne. Odpoveď „Muž v modrej košeli.“ označuje toho istého muža ako kľúč. Prijateľné je aj jednoznačné označenie jeho polohy."
+              },
+              "8f29b943d1bc2d8e16ae": {
+                "verdict": "pass",
+                "reason": "Otázka je prirodzená a zachováva väzbu zo zdrojovej vety. Tvar „auta“ určuje, ktorého vodiča vybrať. Obrys vozidla aj farbu oblečenia vidno zreteľne. Odpoveď „Muž v modrej košeli.“ označuje toho istého muža ako kľúč. Prijateľné je aj jednoznačné označenie jeho polohy."
+              },
+              "8f431258cee2e2c0d326": {
+                "verdict": "pass",
+                "reason": "Otázka je prirodzená a zachováva väzbu zo zdrojovej vety. Tvar „autobusu“ určuje, ktorého vodiča vybrať. Obrys vozidla aj farbu oblečenia vidno zreteľne. Odpoveď „Muž v červenej košeli.“ označuje toho istého muža ako kľúč. Prijateľné je aj jednoznačné označenie jeho polohy."
+              },
+              "acb56b71af25207d2217": {
+                "verdict": "pass",
+                "reason": "Otázka je prirodzená a zachováva väzbu zo zdrojovej vety. Tvar „auta“ určuje, ktorého vodiča vybrať. Obrys vozidla aj farbu oblečenia vidno zreteľne. Odpoveď „Muž v červenej košeli.“ označuje toho istého muža ako kľúč. Prijateľné je aj jednoznačné označenie jeho polohy."
+              },
+              "bc25f827cab09af41bb7": {
+                "verdict": "pass",
+                "reason": "Otázka je prirodzená a zachováva väzbu zo zdrojovej vety. Tvar „autobusu“ určuje, ktorého vodiča vybrať. Obrys vozidla aj farbu oblečenia vidno zreteľne. Odpoveď „Muž v modrej košeli.“ označuje toho istého muža ako kľúč. Prijateľné je aj jednoznačné označenie jeho polohy."
+              },
+              "c8762a28574306b214a2": {
+                "verdict": "pass",
+                "reason": "Otázka je prirodzená a zachováva väzbu zo zdrojovej vety. Tvar „autobusu“ určuje, ktorého vodiča vybrať. Obrys vozidla aj farbu oblečenia vidno zreteľne. Odpoveď „Muž v červenej košeli.“ označuje toho istého muža ako kľúč. Prijateľné je aj jednoznačné označenie jeho polohy."
+              },
+              "d1e2a25962b26be90d79": {
+                "verdict": "pass",
+                "reason": "Otázka je prirodzená a zachováva väzbu zo zdrojovej vety. Tvar „autobusu“ určuje, ktorého vodiča vybrať. Obrys vozidla aj farbu oblečenia vidno zreteľne. Odpoveď „Muž v červenej košeli.“ označuje toho istého muža ako kľúč. Prijateľné je aj jednoznačné označenie jeho polohy."
+              },
+              "f182fa85a6accddcb8f4": {
+                "verdict": "pass",
+                "reason": "Otázka je prirodzená a zachováva väzbu zo zdrojovej vety. Tvar „autobusu“ určuje, ktorého vodiča vybrať. Obrys vozidla aj farbu oblečenia vidno zreteľne. Odpoveď „Muž v modrej košeli.“ označuje toho istého muža ako kľúč. Prijateľné je aj jednoznačné označenie jeho polohy."
+              }
+            },
+            "group": {
+              "verdict": "pass",
+              "reason": "V každej z ôsmich scén zámena auta za autobus v otázke zmení správneho muža. Pri rovnakom znení sa nezávisle striedajú strany, nátery vozidiel aj farby oblečenia vodičov. Kontrola s tým istým obrázkom vyžaduje porovnanie košieľ a odhalí mechanické opakovanie farby jedného vodiča. Samotnú jedinú kontrolu možno uhádnuť odpoveďou „nie“."
+            }
+          },
+          "judged": "2026-12-26T22:25:23.870019+00:00"
+        }
+      },
+      "aliases": {
+        "5a4308384f596901d133": "a948dd5545",
+        "bc25f827cab09af41bb7": "39fc4b1536",
+        "35a4f1a5d0b0b077d25f": "2e4b83acdc",
+        "81d69e3d56057fb776fd": "44767d08a0",
+        "acb56b71af25207d2217": "e3e0c4662f",
+        "f182fa85a6accddcb8f4": "795905c0af",
+        "01ce041b56ce1bca9b14": "d1360c342b",
+        "0d713f40e8b5dc4612f7": "f5c8a5fccb",
+        "71b64b3881163cf12783": "b7ab2d80e8",
+        "c8762a28574306b214a2": "94839cfe2d",
+        "2ace2b980ca1e2d628a4": "8851747753",
+        "8f431258cee2e2c0d326": "4c95b03fb6",
+        "8f29b943d1bc2d8e16ae": "ea7d1db726",
+        "d1e2a25962b26be90d79": "76ec704502",
+        "62273e0610e56d13229f": "af0987d963",
+        "4c06dbe273d0f9830868": "f824bc1a02",
+        "53dcd8a5ca8ae75d050d": "shirt"
+      }
+    }
+  },
+  "decks": {
+    "76a00e85633b60a02a95": {
+      "b58142eac690e690f121": {
+        "revision": "dd036ea5ac1606dc5f30e8b1",
+        "item": "d9e6aadb26",
+        "number": 1
+      },
+      "2da2db9057052c08518b": {
+        "revision": "dd036ea5ac1606dc5f30e8b1",
+        "item": "60d0d5b7ba",
+        "number": 2
+      },
+      "dbb003d45be70e600fec": {
+        "revision": "dd036ea5ac1606dc5f30e8b1",
+        "item": "ee9d7e213f",
+        "number": 3
+      },
+      "1f62e6ce93e536f995a4": {
+        "revision": "dd036ea5ac1606dc5f30e8b1",
+        "item": "9cb98dc993",
+        "number": 4
+      },
+      "b4fd0b31356d9964acdd": {
+        "revision": "dd036ea5ac1606dc5f30e8b1",
+        "item": "4bba9603cd",
+        "number": 5
+      },
+      "1b3c3d818b594df3ee42": {
+        "revision": "dd036ea5ac1606dc5f30e8b1",
+        "item": "af3fa83544",
+        "number": 6
+      },
+      "a0ae2591bdd84152494a": {
+        "revision": "dd036ea5ac1606dc5f30e8b1",
+        "item": "8395e70e65",
+        "number": 7
+      },
+      "3ca2f231f608611db883": {
+        "revision": "dd036ea5ac1606dc5f30e8b1",
+        "item": "b0a6b156a2",
+        "number": 8
+      },
+      "7081ab45649576dd9c72": {
+        "revision": "dd036ea5ac1606dc5f30e8b1",
+        "item": "waiting",
+        "number": 9
+      }
+    },
+    "265c3954e56fc80de5c5": {
+      "e5c894f1e2ff64733b65": {
+        "revision": "dd036ea5ac1606dc5f30e8b1",
+        "item": "d9e6aadb26",
+        "number": 1
+      },
+      "e3ed0aff0526a4c29d8e": {
+        "revision": "3254d2847123a9b66f7db601",
+        "item": "af0987d963",
+        "number": 2
+      },
+      "fbcefecc53666849e14c": {
+        "revision": "dd036ea5ac1606dc5f30e8b1",
+        "item": "9cb98dc993",
+        "number": 3
+      },
+      "04d7e75d978b19d3c59a": {
+        "revision": "3254d2847123a9b66f7db601",
+        "item": "76ec704502",
+        "number": 4
+      },
+      "16e1181235da8b0a2ab7": {
+        "revision": "3254d2847123a9b66f7db601",
+        "item": "f5c8a5fccb",
+        "number": 5
+      },
+      "710e1eba6bebaf7d9993": {
+        "revision": "3254d2847123a9b66f7db601",
+        "item": "39fc4b1536",
+        "number": 6
+      },
+      "1bdc977b64bbbe6d4c84": {
+        "revision": "3254d2847123a9b66f7db601",
+        "item": "ea7d1db726",
+        "number": 7
+      },
+      "d3663ad71a3eeb2777b3": {
+        "revision": "3254d2847123a9b66f7db601",
+        "item": "e3e0c4662f",
+        "number": 8
+      },
+      "0de7b256865471b75a79": {
+        "revision": "3254d2847123a9b66f7db601",
+        "item": "4c95b03fb6",
+        "number": 9
+      },
+      "a46b947c20ff0fc136b1": {
+        "revision": "dd036ea5ac1606dc5f30e8b1",
+        "item": "4bba9603cd",
+        "number": 10
+      },
+      "d3fab70d896ffc29eaf2": {
+        "revision": "3254d2847123a9b66f7db601",
+        "item": "8851747753",
+        "number": 11
+      },
+      "ce1e4b0e7ef25660d7d5": {
+        "revision": "dd036ea5ac1606dc5f30e8b1",
+        "item": "8395e70e65",
+        "number": 12
+      },
+      "aa5889d8c96f7963118a": {
+        "revision": "3254d2847123a9b66f7db601",
+        "item": "44767d08a0",
+        "number": 13
+      },
+      "3310fcd67e7e18e39a1c": {
+        "revision": "3254d2847123a9b66f7db601",
+        "item": "a948dd5545",
+        "number": 14
+      },
+      "568d790c7a7f7e91baeb": {
+        "revision": "dd036ea5ac1606dc5f30e8b1",
+        "item": "ee9d7e213f",
+        "number": 15
+      },
+      "3d2044a25670bc8fe12f": {
+        "revision": "dd036ea5ac1606dc5f30e8b1",
+        "item": "af3fa83544",
+        "number": 16
+      },
+      "eea5bd6fe8bbe1480f3f": {
+        "revision": "3254d2847123a9b66f7db601",
+        "item": "795905c0af",
+        "number": 17
+      },
+      "5cf58337943004e377c4": {
+        "revision": "dd036ea5ac1606dc5f30e8b1",
+        "item": "60d0d5b7ba",
+        "number": 18
+      },
+      "26a9ab9707bcd7903b3d": {
+        "revision": "3254d2847123a9b66f7db601",
+        "item": "b7ab2d80e8",
+        "number": 19
+      },
+      "bcd467421299daf6f31f": {
+        "revision": "3254d2847123a9b66f7db601",
+        "item": "shirt",
+        "number": 20
+      },
+      "26ae63ff4083cffda5c2": {
+        "revision": "3254d2847123a9b66f7db601",
+        "item": "d1360c342b",
+        "number": 21
+      },
+      "ec21cf8dc1dead2efd70": {
+        "revision": "3254d2847123a9b66f7db601",
+        "item": "94839cfe2d",
+        "number": 22
+      },
+      "30c863b16295fd2277a0": {
+        "revision": "dd036ea5ac1606dc5f30e8b1",
+        "item": "b0a6b156a2",
+        "number": 23
+      },
+      "b07992ad1375dc8101d8": {
+        "revision": "3254d2847123a9b66f7db601",
+        "item": "2e4b83acdc",
+        "number": 24
+      },
+      "36678c56f95a0bcffbf7": {
+        "revision": "3254d2847123a9b66f7db601",
+        "item": "f824bc1a02",
+        "number": 25
+      },
+      "85eaecc1ae7e47a762ef": {
+        "revision": "dd036ea5ac1606dc5f30e8b1",
+        "item": "waiting",
+        "number": 26
+      }
+    }
+  },
+  "observations": []
+}

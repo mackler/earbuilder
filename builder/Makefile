@@ -1,0 +1,13 @@
+BUILD ?= .build
+GHCFLAGS = -O1 -i. -i../experiments/slice
+.PHONY: build test
+build: $(BUILD)/vocab-core
+
+$(BUILD)/vocab-core: Main.hs Core.hs Lifecycle.hs ../experiments/slice/Mutation.hs
+	mkdir -p "$(BUILD)"
+	ghc $(GHCFLAGS) -outputdir "$(BUILD)" Main.hs -o "$@"
+
+test: build
+	runghc -i. -i../experiments/slice tests/CoreTest.hs
+	runghc -i. tests/GateTest.hs
+	VOCAB_CORE="$(abspath $(BUILD)/vocab-core)" python3 -m unittest discover -s tests -p '*.py'

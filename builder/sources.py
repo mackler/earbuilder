@@ -1,5 +1,6 @@
 """Authorized local inputs. Keep raw lexical tags and published evidence separate."""
 import json,lzma
+import re
 from pathlib import Path
 from hashlib import sha256
 def key(value):return sha256(json.dumps(value,sort_keys=True,ensure_ascii=False).encode()).hexdigest()[:24]
@@ -32,3 +33,28 @@ def retrieve(state,path,edition,usage,lemma,form):
                 t for t in state['sources'][ident].get('tokens',[]) if t not in matches]
             hits.append(ident)
     return hits
+
+def check_agreement(proposal,request,inventories):
+    """Check fully known adjective inflections against the selected feature cell."""
+    original=request['features']
+    if request['pos']!='ADJ' or not re.fullmatch(r'A.[mifn][sp][1-7].*',original):
+        return []
+    errors=[]
+    for family in proposal['families']:
+        alt=family['alternative'].casefold()
+        tags={tag for inventory in inventories.values() for form,raw in inventory['forms'].items()
+              if form.casefold()==alt for tag in raw if tag.startswith('A')}
+        if tags and all(tag[2:5]!=original[2:5] for tag in tags):
+            errors.append(['F10',f'{alt} lacks selected adjective gender, number and case {original[2:5]} in the loaded inventory'])
+    return errors
+
+def senses(lemma,path):
+    found=[]
+    with Path(path).open() as stream:
+        for line in stream:
+            entry=json.loads(line)
+            if entry.get('lang_code')!='sk' or entry.get('word')!=lemma:continue
+            for sense in entry.get('senses',[]):
+                found.append(dict(pos=entry['pos'],sense_id=sense.get('id'),glosses=sense.get('glosses',[]),
+                    guides=[x['text'] for x in sense.get('examples',[]) if x.get('text')]))
+    return found

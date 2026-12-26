@@ -19,25 +19,41 @@ data Group = Group Target String [String] [Family] [Control] deriving (Read,Show
 data Prediction = One String | Several [String] | NoPrediction | Uncertain deriving (Eq,Show)
 data Outcome = Correct | Wrong | Abstained | Indeterminate deriving (Eq,Show)
 data Finding = Finding String String String deriving Show
-data Deck = Deck [String] deriving (Read, Show)
-data Assessment = CorrectAnswer | IncorrectAnswer | Unsure | NotUnderstood | Unassessed deriving (Read,Show)
+newtype Deck = Deck [String] deriving (Read, Show)
+data Assessment = CorrectAnswer | IncorrectAnswer | UncertainAnswer | NotUnderstood | Unassessed deriving (Read,Show)
+
+progress :: Deck -> [(String, Assessment)] -> ([String], [String])
+progress (Deck clips) observations =
+  let encountered = nub (map fst observations)
+  in (sort encountered, sort [c | c <- clips, c `notElem` encountered])
+norm :: String -> String
 norm = map toLower . filter isAlphaNum
+tokens :: String -> [String]
 tokens = words . map (\c -> if isLetter c || isMark c then toLower c else ' ')
+wordIn :: String -> String -> Bool
 wordIn w s = map toLower w `elem` tokens s
+offsets :: String -> String -> [Int]
 offsets sub s = [i | (i,t) <- zip [0..] (tails s), sub `isPrefixOf` t]
+strict :: String -> String -> String -> String -> Bool
 strict a b original alternative = any (\i -> replaceAt a i original alternative == Right b) (offsets original a)
+identifier :: Exercise -> String
 identifier (Exercise i _ _ _ _ _ _) = i
+accepted :: Exercise -> [String]
 accepted (Exercise _ _ _ a alts _ _) = a:alts
+anchor :: Placement -> Exercise -> String
 anchor Statement (Exercise _ s _ _ _ _ _) = s
 anchor Question (Exercise _ _ q _ _ _ _) = q
+items :: Group -> [Exercise]
 items (Group _ _ _ fs cs) = concat [ [a,b] | Family _ _ _ _ _ _ ps <- fs, Pair a b _ <- ps] ++ [e | Control e _ <- cs]
 
+outcome :: [String] -> Prediction -> Outcome
 outcome keys (One answer) | norm answer `elem` map norm keys = Correct
                           | otherwise = Wrong
 outcome _ NoPrediction = Abstained
 outcome keys (Several xs) | not (null xs) && all (\x -> outcome keys (One x)==Wrong) xs = Wrong
 outcome _ _ = Indeterminate
 
+validate :: Group -> [Finding]
 validate g@(Group (Target lemma form sense pos features comp why) strategy inventory fs cs) =
   [err "target" "Missing target specification" | any null [lemma,form,sense,pos,features]] ++
   [err "competence" "S6 requires a justified grammatical objective" | (strategy=="S6") /= (comp==Grammar) || (comp==Grammar && null why)] ++
@@ -71,7 +87,8 @@ validate g@(Group (Target lemma form sense pos features comp why) strategy inven
                         size axis=length (nub [v | row<-rows,(k,v)<-row,k==axis])
                     in any ((/=sort axes).sort.map fst) rows || length (nub (map sort rows)) < product (map size axes)
 
-probes g = [(name, identifier e, predict e, outcome (accepted e) (predict e)) | (name,predict)<-solvers,e<-items g]
+probes :: Group -> [(String,String,Prediction,Outcome)]
+probes g@(Group (Target _ form _ _ _ _ _) _ _ families _) = [(name, identifier e, predict e, outcome (accepted e) (predict e)) | (name,predict)<-solvers,e<-items g]
  where
   order pick (Exercise _ s _ _ _ _ choices) = case sort [(i,a) | (mention,a)<-choices,i<-take 1 (offsets mention s)] of
     [] -> NoPrediction
@@ -84,6 +101,15 @@ probes g = [(name, identifier e, predict e, outcome (accepted e) (predict e)) | 
       xs -> Several xs
   picture (Exercise _ _ _ _ _ image _) = image
   spoken (Exercise _ _ q _ _ _ _) = q
-  solvers=[("always-yes",const (One "Áno.")),("always-no",const (One "Nie.")),
+  sound (Exercise _ s q _ _ _ _) = case [w | w <- nub (form:[alt | Family _ _ alt _ _ _ _ <- families]), wordIn w (s++" "++q)] of
+    [w] -> w
+    _ -> ""
+  memorized e = case [a | sound e /= "", n <- items g, sound n == sound e, a <- take 1 (accepted n)] of
+    a:_ -> One a
+    [] -> NoPrediction
+  sharedRoot (Exercise _ s q _ _ _ _) =
+    let stems x = [take 4 w | w <- tokens x, length w >= 5]
+    in if any (\w -> w `elem` stems q) (stems s) then One "Áno." else NoPrediction
+  solvers=[("first-learned-sound",memorized),("shared-prefix-yes",sharedRoot),("always-yes",const (One "Áno.")),("always-no",const (One "Nie.")),
            ("first-mention",order id),("last-mention",order reverse),
            ("fixed-image",lookupGuess picture),("fixed-question",lookupGuess spoken)]

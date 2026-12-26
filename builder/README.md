@@ -1,0 +1,87 @@
+# Personal Slovak Vocabulary Builder
+
+Open the [audio-only clinical deck](demo/clinical-deck/index.html) to try listening before reading the keys. Answer aloud during the pause. The [mixed deck](demo/mixed-deck/index.html) includes all 26 clinical and visual prompts. Its unit of review is a group of individually valid exercises. One example may admit a guess; an actual wrong prediction elsewhere in the group can expose it.
+
+## Start a personal store
+
+From the repository root, choose a private directory for records. Use a new directory for the worked examples. These commands print versioned or structured JSON. The CLI's default data directory is ~/.local/share/slovak-vocabulary.
+
+```sh
+app=./builder/vocab
+store="$PWD/.personal-vocabulary"
+"$app" --home "$store" init-demo
+"$app" --home "$store" status
+"$app" --home "$store" coverage noha
+```
+
+The initialization result lists the deck IDs. Each numbered exercise in the local player displays an opaque clip ID. Record a response after listening. Values for assessment are correct, incorrect, uncertain, not-understood and unassessed. Free-text notes can describe a guess, pronunciation concern or requested change. Add `--owner-review` to mark an exercise you personally inspected. A completion without an assessment remains distinct from an error.
+
+```sh
+"$app" --home "$store" learn DECK_ID CLIP_ID uncertain --answer 'U Milana.' --notes 'Needed a second hearing.'
+"$app" --home "$store" progress DECK_ID
+```
+
+## Enter a new word with an intelligent agent
+
+1. Load the local Slovak Morphological Database for your lemma. Inspect the spellings and original tags. Optionally run `senses noha /tmp/vocab-kaikki.jsonl` for published sense IDs, glosses and dictionary example fragments. Use these fragments in a subsequent source search. Select the sense yourself or ask your agent to propose senses with dictionary evidence. The application does not invent a sense inventory. You may create a request without the data file and label an unknown feature explicitly.
+2. Retrieve occurrences from local Slovak CoNLL-U or enter authorized published material. Use edition, locator, original wording and usage basis. For a screenplay, distinguish an original Slovak script from dubbing and captions. Only approved source categories are accepted. For ordinary text, import one complete utterance at a time. The fragment search finds query words in order, including intervening words.
+3. Create a request. The output supplies the selected target, source IDs and texts, picture IDs, repair budget and proposal schema. `packet REQUEST_ID` refreshes source choices after additional retrieval. A default request permits four distinct submissions. `stop REQUEST_ID REASON` records an abstention. An infeasible target stays visible in coverage.
+4. Give the packet to your local Codex session, together with the strategy and failure catalogues. Ask it to return a single proposal file. Give it only material authorized for that model context. Offline file interchange has no provider or API-key dependency.
+
+```sh
+"$app" --home "$store" inventory noha /tmp/vocab-ma.xz
+"$app" --home "$store" retrieve /tmp/strategy-dev.conllu 'UD Slovak-SNK r2.15 dev' 'CC BY-SA 4.0; Gajdošová, Šimková et al.; UD conversion Daniel Zeman' noha nôh
+"$app" --home "$store" search 'upchatie cievy'
+"$app" --home "$store" request noha nôh 'dolná končatina človeka' NOUN SSfp2 > request.json
+"$app" --home "$store" submit proposal.json
+```
+
+For manual entry use `import KIND EDITION LOCATOR "ORIGINAL TEXT" "USAGE BASIS"`. Allowed kinds are dictionary, corpus, textbook, course, radio-play, stage-play, screenplay, literature and journalism. `picture file.png` imports a metadata-stripped PNG and returns its private ID. The automatic retrieval adapter covers the local UD format. JÚĽŠ, SNK, Lingea, Krížom-krážom, slovake.eu and originally Slovak dramatic sources can also be cited through authorized manual entry.
+
+Suggested authoring request:
+
+> Read request.json and the two docs/research catalogues. Select one licensed source ID and preserve its occurrence, sense and construction. Return a version 1 proposal with a stable generator-context name. Include a purposeful target-free control. Specify the shortcut it should defeat, the participant mention/answer associations where applicable, and independent context axes. Record alternate acceptable spoken answers. If you cannot support both keys or reproduce the source construction, explain why and stop.
+
+## Diagnose, repair and review
+
+`submit` reports errors, semantic review flags and per-exercise solver predictions. A well-formed but invalid candidate is saved. Change the proposal and submit again within the budget. Each revision links to its predecessor; resubmitting identical content is idempotent. Structural JSON errors give field paths. `audit REVISION` reruns today's gates without changing the historical record. Mechanical validity cannot authorize learner admission.
+
+```sh
+"$app" --home "$store" freeze REVISION
+"$app" --home "$store" blind REVISION /tmp/new-blind-packet
+```
+
+Give only the new blind directory to a **different reviewer context**. Ask for an answer or explicit uncertainty for every opaque ID. The blind directory includes the actual images. It omits roles, source sentences, rationales and keys. A separate private operator can execute the following commands so that the reviewer has no access to the store before checkpointing.
+
+```sh
+"$app" --home "$store" answers REVISION REVIEWER answers.json
+"$app" --home "$store" reveal REVISION REVIEWER > disclosed.json
+"$app" --home "$store" judge REVISION REVIEWER model judgment.json
+```
+
+The answer file is an object mapping each blind ID to a string. The judgment contains an `items` object mapping every ID to `{"verdict":"pass","reason":"..."}` and a `group` object of the same shape. Permitted verdicts are pass, fail and uncertain. Replace model with human for an actual human review. Inspect the full rubric in disclosed.json. Reviewers can disagree. Any fail or uncertain decision on an individual item or the group prevents that revision's admission. Create a new revision for repairs and recruit a fresh reviewer. The CLI enforces ordering and distinct recorded identities; genuine reviewer independence also requires operational separation.
+
+## Render and practice
+
+Use a new output directory. Supply one or more reviewed revision IDs. Local Piper requires a Slovak model and its adjacent JSON configuration. The previously tested adapter runs one inference thread. With its isolated Python installed under /tmp, invoke the application using system Python (which supplies Pillow) and let the adapter find the Piper interpreter on PATH.
+
+```sh
+PATH="/tmp/vocab-piper-env/bin:$PATH" /usr/bin/python3 builder/vocab --home "$store" deck my-listening REVISION --pause 4 --piper experiments/slice/piper_cpu.py --voice /tmp/sk_SK-lili-medium.onnx
+xdg-open my-listening/index.html
+```
+
+The deck output contains individual MP3s, anonymous images and a static shuffled player. Open it locally or play audio-only files directly. The CLI prints the deck ID for learning records. Keep state.json private; it contains sources, roles, keys, previous proposals and answers. Back up the store alongside the exported deck. Re-rendering produces a new shuffled deck; progress on earlier clips stays available. A known pre-publication failure leaves no playable partial directory. A private deck receipt can recover the clip mapping after interruption at publication.
+
+## Developer verification and design
+
+GNU/Linux, GHC 9.4.8 with bundled packages, system Python 3 with Pillow, GNU Make and FFmpeg were used. Synthesis also needs Piper 1.9.2, ONNX Runtime and local voice assets. See the [offline asset instructions](../docs/feasibility/offline.md) and [treebank source](https://github.com/UniversalDependencies/UD_Slovak-SNK/tree/r2.15). Existing decks require only an MP3-capable browser.
+
+```sh
+make -C builder test
+export VOCAB_CORE="$PWD/builder/.build/vocab-core"
+python3 builder/demo/prepare.py /tmp/fresh-builder-store /tmp/fresh-builder-materials
+```
+
+The preparation script uses the real CLI with fresh requests and revisions. It needs the two local input files shown above or VOCAB_MORPH and VOCAB_UD overrides. It stops at blind packets. Historical model verdicts are preserved in the example store. They are never silently copied into a fresh evaluation. The vehicle repair script expects the rejected first visual proposal and creates a new frozen revision for another independent evaluation.
+
+Core.hs defines and checks target, exercise, family, control, group and partial solvers. Lifecycle.hs adjudicates typed review evidence; Main.hs exposes the Haskell core. interchange.py validates versioned JSON and transports typed values; source and media adapters isolate external I/O. The vocab shell locks and atomically updates one local manifest. The optional compiled core avoids launching runghc repeatedly. proposal-v1.schema.json is emitted by the same definition used to validate input. Tests exercise the public CLI and pure gates. [Architecture decision](../docs/decisions/ADR-004-experimental-authoring.md) · [Milestone evidence and limitations](../docs/experiments/experimental-vocabulary-builder-results.md)
