@@ -1,0 +1,12 @@
+{
+  "tested": 100,
+  "aligned_sentences": 94,
+  "tokens": 1274,
+  "lemma": 1096,
+  "upos": 1186,
+  "features": 1030,
+  "head": 1059,
+  "labeled_head": 987,
+  "elapsed": 30.169710614020005,
+  "unique": 724
+}

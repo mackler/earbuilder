@@ -1,0 +1,74 @@
+[
+  {
+    "id": "45b255f2d0a61239",
+    "answer": "Sestry.",
+    "confidence": "vysoká pri uvedenom výklade",
+    "limitations": "Privlastňovací tvar môže označovať aj majiteľku portrétu. Otázka predpokladá, že označuje zobrazenú osobu."
+  },
+  {
+    "id": "4b119aff82e5e1ec",
+    "answer": "Matky.",
+    "confidence": "vysoká pri uvedenom výklade",
+    "limitations": "Privlastňovací tvar môže označovať aj majiteľku portrétu. Otázka predpokladá, že označuje zobrazenú osobu."
+  },
+  {
+    "id": "a68b03cfd8ebfa79",
+    "answer": "V marci.",
+    "confidence": "vysoká pri uvedenom výklade",
+    "limitations": "Uvedený je čas dokončenia revízie. Začiatok práce nepoznáme."
+  },
+  {
+    "id": "5cdacd4056faca82",
+    "answer": "Pred tieňmi.",
+    "confidence": "vysoká pri uvedenom výklade",
+    "limitations": "Miesto hrozby je jasné. Veta nepotvrdzuje obranu ľudí ani to, že ide o zlé sily."
+  },
+  {
+    "id": "801f7c0dfd05421b",
+    "answer": "V júni.",
+    "confidence": "vysoká pri uvedenom výklade",
+    "limitations": "Predpokladám, že zámeno „ju“ označuje poslednú revíziu."
+  },
+  {
+    "id": "f57b01430a38a396",
+    "answer": "Pred prízrakmi.",
+    "confidence": "vysoká pri uvedenom výklade",
+    "limitations": "Miesto hrozby je jasné. Veta nepotvrdzuje obranu ľudí ani to, že ide o zlé sily."
+  },
+  {
+    "id": "2ce36875939ccc02",
+    "answer": "V júni predchádzajúceho roka.",
+    "confidence": "vysoká pri uvedenom výklade",
+    "limitations": "Uvedený je čas dokončenia revízie. Začiatok práce nepoznáme."
+  },
+  {
+    "id": "9bc8a8b5935b239f",
+    "answer": "V marci.",
+    "confidence": "vysoká pri uvedenom výklade",
+    "limitations": "Predpokladám, že zámeno „ju“ označuje poslednú revíziu."
+  },
+  {
+    "id": "52beabfbfcb1f8aa",
+    "answer": "Sestry.",
+    "confidence": "vysoká pri uvedenom výklade",
+    "limitations": "Privlastňovací tvar môže označovať aj majiteľku portrétu. Otázka predpokladá, že označuje zobrazenú osobu."
+  },
+  {
+    "id": "794363075dd75cb3",
+    "answer": "Matky.",
+    "confidence": "vysoká pri uvedenom výklade",
+    "limitations": "Privlastňovací tvar môže označovať aj majiteľku portrétu. Otázka predpokladá, že označuje zobrazenú osobu."
+  },
+  {
+    "id": "72e3dc667c0d8799",
+    "answer": "Pred tieňmi.",
+    "confidence": "vysoká pri uvedenom výklade",
+    "limitations": "Miesto hrozby je jasné. Veta nepotvrdzuje obranu ľudí ani to, že ide o zlé sily."
+  },
+  {
+    "id": "0a04459eeeb231eb",
+    "answer": "Pred prízrakmi.",
+    "confidence": "vysoká pri uvedenom výklade",
+    "limitations": "Miesto hrozby je jasné. Veta nepotvrdzuje obranu ľudí ani to, že ide o zlé sily."
+  }
+]

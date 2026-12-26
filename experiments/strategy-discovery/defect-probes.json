@@ -1,0 +1,549 @@
+[
+  {
+    "name": "fully crossed anatomy",
+    "introduced": null,
+    "detected": [],
+    "rows": [
+      "9cb98dc993",
+      "60d0d5b7ba",
+      "ee9d7e213f",
+      "4bba9603cd",
+      "8395e70e65",
+      "af3fa83544",
+      "b0a6b156a2",
+      "d9e6aadb26"
+    ],
+    "snapshot": [
+      [
+        "Boris mal uzáver tepny medzi kolenom a členkom, kým Milan mal uzáver tepny medzi lakťom a zápästím a oboch museli okamžite operovať.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+        "U Borisa.",
+        null
+      ],
+      [
+        "Milan mal uzáver tepny medzi lakťom a zápästím, kým Boris mal uzáver tepny medzi kolenom a členkom a oboch museli okamžite operovať.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+        "U Borisa.",
+        null
+      ],
+      [
+        "Milan mal uzáver tepny medzi kolenom a členkom, kým Boris mal uzáver tepny medzi lakťom a zápästím a oboch museli okamžite operovať.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+        "U Milana.",
+        null
+      ],
+      [
+        "Boris mal uzáver tepny medzi lakťom a zápästím, kým Milan mal uzáver tepny medzi kolenom a členkom a oboch museli okamžite operovať.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+        "U Milana.",
+        null
+      ],
+      [
+        "Boris mal uzáver tepny medzi kolenom a členkom, kým Milan mal uzáver tepny medzi lakťom a zápästím a oboch museli okamžite operovať.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových rúk?",
+        "U Milana.",
+        null
+      ],
+      [
+        "Milan mal uzáver tepny medzi lakťom a zápästím, kým Boris mal uzáver tepny medzi kolenom a členkom a oboch museli okamžite operovať.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových rúk?",
+        "U Milana.",
+        null
+      ],
+      [
+        "Milan mal uzáver tepny medzi kolenom a členkom, kým Boris mal uzáver tepny medzi lakťom a zápästím a oboch museli okamžite operovať.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových rúk?",
+        "U Borisa.",
+        null
+      ],
+      [
+        "Boris mal uzáver tepny medzi lakťom a zápästím, kým Milan mal uzáver tepny medzi kolenom a členkom a oboch museli okamžite operovať.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových rúk?",
+        "U Borisa.",
+        null
+      ]
+    ]
+  },
+  {
+    "name": "repeated fact order",
+    "introduced": "order",
+    "detected": [
+      "order"
+    ],
+    "rows": [
+      "9cb98dc993",
+      "ee9d7e213f",
+      "8395e70e65",
+      "b0a6b156a2"
+    ],
+    "snapshot": [
+      [
+        "Boris mal uzáver tepny medzi kolenom a členkom, kým Milan mal uzáver tepny medzi lakťom a zápästím a oboch museli okamžite operovať.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+        "U Borisa.",
+        null
+      ],
+      [
+        "Milan mal uzáver tepny medzi kolenom a členkom, kým Boris mal uzáver tepny medzi lakťom a zápästím a oboch museli okamžite operovať.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+        "U Milana.",
+        null
+      ],
+      [
+        "Boris mal uzáver tepny medzi kolenom a členkom, kým Milan mal uzáver tepny medzi lakťom a zápästím a oboch museli okamžite operovať.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových rúk?",
+        "U Milana.",
+        null
+      ],
+      [
+        "Milan mal uzáver tepny medzi kolenom a členkom, kým Boris mal uzáver tepny medzi lakťom a zápästím a oboch museli okamžite operovať.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových rúk?",
+        "U Borisa.",
+        null
+      ]
+    ]
+  },
+  {
+    "name": "copied answer",
+    "introduced": "invariant key",
+    "detected": [
+      "invariant key"
+    ],
+    "rows": [
+      "9cb98dc993",
+      "60d0d5b7ba",
+      "ee9d7e213f",
+      "4bba9603cd",
+      "8395e70e65",
+      "af3fa83544",
+      "b0a6b156a2",
+      "d9e6aadb26"
+    ],
+    "snapshot": [
+      [
+        "Boris mal uzáver tepny medzi kolenom a členkom, kým Milan mal uzáver tepny medzi lakťom a zápästím a oboch museli okamžite operovať.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+        "U Borisa.",
+        null
+      ],
+      [
+        "Milan mal uzáver tepny medzi lakťom a zápästím, kým Boris mal uzáver tepny medzi kolenom a členkom a oboch museli okamžite operovať.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+        "U Borisa.",
+        null
+      ],
+      [
+        "Milan mal uzáver tepny medzi kolenom a členkom, kým Boris mal uzáver tepny medzi lakťom a zápästím a oboch museli okamžite operovať.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+        "U Milana.",
+        null
+      ],
+      [
+        "Boris mal uzáver tepny medzi lakťom a zápästím, kým Milan mal uzáver tepny medzi kolenom a členkom a oboch museli okamžite operovať.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+        "U Milana.",
+        null
+      ],
+      [
+        "Boris mal uzáver tepny medzi kolenom a členkom, kým Milan mal uzáver tepny medzi lakťom a zápästím a oboch museli okamžite operovať.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových rúk?",
+        "U Borisa.",
+        null
+      ],
+      [
+        "Milan mal uzáver tepny medzi lakťom a zápästím, kým Boris mal uzáver tepny medzi kolenom a členkom a oboch museli okamžite operovať.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových rúk?",
+        "U Borisa.",
+        null
+      ],
+      [
+        "Milan mal uzáver tepny medzi kolenom a členkom, kým Boris mal uzáver tepny medzi lakťom a zápästím a oboch museli okamžite operovať.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových rúk?",
+        "U Milana.",
+        null
+      ],
+      [
+        "Boris mal uzáver tepny medzi lakťom a zápästím, kým Milan mal uzáver tepny medzi kolenom a členkom a oboch museli okamžite operovať.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových rúk?",
+        "U Milana.",
+        null
+      ]
+    ]
+  },
+  {
+    "name": "second changed token",
+    "introduced": "edit",
+    "detected": [
+      "edit"
+    ],
+    "rows": [
+      "9cb98dc993",
+      "60d0d5b7ba",
+      "ee9d7e213f",
+      "4bba9603cd",
+      "8395e70e65",
+      "af3fa83544",
+      "b0a6b156a2",
+      "d9e6aadb26"
+    ],
+    "snapshot": [
+      [
+        "Boris mal uzáver tepny medzi kolenom a členkom, kým Milan mal uzáver tepny medzi lakťom a zápästím a oboch museli okamžite operovať.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+        "U Borisa.",
+        null
+      ],
+      [
+        "Milan mal uzáver tepny medzi lakťom a zápästím, kým Boris mal uzáver tepny medzi kolenom a členkom a oboch museli okamžite operovať.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+        "U Borisa.",
+        null
+      ],
+      [
+        "Milan mal uzáver tepny medzi kolenom a členkom, kým Boris mal uzáver tepny medzi lakťom a zápästím a oboch museli okamžite operovať.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+        "U Milana.",
+        null
+      ],
+      [
+        "Boris mal uzáver tepny medzi lakťom a zápästím, kým Milan mal uzáver tepny medzi kolenom a členkom a oboch museli okamžite operovať.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+        "U Milana.",
+        null
+      ],
+      [
+        "Boris mal uzáver tepny medzi kolenom a členkom, kým Milan mal uzáver tepny medzi lakťom a zápästím a oboch museli okamžite operovať.",
+        "U ktorého pacienta vykonal lekár operáciu pre upchatie cievy v jednej z pacientových rúk?",
+        "U Milana.",
+        null
+      ],
+      [
+        "Milan mal uzáver tepny medzi lakťom a zápästím, kým Boris mal uzáver tepny medzi kolenom a členkom a oboch museli okamžite operovať.",
+        "U ktorého pacienta vykonal lekár operáciu pre upchatie cievy v jednej z pacientových rúk?",
+        "U Milana.",
+        null
+      ],
+      [
+        "Milan mal uzáver tepny medzi kolenom a členkom, kým Boris mal uzáver tepny medzi lakťom a zápästím a oboch museli okamžite operovať.",
+        "U ktorého pacienta vykonal lekár operáciu pre upchatie cievy v jednej z pacientových rúk?",
+        "U Borisa.",
+        null
+      ],
+      [
+        "Boris mal uzáver tepny medzi lakťom a zápästím, kým Milan mal uzáver tepny medzi kolenom a členkom a oboch museli okamžite operovať.",
+        "U ktorého pacienta vykonal lekár operáciu pre upchatie cievy v jednej z pacientových rúk?",
+        "U Borisa.",
+        null
+      ]
+    ]
+  },
+  {
+    "name": "filename leaks mapping",
+    "introduced": "metadata",
+    "detected": [
+      "metadata"
+    ],
+    "rows": [
+      "a948dd5545",
+      "39fc4b1536",
+      "2e4b83acdc",
+      "44767d08a0",
+      "e3e0c4662f",
+      "795905c0af",
+      "d1360c342b",
+      "f5c8a5fccb",
+      "b7ab2d80e8",
+      "94839cfe2d",
+      "8851747753",
+      "4c95b03fb6",
+      "ea7d1db726",
+      "76ec704502",
+      "af0987d963",
+      "f824bc1a02"
+    ],
+    "snapshot": [
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+        "Ten v červenom.",
+        "pictures/v000.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+        "Ten v modrom.",
+        "pictures/v000.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+        "Ten v červenom.",
+        "pictures/v001.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+        "Ten v modrom.",
+        "pictures/v001.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+        "Ten v červenom.",
+        "pictures/v010.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+        "Ten v modrom.",
+        "pictures/v010.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+        "Ten v červenom.",
+        "pictures/v011.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+        "Ten v modrom.",
+        "pictures/v011.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+        "Ten v modrom.",
+        "pictures/v100.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+        "Ten v červenom.",
+        "pictures/v100.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+        "Ten v modrom.",
+        "pictures/v101.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+        "Ten v červenom.",
+        "pictures/v101.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+        "Ten v modrom.",
+        "pictures/v110.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+        "Ten v červenom.",
+        "pictures/v110.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+        "Ten v modrom.",
+        "pictures/v111.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+        "Ten v červenom.",
+        "pictures/v111.png"
+      ]
+    ]
+  },
+  {
+    "name": "opaque filename",
+    "introduced": null,
+    "detected": [],
+    "rows": [
+      "a948dd5545",
+      "39fc4b1536",
+      "2e4b83acdc",
+      "44767d08a0",
+      "e3e0c4662f",
+      "795905c0af",
+      "d1360c342b",
+      "f5c8a5fccb",
+      "b7ab2d80e8",
+      "94839cfe2d",
+      "8851747753",
+      "4c95b03fb6",
+      "ea7d1db726",
+      "76ec704502",
+      "af0987d963",
+      "f824bc1a02"
+    ],
+    "snapshot": [
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+        "Ten v červenom.",
+        "459540425cd4.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+        "Ten v modrom.",
+        "459540425cd4.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+        "Ten v červenom.",
+        "e9da6a6be636.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+        "Ten v modrom.",
+        "e9da6a6be636.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+        "Ten v červenom.",
+        "52c6fa8886a2.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+        "Ten v modrom.",
+        "52c6fa8886a2.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+        "Ten v červenom.",
+        "6e7aa9ec5ac8.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+        "Ten v modrom.",
+        "6e7aa9ec5ac8.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+        "Ten v modrom.",
+        "51b415d7ea86.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+        "Ten v červenom.",
+        "51b415d7ea86.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+        "Ten v modrom.",
+        "1cb9384c0fab.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+        "Ten v červenom.",
+        "1cb9384c0fab.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+        "Ten v modrom.",
+        "5f9875870f2e.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+        "Ten v červenom.",
+        "5f9875870f2e.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+        "Ten v modrom.",
+        "c12f063297ed.png"
+      ],
+      [
+        "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+        "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+        "Ten v červenom.",
+        "c12f063297ed.png"
+      ]
+    ]
+  },
+  {
+    "name": "operation no longer supported",
+    "introduced": "unsupported premise",
+    "detected": [],
+    "rows": [
+      "9cb98dc993",
+      "60d0d5b7ba",
+      "ee9d7e213f",
+      "4bba9603cd",
+      "8395e70e65",
+      "af3fa83544",
+      "b0a6b156a2",
+      "d9e6aadb26"
+    ],
+    "snapshot": [
+      [
+        "Boris mal uzáver tepny medzi kolenom a členkom, kým Milan mal uzáver tepny medzi lakťom a zápästím a oboch museli okamžite prepustiť.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+        "U Borisa.",
+        null
+      ],
+      [
+        "Milan mal uzáver tepny medzi lakťom a zápästím, kým Boris mal uzáver tepny medzi kolenom a členkom a oboch museli okamžite prepustiť.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+        "U Borisa.",
+        null
+      ],
+      [
+        "Milan mal uzáver tepny medzi kolenom a členkom, kým Boris mal uzáver tepny medzi lakťom a zápästím a oboch museli okamžite prepustiť.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+        "U Milana.",
+        null
+      ],
+      [
+        "Boris mal uzáver tepny medzi lakťom a zápästím, kým Milan mal uzáver tepny medzi kolenom a členkom a oboch museli okamžite prepustiť.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+        "U Milana.",
+        null
+      ],
+      [
+        "Boris mal uzáver tepny medzi kolenom a členkom, kým Milan mal uzáver tepny medzi lakťom a zápästím a oboch museli okamžite prepustiť.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových rúk?",
+        "U Milana.",
+        null
+      ],
+      [
+        "Milan mal uzáver tepny medzi lakťom a zápästím, kým Boris mal uzáver tepny medzi kolenom a členkom a oboch museli okamžite prepustiť.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových rúk?",
+        "U Milana.",
+        null
+      ],
+      [
+        "Milan mal uzáver tepny medzi kolenom a členkom, kým Boris mal uzáver tepny medzi lakťom a zápästím a oboch museli okamžite prepustiť.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových rúk?",
+        "U Borisa.",
+        null
+      ],
+      [
+        "Boris mal uzáver tepny medzi lakťom a zápästím, kým Milan mal uzáver tepny medzi kolenom a členkom a oboch museli okamžite prepustiť.",
+        "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových rúk?",
+        "U Borisa.",
+        null
+      ]
+    ]
+  }
+]

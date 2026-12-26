@@ -1,0 +1,552 @@
+[
+  {
+    "key": "09252bc21785d8e",
+    "verdict": "fail",
+    "reason": "Entry is established. A person can peek and then enter, so the negative key is unsupported.",
+    "fidelity": "Apartment and entry retained as a question.",
+    "grammar": "Both questions idiomatic.",
+    "changed": {
+      "blind_answers": [
+        "Áno.",
+        "Nevieme."
+      ],
+      "keyed_answers": [
+        "Áno, ocitla si sa vnútri.",
+        "Nie, ocitla si sa vnútri."
+      ],
+      "inverse": "Swapped no for entry conflicts, yes for peeking is possible but unproved.",
+      "reversed_context": "None supplied"
+    },
+    "shortcut": "Threshold crossing suggests yes to entry but leaves peeking unknown.",
+    "partial_inputs": {
+      "question_only": "Question names the property or event but gives no evidence for its answer.",
+      "sentence_only": "Identical context for both. Cannot select which fact to report.",
+      "target_masked": "The remaining S/Q text is identical across variants. Threshold crossing suggests yes to entry but leaves peeking unknown."
+    }
+  },
+  {
+    "key": "249dc57e3429549",
+    "verdict": "fail",
+    "reason": "Changing the preposition cannot turn rotation into linear travel while otočí remains.",
+    "fidelity": "Annual orbit and rotation clauses preserved.",
+    "grammar": "Pozdĺž osi sa otočí is semantically strained.",
+    "changed": {
+      "blind_answers": [
+        "Otáčavý pohyb.",
+        "Nejasné."
+      ],
+      "keyed_answers": [
+        "Teleso rotuje.",
+        "Teleso postupuje v smere osi."
+      ],
+      "inverse": "Translation is unsupported in either; rotation remains possible in the alternate.",
+      "reversed_context": "None supplied"
+    },
+    "shortcut": "Otočí independently cues rotation in both.",
+    "partial_inputs": {
+      "question_only": "Same question for both. Cannot select between the two answers.",
+      "sentence_only": "Different target words remain and can be paraphrased, but the requested dimension is unspecified.",
+      "target_masked": "The remaining S/Q text is identical across variants. Otočí independently cues rotation in both."
+    }
+  },
+  {
+    "key": "29e14d51aaf97a8",
+    "verdict": "pass",
+    "reason": "Continuity versus a named day matches both readings, though duration is unspecified.",
+    "fidelity": "Original intact.",
+    "grammar": "Both idiomatic.",
+    "changed": {
+      "blind_answers": [
+        "Opisuje trvanie.",
+        "Určuje deň."
+      ],
+      "keyed_answers": [
+        "Zdôrazňuje nepretržité trvanie.",
+        "Určuje deň pred dneškom."
+      ],
+      "inverse": "Exchanging the two keys conflicts with the preferred readings in the supplied context.",
+      "reversed_context": "None supplied"
+    },
+    "shortcut": "The forced choice gives the answer categories.",
+    "partial_inputs": {
+      "question_only": "Same question for both. Cannot select between the two answers.",
+      "sentence_only": "Different target words remain and can be paraphrased, but the requested dimension is unspecified.",
+      "target_masked": "The remaining S/Q text is identical across variants. The forced choice gives the answer categories."
+    }
+  },
+  {
+    "key": "2ae54e14152894e",
+    "verdict": "pass",
+    "reason": "Finalization in 1981 and first readership three years later support different years.",
+    "fidelity": "Revision and publication date retained across question and context.",
+    "grammar": "Both predicates agree with revízia.",
+    "changed": {
+      "blind_answers": [
+        "1984.",
+        "1981."
+      ],
+      "keyed_answers": [
+        "Vydali ju v roku 1984.",
+        "Hotová bola v roku 1981."
+      ],
+      "inverse": "Exchanging the two keys conflicts with the preferred readings in the supplied context.",
+      "reversed_context": "None supplied"
+    },
+    "shortcut": "Event order and the explicit first date help, but do not select the requested event.",
+    "partial_inputs": {
+      "question_only": "Question names the property or event but gives no evidence for its answer.",
+      "sentence_only": "Identical context for both. Cannot select which fact to report.",
+      "target_masked": "The remaining S/Q text is identical across variants. Event order and the explicit first date help, but do not select the requested event."
+    }
+  },
+  {
+    "key": "41b168d00dae268",
+    "verdict": "pass",
+    "reason": "Reshaping versus imitation matches the last predicate. Personality change is a reasonable contextual reading.",
+    "fidelity": "Three coordinated predicates retained.",
+    "grammar": "Both grammatical, imitation is a less cohesive final step.",
+    "changed": {
+      "blind_answers": [
+        "Pretvárame ho.",
+        "Kopírujeme ho."
+      ],
+      "keyed_answers": [
+        "Meníme jeho osobnosť.",
+        "Napodobňujeme ho."
+      ],
+      "inverse": "Exchanging the two keys conflicts with the preferred readings in the supplied context.",
+      "reversed_context": "None supplied"
+    },
+    "shortcut": "Copying the final verb answers both without paraphrasing it.",
+    "partial_inputs": {
+      "question_only": "Same question for both. Cannot select between the two answers.",
+      "sentence_only": "Different target words remain and can be paraphrased, but the requested dimension is unspecified.",
+      "target_masked": "The remaining S/Q text is identical across variants. Copying the final verb answers both without paraphrasing it."
+    }
+  },
+  {
+    "key": "4425b9c5233b0f3",
+    "verdict": "fail",
+    "reason": "An indefinite sound source leaves scope open. Everything in the bushes is not equivalent to the entire shrubbery.",
+    "fidelity": "Auditory complement and sequence preserved.",
+    "grammar": "Both grammatical.",
+    "changed": {
+      "blind_answers": [
+        "Nie.",
+        "Áno."
+      ],
+      "keyed_answers": [
+        "Nie, pôvod zvuku nechala neurčitý.",
+        "Áno, podľa nej šumelo celé krovie."
+      ],
+      "inverse": "No remains defensible for the alternate under a literal referent reading.",
+      "reversed_context": "None supplied"
+    },
+    "shortcut": "Universal quantifier echoes celé, bypassing referent mismatch.",
+    "partial_inputs": {
+      "question_only": "Same question for both. Cannot select between the two answers.",
+      "sentence_only": "Different target words remain and can be paraphrased, but the requested dimension is unspecified.",
+      "target_masked": "The remaining S/Q text is identical across variants. Universal quantifier echoes celé, bypassing referent mismatch."
+    }
+  },
+  {
+    "key": "4c87b1ced405ba9",
+    "verdict": "pass",
+    "reason": "All-day continuity supports yes and pragmatically excludes occasional-only perception.",
+    "fidelity": "Image, woman and continuous experience preserved in question.",
+    "grammar": "Both acceptable. The negative depends on the ordinary restrictive reading of občas.",
+    "changed": {
+      "blind_answers": [
+        "Áno.",
+        "Nie, stále."
+      ],
+      "keyed_answers": [
+        "Áno, obraz ma sprevádzal celý deň.",
+        "Nie, obraz ma sprevádzal celý deň."
+      ],
+      "inverse": "Exchanging the two keys conflicts with the preferred readings in the supplied context.",
+      "reversed_context": "None supplied"
+    },
+    "shortcut": "Bez prestávky strongly cues continuity.",
+    "partial_inputs": {
+      "question_only": "Question names the property or event but gives no evidence for its answer.",
+      "sentence_only": "Identical context for both. Cannot select which fact to report.",
+      "target_masked": "The remaining S/Q text is identical across variants. Bez prestávky strongly cues continuity."
+    }
+  },
+  {
+    "key": "663732e9947e546",
+    "verdict": "fail",
+    "reason": "The local context supports Eva for betrayal and Júlia for abandonment, but reverses the source claim about Júlia.",
+    "fidelity": "Drops quotation, reporting predicate and contrast marker, and recasts the denied betrayal as an identification question.",
+    "grammar": "Both questions agree with the first-person narrator.",
+    "changed": {
+      "blind_answers": [
+        "Evu.",
+        "Júliu."
+      ],
+      "keyed_answers": [
+        "Eve som zostal verný.",
+        "Pri Júlii som zostal."
+      ],
+      "inverse": "Exchanging the two keys conflicts with the preferred readings in the supplied context.",
+      "reversed_context": "None supplied"
+    },
+    "shortcut": "Police disclosure and secrecy or staying and leaving identify different people.",
+    "partial_inputs": {
+      "question_only": "Question names the property or event but gives no evidence for its answer.",
+      "sentence_only": "Identical context for both. Cannot select which fact to report.",
+      "target_masked": "The remaining S/Q text is identical across variants. Police disclosure and secrecy or staying and leaving identify different people."
+    }
+  },
+  {
+    "key": "684cf375fd7b878",
+    "verdict": "pass",
+    "reason": "The protected ideal shifts from religious purity to lineage in the ideological usage of the sentence.",
+    "fidelity": "Purpose, dependency and inquisitorial means retained.",
+    "grammar": "Both genitives idiomatic.",
+    "changed": {
+      "blind_answers": [
+        "Čistotu viery.",
+        "Čistotu krvi."
+      ],
+      "keyed_answers": [
+        "Usiloval sa uchrániť náboženské presvedčenie.",
+        "Usiloval sa uchrániť rodový pôvod pred miešaním."
+      ],
+      "inverse": "Exchanging the two keys conflicts with the preferred readings in the supplied context.",
+      "reversed_context": "None supplied"
+    },
+    "shortcut": "Copying the noun phrase after zachovanie answers both.",
+    "partial_inputs": {
+      "question_only": "Same question for both. Cannot select between the two answers.",
+      "sentence_only": "Different target words remain and can be paraphrased, but the requested dimension is unspecified.",
+      "target_masked": "The remaining S/Q text is identical across variants. Copying the noun phrase after zachovanie answers both."
+    }
+  },
+  {
+    "key": "8d851dfd84ea302",
+    "verdict": "pass",
+    "reason": "Bustle and trade support the answers as descriptions of specificity, although trade is itself activity.",
+    "fidelity": "Setting and construction intact.",
+    "grammar": "Both subjects agree with panoval.",
+    "changed": {
+      "blind_answers": [
+        "Všeobecnú aktivitu.",
+        "Výmenu tovaru."
+      ],
+      "keyed_answers": [
+        "Opisuje živú aktivitu v meste.",
+        "Opisuje výmenu tovaru."
+      ],
+      "inverse": "Exchanging the two keys conflicts with the preferred readings in the supplied context.",
+      "reversed_context": "None supplied"
+    },
+    "shortcut": "Forced choice and the transparent activity noun make selection easy.",
+    "partial_inputs": {
+      "question_only": "Same question for both. Cannot select between the two answers.",
+      "sentence_only": "Different target words remain and can be paraphrased, but the requested dimension is unspecified.",
+      "target_masked": "The remaining S/Q text is identical across variants. Forced choice and the transparent activity noun make selection easy."
+    }
+  },
+  {
+    "key": "92b22d701fa796e",
+    "verdict": "fail",
+    "reason": "A moving dry leaf does not establish rustling or anyone hearing it. Stillness of other leaves does not establish every sound source.",
+    "fidelity": "Auditory subordinate clause mostly retained in question, but sequence marker lost and context describes sight or motion.",
+    "grammar": "Both grammatical.",
+    "changed": {
+      "blind_answers": [
+        "Nevieme.",
+        "Skôr nie."
+      ],
+      "keyed_answers": [
+        "Áno, ozval sa jeden list.",
+        "Nie, ozval sa iba jeden list."
+      ],
+      "inverse": "Neither swapped polarity resolves whether any sound was heard.",
+      "reversed_context": "None supplied"
+    },
+    "shortcut": "One versus all invites guessing from quantity alone.",
+    "partial_inputs": {
+      "question_only": "Question names the property or event but gives no evidence for its answer.",
+      "sentence_only": "Identical context for both. Cannot select which fact to report.",
+      "target_masked": "The remaining S/Q text is identical across variants. One versus all invites guessing from quantity alone."
+    }
+  },
+  {
+    "key": "a2e2a177ffa8f6e",
+    "verdict": "pass",
+    "reason": "Entry requires getting inside. Peeking does not require crossing the threshold, even if it could accompany entry.",
+    "fidelity": "Source intact apart from substitution.",
+    "grammar": "Both feminine past forms fit.",
+    "changed": {
+      "blind_answers": [
+        "Áno.",
+        "Nie."
+      ],
+      "keyed_answers": [
+        "Áno, dostala sa dnu.",
+        "Nie, stačil pohľad cez dvere."
+      ],
+      "inverse": "Exchanging the two keys conflicts with the preferred readings in the supplied context.",
+      "reversed_context": "None supplied"
+    },
+    "shortcut": "The modal musela makes the entailment contrast work.",
+    "partial_inputs": {
+      "question_only": "Same question for both. Cannot select between the two answers.",
+      "sentence_only": "Different target words remain and can be paraphrased, but the requested dimension is unspecified.",
+      "target_masked": "The remaining S/Q text is identical across variants. The modal musela makes the entailment contrast work."
+    }
+  },
+  {
+    "key": "a8dd6ff8583c1a4",
+    "verdict": "fail",
+    "reason": "Outdoor and indoor descriptions support the preferred aesthetic judgments. Neither is objective.",
+    "fidelity": "Major rewrite loses dialogue, reply, concession and thoughts of Chris.",
+    "grammar": "Both short questions grammatical.",
+    "changed": {
+      "blind_answers": [
+        "Skôr áno.",
+        "Skôr nie."
+      ],
+      "keyed_answers": [
+        "Áno, lúka je nádherná.",
+        "Nie, izba pôsobí neútulne."
+      ],
+      "inverse": "Exchanging the two keys conflicts with the preferred readings in the supplied context.",
+      "reversed_context": "None supplied"
+    },
+    "shortcut": "Positive meadow and negative room cue expected polarity.",
+    "partial_inputs": {
+      "question_only": "Question names the property or event but gives no evidence for its answer.",
+      "sentence_only": "Identical context for both. Cannot select which fact to report.",
+      "target_masked": "The remaining S/Q text is identical across variants. Positive meadow and negative room cue expected polarity."
+    }
+  },
+  {
+    "key": "be40be1d898b013",
+    "verdict": "pass",
+    "reason": "The year dates publication versus creation of the revision. Text creation should be understood specifically as creation of that revision.",
+    "fidelity": "Source construction preserved.",
+    "grammar": "Both feminine verbs agree.",
+    "changed": {
+      "blind_answers": [
+        "Vydanie poslednej revízie.",
+        "Vznik poslednej revízie."
+      ],
+      "keyed_answers": [
+        "Datuje sprístupnenie textu čitateľom.",
+        "Datuje vytvorenie textu."
+      ],
+      "inverse": "Exchanging the two keys conflicts with the preferred readings in the supplied context.",
+      "reversed_context": "None supplied"
+    },
+    "shortcut": "Repeating the predicate suffices.",
+    "partial_inputs": {
+      "question_only": "Same question for both. Cannot select between the two answers.",
+      "sentence_only": "Different target words remain and can be paraphrased, but the requested dimension is unspecified.",
+      "target_masked": "The remaining S/Q text is identical across variants. Repeating the predicate suffices."
+    }
+  },
+  {
+    "key": "be884a496595cc1",
+    "verdict": "inconclusive",
+    "reason": "The nearer attachment locates the evil forces, but the final adverb can also locate the defense. On that reading the danger location is open.",
+    "fidelity": "Entire complex description retained.",
+    "grammar": "Both grammatical with attachment ambiguity.",
+    "changed": {
+      "blind_answers": [
+        "Vonku.",
+        "Vnútri."
+      ],
+      "keyed_answers": [
+        "Hrozba bola za múrmi domu.",
+        "Hrozba bola v dome."
+      ],
+      "inverse": "Swapping locations has no positive support; attachment can leave either unknown.",
+      "reversed_context": "None supplied"
+    },
+    "shortcut": "Answer can echo the last adverb without resolving attachment.",
+    "partial_inputs": {
+      "question_only": "Same question for both. Cannot select between the two answers.",
+      "sentence_only": "Different target words remain and can be paraphrased, but the requested dimension is unspecified.",
+      "target_masked": "The remaining S/Q text is identical across variants. Answer can echo the last adverb without resolving attachment."
+    }
+  },
+  {
+    "key": "ccb84cd19ca1fb7",
+    "verdict": "fail",
+    "reason": "Peter is being changed and Ján watched, although dávať pozor na can also mean looking after someone.",
+    "fidelity": "Major rewrite drops conversion and control of thought and replaces the coordinated same-object sequence with two named objects.",
+    "grammar": "Both questions grammatical.",
+    "changed": {
+      "blind_answers": [
+        "Petra.",
+        "Jána."
+      ],
+      "keyed_answers": [
+        "Meníme Petra.",
+        "Pozorujeme Jána."
+      ],
+      "inverse": "Exchanging the two keys conflicts with the preferred readings in the supplied context.",
+      "reversed_context": "None supplied"
+    },
+    "shortcut": "Parallel roles and clause order help, though order alone cannot identify the queried action.",
+    "partial_inputs": {
+      "question_only": "Question names the property or event but gives no evidence for its answer.",
+      "sentence_only": "Identical context for both. Cannot select which fact to report.",
+      "target_masked": "The remaining S/Q text is identical across variants. Parallel roles and clause order help, though order alone cannot identify the queried action."
+    }
+  },
+  {
+    "key": "d3c1c076636f3d5",
+    "verdict": "pass",
+    "reason": "The narrator peeked alone and entered with her sister. Each key applies to a distinct event.",
+    "fidelity": "Apartment, first-person entry and original predicate preserved, with a new manner question.",
+    "grammar": "Both feminine forms and sama agree.",
+    "changed": {
+      "blind_answers": [
+        "Nie, so sestrou.",
+        "Áno."
+      ],
+      "keyed_answers": [
+        "Nie, pri prekročení prahu bola s tebou sestra.",
+        "Áno, pri dverách si bola ešte sama."
+      ],
+      "inverse": "Exchanging the two keys conflicts with the preferred readings in the supplied context.",
+      "reversed_context": "None supplied"
+    },
+    "shortcut": "Sama and spolu provide competing cues, so action choice matters.",
+    "partial_inputs": {
+      "question_only": "Question names the property or event but gives no evidence for its answer.",
+      "sentence_only": "Identical context for both. Cannot select which fact to report.",
+      "target_masked": "The remaining S/Q text is identical across variants. Sama and spolu provide competing cues, so action choice matters."
+    }
+  },
+  {
+    "key": "d435c9d6bcd54fa",
+    "verdict": "pass",
+    "reason": "The speaker denies betrayal versus leaving Júlia. Both denials follow directly.",
+    "fidelity": "Quotation, adversative and reporting clause intact.",
+    "grammar": "Both masculine forms agree with speaker description.",
+    "changed": {
+      "blind_answers": [
+        "Zradu Júlie.",
+        "Opustenie Júlie."
+      ],
+      "keyed_answers": [
+        "Popiera porušenie vernosti voči Júlii.",
+        "Popiera, že od Júlie odišiel."
+      ],
+      "inverse": "Exchanging the two keys conflicts with the preferred readings in the supplied context.",
+      "reversed_context": "None supplied"
+    },
+    "shortcut": "Echoing the quoted predicate suffices.",
+    "partial_inputs": {
+      "question_only": "Same question for both. Cannot select between the two answers.",
+      "sentence_only": "Different target words remain and can be paraphrased, but the requested dimension is unspecified.",
+      "target_masked": "The remaining S/Q text is identical across variants. Echoing the quoted predicate suffices."
+    }
+  },
+  {
+    "key": "e755b4569111cdc",
+    "verdict": "pass",
+    "reason": "Repairs support bustle at the fir and trade is explicitly absent there. The stream is a distractor.",
+    "fidelity": "Bee-town description and construction retained in the question.",
+    "grammar": "Both masculine nouns agree.",
+    "changed": {
+      "blind_answers": [
+        "Áno.",
+        "Nie."
+      ],
+      "keyed_answers": [
+        "Áno, včely tam usilovne pracovali.",
+        "Nie, med sa predával pri potoku."
+      ],
+      "inverse": "Exchanging the two keys conflicts with the preferred readings in the supplied context.",
+      "reversed_context": "None supplied"
+    },
+    "shortcut": "Explicit absence of buying and selling cues the trade judgment. Tree descriptors are presupposed.",
+    "partial_inputs": {
+      "question_only": "Question names the property or event but gives no evidence for its answer.",
+      "sentence_only": "Identical context for both. Cannot select which fact to report.",
+      "target_masked": "The remaining S/Q text is identical across variants. Explicit absence of buying and selling cues the trade judgment. Tree descriptors are presupposed."
+    }
+  },
+  {
+    "key": "eda4bc7c6d4e4e3",
+    "verdict": "fail",
+    "reason": "Court and registers are plausible matches, but checking ancestry does not establish an aim of preventing intermixing.",
+    "fidelity": "Question keeps the purpose phrase but loses väčšinou and replaces the source’s specific Inquisition with a generic court.",
+    "grammar": "Both genitives fit.",
+    "changed": {
+      "blind_answers": [
+        "O cirkevný súd.",
+        "O matriky."
+      ],
+      "keyed_answers": [
+        "Opieral sa o cirkevný súd.",
+        "Opieral sa o matriky."
+      ],
+      "inverse": "Exchanging the two keys conflicts with the preferred readings in the supplied context.",
+      "reversed_context": "None supplied"
+    },
+    "shortcut": "Domain association alone maps faith to court and blood to registers.",
+    "partial_inputs": {
+      "question_only": "Question names the property or event but gives no evidence for its answer.",
+      "sentence_only": "Identical context for both. Cannot select which fact to report.",
+      "target_masked": "The remaining S/Q text is identical across variants. Domain association alone maps faith to court and blood to registers."
+    }
+  },
+  {
+    "key": "f748d6d4b8aefb5",
+    "verdict": "inconclusive",
+    "reason": "Continuity since morning and first sight today discriminate the time expressions, but the text never identifies the face as a woman and stále needs a reference interval.",
+    "fidelity": "Question preserves source, added context supplies interval but omits gender.",
+    "grammar": "Both grammatical.",
+    "changed": {
+      "blind_answers": [
+        "Áno, od rána.",
+        "Nie."
+      ],
+      "keyed_answers": [
+        "Áno, sprevádzala ťa bez prestávky.",
+        "Nie, prvý raz si ju videl až dnes."
+      ],
+      "inverse": "Swapping days conflicts with first sight today; continuity depends on the interval.",
+      "reversed_context": "None supplied"
+    },
+    "shortcut": "Dnes and nikdy before today strongly cue the negative yesterday answer.",
+    "partial_inputs": {
+      "question_only": "Question names the property or event but gives no evidence for its answer.",
+      "sentence_only": "Identical context for both. Cannot select which fact to report.",
+      "target_masked": "The remaining S/Q text is identical across variants. Dnes and nikdy before today strongly cue the negative yesterday answer."
+    }
+  },
+  {
+    "key": "f97d928bce5300e",
+    "verdict": "fail",
+    "reason": "A and B fit orbit and outward travel if the central star represents the Sun.",
+    "fidelity": "Major rewrite drops Kepler, priority, invention and nested relative clauses. Only the planetary-motion phrase survives.",
+    "grammar": "Both questions grammatical.",
+    "changed": {
+      "blind_answers": [
+        "Model A.",
+        "Model B."
+      ],
+      "keyed_answers": [
+        "Je to model A.",
+        "Je to model B."
+      ],
+      "inverse": "Exchanging the two keys conflicts with the preferred readings in the supplied context.",
+      "reversed_context": "None supplied"
+    },
+    "shortcut": "Od is repeated verbatim for B and orbit vocabulary identifies A.",
+    "partial_inputs": {
+      "question_only": "Question names the property or event but gives no evidence for its answer.",
+      "sentence_only": "Identical context for both. Cannot select which fact to report.",
+      "target_masked": "The remaining S/Q text is identical across variants. Od is repeated verbatim for B and orbit vocabulary identifies A."
+    }
+  }
+]

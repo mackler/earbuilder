@@ -1,0 +1,202 @@
+[
+  {
+    "key": "01e9750f4e52816",
+    "ids": [
+      "dbc36376e4cfc3a",
+      "6db5f95eecb4848"
+    ],
+    "answers": [
+      "Taška je modrá.",
+      "Taška je červená."
+    ],
+    "source": "Kepler bol prvý, kto vymyslel systém, ktorý správne opisoval detaily pohybov planét okolo Slnka nachádzajúceho sa v strede.",
+    "form": "okolo",
+    "alt": "Akú farbu má taška dieťaťa, ktoré nakreslilo pohyb planéty od Slnka?",
+    "placement": "Q",
+    "alternate_image": "anonymous/472e77c15ec3c29.png",
+    "counterbalance": {
+      "alternate_image_answers": {
+        "a": "Taška je červená.",
+        "b": "Taška je modrá."
+      }
+    }
+  },
+  {
+    "key": "2dabb9d2037bc47",
+    "ids": [
+      "ae9007fde55444c",
+      "f859932d5ce7a0d"
+    ],
+    "answers": [
+      "Je modrá.",
+      "Je červená."
+    ],
+    "source": "Kepler bol prvý, kto vymyslel systém, ktorý správne opisoval detaily pohybov planét okolo Slnka nachádzajúceho sa v strede.",
+    "form": "okolo",
+    "alt": "Akú farbu má planéta, ktorej pohyb od Slnka znázorňuje schéma?",
+    "placement": "Q",
+    "alternate_image": "anonymous/68dfd39200fc7cb.png",
+    "counterbalance": {}
+  },
+  {
+    "key": "333c424329d816a",
+    "ids": [
+      "c765c4644917c8b",
+      "f26a21d6d412425"
+    ],
+    "answers": [
+      "Taška je modrá.",
+      "Taška je červená."
+    ],
+    "source": "\"Ale Júliu som nezradil,\" poznamenal.",
+    "form": "nezradil",
+    "alt": "Akú farbu má taška človeka, ktorého som nebránil?",
+    "placement": "Q",
+    "alternate_image": "anonymous/472e77c15ec3c29.png",
+    "counterbalance": {
+      "alternate_image_answers": {
+        "a": "Taška je červená.",
+        "b": "Taška je modrá."
+      }
+    }
+  },
+  {
+    "key": "697b7374b132b95",
+    "ids": [
+      "aa479774e7bc5ce",
+      "f3d2f85fa5b3643"
+    ],
+    "answers": [
+      "Taška je modrá.",
+      "Taška je červená."
+    ],
+    "source": "Vládol tu čulý ruch, no Chrisa nevyrušil zo sústredenia.",
+    "form": "ruch",
+    "alt": "Akú farbu má taška ženy, na ktorej pracovisku vládol pokoj?",
+    "placement": "Q",
+    "alternate_image": "anonymous/472e77c15ec3c29.png",
+    "counterbalance": {
+      "alternate_image_answers": {
+        "a": "Taška je červená.",
+        "b": "Taška je modrá."
+      }
+    }
+  },
+  {
+    "key": "6b4cc96ca93a277",
+    "ids": [
+      "836f1006de368d9",
+      "b50f8a5b9d4d0b3"
+    ],
+    "answers": [
+      "Sú červené.",
+      "Sú modré."
+    ],
+    "source": "Dom bol v predstave vtedajších ľudí akýmsi mikrokozmom, svetom samým osebe s prepracovaným systémom magickej obrany pred zlými silami vonku.",
+    "form": "vonku",
+    "alt": "Akú farbu majú zlé sily vnútri?",
+    "placement": "Q",
+    "alternate_image": "anonymous/68c1fb83b4060f7.png",
+    "counterbalance": {}
+  },
+  {
+    "key": "72955be40a8048f",
+    "ids": [
+      "2478a3bbc43ad4e",
+      "cf2f6a32bf9a193"
+    ],
+    "answers": [
+      "Pri modrom úli.",
+      "Pri červenom úli."
+    ],
+    "source": "V meste včiel pri starej striebornej jedli panoval čulý ruch.",
+    "form": "ruch",
+    "alt": "Pri ktorom úli panoval pokoj?",
+    "placement": "Q",
+    "alternate_image": "anonymous/22a78596066e4d4.png",
+    "counterbalance": {}
+  },
+  {
+    "key": "9349e44e6dfe52f",
+    "ids": [
+      "06365eda9c08ecd",
+      "b048c05801e68c1"
+    ],
+    "answers": [
+      "Taška je červená.",
+      "Taška je modrá."
+    ],
+    "source": "“ Nie, ale vonku je tak krásne,“ odvetila som, i keď v hlave som mala len Chrisa.",
+    "form": "vonku",
+    "alt": "Akú farbu má taška turistky, podľa ktorej je vnútri krásne?",
+    "placement": "Q",
+    "alternate_image": "anonymous/472e77c15ec3c29.png",
+    "counterbalance": {
+      "alternate_image_answers": {
+        "a": "Taška je modrá.",
+        "b": "Taška je červená."
+      }
+    }
+  },
+  {
+    "key": "ae90ef12ff9610d",
+    "ids": [
+      "ed7d8960f698430",
+      "1b42897eddcb0a3"
+    ],
+    "answers": [
+      "Do modrého bytu.",
+      "Do červeného bytu."
+    ],
+    "source": "Vošla som do tichého bytu.",
+    "form": "Vošla",
+    "alt": "Volala som do modrého alebo červeného bytu?",
+    "placement": "Q",
+    "alternate_image": "anonymous/b6441ccc57fde4f.png",
+    "counterbalance": {}
+  },
+  {
+    "key": "af0220c1811d64e",
+    "ids": [
+      "3c028d80be8a366",
+      "2aded535e2d23ce"
+    ],
+    "answers": [
+      "Taška je červená.",
+      "Taška je modrá."
+    ],
+    "source": "Vošla som do tichého bytu.",
+    "form": "Vošla",
+    "alt": "Nazrela som do tichého bytu s taškou akej farby?",
+    "placement": "Q",
+    "alternate_image": "anonymous/472e77c15ec3c29.png",
+    "counterbalance": {
+      "alternate_image_answers": {
+        "a": "Taška je modrá.",
+        "b": "Taška je červená."
+      }
+    }
+  },
+  {
+    "key": "b4945aa0180024a",
+    "ids": [
+      "7698ed7a8585906",
+      "478f40696ba428f"
+    ],
+    "answers": [
+      "Taška je modrá.",
+      "Taška je červená."
+    ],
+    "source": "Posledná revízia vyšla v roku 1984.",
+    "form": "vyšla",
+    "alt": "Akú farbu má taška s rukopisom učebnice, ktorej posledná revízia vznikla v januári?",
+    "placement": "Q",
+    "alternate_image": "anonymous/472e77c15ec3c29.png",
+    "counterbalance": {
+      "alternate_image_answers": {
+        "a": "Taška je červená.",
+        "b": "Taška je modrá."
+      }
+    }
+  }
+]

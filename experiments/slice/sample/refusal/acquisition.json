@@ -1,0 +1,35 @@
+{
+  "key": [
+    "odmietnuť",
+    "odmietol",
+    "29004d580ff46618588a251e2aebc8a9ba7350c875b8175cee15c3616e670d5e"
+  ],
+  "hits": [
+    [
+      "wikipedia:ba01S1270Sa:.ar.",
+      "2",
+      "10",
+      "odmietol",
+      "VLdscm+",
+      "Animacy=Anim|Aspect=Perf|Gender=Masc|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part",
+      "Obvinenia odmietol a ubránil sa."
+    ]
+  ],
+  "inventory": {
+    "lemma": "odmietnuť",
+    "form": "odmietol",
+    "morphological_tags": [
+      "VLdsai+",
+      "VLdsam+",
+      "VLdsbi+",
+      "VLdsbm+",
+      "VLdsci+",
+      "VLdscm+"
+    ],
+    "published_hits": 1,
+    "pronunciation": null,
+    "morphology": "SNK 2015-02-05, research only",
+    "corpus": "UD Slovak-SNK r2.15 dev, CC BY-SA 4.0; attribute source and identify derivatives"
+  },
+  "forms": "odmietla\nodmietli\nodmietlo\nodmietne\nodmietnem\nodmietneme\nodmietnete\nodmietneš\nodmietni\nodmietnime\nodmietnite\nodmietnu\nodmietnuc\nodmietnuť\nodmietol\n"
+}

@@ -1,0 +1,16 @@
+{
+  "SourceFirst": {
+    "inspected_anchors": 1,
+    "substitutions": 2,
+    "anchors_with_candidate": 0,
+    "accepted": 0,
+    "outcome": "attempted"
+  },
+  "ContrastFirst": {
+    "inspected_anchors": 1,
+    "substitutions": 2,
+    "anchors_with_candidate": 0,
+    "accepted": 0,
+    "outcome": "attempted"
+  }
+}

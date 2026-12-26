@@ -1,0 +1,40 @@
+{
+  "UD": {
+    "unique": 315,
+    "median_tokens": 10,
+    "min_tokens": 3,
+    "max_tokens": 36,
+    "commas": 147,
+    "question_mark": 5,
+    "register_metadata": {
+      "wikipedia": 11,
+      "wikipedia2": 16,
+      "durovic": 3,
+      "inzine": 15,
+      "milosferko": 3,
+      "milosferko2": 13,
+      "mojaprvalaska": 35,
+      "mucska": 19,
+      "orwell1984": 55,
+      "patmos": 7,
+      "programvyhlasenie": 2,
+      "psiakoza": 59,
+      "raczovaoslov": 1,
+      "rozpravky": 75,
+      "sme": 1
+    },
+    "context_flag": 16
+  },
+  "Tatoeba": {
+    "unique": 724,
+    "median_tokens": 5.0,
+    "min_tokens": 2,
+    "max_tokens": 47,
+    "commas": 189,
+    "question_mark": 125,
+    "register_metadata": {
+      "contributed example": 724
+    },
+    "context_flag": 29
+  }
+}

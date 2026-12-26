@@ -1,0 +1,8 @@
+family	competence	statement	question	answer
+calendar	order	V stredu má službu Eva a vo štvrtok Milan.	Kto má službu skôr?	Eva.
+calendar	order	V stredu má službu Eva a vo štvrtok Milan.	Kto má službu neskôr?	Milan.
+window	number	Otvorili sme okno.	Koľko vecí sme otvorili?	Jednu.
+window	number	Otvorili sme dve okná.	Koľko vecí sme otvorili?	Dve.
+return	retrieval	Lea priniesla požičaný bicykel späť majiteľovi.	Čo urobila Lea s bicyklom?	Vrátila ho.
+visit	answerability	V piatok navštívila Zora tetu.	Ako dlho tam zostala?	Hodinu.
+heat	naturalness	Čaj vychladol pred príchodom hostí.	Aký sa stal čaj teplotne?	Studený.

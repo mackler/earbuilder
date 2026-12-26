@@ -1,0 +1,525 @@
+[
+  {
+    "key": "01e1dcb3feb00f0",
+    "ids": [
+      "f4888f051e18621",
+      "02aa0490da9edca"
+    ],
+    "answers": [
+      "Opieral sa o kňazov.",
+      "Opieral sa o priateľov."
+    ],
+    "source": "Vo svojich snahách o zachovanie čistoty viery sa opieral väčšinou o inkvizíciu.",
+    "form": "viery",
+    "alt": "O koho sa opieral pri zachovaní čistoty povesti?",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {
+      "counterbalanced": {
+        "s": "Pri ochrane dobrého mena sa spoliehal na priateľov, pri správe majetku mu pomáhali úradníci a pri obrane náboženského učenia sa opieral o kňazov.",
+        "facts": [
+          "pri ochrane dobrého mena sa spoliehal na priateľov",
+          "pri správe majetku mu pomáhali úradníci",
+          "pri obrane náboženského učenia sa opieral o kňazov"
+        ],
+        "positions": [
+          3,
+          1
+        ],
+        "keys": [
+          "Opieral sa o kňazov.",
+          "Opieral sa o priateľov."
+        ]
+      }
+    }
+  },
+  {
+    "key": "0688e227f55d351",
+    "ids": [
+      "91c4fcccac483f7",
+      "09b8dd8714ba0cc"
+    ],
+    "answers": [
+      "Pomáhali mu kňazi.",
+      "Radili mu lekári."
+    ],
+    "source": "Vo svojich snahách o zachovanie čistoty viery sa opieral väčšinou o inkvizíciu.",
+    "form": "viery",
+    "alt": "O koho sa panovník opieral v snahách o zachovanie čistoty vody?",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "0ee4e8de8024fc2",
+    "ids": [
+      "afda43c445cc55f",
+      "bc7594f22035631"
+    ],
+    "answers": [
+      "Bola som pri bráne.",
+      "Sedela som na lavičke."
+    ],
+    "source": "Najprv som začula, ako čosi v kríkoch zašumelo.",
+    "form": "čosi",
+    "alt": "Kde som stála alebo sedela, keď som začula, ako zviera v kríkoch zašumelo?",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "1b1ea8809776204",
+    "ids": [
+      "31e0ddc1616c901",
+      "9fed08c145ea991"
+    ],
+    "answers": [
+      "Páčia sa jej rozkvitnuté čerešne.",
+      "Páčia sa jej farebné lampy."
+    ],
+    "source": "“ Nie, ale vonku je tak krásne,“ odvetila som, i keď v hlave som mala len Chrisa.",
+    "form": "vonku",
+    "alt": "Prečo je podľa rozprávačky vnútri tak krásne?",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "1b44137eeda3693",
+    "ids": [
+      "15b3d67541b5f04",
+      "17776571da4b4a5"
+    ],
+    "answers": [
+      "Bolo to pri jedli.",
+      "Bolo to pri lipe."
+    ],
+    "source": "V meste včiel pri starej striebornej jedli panoval čulý ruch.",
+    "form": "ruch",
+    "alt": "Pri ktorom strome panoval pokoj?",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {
+      "counterbalanced": {
+        "s": "Pri lipe bolo všetko tiché a nehybné a pri jedli sa včely hmýrili a bzučali.",
+        "facts": [
+          "pri lipe bolo všetko tiché a nehybné",
+          "pri jedli sa včely hmýrili a bzučali"
+        ],
+        "positions": [
+          2,
+          1
+        ],
+        "keys": [
+          "Bolo to pri jedli.",
+          "Bolo to pri lipe."
+        ]
+      }
+    }
+  },
+  {
+    "key": "1d15f887624b31c",
+    "ids": [
+      "e6513b28c4ff479",
+      "441be911776e38b"
+    ],
+    "answers": [
+      "Je to Peter.",
+      "Je to Ján."
+    ],
+    "source": "Obraciame ho, zmocňujeme sa jeho myslenia, pretvárame ho.",
+    "form": "pretvárame",
+    "alt": "Ktorého z nich pozorujeme?",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "2512ad42f71fc6b",
+    "ids": [
+      "42483a08693ca1e",
+      "09da3d283624be8"
+    ],
+    "answers": [
+      "Bránili sa pred tieňmi.",
+      "Bránili sa pred prízrakmi."
+    ],
+    "source": "Dom bol v predstave vtedajších ľudí akýmsi mikrokozmom, svetom samým osebe s prepracovaným systémom magickej obrany pred zlými silami vonku.",
+    "form": "vonku",
+    "alt": "Pred akými zlými silami vnútri sa ľudia bránili?",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {
+      "counterbalanced": {
+        "s": "V dome ich ohrozovali prízraky a pred domom ľudí ohrozovali tiene.",
+        "facts": [
+          "v dome ich ohrozovali prízraky",
+          "pred domom ľudí ohrozovali tiene"
+        ],
+        "positions": [
+          2,
+          1
+        ],
+        "keys": [
+          "Bránili sa pred tieňmi.",
+          "Bránili sa pred prízrakmi."
+        ]
+      }
+    }
+  },
+  {
+    "key": "2a03502ff42c162",
+    "ids": [
+      "8d2b4098c5ce8c1",
+      "c0944bca14e292b"
+    ],
+    "answers": [
+      "Má červenú farbu.",
+      "Má modrú farbu."
+    ],
+    "source": "Kepler bol prvý, kto vymyslel systém, ktorý správne opisoval detaily pohybov planét okolo Slnka nachádzajúceho sa v strede.",
+    "form": "okolo",
+    "alt": "Akú farbu má v modeli planéta, ktorej pohyb od slnka opisuje sprievodca?",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "35b9b460a1671bd",
+    "ids": [
+      "d9a82edccb6c25c",
+      "29ded0c1a43e0fa"
+    ],
+    "answers": [
+      "Bolo to pri výsluchu.",
+      "Bolo to po jej odkaze."
+    ],
+    "source": "\"Ale Júliu som nezradil,\" poznamenal.",
+    "form": "nezradil",
+    "alt": "Pri ktorej udalosti som Júliu nezastihol?",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "3e2b9e878656807",
+    "ids": [
+      "f528fb4ca2680d1",
+      "ba6375bc2786092"
+    ],
+    "answers": [
+      "Bolo to v roku 1984.",
+      "Bolo to v roku 1982."
+    ],
+    "source": "Posledná revízia vyšla v roku 1984.",
+    "form": "vyšla",
+    "alt": "V ktorom roku posledná revízia prešla?",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "4198e3e94ad4581",
+    "ids": [
+      "ef90c55d4a0c763",
+      "915c887eed5619f"
+    ],
+    "answers": [
+      "Bolo to večer.",
+      "Bolo to ráno."
+    ],
+    "source": "Vošla som do tichého bytu.",
+    "form": "Vošla",
+    "alt": "Nazrela som do tichého bytu ráno alebo večer?",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "48e002e5f777cfa",
+    "ids": [
+      "b8b9bce5452678f",
+      "cd4966c8f25befc"
+    ],
+    "answers": [
+      "Poďakovala mi.",
+      "Vyčítala mi neúspešný telefonát."
+    ],
+    "source": "\"Ale Júliu som nezradil,\" poznamenal.",
+    "form": "nezradil",
+    "alt": "Ako Júlia reagovala na to, že som ju nezastihol?",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "533a889840e99b2",
+    "ids": [
+      "c2c072c57bfdea3",
+      "dab297449813874"
+    ],
+    "answers": [
+      "Vstúpila som do päťky.",
+      "Nazrela som do trojky."
+    ],
+    "source": "Vošla som do tichého bytu.",
+    "form": "Vošla",
+    "alt": "Nazrela som do ktorého bytu?",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {
+      "counterbalanced": {
+        "s": "Do bytu číslo tri som sa len pozrela z chodby a prekročila som prah bytu číslo päť.",
+        "facts": [
+          "do bytu číslo tri som sa len pozrela z chodby",
+          "prekročila som prah bytu číslo päť"
+        ],
+        "positions": [
+          2,
+          1
+        ],
+        "keys": [
+          "Vstúpila som do päťky.",
+          "Nazrela som do trojky."
+        ]
+      }
+    }
+  },
+  {
+    "key": "69b6f60ed9d2d97",
+    "ids": [
+      "fa6fb1a74173229",
+      "d9b88159e4af2ec"
+    ],
+    "answers": [
+      "Bolo to v roku 1984.",
+      "Bolo to v roku 1982."
+    ],
+    "source": "Posledná revízia vyšla v roku 1984.",
+    "form": "vyšla",
+    "alt": "V ktorom roku vznikla posledná revízia?",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "b3b780b97b466ee",
+    "ids": [
+      "2b7606c6a3d6291",
+      "00accf4740917fe"
+    ],
+    "answers": [
+      "Zostal som verný Júlii.",
+      "S Evou som sa nestretol."
+    ],
+    "source": "\"Ale Júliu som nezradil,\" poznamenal.",
+    "form": "nezradil",
+    "alt": "Ktorú ženu som nestretol?",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {
+      "counterbalanced": {
+        "s": "Júlii som zostal verný, Evu som osobne nepoznal a s Annou som sa stretol včera.",
+        "facts": [
+          "Júlii som zostal verný",
+          "Evu som osobne nepoznal",
+          "s Annou som sa stretol včera"
+        ],
+        "positions": [
+          1,
+          2
+        ],
+        "keys": [
+          "Zostal som verný Júlii.",
+          "S Evou som sa nestretol."
+        ]
+      }
+    }
+  },
+  {
+    "key": "b9888edb840386f",
+    "ids": [
+      "09f94fa315ff9b0",
+      "aafdba16ba9fba0"
+    ],
+    "answers": [
+      "Meníme Petra.",
+      "Sledujeme Jána."
+    ],
+    "source": "Obraciame ho, zmocňujeme sa jeho myslenia, pretvárame ho.",
+    "form": "pretvárame",
+    "alt": "Koho pozorujeme?",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {
+      "counterbalanced": {
+        "s": "Jána len z diaľky sledujeme a z nesmelého Petra robíme odvážneho rečníka.",
+        "facts": [
+          "Jána len z diaľky sledujeme",
+          "z nesmelého Petra robíme odvážneho rečníka"
+        ],
+        "positions": [
+          2,
+          1
+        ],
+        "keys": [
+          "Meníme Petra.",
+          "Sledujeme Jána."
+        ]
+      }
+    }
+  },
+  {
+    "key": "d144911e9995208",
+    "ids": [
+      "46143018378db0a",
+      "ea2f656454c2693"
+    ],
+    "answers": [
+      "Bola to žena s vrkočom.",
+      "Bola to žena s klobúkom."
+    ],
+    "source": "Stále som mal pred sebou obraz ženy v medailóne.",
+    "form": "Stále",
+    "alt": "Raz som mal pred sebou obraz ktorej ženy z medailónu?",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "d51788c59a2f7fe",
+    "ids": [
+      "33cd8eb3cd6d3e8",
+      "b3d3a7482b2662e"
+    ],
+    "answers": [
+      "Je to modrý tím.",
+      "Je to zelený tím."
+    ],
+    "source": "Pohyby a polohy objektov sú dnes ľahko určovateľné a moderná astronómia sa zameriava viac na pozorovanie a pochopenie skutočnej fyzickej podstaty nebeských objektov — toho, čo ich poháňa.",
+    "form": "čo",
+    "alt": "Ktorý tím sa zameriava na pochopenie toho, kto ich poháňa?",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "dfba55c013ac48e",
+    "ids": [
+      "00aba27dfa4606f",
+      "7b2d0b7f74fc798"
+    ],
+    "answers": [
+      "Bol to obraz matky.",
+      "Bol to obraz sestry."
+    ],
+    "source": "Stále som mal pred sebou obraz ženy v medailóne.",
+    "form": "Stále",
+    "alt": "Občas som mal pred sebou obraz ktorej ženy?",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {
+      "counterbalanced": {
+        "s": "Matkin portrét som videl celý deň, sestrin portrét som videl ráno a otcov portrét zostal v zásuvke.",
+        "facts": [
+          "matkin portrét som videl celý deň",
+          "sestrin portrét som videl ráno",
+          "otcov portrét zostal v zásuvke"
+        ],
+        "positions": [
+          1,
+          2
+        ],
+        "keys": [
+          "Bol to obraz matky.",
+          "Bol to obraz sestry."
+        ]
+      }
+    }
+  },
+  {
+    "key": "e467f3f0e05c460",
+    "ids": [
+      "f8a30fd5000a037",
+      "47a9759803ddd51"
+    ],
+    "answers": [
+      "Bolo to v júni.",
+      "Bolo to v marci."
+    ],
+    "source": "Posledná revízia vyšla v roku 1984.",
+    "form": "vyšla",
+    "alt": "Kedy posledná revízia vznikla?",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {
+      "counterbalanced": {
+        "s": "Čitatelia ju dostali v júli, poslednú revíziu autori dokončili v marci a vydavateľ ju uverejnil v júni.",
+        "facts": [
+          "čitatelia ju dostali v júli",
+          "poslednú revíziu autori dokončili v marci",
+          "vydavateľ ju uverejnil v júni"
+        ],
+        "positions": [
+          3,
+          2
+        ],
+        "keys": [
+          "Bolo to v júni.",
+          "Bolo to v marci."
+        ]
+      }
+    }
+  },
+  {
+    "key": "ebe8a0e8b158d1c",
+    "ids": [
+      "38c634e7b61a6c6",
+      "8b417154ce50d22"
+    ],
+    "answers": [
+      "Bol to obraz matky.",
+      "Bol to obraz sestry."
+    ],
+    "source": "Stále som mal pred sebou obraz ženy v medailóne.",
+    "form": "Stále",
+    "alt": "Občas som mal pred sebou obraz ktorej ženy?",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {
+      "counterbalanced": {
+        "s": "Matkin portrét som mal na očiach bez prestávky, sestrin sa mi ukázal len z času na čas a otcov zostal v zásuvke.",
+        "facts": [
+          "matkin portrét som mal na očiach bez prestávky",
+          "sestrin sa mi ukázal len z času na čas",
+          "otcov zostal v zásuvke"
+        ],
+        "positions": [
+          1,
+          2
+        ],
+        "keys": [
+          "Bol to obraz matky.",
+          "Bol to obraz sestry."
+        ]
+      }
+    }
+  },
+  {
+    "key": "f09c27892e399dd",
+    "ids": [
+      "4ba686df1aa68d7",
+      "ed55c9660cb992f"
+    ],
+    "answers": [
+      "Bolo to na stanici pri vlakoch.",
+      "Bolo to v čakárni."
+    ],
+    "source": "Vládol tu čulý ruch, no Chrisa nevyrušil zo sústredenia.",
+    "form": "ruch",
+    "alt": "Kde vládol pokoj?",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {}
+  }
+]

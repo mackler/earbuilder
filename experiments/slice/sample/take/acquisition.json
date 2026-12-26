@@ -1,0 +1,20 @@
+{
+  "key": [
+    "vziať",
+    "vezmem",
+    "29004d580ff46618588a251e2aebc8a9ba7350c875b8175cee15c3616e670d5e"
+  ],
+  "hits": [],
+  "inventory": {
+    "lemma": "vziať",
+    "form": "vezmem",
+    "morphological_tags": [
+      "VKdsa+"
+    ],
+    "published_hits": 0,
+    "pronunciation": null,
+    "morphology": "SNK 2015-02-05, research only",
+    "corpus": "UD Slovak-SNK r2.15 dev, CC BY-SA 4.0; attribute source and identify derivatives"
+  },
+  "forms": "vezme\nvezmem\nvezmeme\nvezmete\nvezmeš\nvezmi\nvezmime\nvezmite\nvezmú\nvezmúc\nvzal\nvzala\nvzali\nvzalo\nvziať\n"
+}

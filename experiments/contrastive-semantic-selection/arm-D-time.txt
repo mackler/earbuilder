@@ -1,0 +1,1 @@
+82 seconds from immediately after initial protocol/packet read through rendering, image inspection and validation. Initial read exposed anchors before assigned contrast-first/scene-first ordering could be verified.

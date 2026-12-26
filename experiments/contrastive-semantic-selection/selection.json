@@ -1,0 +1,1010 @@
+[
+  {
+    "arm": "A",
+    "id": 0,
+    "placement": "S",
+    "budget": 1,
+    "key": "4425b9c5233b0f3"
+  },
+  {
+    "arm": "A",
+    "id": 0,
+    "placement": "Q",
+    "budget": 1,
+    "key": "92b22d701fa796e"
+  },
+  {
+    "arm": "A",
+    "id": 1,
+    "placement": "S",
+    "budget": 1,
+    "key": "f3e4415907356d0"
+  },
+  {
+    "arm": "A",
+    "id": 1,
+    "placement": "Q",
+    "budget": 1,
+    "key": "5152b47f04a6390"
+  },
+  {
+    "arm": "A",
+    "id": 2,
+    "placement": "S",
+    "budget": 1,
+    "key": "11be140e84cd669"
+  },
+  {
+    "arm": "A",
+    "id": 2,
+    "placement": "Q",
+    "budget": 1,
+    "key": "7fe46da370f5f81"
+  },
+  {
+    "arm": "A",
+    "id": 3,
+    "placement": "S",
+    "budget": 1,
+    "key": "249dc57e3429549"
+  },
+  {
+    "arm": "A",
+    "id": 3,
+    "placement": "Q",
+    "budget": 1,
+    "key": "f97d928bce5300e"
+  },
+  {
+    "arm": "A",
+    "id": 4,
+    "placement": "S",
+    "budget": 1,
+    "key": "be884a496595cc1"
+  },
+  {
+    "arm": "A",
+    "id": 4,
+    "placement": "Q",
+    "budget": 1,
+    "key": "a8dd6ff8583c1a4"
+  },
+  {
+    "arm": "A",
+    "id": 5,
+    "placement": "S",
+    "budget": 1,
+    "key": "29e14d51aaf97a8"
+  },
+  {
+    "arm": "A",
+    "id": 5,
+    "placement": "Q",
+    "budget": 1,
+    "key": "4c87b1ced405ba9"
+  },
+  {
+    "arm": "A",
+    "id": 5,
+    "placement": "Q",
+    "budget": 3,
+    "key": "f748d6d4b8aefb5"
+  },
+  {
+    "arm": "A",
+    "id": 5,
+    "placement": "Q",
+    "budget": 5,
+    "key": "f748d6d4b8aefb5"
+  },
+  {
+    "arm": "A",
+    "id": 6,
+    "placement": "S",
+    "budget": 1,
+    "key": "d753bf522efa0d5"
+  },
+  {
+    "arm": "A",
+    "id": 6,
+    "placement": "Q",
+    "budget": 1,
+    "key": "dc3de440176c472"
+  },
+  {
+    "arm": "A",
+    "id": 6,
+    "placement": "Q",
+    "budget": 3,
+    "key": "dc3de440176c472"
+  },
+  {
+    "arm": "A",
+    "id": 6,
+    "placement": "Q",
+    "budget": 5,
+    "key": "dc3de440176c472"
+  },
+  {
+    "arm": "A",
+    "id": 7,
+    "placement": "S",
+    "budget": 1,
+    "key": "ca39bd879850b8b"
+  },
+  {
+    "arm": "A",
+    "id": 7,
+    "placement": "Q",
+    "budget": 1,
+    "key": "009a786f6f26249"
+  },
+  {
+    "arm": "A",
+    "id": 7,
+    "placement": "Q",
+    "budget": 3,
+    "key": "009a786f6f26249"
+  },
+  {
+    "arm": "A",
+    "id": 7,
+    "placement": "Q",
+    "budget": 5,
+    "key": "009a786f6f26249"
+  },
+  {
+    "arm": "A",
+    "id": 8,
+    "placement": "S",
+    "budget": 1,
+    "key": "752d6fe4dd85a26"
+  },
+  {
+    "arm": "A",
+    "id": 8,
+    "placement": "Q",
+    "budget": 1,
+    "key": "e95c26c10ee1875"
+  },
+  {
+    "arm": "A",
+    "id": 9,
+    "placement": "S",
+    "budget": 1,
+    "key": "ffab851e3dada32"
+  },
+  {
+    "arm": "A",
+    "id": 9,
+    "placement": "Q",
+    "budget": 1,
+    "key": "18db78a324d1b12"
+  },
+  {
+    "arm": "A",
+    "id": 9,
+    "placement": "Q",
+    "budget": 3,
+    "key": "18db78a324d1b12"
+  },
+  {
+    "arm": "A",
+    "id": 9,
+    "placement": "Q",
+    "budget": 5,
+    "key": "18db78a324d1b12"
+  },
+  {
+    "arm": "A",
+    "id": 10,
+    "placement": "S",
+    "budget": 1,
+    "key": "41b168d00dae268"
+  },
+  {
+    "arm": "A",
+    "id": 10,
+    "placement": "Q",
+    "budget": 1,
+    "key": "ccb84cd19ca1fb7"
+  },
+  {
+    "arm": "A",
+    "id": 10,
+    "placement": "Q",
+    "budget": 3,
+    "key": "ccb84cd19ca1fb7"
+  },
+  {
+    "arm": "A",
+    "id": 10,
+    "placement": "Q",
+    "budget": 5,
+    "key": "ccb84cd19ca1fb7"
+  },
+  {
+    "arm": "A",
+    "id": 11,
+    "placement": "S",
+    "budget": 1,
+    "key": "d435c9d6bcd54fa"
+  },
+  {
+    "arm": "A",
+    "id": 11,
+    "placement": "Q",
+    "budget": 1,
+    "key": "663732e9947e546"
+  },
+  {
+    "arm": "A",
+    "id": 11,
+    "placement": "Q",
+    "budget": 3,
+    "key": "663732e9947e546"
+  },
+  {
+    "arm": "A",
+    "id": 11,
+    "placement": "Q",
+    "budget": 5,
+    "key": "663732e9947e546"
+  },
+  {
+    "arm": "A",
+    "id": 12,
+    "placement": "S",
+    "budget": 1,
+    "key": "a2e2a177ffa8f6e"
+  },
+  {
+    "arm": "A",
+    "id": 12,
+    "placement": "Q",
+    "budget": 1,
+    "key": "09252bc21785d8e"
+  },
+  {
+    "arm": "A",
+    "id": 12,
+    "placement": "Q",
+    "budget": 3,
+    "key": "d3c1c076636f3d5"
+  },
+  {
+    "arm": "A",
+    "id": 12,
+    "placement": "Q",
+    "budget": 5,
+    "key": "d3c1c076636f3d5"
+  },
+  {
+    "arm": "A",
+    "id": 13,
+    "placement": "S",
+    "budget": 1,
+    "key": "be40be1d898b013"
+  },
+  {
+    "arm": "A",
+    "id": 13,
+    "placement": "Q",
+    "budget": 1,
+    "key": "2ae54e14152894e"
+  },
+  {
+    "arm": "A",
+    "id": 13,
+    "placement": "Q",
+    "budget": 3,
+    "key": "2ae54e14152894e"
+  },
+  {
+    "arm": "A",
+    "id": 13,
+    "placement": "Q",
+    "budget": 5,
+    "key": "2ae54e14152894e"
+  },
+  {
+    "arm": "A",
+    "id": 14,
+    "placement": "S",
+    "budget": 1,
+    "key": "8d851dfd84ea302"
+  },
+  {
+    "arm": "A",
+    "id": 14,
+    "placement": "Q",
+    "budget": 1,
+    "key": "e755b4569111cdc"
+  },
+  {
+    "arm": "A",
+    "id": 15,
+    "placement": "S",
+    "budget": 1,
+    "key": "684cf375fd7b878"
+  },
+  {
+    "arm": "A",
+    "id": 15,
+    "placement": "Q",
+    "budget": 1,
+    "key": "eda4bc7c6d4e4e3"
+  },
+  {
+    "arm": "B",
+    "id": 0,
+    "placement": "Q",
+    "budget": 1,
+    "key": "0ee4e8de8024fc2"
+  },
+  {
+    "arm": "B",
+    "id": 1,
+    "placement": "Q",
+    "budget": 1,
+    "key": "d51788c59a2f7fe"
+  },
+  {
+    "arm": "B",
+    "id": 2,
+    "placement": "Q",
+    "budget": 1,
+    "key": "9bd857bae701dcc"
+  },
+  {
+    "arm": "B",
+    "id": 3,
+    "placement": "Q",
+    "budget": 1,
+    "key": "2a03502ff42c162"
+  },
+  {
+    "arm": "B",
+    "id": 4,
+    "placement": "Q",
+    "budget": 1,
+    "key": "1b1ea8809776204"
+  },
+  {
+    "arm": "B",
+    "id": 5,
+    "placement": "Q",
+    "budget": 1,
+    "key": "c2e3c0dd1b5e572"
+  },
+  {
+    "arm": "B",
+    "id": 5,
+    "placement": "Q",
+    "budget": 3,
+    "key": "d144911e9995208"
+  },
+  {
+    "arm": "B",
+    "id": 5,
+    "placement": "Q",
+    "budget": 5,
+    "key": "d144911e9995208"
+  },
+  {
+    "arm": "B",
+    "id": 6,
+    "placement": "Q",
+    "budget": 1,
+    "key": "bed5bfc8b096461"
+  },
+  {
+    "arm": "B",
+    "id": 6,
+    "placement": "Q",
+    "budget": 3,
+    "key": "bed5bfc8b096461"
+  },
+  {
+    "arm": "B",
+    "id": 6,
+    "placement": "Q",
+    "budget": 5,
+    "key": "bed5bfc8b096461"
+  },
+  {
+    "arm": "B",
+    "id": 7,
+    "placement": "Q",
+    "budget": 1,
+    "key": "ca05c414a3cb016"
+  },
+  {
+    "arm": "B",
+    "id": 7,
+    "placement": "Q",
+    "budget": 3,
+    "key": "ca05c414a3cb016"
+  },
+  {
+    "arm": "B",
+    "id": 7,
+    "placement": "Q",
+    "budget": 5,
+    "key": "ca05c414a3cb016"
+  },
+  {
+    "arm": "B",
+    "id": 8,
+    "placement": "Q",
+    "budget": 1,
+    "key": "fa54adc701d9921"
+  },
+  {
+    "arm": "B",
+    "id": 9,
+    "placement": "Q",
+    "budget": 1,
+    "key": "42e7a869c94d321"
+  },
+  {
+    "arm": "B",
+    "id": 9,
+    "placement": "Q",
+    "budget": 3,
+    "key": "42e7a869c94d321"
+  },
+  {
+    "arm": "B",
+    "id": 9,
+    "placement": "Q",
+    "budget": 5,
+    "key": "42e7a869c94d321"
+  },
+  {
+    "arm": "B",
+    "id": 10,
+    "placement": "Q",
+    "budget": 1,
+    "key": "1d15f887624b31c"
+  },
+  {
+    "arm": "B",
+    "id": 10,
+    "placement": "Q",
+    "budget": 3,
+    "key": "1d15f887624b31c"
+  },
+  {
+    "arm": "B",
+    "id": 10,
+    "placement": "Q",
+    "budget": 5,
+    "key": "1d15f887624b31c"
+  },
+  {
+    "arm": "B",
+    "id": 11,
+    "placement": "Q",
+    "budget": 1,
+    "key": "35b9b460a1671bd"
+  },
+  {
+    "arm": "B",
+    "id": 11,
+    "placement": "Q",
+    "budget": 3,
+    "key": "48e002e5f777cfa"
+  },
+  {
+    "arm": "B",
+    "id": 11,
+    "placement": "Q",
+    "budget": 5,
+    "key": "48e002e5f777cfa"
+  },
+  {
+    "arm": "B",
+    "id": 12,
+    "placement": "Q",
+    "budget": 1,
+    "key": "4198e3e94ad4581"
+  },
+  {
+    "arm": "B",
+    "id": 12,
+    "placement": "Q",
+    "budget": 3,
+    "key": "4198e3e94ad4581"
+  },
+  {
+    "arm": "B",
+    "id": 12,
+    "placement": "Q",
+    "budget": 5,
+    "key": "4198e3e94ad4581"
+  },
+  {
+    "arm": "B",
+    "id": 13,
+    "placement": "Q",
+    "budget": 1,
+    "key": "69b6f60ed9d2d97"
+  },
+  {
+    "arm": "B",
+    "id": 13,
+    "placement": "Q",
+    "budget": 3,
+    "key": "3e2b9e878656807"
+  },
+  {
+    "arm": "B",
+    "id": 13,
+    "placement": "Q",
+    "budget": 5,
+    "key": "3e2b9e878656807"
+  },
+  {
+    "arm": "B",
+    "id": 14,
+    "placement": "Q",
+    "budget": 1,
+    "key": "f09c27892e399dd"
+  },
+  {
+    "arm": "B",
+    "id": 15,
+    "placement": "Q",
+    "budget": 1,
+    "key": "0688e227f55d351"
+  },
+  {
+    "arm": "C",
+    "id": 0,
+    "placement": "Q",
+    "budget": 1,
+    "key": "82e2b5001ae9545"
+  },
+  {
+    "arm": "C",
+    "id": 1,
+    "placement": "Q",
+    "budget": 1,
+    "key": "3026464665d9bcf"
+  },
+  {
+    "arm": "C",
+    "id": 2,
+    "placement": "Q",
+    "budget": 1,
+    "key": "04dd38032653327"
+  },
+  {
+    "arm": "C",
+    "id": 3,
+    "placement": "Q",
+    "budget": 1,
+    "key": "5a2605065b44051"
+  },
+  {
+    "arm": "C",
+    "id": 4,
+    "placement": "Q",
+    "budget": 1,
+    "key": "2512ad42f71fc6b"
+  },
+  {
+    "arm": "C",
+    "id": 5,
+    "placement": "Q",
+    "budget": 1,
+    "key": "dfba55c013ac48e"
+  },
+  {
+    "arm": "C",
+    "id": 5,
+    "placement": "Q",
+    "budget": 3,
+    "key": "ebe8a0e8b158d1c"
+  },
+  {
+    "arm": "C",
+    "id": 5,
+    "placement": "Q",
+    "budget": 5,
+    "key": "ebe8a0e8b158d1c"
+  },
+  {
+    "arm": "C",
+    "id": 6,
+    "placement": "Q",
+    "budget": 1,
+    "key": "dd3e09145a4f1d5"
+  },
+  {
+    "arm": "C",
+    "id": 6,
+    "placement": "Q",
+    "budget": 3,
+    "key": "dd3e09145a4f1d5"
+  },
+  {
+    "arm": "C",
+    "id": 6,
+    "placement": "Q",
+    "budget": 5,
+    "key": "dd3e09145a4f1d5"
+  },
+  {
+    "arm": "C",
+    "id": 7,
+    "placement": "Q",
+    "budget": 1,
+    "key": "47720a20b9254ff"
+  },
+  {
+    "arm": "C",
+    "id": 7,
+    "placement": "Q",
+    "budget": 3,
+    "key": "47720a20b9254ff"
+  },
+  {
+    "arm": "C",
+    "id": 7,
+    "placement": "Q",
+    "budget": 5,
+    "key": "47720a20b9254ff"
+  },
+  {
+    "arm": "C",
+    "id": 8,
+    "placement": "Q",
+    "budget": 1,
+    "key": "28b056fe6bb3319"
+  },
+  {
+    "arm": "C",
+    "id": 9,
+    "placement": "Q",
+    "budget": 1,
+    "key": "7511ade5a117dda"
+  },
+  {
+    "arm": "C",
+    "id": 9,
+    "placement": "Q",
+    "budget": 3,
+    "key": "7511ade5a117dda"
+  },
+  {
+    "arm": "C",
+    "id": 9,
+    "placement": "Q",
+    "budget": 5,
+    "key": "7511ade5a117dda"
+  },
+  {
+    "arm": "C",
+    "id": 10,
+    "placement": "Q",
+    "budget": 1,
+    "key": "b9888edb840386f"
+  },
+  {
+    "arm": "C",
+    "id": 10,
+    "placement": "Q",
+    "budget": 3,
+    "key": "b9888edb840386f"
+  },
+  {
+    "arm": "C",
+    "id": 10,
+    "placement": "Q",
+    "budget": 5,
+    "key": "b9888edb840386f"
+  },
+  {
+    "arm": "C",
+    "id": 11,
+    "placement": "Q",
+    "budget": 1,
+    "key": "b3b780b97b466ee"
+  },
+  {
+    "arm": "C",
+    "id": 11,
+    "placement": "Q",
+    "budget": 3,
+    "key": "cb40e70fc4daa63"
+  },
+  {
+    "arm": "C",
+    "id": 11,
+    "placement": "Q",
+    "budget": 5,
+    "key": "cb40e70fc4daa63"
+  },
+  {
+    "arm": "C",
+    "id": 12,
+    "placement": "Q",
+    "budget": 1,
+    "key": "533a889840e99b2"
+  },
+  {
+    "arm": "C",
+    "id": 12,
+    "placement": "Q",
+    "budget": 3,
+    "key": "533a889840e99b2"
+  },
+  {
+    "arm": "C",
+    "id": 12,
+    "placement": "Q",
+    "budget": 5,
+    "key": "533a889840e99b2"
+  },
+  {
+    "arm": "C",
+    "id": 13,
+    "placement": "Q",
+    "budget": 1,
+    "key": "e467f3f0e05c460"
+  },
+  {
+    "arm": "C",
+    "id": 13,
+    "placement": "Q",
+    "budget": 3,
+    "key": "e467f3f0e05c460"
+  },
+  {
+    "arm": "C",
+    "id": 13,
+    "placement": "Q",
+    "budget": 5,
+    "key": "e467f3f0e05c460"
+  },
+  {
+    "arm": "C",
+    "id": 14,
+    "placement": "Q",
+    "budget": 1,
+    "key": "1b44137eeda3693"
+  },
+  {
+    "arm": "C",
+    "id": 15,
+    "placement": "Q",
+    "budget": 1,
+    "key": "01e1dcb3feb00f0"
+  },
+  {
+    "arm": "D",
+    "id": 0,
+    "placement": "Q",
+    "budget": 1,
+    "key": "4da07a8e0dfb970"
+  },
+  {
+    "arm": "D",
+    "id": 1,
+    "placement": "Q",
+    "budget": 1,
+    "key": "ccd2675a8ea4a1c"
+  },
+  {
+    "arm": "D",
+    "id": 2,
+    "placement": "Q",
+    "budget": 1,
+    "key": "40653725dd47866"
+  },
+  {
+    "arm": "D",
+    "id": 3,
+    "placement": "Q",
+    "budget": 1,
+    "key": "2dabb9d2037bc47"
+  },
+  {
+    "arm": "D",
+    "id": 4,
+    "placement": "Q",
+    "budget": 1,
+    "key": "6b4cc96ca93a277"
+  },
+  {
+    "arm": "D",
+    "id": 5,
+    "placement": "Q",
+    "budget": 1,
+    "key": "025f4ffe73ddcfc"
+  },
+  {
+    "arm": "D",
+    "id": 6,
+    "placement": "Q",
+    "budget": 1,
+    "key": "836443138b55e49"
+  },
+  {
+    "arm": "D",
+    "id": 7,
+    "placement": "Q",
+    "budget": 1,
+    "key": "ead57422f678b21"
+  },
+  {
+    "arm": "D",
+    "id": 8,
+    "placement": "Q",
+    "budget": 1,
+    "key": "bc6291977fd3f04"
+  },
+  {
+    "arm": "D",
+    "id": 9,
+    "placement": "Q",
+    "budget": 1,
+    "key": "8ae7cb316ee3530"
+  },
+  {
+    "arm": "D",
+    "id": 10,
+    "placement": "Q",
+    "budget": 1,
+    "key": "33507d3bac3679e"
+  },
+  {
+    "arm": "D",
+    "id": 11,
+    "placement": "Q",
+    "budget": 1,
+    "key": "44f1884f078f23b"
+  },
+  {
+    "arm": "D",
+    "id": 12,
+    "placement": "Q",
+    "budget": 1,
+    "key": "ae90ef12ff9610d"
+  },
+  {
+    "arm": "D",
+    "id": 13,
+    "placement": "Q",
+    "budget": 1,
+    "key": "f15b566dbccdc96"
+  },
+  {
+    "arm": "D",
+    "id": 14,
+    "placement": "Q",
+    "budget": 1,
+    "key": "72955be40a8048f"
+  },
+  {
+    "arm": "D",
+    "id": 15,
+    "placement": "Q",
+    "budget": 1,
+    "key": "c7479583b24ad46"
+  },
+  {
+    "arm": "E",
+    "id": 0,
+    "placement": "Q",
+    "budget": 1,
+    "key": "419283c78fc1cc4"
+  },
+  {
+    "arm": "E",
+    "id": 1,
+    "placement": "Q",
+    "budget": 1,
+    "key": "2d6244a55ffc7bf"
+  },
+  {
+    "arm": "E",
+    "id": 2,
+    "placement": "Q",
+    "budget": 1,
+    "key": "7ddc98d4ca98a97"
+  },
+  {
+    "arm": "E",
+    "id": 3,
+    "placement": "Q",
+    "budget": 1,
+    "key": "01e9750f4e52816"
+  },
+  {
+    "arm": "E",
+    "id": 4,
+    "placement": "Q",
+    "budget": 1,
+    "key": "9349e44e6dfe52f"
+  },
+  {
+    "arm": "E",
+    "id": 5,
+    "placement": "Q",
+    "budget": 1,
+    "key": "4734f286b8522cc"
+  },
+  {
+    "arm": "E",
+    "id": 6,
+    "placement": "Q",
+    "budget": 1,
+    "key": "77264896c5d7ecc"
+  },
+  {
+    "arm": "E",
+    "id": 7,
+    "placement": "Q",
+    "budget": 1,
+    "key": "4a5e2d79ed1233a"
+  },
+  {
+    "arm": "E",
+    "id": 8,
+    "placement": "Q",
+    "budget": 1,
+    "key": "81da57eb317abba"
+  },
+  {
+    "arm": "E",
+    "id": 9,
+    "placement": "Q",
+    "budget": 1,
+    "key": "649b197d7e1478e"
+  },
+  {
+    "arm": "E",
+    "id": 10,
+    "placement": "Q",
+    "budget": 1,
+    "key": "425fd7d3c0868e5"
+  },
+  {
+    "arm": "E",
+    "id": 11,
+    "placement": "Q",
+    "budget": 1,
+    "key": "333c424329d816a"
+  },
+  {
+    "arm": "E",
+    "id": 12,
+    "placement": "Q",
+    "budget": 1,
+    "key": "af0220c1811d64e"
+  },
+  {
+    "arm": "E",
+    "id": 13,
+    "placement": "Q",
+    "budget": 1,
+    "key": "b4945aa0180024a"
+  },
+  {
+    "arm": "E",
+    "id": 14,
+    "placement": "Q",
+    "budget": 1,
+    "key": "697b7374b132b95"
+  },
+  {
+    "arm": "E",
+    "id": 15,
+    "placement": "Q",
+    "budget": 1,
+    "key": "08a6191ba62eae9"
+  }
+]

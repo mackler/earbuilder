@@ -1,0 +1,551 @@
+[
+  {
+    "arm": "S1",
+    "lemma": "mesto",
+    "scope": true,
+    "hits": [
+      {
+        "source": "wikipedia:herakleitos000:herakleitos000-p7s5",
+        "text": "Okolo neho neskôr vyrástlo nové mesto nazývané Spalato – Split.",
+        "tokens": [
+          [
+            "6",
+            "mesto",
+            "mesto",
+            "NOUN",
+            "SSns1",
+            "Case=Nom|Gender=Neut|Number=Sing"
+          ]
+        ]
+      },
+      {
+        "source": "wikipedia:herakleitos000:herakleitos000-p7s6",
+        "text": "Podobne vznikol Dubrovník, Kotor a niektoré ďalšie mestá.",
+        "tokens": [
+          [
+            "9",
+            "mestá",
+            "mesto",
+            "NOUN",
+            "SSnp1",
+            "Case=Nom|Gender=Neut|Number=Plur"
+          ]
+        ]
+      },
+      {
+        "source": "wikipedia:herakleitos001:herakleitos001-p5s9",
+        "text": "Židov, ktorí podporovali Peržanov, vypovedali z mesta.",
+        "tokens": [
+          [
+            "9",
+            "mesta",
+            "mesto",
+            "NOUN",
+            "SSns2",
+            "Case=Gen|Gender=Neut|Number=Sing"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "S1",
+    "lemma": "kniha",
+    "scope": true,
+    "hits": [
+      {
+        "source": "wikipedia:ba01S1027Sa:.f.",
+        "text": "Zbierkou svätých kníh kresťanstva je Biblia.",
+        "tokens": [
+          [
+            "3",
+            "kníh",
+            "kniha",
+            "NOUN",
+            "SSfp2",
+            "Case=Gen|Gender=Fem|Number=Plur"
+          ]
+        ]
+      },
+      {
+        "source": "wikipedia:ba02S1270Sa:.b.",
+        "text": "Bél je hrdinom divadelnej hry Jána Soloviča Zvon bez veže a knihy J. Fraňa Múdry Matej.",
+        "tokens": [
+          [
+            "12",
+            "knihy",
+            "kniha",
+            "NOUN",
+            "SSfs2",
+            "Case=Gen|Gender=Fem|Number=Sing"
+          ]
+        ]
+      },
+      {
+        "source": "wikipedia:bush-010:bush_010-p1s2",
+        "text": "Národnostná rôznorodosť jeho vládneho kabinetu ho zaradila do Guinessovej knihy rekordov.",
+        "tokens": [
+          [
+            "10",
+            "knihy",
+            "kniha",
+            "NOUN",
+            "SSfs2",
+            "Case=Gen|Gender=Fem|Number=Sing"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "S1",
+    "lemma": "noha",
+    "scope": true,
+    "hits": [
+      {
+        "source": "sme:1362:.e.",
+        "text": "Lekár vykonal urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh.",
+        "tokens": [
+          [
+            "12",
+            "nôh",
+            "noha",
+            "NOUN",
+            "SSfp2",
+            "Case=Gen|Gender=Fem|Number=Plur"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "S1",
+    "lemma": "ruka",
+    "scope": true,
+    "hits": [
+      {
+        "source": "wikipedia:wiki-17:wiki_17-p9s3",
+        "text": "Smrť Vladislava III. v bitke spôsobila, že Česko a Uhorsko zostali v rukách 4 ‐ ročného Ladislava Pohrobka.",
+        "tokens": [
+          [
+            "15",
+            "rukách",
+            "ruka",
+            "NOUN",
+            "SSfp6",
+            "Case=Loc|Gender=Fem|Number=Plur"
+          ]
+        ]
+      },
+      {
+        "source": "wikipedia:wiki1773-03:.av.",
+        "text": "Okrem toho všetci zložili sľub chudoby a čistoty do rúk pápežského legáta Girolama Veralla.",
+        "tokens": [
+          [
+            "10",
+            "rúk",
+            "ruka",
+            "NOUN",
+            "SSfp2",
+            "Case=Gen|Gender=Fem|Number=Plur"
+          ]
+        ]
+      },
+      {
+        "source": "wikipedia:wiki1773-04:.af.",
+        "text": "Po úradnom schválení rehole bolo treba vykonať voľbu predstaveného a zložiť do jeho rúk rehoľné sľuby.",
+        "tokens": [
+          [
+            "14",
+            "rúk",
+            "ruka",
+            "NOUN",
+            "SSfp2",
+            "Case=Gen|Gender=Fem|Number=Plur"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "S1",
+    "lemma": "voda",
+    "scope": true,
+    "hits": [
+      {
+        "source": "wikipedia:cernobyl002:cernobyl002-p2s5",
+        "text": "Keďže aj chladiaca kvapalina (voda) je pohlcovač neutrónov, výkon reaktora v tej chvíli stúpol.",
+        "tokens": [
+          [
+            "6",
+            "voda",
+            "voda",
+            "NOUN",
+            "SSfs1",
+            "Case=Nom|Gender=Fem|Number=Sing"
+          ]
+        ]
+      },
+      {
+        "source": "wikipedia:cernobyl009:cernobyl009-p7s1",
+        "text": "Do betónu pokrývajúceho reaktor presakuje voda a vyplavuje rádioaktívne materiály do okolitých podzemných vôd.",
+        "tokens": [
+          [
+            "6",
+            "voda",
+            "voda",
+            "NOUN",
+            "SSfs1",
+            "Case=Nom|Gender=Fem|Number=Sing"
+          ],
+          [
+            "14",
+            "vôd",
+            "voda",
+            "NOUN",
+            "SSfp2",
+            "Case=Gen|Gender=Fem|Number=Plur"
+          ]
+        ]
+      },
+      {
+        "source": "wikipedia:kosatka003:kosatka003-p3s1",
+        "text": "Kosatky často dvíhajú telo nad vodu.",
+        "tokens": [
+          [
+            "6",
+            "vodu",
+            "voda",
+            "NOUN",
+            "SSfs4",
+            "Case=Acc|Gender=Fem|Number=Sing"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "S1",
+    "lemma": "vraj",
+    "scope": false,
+    "hits": []
+  },
+  {
+    "arm": "S2",
+    "lemma": "dieťa",
+    "scope": true,
+    "hits": [
+      {
+        "source": "sme:1358:.c.",
+        "text": "Hospodárstvo KĽDR je na kolenách a deti hladujú.",
+        "tokens": [
+          [
+            "7",
+            "deti",
+            "dieťa",
+            "NOUN",
+            "SSnp1",
+            "Case=Nom|Gender=Neut|Number=Plur"
+          ]
+        ]
+      },
+      {
+        "source": "wikipedia:ba01S1270Sa:.ah.",
+        "text": "Bol ženatý so Zuzanou Hermanovou, spolu mali osem detí.",
+        "tokens": [
+          [
+            "10",
+            "detí",
+            "dieťa",
+            "NOUN",
+            "SSnp2",
+            "Case=Gen|Gender=Neut|Number=Plur"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "S2",
+    "lemma": "auto",
+    "scope": true,
+    "hits": [
+      {
+        "source": "wikipedia:bush-002:bush_002-p1s2",
+        "text": "Bol zatknutý za riadenie auta pod vplyvom alkoholu.",
+        "tokens": [
+          [
+            "5",
+            "auta",
+            "auto",
+            "NOUN",
+            "SSns2",
+            "Case=Gen|Gender=Neut|Number=Sing"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "S2",
+    "lemma": "človek",
+    "scope": true,
+    "hits": [
+      {
+        "source": "sme:136:.b.",
+        "text": "Po Silvestri sú zničení aj ľudia, aj zvieratá",
+        "tokens": [
+          [
+            "6",
+            "ľudia",
+            "človek",
+            "NOUN",
+            "SSmp1",
+            "Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur"
+          ]
+        ]
+      },
+      {
+        "source": "wikipedia:ba01S1029Sa:.z.",
+        "text": "Voči Bohu stojí človek ako jednotlivec, ako osoba.",
+        "tokens": [
+          [
+            "4",
+            "človek",
+            "človek",
+            "NOUN",
+            "SSms1",
+            "Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing"
+          ]
+        ]
+      },
+      {
+        "source": "wikipedia:ba01S1029Sa:.ag.",
+        "text": "Aby to bolo možné, musí sa človek celej svojej hriešnej prirodzenosti zbaviť a prekonať ju.",
+        "tokens": [
+          [
+            "8",
+            "človek",
+            "človek",
+            "NOUN",
+            "SSms1",
+            "Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "S2",
+    "lemma": "most",
+    "scope": true,
+    "hits": []
+  },
+  {
+    "arm": "S2",
+    "lemma": "strom",
+    "scope": true,
+    "hits": []
+  },
+  {
+    "arm": "S2",
+    "lemma": "lebo",
+    "scope": false,
+    "hits": []
+  },
+  {
+    "arm": "S3",
+    "lemma": "zostať",
+    "scope": true,
+    "hits": [
+      {
+        "source": "sme:1357:.ac.",
+        "text": "Koalícia hádam zostane pohromade.",
+        "tokens": [
+          [
+            "3",
+            "zostane",
+            "zostať",
+            "VERB",
+            "VKdsc+",
+            "Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Polarity=Pos|Tense=Pres|VerbForm=Fin"
+          ]
+        ]
+      },
+      {
+        "source": "wikipedia:ba01S1018Sa:.r.",
+        "text": "Rozbitie spôsobilo zhmotnenie sveta, ale na všetkých črepinách zostali zvyšky prvotného žiarenia.",
+        "tokens": [
+          [
+            "10",
+            "zostali",
+            "zostať",
+            "VERB",
+            "VLdpci+",
+            "Animacy=Inan|Aspect=Perf|Gender=Masc|Number=Plur|Polarity=Pos|Tense=Past|VerbForm=Part"
+          ]
+        ]
+      },
+      {
+        "source": "wikipedia:herakleitos000:herakleitos000-p8s2",
+        "text": "Herakleiova misia k perzskému kráľovi zostala bez odpovede.",
+        "tokens": [
+          [
+            "6",
+            "zostala",
+            "zostať",
+            "VERB",
+            "VLdscf+",
+            "Aspect=Perf|Gender=Fem|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "S3",
+    "lemma": "prísť",
+    "scope": true,
+    "hits": [
+      {
+        "source": "sme:1357:.z.",
+        "text": "To vysvetlila Del Ponteová Chorvátom, keď v pondelok na pozvanie premiéra prišla do Záhrebu.",
+        "tokens": [
+          [
+            "13",
+            "prišla",
+            "prísť",
+            "VERB",
+            "VLdscf+",
+            "Aspect=Perf|Gender=Fem|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part"
+          ]
+        ]
+      },
+      {
+        "source": "wikipedia:mesiac007:mesiac007-p1s1",
+        "text": "Prišli sme v mieri v mene celého ľudstva.",
+        "tokens": [
+          [
+            "1",
+            "Prišli",
+            "prísť",
+            "VERB",
+            "VLdpam+",
+            "Animacy=Anim|Aspect=Perf|Gender=Masc|Number=Plur|Polarity=Pos|Tense=Past|VerbForm=Part"
+          ]
+        ]
+      },
+      {
+        "source": "wikipedia:wiki-17:wiki_17-p7s2",
+        "text": "Uhri boli slabo vyzbrojení a sľubené posily z Vlašska a Albánska neprišli.",
+        "tokens": [
+          [
+            "12",
+            "neprišli",
+            "prísť",
+            "VERB",
+            "VLdpcf-",
+            "Aspect=Perf|Gender=Fem|Number=Plur|Polarity=Neg|Tense=Past|VerbForm=Part"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "S3",
+    "lemma": "otvoriť",
+    "scope": true,
+    "hits": [
+      {
+        "source": "wikipedia:wiki1599:wiki1599-p1s3",
+        "text": "Jeho rodina sa v roku 1880 presťahovala do Mníchova, kde jeho otec a jeho strýko otvorili vlastnú továreň.",
+        "tokens": [
+          [
+            "17",
+            "otvorili",
+            "otvoriť",
+            "VERB",
+            "VLdpcm+",
+            "Animacy=Anim|Aspect=Perf|Gender=Masc|Number=Plur|Polarity=Pos|Tense=Past|VerbForm=Part"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "S3",
+    "lemma": "odísť",
+    "scope": true,
+    "hits": [
+      {
+        "source": "wikipedia:wiki-16:wiki_16-p8s3",
+        "text": "Časť sa pripojila k umierneným kališníkom, časť odišla do zahraničia za kariérou žiadaných žoldnierov.",
+        "tokens": [
+          [
+            "9",
+            "odišla",
+            "odísť",
+            "VERB",
+            "VLdscf+",
+            "Aspect=Perf|Gender=Fem|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "S3",
+    "lemma": "skončiť",
+    "scope": true,
+    "hits": [
+      {
+        "source": "wikipedia:bush-023:bush_023-p1s3",
+        "text": "Jeho 5 dní trvajúca cesta začala v Bruseli a skončila na Slovensku.",
+        "tokens": [
+          [
+            "10",
+            "skončila",
+            "skončiť",
+            "VERB",
+            "VLdscf+",
+            "Aspect=Perf|Gender=Fem|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part"
+          ]
+        ]
+      },
+      {
+        "source": "wikipedia:cernobyl000:cernobyl000-p3s5",
+        "text": "Približne 60 % rádioaktívneho spadu skončilo v Bielorusku.",
+        "tokens": [
+          [
+            "6",
+            "skončilo",
+            "skončiť",
+            "VERB",
+            "VLdscn+",
+            "Aspect=Perf|Gender=Neut|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part"
+          ]
+        ]
+      },
+      {
+        "source": "wikipedia:wiki-16:wiki_16-p2s1",
+        "text": "Bitka pri Lipanoch bolo rozhodujúce stretnutie, ktoré skončilo husitské vojny.",
+        "tokens": [
+          [
+            "9",
+            "skončilo",
+            "skončiť",
+            "VERB",
+            "VLdscn+",
+            "Aspect=Perf|Gender=Neut|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "S3",
+    "lemma": "či",
+    "scope": false,
+    "hits": []
+  }
+]

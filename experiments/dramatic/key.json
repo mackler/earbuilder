@@ -1,0 +1,267 @@
+[
+  {
+    "id": 0,
+    "prompts": [
+      "0b8370781a9ac3",
+      "d154c893c7ea9d"
+    ],
+    "keys": [
+      "Na upevnenie stanu.",
+      "Na obviazanie dreva."
+    ],
+    "source": {
+      "id": 21,
+      "source": "Tatiana Lucká Môj veľký brat výmyselník",
+      "page": "133",
+      "speaker": "MATEJ",
+      "text": "Na čo sú dobré?",
+      "form": "dobré",
+      "lemma": "dobrý"
+    },
+    "competency": "lexical purpose versus physical limitation",
+    "control": [
+      "8d2facf534f65a",
+      "Na vešiak v chodbe."
+    ],
+    "swap": [
+      [
+        "f5ca25611c0f7c",
+        "1ef6836c3feabd"
+      ],
+      [
+        "Na obviazanie dreva.",
+        "Na upevnenie stanu."
+      ]
+    ]
+  },
+  {
+    "id": 1,
+    "prompts": [
+      "fa279431560ae8",
+      "2668f677fe224d"
+    ],
+    "keys": [
+      "Iba za seba.",
+      "Aj za iných."
+    ],
+    "source": {
+      "id": 10,
+      "source": "Peter Hejhal Tri pierka z draka",
+      "page": "102",
+      "speaker": "SYN",
+      "text": "Haňka moja, idem sa rozlúčiť.",
+      "form": "idem",
+      "lemma": "ísť"
+    },
+    "competency": "morphological number",
+    "control": [
+      "8259be29896dac",
+      "Jeden človek."
+    ]
+  },
+  {
+    "id": 2,
+    "prompts": [
+      "8df073604db43a",
+      "8baeadc00f856d"
+    ],
+    "keys": [
+      "Áno.",
+      "Nie."
+    ],
+    "source": {
+      "id": 10,
+      "source": "Peter Hejhal Tri pierka z draka",
+      "page": "102",
+      "speaker": "SYN",
+      "text": "Haňka moja, idem sa rozlúčiť.",
+      "form": "idem",
+      "lemma": "ísť"
+    },
+    "competency": "lexical commitment",
+    "control": [
+      "71589895c7176c",
+      "Na stole pri dverách."
+    ]
+  },
+  {
+    "id": 3,
+    "prompts": [
+      "890a45912d0eeb",
+      "68b8751af0af93"
+    ],
+    "keys": [
+      "Starší hosť.",
+      "Mladší hosť."
+    ],
+    "source": {
+      "id": 30,
+      "source": "Ján Palárik – Dobrodružstvo pri obžinkoch",
+      "page": 103,
+      "speaker": "Miluša",
+      "text": "Samá radosť sa mu v tvári zrkadlila; i mne ruku stískal a uisťoval ma, že je so mnou úplne spokojný – že by ani v Paríži nebol mohol lepšej spoločnice vyhľadať pre svoju zverenicu Eržiku.",
+      "form": "ruku",
+      "lemma": "ruka"
+    },
+    "competency": "lexical body part",
+    "control": [
+      "62a4f680e9fb76",
+      "Z dvoch pohárov."
+    ],
+    "swap": [
+      [
+        "105604b39925d9",
+        "1910deab631405"
+      ],
+      [
+        "Mladší hosť.",
+        "Starší hosť."
+      ]
+    ]
+  },
+  {
+    "id": 4,
+    "prompts": [
+      "edc80f6e83003b",
+      "cb5644af15d184"
+    ],
+    "keys": [
+      "Ivan.",
+      "Oto."
+    ],
+    "source": {
+      "id": 26,
+      "source": "Ján Palárik – Dobrodružstvo pri obžinkoch",
+      "page": 102,
+      "speaker": "Miluša",
+      "text": "Práve včera bol tuná starý pán barón Kostrovicky, tútor grófkin; priniesol jej prečítať list od svojho syna Lajoška z Pešti, v ktorom mu píše, že sa v týchto dňoch konečne domov navráti a že až veľmi túži osobne poznať našu grófku, svoju neznámu oddanicu, ktorá, trebárs ho od detinstva svojho nevidela, predsa mu ruku svoju už prisľúbila.",
+      "form": "domov",
+      "lemma": "dom"
+    },
+    "competency": "lexical destination",
+    "control": [
+      "9fa78251751b93",
+      "Pri výťahu."
+    ],
+    "swap": [
+      [
+        "81837363b10aec",
+        "c2d40f8f37806f"
+      ],
+      [
+        "Oto.",
+        "Ivan."
+      ]
+    ]
+  },
+  {
+    "id": 5,
+    "prompts": [
+      "57d9a089198df3",
+      "ab3e7a60797bc1"
+    ],
+    "keys": [
+      "Áno.",
+      "Nie."
+    ],
+    "source": {
+      "id": 24,
+      "source": "Ján Palárik – Dobrodružstvo pri obžinkoch",
+      "page": 102,
+      "speaker": "Orieška",
+      "text": "Ha, moja dcéra sama tuná?",
+      "form": "sama",
+      "lemma": "sám"
+    },
+    "competency": "lexical solitude versus barefoot",
+    "control": [
+      "836c5955a12a88",
+      "Nie."
+    ],
+    "swap": [
+      [
+        "ef80228a1edc00",
+        "3299f0feb269ee"
+      ],
+      [
+        "Nie.",
+        "Áno."
+      ]
+    ]
+  },
+  {
+    "id": 6,
+    "prompts": [
+      "639b0062ec4a57",
+      "5e58da5de015bb"
+    ],
+    "keys": [
+      "Jeden.",
+      "Viacerí."
+    ],
+    "source": {
+      "id": 1,
+      "source": "Peter Begányi Udatný Petrík",
+      "page": "7",
+      "speaker": "PETRÍK",
+      "text": "Ak dobrú radu dáte, dám aj vlastné gate.",
+      "form": "dám",
+      "lemma": "dať"
+    },
+    "competency": "morphological number",
+    "control": [
+      "fefa3e2089ea14",
+      "Jablká."
+    ]
+  },
+  {
+    "id": 7,
+    "prompts": [
+      "2e71fd30879864",
+      "1d1c1b9ee581a1"
+    ],
+    "keys": [
+      "Svoj príchod.",
+      "To, že zatiaľ neodišiel."
+    ],
+    "source": {
+      "id": 15,
+      "source": "Peter Hejhal Tri pierka z draka",
+      "page": "102",
+      "speaker": "FIŠKÁL",
+      "text": "Už som tu!",
+      "form": "už",
+      "lemma": "už"
+    },
+    "competency": "lexical time of arrival versus continued presence",
+    "control": [
+      "e1a25a91316a22",
+      "Nie, pred budovou."
+    ]
+  },
+  {
+    "id": 8,
+    "prompts": [
+      "91e0f5979ddf33",
+      "4eb6de702a147c"
+    ],
+    "keys": [
+      "Nie.",
+      "Nie."
+    ],
+    "source": {
+      "id": 36,
+      "source": "J. G. Tajovský – Ženský zákon",
+      "page": 110,
+      "speaker": "Anička",
+      "text": "Jaj, už osem hodín, a ešte nejde.",
+      "form": "ešte",
+      "lemma": "ešte"
+    },
+    "competency": "lexical temporal boundary",
+    "control": [
+      "05cbc5fc4d487a",
+      "Osemkrát."
+    ]
+  }
+]

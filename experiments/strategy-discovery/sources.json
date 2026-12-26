@@ -1,0 +1,58 @@
+{
+  "leg": {
+    "source": "sme:1362:.e.",
+    "text": "Lekár vykonal urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh.",
+    "tokens": [
+      [
+        "12",
+        "nôh",
+        "noha",
+        "NOUN",
+        "SSfp2",
+        "Case=Gen|Gender=Fem|Number=Plur"
+      ]
+    ]
+  },
+  "driver": {
+    "source": "wikipedia:bush-002:bush_002-p1s2",
+    "text": "Bol zatknutý za riadenie auta pod vplyvom alkoholu.",
+    "tokens": [
+      [
+        "5",
+        "auta",
+        "auto",
+        "NOUN",
+        "SSns2",
+        "Case=Gen|Gender=Neut|Number=Sing"
+      ]
+    ]
+  },
+  "factory": {
+    "source": "wikipedia:wiki1599:wiki1599-p1s3",
+    "text": "Jeho rodina sa v roku 1880 presťahovala do Mníchova, kde jeho otec a jeho strýko otvorili vlastnú továreň.",
+    "tokens": [
+      [
+        "17",
+        "otvorili",
+        "otvoriť",
+        "VERB",
+        "VLdpcm+",
+        "Animacy=Anim|Aspect=Perf|Gender=Masc|Number=Plur|Polarity=Pos|Tense=Past|VerbForm=Part"
+      ]
+    ]
+  },
+  "visit": {
+    "source": "wikipedia:mesiac007:mesiac007-p1s1",
+    "text": "Prišli sme v mieri v mene celého ľudstva.",
+    "tokens": [
+      [
+        "1",
+        "Prišli",
+        "prísť",
+        "VERB",
+        "VLdpam+",
+        "Animacy=Anim|Aspect=Perf|Gender=Masc|Number=Plur|Polarity=Pos|Tense=Past|VerbForm=Part"
+      ]
+    ]
+  }
+}

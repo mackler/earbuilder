@@ -1,0 +1,1906 @@
+[
+  {
+    "id": 0,
+    "word": "tvoj",
+    "pos": "pron",
+    "population": "primary",
+    "order": "source-first",
+    "anchors": [
+      {
+        "locator": "mojaprvalaska:laa066:laska066-p4s3",
+        "text": "“ Takže musím zavolať tvojmu otcovi,“ povedala.",
+        "form": "tvojmu",
+        "tag": "Animacy=Anim|Case=Dat|Gender=Masc|Number=Sing|Number[psor]=Sing|Person=2|Poss=Yes|PronType=Prs",
+        "token": "5"
+      },
+      {
+        "locator": "mojaprvalaska:laa090:laska090-p8s2",
+        "text": "“ Poznám tvojho otca veľmi dobre a viem, že sa nikdy nezmení.",
+        "form": "tvojho",
+        "tag": "Animacy=Anim|Case=Acc|Gender=Masc|Number=Sing|Number[psor]=Sing|Person=2|Poss=Yes|PronType=Prs",
+        "token": "3"
+      }
+    ],
+    "options": [],
+    "syntax": [
+      [
+        [
+          "“",
+          "“",
+          "PUNCT",
+          "3",
+          "punct"
+        ],
+        [
+          "Takže",
+          "takže",
+          "PART",
+          "3",
+          "advmod"
+        ],
+        [
+          "musím",
+          "musieť",
+          "VERB",
+          "9",
+          "ccomp"
+        ],
+        [
+          "zavolať",
+          "zavolať",
+          "VERB",
+          "3",
+          "xcomp"
+        ],
+        [
+          "tvojmu",
+          "tvoj",
+          "DET",
+          "6",
+          "det"
+        ],
+        [
+          "otcovi",
+          "otec",
+          "NOUN",
+          "4",
+          "obl:arg"
+        ],
+        [
+          ",",
+          ",",
+          "PUNCT",
+          "3",
+          "punct"
+        ],
+        [
+          "“",
+          "“",
+          "PUNCT",
+          "3",
+          "punct"
+        ],
+        [
+          "povedala",
+          "povedať",
+          "VERB",
+          "0",
+          "root"
+        ],
+        [
+          ".",
+          ".",
+          "PUNCT",
+          "9",
+          "punct"
+        ]
+      ],
+      [
+        [
+          "“",
+          "“",
+          "PUNCT",
+          "2",
+          "punct"
+        ],
+        [
+          "Poznám",
+          "poznať",
+          "VERB",
+          "0",
+          "root"
+        ],
+        [
+          "tvojho",
+          "tvoj",
+          "DET",
+          "4",
+          "det"
+        ],
+        [
+          "otca",
+          "otec",
+          "NOUN",
+          "2",
+          "obj"
+        ],
+        [
+          "veľmi",
+          "veľmi",
+          "ADV",
+          "6",
+          "advmod"
+        ],
+        [
+          "dobre",
+          "dobre",
+          "ADV",
+          "2",
+          "advmod"
+        ],
+        [
+          "a",
+          "a",
+          "CCONJ",
+          "8",
+          "cc"
+        ],
+        [
+          "viem",
+          "vedieť",
+          "VERB",
+          "2",
+          "conj"
+        ],
+        [
+          ",",
+          ",",
+          "PUNCT",
+          "13",
+          "punct"
+        ],
+        [
+          "že",
+          "že",
+          "SCONJ",
+          "13",
+          "mark"
+        ],
+        [
+          "sa",
+          "sa",
+          "PRON",
+          "13",
+          "expl:pv"
+        ],
+        [
+          "nikdy",
+          "nikdy",
+          "ADV",
+          "13",
+          "advmod"
+        ],
+        [
+          "nezmení",
+          "zmeniť",
+          "VERB",
+          "8",
+          "ccomp"
+        ],
+        [
+          ".",
+          ".",
+          "PUNCT",
+          "2",
+          "punct"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 1,
+    "word": "takýto",
+    "pos": "pron",
+    "population": "primary",
+    "order": "contrast-first",
+    "anchors": [
+      {
+        "locator": "orwell1984:b2102aa2:.ap.",
+        "text": "My takéto chyby nerobíme.",
+        "form": "takéto",
+        "tag": "Case=Acc|Gender=Fem|Number=Plur|PronType=Dem",
+        "token": "2"
+      },
+      {
+        "locator": "orwell1984:b2110aa2:.ai.",
+        "text": "Takýto svet pripravujeme, Winston.",
+        "form": "Takýto",
+        "tag": "Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing|PronType=Dem",
+        "token": "1"
+      }
+    ],
+    "options": [],
+    "syntax": [
+      [
+        [
+          "My",
+          "my",
+          "PRON",
+          "4",
+          "nsubj"
+        ],
+        [
+          "takéto",
+          "takýto",
+          "DET",
+          "3",
+          "det"
+        ],
+        [
+          "chyby",
+          "chyba",
+          "NOUN",
+          "4",
+          "obj"
+        ],
+        [
+          "nerobíme",
+          "robiť",
+          "VERB",
+          "0",
+          "root"
+        ],
+        [
+          ".",
+          ".",
+          "PUNCT",
+          "4",
+          "punct"
+        ]
+      ],
+      [
+        [
+          "Takýto",
+          "takýto",
+          "DET",
+          "2",
+          "det"
+        ],
+        [
+          "svet",
+          "svet",
+          "NOUN",
+          "3",
+          "obj"
+        ],
+        [
+          "pripravujeme",
+          "pripravovať",
+          "VERB",
+          "0",
+          "root"
+        ],
+        [
+          ",",
+          ",",
+          "PUNCT",
+          "3",
+          "punct"
+        ],
+        [
+          "Winston",
+          "winston",
+          "PROPN",
+          "3",
+          "vocative"
+        ],
+        [
+          ".",
+          ".",
+          "PUNCT",
+          "3",
+          "punct"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 2,
+    "word": "vo",
+    "pos": "prep",
+    "population": "primary",
+    "order": "source-first",
+    "anchors": [],
+    "options": [],
+    "syntax": []
+  },
+  {
+    "id": 3,
+    "word": "skrz",
+    "pos": "prep",
+    "population": "primary",
+    "order": "contrast-first",
+    "anchors": [],
+    "options": [],
+    "syntax": []
+  },
+  {
+    "id": 4,
+    "word": "aj",
+    "pos": "adv",
+    "population": "primary",
+    "order": "source-first",
+    "anchors": [],
+    "options": [],
+    "syntax": []
+  },
+  {
+    "id": 5,
+    "word": "teraz",
+    "pos": "adv",
+    "population": "primary",
+    "order": "contrast-first",
+    "anchors": [
+      {
+        "locator": "rozpravky:ferdo013:ferdo013-p3s1",
+        "text": "Kam teraz?",
+        "form": "teraz",
+        "tag": "Degree=Pos",
+        "token": "2"
+      },
+      {
+        "locator": "wikipedia:wiki-31:wiki_31-p8s3",
+        "text": "Teraz pripomína kávový list.",
+        "form": "Teraz",
+        "tag": "Degree=Pos",
+        "token": "1"
+      }
+    ],
+    "options": [],
+    "syntax": [
+      [
+        [
+          "Kam",
+          "kam",
+          "ADV",
+          "0",
+          "root"
+        ],
+        [
+          "teraz",
+          "teraz",
+          "ADV",
+          "1",
+          "dep"
+        ],
+        [
+          "?",
+          "?",
+          "PUNCT",
+          "1",
+          "punct"
+        ]
+      ],
+      [
+        [
+          "Teraz",
+          "teraz",
+          "ADV",
+          "2",
+          "advmod"
+        ],
+        [
+          "pripomína",
+          "pripomínať",
+          "VERB",
+          "0",
+          "root"
+        ],
+        [
+          "kávový",
+          "kávový",
+          "ADJ",
+          "4",
+          "amod"
+        ],
+        [
+          "list",
+          "list",
+          "NOUN",
+          "2",
+          "obj"
+        ],
+        [
+          ".",
+          ".",
+          "PUNCT",
+          "2",
+          "punct"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 6,
+    "word": "obsiahly",
+    "pos": "adj",
+    "population": "primary",
+    "order": "source-first",
+    "anchors": [
+      {
+        "locator": "wikipedia2:wiki-nove-045:wiki_nove_045-p12s1",
+        "text": "Werfelovo dielo je veľmi obsiahle, obsahuje romány, kratšie prozaické diela, drámy aj básne.",
+        "form": "obsiahle",
+        "tag": "Case=Nom|Degree=Pos|Gender=Neut|Number=Sing",
+        "token": "5"
+      },
+      {
+        "locator": "durovic:durovic013:durovic013-p4s1",
+        "text": "Obsiahly vlastivedný úvod (Praefatio) k Doležalovej gramatike napísal o generáciu starší Matej Bel.",
+        "form": "Obsiahly",
+        "tag": "Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing",
+        "token": "1"
+      }
+    ],
+    "options": [],
+    "syntax": [
+      [
+        [
+          "Werfelovo",
+          "werfelov",
+          "ADJ",
+          "2",
+          "amod"
+        ],
+        [
+          "dielo",
+          "dielo",
+          "NOUN",
+          "5",
+          "nsubj"
+        ],
+        [
+          "je",
+          "byť",
+          "AUX",
+          "5",
+          "cop"
+        ],
+        [
+          "veľmi",
+          "veľmi",
+          "ADV",
+          "5",
+          "advmod"
+        ],
+        [
+          "obsiahle",
+          "obsiahly",
+          "ADJ",
+          "0",
+          "root"
+        ],
+        [
+          ",",
+          ",",
+          "PUNCT",
+          "7",
+          "punct"
+        ],
+        [
+          "obsahuje",
+          "obsahovať",
+          "VERB",
+          "5",
+          "conj"
+        ],
+        [
+          "romány",
+          "román",
+          "NOUN",
+          "7",
+          "obj"
+        ],
+        [
+          ",",
+          ",",
+          "PUNCT",
+          "12",
+          "punct"
+        ],
+        [
+          "kratšie",
+          "krátky",
+          "ADJ",
+          "12",
+          "amod"
+        ],
+        [
+          "prozaické",
+          "prozaický",
+          "ADJ",
+          "12",
+          "amod"
+        ],
+        [
+          "diela",
+          "dielo",
+          "NOUN",
+          "8",
+          "conj"
+        ],
+        [
+          ",",
+          ",",
+          "PUNCT",
+          "14",
+          "punct"
+        ],
+        [
+          "drámy",
+          "dráma",
+          "NOUN",
+          "8",
+          "conj"
+        ],
+        [
+          "aj",
+          "aj",
+          "CCONJ",
+          "16",
+          "cc"
+        ],
+        [
+          "básne",
+          "báseň",
+          "NOUN",
+          "8",
+          "conj"
+        ],
+        [
+          ".",
+          ".",
+          "PUNCT",
+          "5",
+          "punct"
+        ]
+      ],
+      [
+        [
+          "Obsiahly",
+          "obsiahly",
+          "ADJ",
+          "3",
+          "amod"
+        ],
+        [
+          "vlastivedný",
+          "vlastivedný",
+          "ADJ",
+          "3",
+          "amod"
+        ],
+        [
+          "úvod",
+          "úvod",
+          "NOUN",
+          "10",
+          "obj"
+        ],
+        [
+          "(",
+          "(",
+          "PUNCT",
+          "5",
+          "punct"
+        ],
+        [
+          "Praefatio",
+          "praefatio",
+          "X",
+          "3",
+          "appos"
+        ],
+        [
+          ")",
+          ")",
+          "PUNCT",
+          "5",
+          "punct"
+        ],
+        [
+          "k",
+          "k",
+          "ADP",
+          "9",
+          "case"
+        ],
+        [
+          "Doležalovej",
+          "doležalov",
+          "ADJ",
+          "9",
+          "amod"
+        ],
+        [
+          "gramatike",
+          "gramatika",
+          "NOUN",
+          "3",
+          "nmod"
+        ],
+        [
+          "napísal",
+          "napísať",
+          "VERB",
+          "0",
+          "root"
+        ],
+        [
+          "o",
+          "o",
+          "ADP",
+          "12",
+          "case"
+        ],
+        [
+          "generáciu",
+          "generácia",
+          "NOUN",
+          "13",
+          "obl"
+        ],
+        [
+          "starší",
+          "starý",
+          "ADJ",
+          "15",
+          "amod"
+        ],
+        [
+          "Matej",
+          "matej",
+          "PROPN",
+          "15",
+          "nmod"
+        ],
+        [
+          "Bel",
+          "bel",
+          "PROPN",
+          "10",
+          "nsubj"
+        ],
+        [
+          ".",
+          ".",
+          "PUNCT",
+          "10",
+          "punct"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 7,
+    "word": "vydrí",
+    "pos": "adj",
+    "population": "primary",
+    "order": "contrast-first",
+    "anchors": [],
+    "options": [],
+    "syntax": []
+  },
+  {
+    "id": 8,
+    "word": "revolúcia",
+    "pos": "noun",
+    "population": "primary",
+    "order": "source-first",
+    "anchors": [
+      {
+        "locator": "wikipedia2:wiki-nove-036:wiki_nove_036-p4s4",
+        "text": "S Francúzskom uzavrel konkordát, ktorý, hoci ho rímska kúria prijala iba s ťažkosťami, bol platný až do Francúzskej revolúcie.",
+        "form": "revolúcie",
+        "tag": "Case=Gen|Gender=Fem|Number=Sing",
+        "token": "22"
+      },
+      {
+        "locator": "wikipedia2:wiki-nove-084:wiki_nove_084-p2s3",
+        "text": "Počas komunistickej vlády bol významným predstaviteľom disentu a po nežnej revolúcii sa stal ministrom kultúry a predsedom Poslaneckej snemovne Českej republiky.",
+        "form": "revolúcii",
+        "tag": "Case=Loc|Gender=Fem|Number=Sing",
+        "token": "11"
+      }
+    ],
+    "options": [],
+    "syntax": [
+      [
+        [
+          "S",
+          "s",
+          "ADP",
+          "2",
+          "case"
+        ],
+        [
+          "Francúzskom",
+          "francúzsko",
+          "PROPN",
+          "3",
+          "obl:arg"
+        ],
+        [
+          "uzavrel",
+          "uzavrieť",
+          "VERB",
+          "0",
+          "root"
+        ],
+        [
+          "konkordát",
+          "konkordát",
+          "NOUN",
+          "3",
+          "obj"
+        ],
+        [
+          ",",
+          ",",
+          "PUNCT",
+          "18",
+          "punct"
+        ],
+        [
+          "ktorý",
+          "ktorý",
+          "DET",
+          "18",
+          "nsubj"
+        ],
+        [
+          ",",
+          ",",
+          "PUNCT",
+          "12",
+          "punct"
+        ],
+        [
+          "hoci",
+          "hoci",
+          "SCONJ",
+          "12",
+          "mark"
+        ],
+        [
+          "ho",
+          "on",
+          "PRON",
+          "12",
+          "obj"
+        ],
+        [
+          "rímska",
+          "rímsky",
+          "ADJ",
+          "11",
+          "amod"
+        ],
+        [
+          "kúria",
+          "kúria",
+          "NOUN",
+          "12",
+          "nsubj"
+        ],
+        [
+          "prijala",
+          "prijať",
+          "VERB",
+          "18",
+          "advcl"
+        ],
+        [
+          "iba",
+          "iba",
+          "PART",
+          "15",
+          "advmod:emph"
+        ],
+        [
+          "s",
+          "s",
+          "ADP",
+          "15",
+          "case"
+        ],
+        [
+          "ťažkosťami",
+          "ťažkosť",
+          "NOUN",
+          "12",
+          "obl"
+        ],
+        [
+          ",",
+          ",",
+          "PUNCT",
+          "12",
+          "punct"
+        ],
+        [
+          "bol",
+          "byť",
+          "AUX",
+          "18",
+          "cop"
+        ],
+        [
+          "platný",
+          "platný",
+          "ADJ",
+          "4",
+          "acl:relcl"
+        ],
+        [
+          "až",
+          "až",
+          "PART",
+          "22",
+          "advmod:emph"
+        ],
+        [
+          "do",
+          "do",
+          "ADP",
+          "22",
+          "case"
+        ],
+        [
+          "Francúzskej",
+          "francúzsky",
+          "ADJ",
+          "22",
+          "amod"
+        ],
+        [
+          "revolúcie",
+          "revolúcia",
+          "NOUN",
+          "18",
+          "obl"
+        ],
+        [
+          ".",
+          ".",
+          "PUNCT",
+          "3",
+          "punct"
+        ]
+      ],
+      [
+        [
+          "Počas",
+          "počas",
+          "ADP",
+          "3",
+          "case"
+        ],
+        [
+          "komunistickej",
+          "komunistický",
+          "ADJ",
+          "3",
+          "amod"
+        ],
+        [
+          "vlády",
+          "vláda",
+          "NOUN",
+          "6",
+          "obl"
+        ],
+        [
+          "bol",
+          "byť",
+          "AUX",
+          "6",
+          "cop"
+        ],
+        [
+          "významným",
+          "významný",
+          "ADJ",
+          "6",
+          "amod"
+        ],
+        [
+          "predstaviteľom",
+          "predstaviteľ",
+          "NOUN",
+          "0",
+          "root"
+        ],
+        [
+          "disentu",
+          "disent",
+          "NOUN",
+          "6",
+          "nmod"
+        ],
+        [
+          "a",
+          "a",
+          "CCONJ",
+          "13",
+          "cc"
+        ],
+        [
+          "po",
+          "po",
+          "ADP",
+          "11",
+          "case"
+        ],
+        [
+          "nežnej",
+          "nežný",
+          "ADJ",
+          "11",
+          "amod"
+        ],
+        [
+          "revolúcii",
+          "revolúcia",
+          "NOUN",
+          "13",
+          "obl"
+        ],
+        [
+          "sa",
+          "sa",
+          "PRON",
+          "13",
+          "expl:pv"
+        ],
+        [
+          "stal",
+          "stať",
+          "VERB",
+          "6",
+          "conj"
+        ],
+        [
+          "ministrom",
+          "minister",
+          "NOUN",
+          "13",
+          "obl:arg"
+        ],
+        [
+          "kultúry",
+          "kultúra",
+          "NOUN",
+          "14",
+          "nmod"
+        ],
+        [
+          "a",
+          "a",
+          "CCONJ",
+          "17",
+          "cc"
+        ],
+        [
+          "predsedom",
+          "predseda",
+          "NOUN",
+          "14",
+          "conj"
+        ],
+        [
+          "Poslaneckej",
+          "poslanecký",
+          "ADJ",
+          "19",
+          "amod"
+        ],
+        [
+          "snemovne",
+          "snemovňa",
+          "NOUN",
+          "17",
+          "nmod"
+        ],
+        [
+          "Českej",
+          "český",
+          "ADJ",
+          "21",
+          "amod"
+        ],
+        [
+          "republiky",
+          "republika",
+          "NOUN",
+          "19",
+          "nmod"
+        ],
+        [
+          ".",
+          ".",
+          "PUNCT",
+          "6",
+          "punct"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 9,
+    "word": "škridla",
+    "pos": "noun",
+    "population": "primary",
+    "order": "contrast-first",
+    "anchors": [
+      {
+        "locator": "mojaprvalaska:laa043:laska043-p8s1",
+        "text": "Chris sa zasmial a pomrvil sa na tvrdých hranatých škridlách.",
+        "form": "škridlách",
+        "tag": "Case=Loc|Gender=Fem|Number=Plur",
+        "token": "10"
+      }
+    ],
+    "options": [],
+    "syntax": [
+      [
+        [
+          "Chris",
+          "chris",
+          "PROPN",
+          "3",
+          "nsubj"
+        ],
+        [
+          "sa",
+          "sa",
+          "PRON",
+          "3",
+          "expl:pv"
+        ],
+        [
+          "zasmial",
+          "zasmiať",
+          "VERB",
+          "0",
+          "root"
+        ],
+        [
+          "a",
+          "a",
+          "CCONJ",
+          "5",
+          "cc"
+        ],
+        [
+          "pomrvil",
+          "pomrviť",
+          "VERB",
+          "3",
+          "conj"
+        ],
+        [
+          "sa",
+          "sa",
+          "PRON",
+          "5",
+          "expl:pv"
+        ],
+        [
+          "na",
+          "na",
+          "ADP",
+          "10",
+          "case"
+        ],
+        [
+          "tvrdých",
+          "tvrdý",
+          "ADJ",
+          "10",
+          "amod"
+        ],
+        [
+          "hranatých",
+          "hranatý",
+          "ADJ",
+          "10",
+          "amod"
+        ],
+        [
+          "škridlách",
+          "škridla",
+          "NOUN",
+          "5",
+          "obl"
+        ],
+        [
+          ".",
+          ".",
+          "PUNCT",
+          "3",
+          "punct"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 10,
+    "word": "odstať",
+    "pos": "verb",
+    "population": "primary",
+    "order": "source-first",
+    "anchors": [],
+    "options": [],
+    "syntax": []
+  },
+  {
+    "id": 11,
+    "word": "obliecť",
+    "pos": "verb",
+    "population": "primary",
+    "order": "contrast-first",
+    "anchors": [
+      {
+        "locator": "rozpravky:aladin46:aladin46-p12s2",
+        "text": "“ Stále by ti hovorili, kam máš ísť a čo si máš obliecť.“",
+        "form": "obliecť",
+        "tag": "Aspect=Perf|Polarity=Pos|VerbForm=Inf",
+        "token": "14"
+      }
+    ],
+    "options": [],
+    "syntax": [
+      [
+        [
+          "“",
+          "“",
+          "PUNCT",
+          "5",
+          "punct"
+        ],
+        [
+          "Stále",
+          "stále",
+          "ADV",
+          "5",
+          "advmod"
+        ],
+        [
+          "by",
+          "by",
+          "AUX",
+          "5",
+          "aux"
+        ],
+        [
+          "ti",
+          "ty",
+          "PRON",
+          "5",
+          "obl:arg"
+        ],
+        [
+          "hovorili",
+          "hovoriť",
+          "VERB",
+          "0",
+          "root"
+        ],
+        [
+          ",",
+          ",",
+          "PUNCT",
+          "8",
+          "punct"
+        ],
+        [
+          "kam",
+          "kam",
+          "ADV",
+          "9",
+          "advmod"
+        ],
+        [
+          "máš",
+          "mať",
+          "VERB",
+          "5",
+          "ccomp"
+        ],
+        [
+          "ísť",
+          "ísť",
+          "VERB",
+          "8",
+          "xcomp"
+        ],
+        [
+          "a",
+          "a",
+          "CCONJ",
+          "13",
+          "cc"
+        ],
+        [
+          "čo",
+          "čo",
+          "PRON",
+          "14",
+          "obj"
+        ],
+        [
+          "si",
+          "sa",
+          "PRON",
+          "14",
+          "iobj"
+        ],
+        [
+          "máš",
+          "mať",
+          "VERB",
+          "8",
+          "conj"
+        ],
+        [
+          "obliecť",
+          "obliecť",
+          "VERB",
+          "13",
+          "xcomp"
+        ],
+        [
+          ".",
+          ".",
+          "PUNCT",
+          "5",
+          "punct"
+        ],
+        [
+          "“",
+          "“",
+          "PUNCT",
+          "5",
+          "punct"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 12,
+    "word": "kožuch",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "source-first",
+    "anchors": [
+      {
+        "locator": "rozpravky:kd12:kd12-p5s3",
+        "text": "“ To si mi iba kožuch pošteklil.“",
+        "form": "kožuch",
+        "tag": "Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing",
+        "token": "6"
+      },
+      {
+        "locator": "rozpravky:015-dalmatini:015.dalmatini-p1s1",
+        "text": "Hebký kožuch",
+        "form": "kožuch",
+        "tag": "Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing",
+        "token": "2"
+      }
+    ],
+    "options": [
+      {
+        "locator": "rozpravky:kd12:kd12-p5s3",
+        "word": "čerkáč",
+        "form": "čerkáč",
+        "dimension": "Kind"
+      },
+      {
+        "locator": "rozpravky:kd12:kd12-p5s3",
+        "word": "áron",
+        "form": "áron",
+        "dimension": "Kind"
+      },
+      {
+        "locator": "rozpravky:015-dalmatini:015.dalmatini-p1s1",
+        "word": "čerkáč",
+        "form": "čerkáč",
+        "dimension": "Kind"
+      },
+      {
+        "locator": "rozpravky:015-dalmatini:015.dalmatini-p1s1",
+        "word": "áron",
+        "form": "áron",
+        "dimension": "Kind"
+      }
+    ],
+    "syntax": [
+      [
+        [
+          "“",
+          "“",
+          "PUNCT",
+          "7",
+          "punct"
+        ],
+        [
+          "To",
+          "ten",
+          "DET",
+          "7",
+          "discourse"
+        ],
+        [
+          "si",
+          "byť",
+          "AUX",
+          "7",
+          "aux"
+        ],
+        [
+          "mi",
+          "ja",
+          "PRON",
+          "7",
+          "obl:arg"
+        ],
+        [
+          "iba",
+          "iba",
+          "PART",
+          "6",
+          "advmod:emph"
+        ],
+        [
+          "kožuch",
+          "kožuch",
+          "NOUN",
+          "7",
+          "obj"
+        ],
+        [
+          "pošteklil",
+          "poštekliť",
+          "VERB",
+          "0",
+          "root"
+        ],
+        [
+          ".",
+          ".",
+          "PUNCT",
+          "7",
+          "punct"
+        ],
+        [
+          "“",
+          "“",
+          "PUNCT",
+          "7",
+          "punct"
+        ]
+      ],
+      [
+        [
+          "Hebký",
+          "hebký",
+          "ADJ",
+          "2",
+          "amod"
+        ],
+        [
+          "kožuch",
+          "kožuch",
+          "NOUN",
+          "0",
+          "root"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 13,
+    "word": "mláďa",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "contrast-first",
+    "anchors": [
+      {
+        "locator": "rozpravky:kd17:kd17-p1s2",
+        "text": "“ Tak ty si ľudské mláďa!“",
+        "form": "mláďa",
+        "tag": "Case=Nom|Gender=Neut|Number=Sing",
+        "token": "6"
+      },
+      {
+        "locator": "rozpravky:kd03:kd03-p5s1",
+        "text": "“ Ľudské mláďa nemôže ostať so svorkou.“",
+        "form": "mláďa",
+        "tag": "Case=Nom|Gender=Neut|Number=Sing",
+        "token": "3"
+      }
+    ],
+    "options": [
+      {
+        "locator": "rozpravky:kd17:kd17-p1s2",
+        "word": "osemenie",
+        "form": "osemenie",
+        "dimension": "Kind"
+      },
+      {
+        "locator": "rozpravky:kd17:kd17-p1s2",
+        "word": "semeno",
+        "form": "semeno",
+        "dimension": "Kind"
+      },
+      {
+        "locator": "rozpravky:kd03:kd03-p5s1",
+        "word": "osemenie",
+        "form": "osemenie",
+        "dimension": "Kind"
+      },
+      {
+        "locator": "rozpravky:kd03:kd03-p5s1",
+        "word": "semeno",
+        "form": "semeno",
+        "dimension": "Kind"
+      }
+    ],
+    "syntax": [
+      [
+        [
+          "“",
+          "“",
+          "PUNCT",
+          "6",
+          "punct"
+        ],
+        [
+          "Tak",
+          "tak",
+          "PART",
+          "6",
+          "advmod"
+        ],
+        [
+          "ty",
+          "ty",
+          "PRON",
+          "6",
+          "nsubj"
+        ],
+        [
+          "si",
+          "byť",
+          "AUX",
+          "6",
+          "cop"
+        ],
+        [
+          "ľudské",
+          "ľudský",
+          "ADJ",
+          "6",
+          "amod"
+        ],
+        [
+          "mláďa",
+          "mláďa",
+          "NOUN",
+          "0",
+          "root"
+        ],
+        [
+          "!",
+          "!",
+          "PUNCT",
+          "6",
+          "punct"
+        ],
+        [
+          "“",
+          "“",
+          "PUNCT",
+          "6",
+          "punct"
+        ]
+      ],
+      [
+        [
+          "“",
+          "“",
+          "PUNCT",
+          "4",
+          "punct"
+        ],
+        [
+          "Ľudské",
+          "ľudský",
+          "ADJ",
+          "3",
+          "amod"
+        ],
+        [
+          "mláďa",
+          "mláďa",
+          "NOUN",
+          "4",
+          "nsubj"
+        ],
+        [
+          "nemôže",
+          "môcť",
+          "VERB",
+          "0",
+          "root"
+        ],
+        [
+          "ostať",
+          "ostať",
+          "VERB",
+          "4",
+          "xcomp"
+        ],
+        [
+          "so",
+          "s",
+          "ADP",
+          "7",
+          "case"
+        ],
+        [
+          "svorkou",
+          "svorka",
+          "NOUN",
+          "5",
+          "obl:arg"
+        ],
+        [
+          ".",
+          ".",
+          "PUNCT",
+          "4",
+          "punct"
+        ],
+        [
+          "“",
+          "“",
+          "PUNCT",
+          "4",
+          "punct"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 14,
+    "word": "kráľovná",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "source-first",
+    "anchors": [
+      {
+        "locator": "wikipedia:wiki605:wiki605-p1s8",
+        "text": "Niektorí matematici nazývajú matematiku \"kráľovnou vied\".",
+        "form": "kráľovnou",
+        "tag": "Case=Ins|Gender=Fem|Number=Sing",
+        "token": "6"
+      },
+      {
+        "locator": "wikipedia2:wiki-nove-009:wiki_nove_009-p2s2",
+        "text": "Jeho otcom bol kráľ Jazdkart II., matkou kráľovná Dénak.",
+        "form": "kráľovná",
+        "tag": "Case=Nom|Gender=Fem|Number=Sing",
+        "token": "10"
+      }
+    ],
+    "options": [
+      {
+        "locator": "wikipedia:wiki605:wiki605-p1s8",
+        "word": "kambium",
+        "form": null,
+        "dimension": "Kind"
+      },
+      {
+        "locator": "wikipedia:wiki605:wiki605-p1s8",
+        "word": "Olea",
+        "form": null,
+        "dimension": "Kind"
+      },
+      {
+        "locator": "wikipedia2:wiki-nove-009:wiki_nove_009-p2s2",
+        "word": "kambium",
+        "form": null,
+        "dimension": "Kind"
+      },
+      {
+        "locator": "wikipedia2:wiki-nove-009:wiki_nove_009-p2s2",
+        "word": "Olea",
+        "form": null,
+        "dimension": "Kind"
+      }
+    ],
+    "syntax": [
+      [
+        [
+          "Niektorí",
+          "niektorý",
+          "DET",
+          "2",
+          "det"
+        ],
+        [
+          "matematici",
+          "matematik",
+          "NOUN",
+          "3",
+          "nsubj"
+        ],
+        [
+          "nazývajú",
+          "nazývať",
+          "VERB",
+          "0",
+          "root"
+        ],
+        [
+          "matematiku",
+          "matematika",
+          "NOUN",
+          "3",
+          "obj"
+        ],
+        [
+          "\"",
+          "\"",
+          "PUNCT",
+          "6",
+          "punct"
+        ],
+        [
+          "kráľovnou",
+          "kráľovná",
+          "NOUN",
+          "3",
+          "obl"
+        ],
+        [
+          "vied",
+          "veda",
+          "NOUN",
+          "6",
+          "nmod"
+        ],
+        [
+          "\"",
+          "\"",
+          "PUNCT",
+          "6",
+          "punct"
+        ],
+        [
+          ".",
+          ".",
+          "PUNCT",
+          "3",
+          "punct"
+        ]
+      ],
+      [
+        [
+          "Jeho",
+          "jeho",
+          "DET",
+          "2",
+          "det"
+        ],
+        [
+          "otcom",
+          "otec",
+          "NOUN",
+          "0",
+          "root"
+        ],
+        [
+          "bol",
+          "byť",
+          "AUX",
+          "2",
+          "cop"
+        ],
+        [
+          "kráľ",
+          "kráľ",
+          "NOUN",
+          "5",
+          "nmod"
+        ],
+        [
+          "Jazdkart",
+          "jazdkart",
+          "PROPN",
+          "2",
+          "nsubj"
+        ],
+        [
+          "II",
+          "ii",
+          "NUM",
+          "5",
+          "nummod"
+        ],
+        [
+          ".",
+          ".",
+          "PUNCT",
+          "6",
+          "punct"
+        ],
+        [
+          ",",
+          ",",
+          "PUNCT",
+          "9",
+          "punct"
+        ],
+        [
+          "matkou",
+          "matka",
+          "NOUN",
+          "2",
+          "conj"
+        ],
+        [
+          "kráľovná",
+          "kráľovná",
+          "NOUN",
+          "11",
+          "nmod"
+        ],
+        [
+          "Dénak",
+          "dénak",
+          "PROPN",
+          "2",
+          "conj"
+        ],
+        [
+          ".",
+          ".",
+          "PUNCT",
+          "2",
+          "punct"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 15,
+    "word": "kukurica",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "contrast-first",
+    "anchors": [
+      {
+        "locator": "rozpravky:maja44:maja44-p8s2",
+        "text": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+        "form": "kukuricu",
+        "tag": "Case=Acc|Gender=Fem|Number=Sing",
+        "token": "11"
+      }
+    ],
+    "options": [
+      {
+        "locator": "rozpravky:maja44:maja44-p8s2",
+        "word": "samica",
+        "form": "samicu",
+        "dimension": "Kind"
+      },
+      {
+        "locator": "rozpravky:maja44:maja44-p8s2",
+        "word": "koza",
+        "form": "kozu",
+        "dimension": "Kind"
+      }
+    ],
+    "syntax": [
+      [
+        [
+          "Kasandra",
+          "kasandra",
+          "PROPN",
+          "3",
+          "nsubj"
+        ],
+        [
+          "preto",
+          "preto",
+          "ADV",
+          "3",
+          "advmod"
+        ],
+        [
+          "vyslala",
+          "vyslať",
+          "VERB",
+          "0",
+          "root"
+        ],
+        [
+          "včielky",
+          "včielka",
+          "NOUN",
+          "3",
+          "obj"
+        ],
+        [
+          "popoludní",
+          "popoludní",
+          "ADV",
+          "3",
+          "advmod"
+        ],
+        [
+          "na",
+          "na",
+          "ADP",
+          "7",
+          "case"
+        ],
+        [
+          "pole",
+          "pole",
+          "NOUN",
+          "3",
+          "obl"
+        ],
+        [
+          ",",
+          ",",
+          "PUNCT",
+          "10",
+          "punct"
+        ],
+        [
+          "aby",
+          "aby",
+          "SCONJ",
+          "10",
+          "mark"
+        ],
+        [
+          "nazbierali",
+          "nazbierať",
+          "VERB",
+          "3",
+          "advcl"
+        ],
+        [
+          "kukuricu",
+          "kukurica",
+          "NOUN",
+          "10",
+          "obj"
+        ],
+        [
+          ".",
+          ".",
+          "PUNCT",
+          "3",
+          "punct"
+        ]
+      ]
+    ]
+  }
+]

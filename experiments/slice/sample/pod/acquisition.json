@@ -1,0 +1,77 @@
+{
+  "key": [
+    "pod",
+    "pod",
+    "29004d580ff46618588a251e2aebc8a9ba7350c875b8175cee15c3616e670d5e"
+  ],
+  "hits": [
+    [
+      "wikipedia:bush-002:bush_002-p1s2",
+      "6",
+      "30",
+      "pod",
+      "Eu7",
+      "AdpType=Prep|Case=Ins",
+      "Bol zatknutý za riadenie auta pod vplyvom alkoholu."
+    ],
+    [
+      "wikipedia:bush-013:bush_013-p1s6",
+      "11",
+      "66",
+      "pod",
+      "Eu7",
+      "AdpType=Prep|Case=Ins",
+      "Nasledovali snahy vytvoriť s pomocou OSN v Afganistane novú vládu pod vedením Hamida Karzaia."
+    ],
+    [
+      "wikipedia:cernobyl009:cernobyl009-p6s1",
+      "1",
+      "0",
+      "Pod",
+      "Eu7",
+      "AdpType=Prep|Case=Ins",
+      "Pod sarkofágom zostalo po havárii asi 5 ‐ 10 % paliva reaktora, čo predstavuje rádioaktivitu asi 18 miliónov Ci."
+    ],
+    [
+      "wikipedia:cernobyl009:cernobyl009-p6s3",
+      "5",
+      "27",
+      "pod",
+      "Eu7",
+      "AdpType=Prep|Case=Ins",
+      "Podľa triezvych odhadov sa pod železobetónovým obalom nachádzajú najmenej 4 tony rádioaktívneho prachu."
+    ],
+    [
+      "wikipedia:herakleitos001:herakleitos001-p4s2",
+      "10",
+      "67",
+      "pod",
+      "Eu7",
+      "AdpType=Prep|Case=Ins",
+      "Po neúspešných rokovaniach sa hlavné vojenské sily Avarov objavili pod konštantinopolskými hradbami, pomocné slovanské oddiely operovali na mori a na ázijskom brehu vyčkávali Peržania."
+    ],
+    [
+      "wikipedia:lulok002:lulok002-p5s2",
+      "10",
+      "66",
+      "pod",
+      "Eu7",
+      "AdpType=Prep|Case=Ins",
+      "Zemiaky však neznášajú mrazy, pri dlhotrvajúcich teplotách mierne pod bodom mrazu hľuzy zmrznú."
+    ]
+  ],
+  "inventory": {
+    "lemma": "pod",
+    "form": "pod",
+    "morphological_tags": [
+      "Eu4",
+      "Eu7",
+      "W"
+    ],
+    "published_hits": 6,
+    "pronunciation": null,
+    "morphology": "SNK 2015-02-05, research only",
+    "corpus": "UD Slovak-SNK r2.15 dev, CC BY-SA 4.0; attribute source and identify derivatives"
+  },
+  "forms": "pod\npodo\n"
+}

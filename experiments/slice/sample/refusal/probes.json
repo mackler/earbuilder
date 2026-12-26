@@ -1,0 +1,22 @@
+{
+  "V-P01/0": {
+    "masked_statement": "Keď Petrovi ponúkli nové pracovné miesto, oznámil, že ponuku neprijíma.",
+    "masked_question": "Čo urobil Peter s ponukou?",
+    "target_lemma_echo": [],
+    "identical_paired_answer": false,
+    "model_answer_tokens_given_in_question": [],
+    "masking_interpretation": "A reviewer must decide whether remaining cues determine the answer.",
+    "semantic_review": "pending",
+    "acoustic_review": "pending"
+  },
+  "V-P01/1": {
+    "masked_statement": "Keď Petrovi ponúkli nové pracovné miesto, oznámil, že s ponukou súhlasí.",
+    "masked_question": "Čo urobil Peter s ponukou?",
+    "target_lemma_echo": [],
+    "identical_paired_answer": false,
+    "model_answer_tokens_given_in_question": [],
+    "masking_interpretation": "A reviewer must decide whether remaining cues determine the answer.",
+    "semantic_review": "pending",
+    "acoustic_review": "pending"
+  }
+}

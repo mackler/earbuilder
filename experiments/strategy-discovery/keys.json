@@ -1,0 +1,410 @@
+[
+  {
+    "id": "9cb98dc993",
+    "family": "leg",
+    "s": "Boris mal uzáver tepny medzi kolenom a členkom, kým Milan mal uzáver tepny medzi lakťom a zápästím a oboch museli okamžite operovať.",
+    "q": "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+    "a": "U Borisa.",
+    "variant": "source",
+    "axes": {
+      "association": 0,
+      "order": 0
+    },
+    "image": null
+  },
+  {
+    "id": "60d0d5b7ba",
+    "family": "leg",
+    "s": "Milan mal uzáver tepny medzi lakťom a zápästím, kým Boris mal uzáver tepny medzi kolenom a členkom a oboch museli okamžite operovať.",
+    "q": "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+    "a": "U Borisa.",
+    "variant": "source",
+    "axes": {
+      "association": 0,
+      "order": 1
+    },
+    "image": null
+  },
+  {
+    "id": "ee9d7e213f",
+    "family": "leg",
+    "s": "Milan mal uzáver tepny medzi kolenom a členkom, kým Boris mal uzáver tepny medzi lakťom a zápästím a oboch museli okamžite operovať.",
+    "q": "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+    "a": "U Milana.",
+    "variant": "source",
+    "axes": {
+      "association": 1,
+      "order": 0
+    },
+    "image": null
+  },
+  {
+    "id": "4bba9603cd",
+    "family": "leg",
+    "s": "Boris mal uzáver tepny medzi lakťom a zápästím, kým Milan mal uzáver tepny medzi kolenom a členkom a oboch museli okamžite operovať.",
+    "q": "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových nôh?",
+    "a": "U Milana.",
+    "variant": "source",
+    "axes": {
+      "association": 1,
+      "order": 1
+    },
+    "image": null
+  },
+  {
+    "id": "8395e70e65",
+    "family": "leg",
+    "s": "Boris mal uzáver tepny medzi kolenom a členkom, kým Milan mal uzáver tepny medzi lakťom a zápästím a oboch museli okamžite operovať.",
+    "q": "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových rúk?",
+    "a": "U Milana.",
+    "variant": "contrast",
+    "axes": {
+      "association": 0,
+      "order": 0
+    },
+    "image": null
+  },
+  {
+    "id": "af3fa83544",
+    "family": "leg",
+    "s": "Milan mal uzáver tepny medzi lakťom a zápästím, kým Boris mal uzáver tepny medzi kolenom a členkom a oboch museli okamžite operovať.",
+    "q": "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových rúk?",
+    "a": "U Milana.",
+    "variant": "contrast",
+    "axes": {
+      "association": 0,
+      "order": 1
+    },
+    "image": null
+  },
+  {
+    "id": "b0a6b156a2",
+    "family": "leg",
+    "s": "Milan mal uzáver tepny medzi kolenom a členkom, kým Boris mal uzáver tepny medzi lakťom a zápästím a oboch museli okamžite operovať.",
+    "q": "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových rúk?",
+    "a": "U Borisa.",
+    "variant": "contrast",
+    "axes": {
+      "association": 1,
+      "order": 0
+    },
+    "image": null
+  },
+  {
+    "id": "d9e6aadb26",
+    "family": "leg",
+    "s": "Boris mal uzáver tepny medzi lakťom a zápästím, kým Milan mal uzáver tepny medzi kolenom a členkom a oboch museli okamžite operovať.",
+    "q": "U ktorého pacienta vykonal lekár urgentnú operáciu pre upchatie cievy v jednej z pacientových rúk?",
+    "a": "U Borisa.",
+    "variant": "contrast",
+    "axes": {
+      "association": 1,
+      "order": 1
+    },
+    "image": null
+  },
+  {
+    "id": "3d6065cd0b",
+    "family": "leg",
+    "s": "Na prízemí je čakáreň a nad ňou ambulancia.",
+    "q": "Kam pôjdeš po schodoch na vyšetrenie?",
+    "a": "Do ambulancie.",
+    "variant": "control",
+    "axes": {},
+    "image": null
+  },
+  {
+    "id": "a948dd5545",
+    "family": "driver",
+    "s": "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+    "q": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+    "a": "Ten v červenom.",
+    "variant": "source",
+    "axes": {
+      "association": 0,
+      "position": 0,
+      "paint": 0
+    },
+    "image": "pictures/v000.png"
+  },
+  {
+    "id": "39fc4b1536",
+    "family": "driver",
+    "s": "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+    "q": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+    "a": "Ten v modrom.",
+    "variant": "contrast",
+    "axes": {
+      "association": 0,
+      "position": 0,
+      "paint": 0
+    },
+    "image": "pictures/v000.png"
+  },
+  {
+    "id": "2e4b83acdc",
+    "family": "driver",
+    "s": "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+    "q": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+    "a": "Ten v červenom.",
+    "variant": "source",
+    "axes": {
+      "association": 0,
+      "position": 0,
+      "paint": 1
+    },
+    "image": "pictures/v001.png"
+  },
+  {
+    "id": "44767d08a0",
+    "family": "driver",
+    "s": "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+    "q": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+    "a": "Ten v modrom.",
+    "variant": "contrast",
+    "axes": {
+      "association": 0,
+      "position": 0,
+      "paint": 1
+    },
+    "image": "pictures/v001.png"
+  },
+  {
+    "id": "e3e0c4662f",
+    "family": "driver",
+    "s": "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+    "q": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+    "a": "Ten v červenom.",
+    "variant": "source",
+    "axes": {
+      "association": 0,
+      "position": 1,
+      "paint": 0
+    },
+    "image": "pictures/v010.png"
+  },
+  {
+    "id": "795905c0af",
+    "family": "driver",
+    "s": "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+    "q": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+    "a": "Ten v modrom.",
+    "variant": "contrast",
+    "axes": {
+      "association": 0,
+      "position": 1,
+      "paint": 0
+    },
+    "image": "pictures/v010.png"
+  },
+  {
+    "id": "d1360c342b",
+    "family": "driver",
+    "s": "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+    "q": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+    "a": "Ten v červenom.",
+    "variant": "source",
+    "axes": {
+      "association": 0,
+      "position": 1,
+      "paint": 1
+    },
+    "image": "pictures/v011.png"
+  },
+  {
+    "id": "f5c8a5fccb",
+    "family": "driver",
+    "s": "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+    "q": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+    "a": "Ten v modrom.",
+    "variant": "contrast",
+    "axes": {
+      "association": 0,
+      "position": 1,
+      "paint": 1
+    },
+    "image": "pictures/v011.png"
+  },
+  {
+    "id": "b7ab2d80e8",
+    "family": "driver",
+    "s": "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+    "q": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+    "a": "Ten v modrom.",
+    "variant": "source",
+    "axes": {
+      "association": 1,
+      "position": 0,
+      "paint": 0
+    },
+    "image": "pictures/v100.png"
+  },
+  {
+    "id": "94839cfe2d",
+    "family": "driver",
+    "s": "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+    "q": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+    "a": "Ten v červenom.",
+    "variant": "contrast",
+    "axes": {
+      "association": 1,
+      "position": 0,
+      "paint": 0
+    },
+    "image": "pictures/v100.png"
+  },
+  {
+    "id": "8851747753",
+    "family": "driver",
+    "s": "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+    "q": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+    "a": "Ten v modrom.",
+    "variant": "source",
+    "axes": {
+      "association": 1,
+      "position": 0,
+      "paint": 1
+    },
+    "image": "pictures/v101.png"
+  },
+  {
+    "id": "4c95b03fb6",
+    "family": "driver",
+    "s": "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+    "q": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+    "a": "Ten v červenom.",
+    "variant": "contrast",
+    "axes": {
+      "association": 1,
+      "position": 0,
+      "paint": 1
+    },
+    "image": "pictures/v101.png"
+  },
+  {
+    "id": "ea7d1db726",
+    "family": "driver",
+    "s": "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+    "q": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+    "a": "Ten v modrom.",
+    "variant": "source",
+    "axes": {
+      "association": 1,
+      "position": 1,
+      "paint": 0
+    },
+    "image": "pictures/v110.png"
+  },
+  {
+    "id": "76ec704502",
+    "family": "driver",
+    "s": "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+    "q": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+    "a": "Ten v červenom.",
+    "variant": "contrast",
+    "axes": {
+      "association": 1,
+      "position": 1,
+      "paint": 0
+    },
+    "image": "pictures/v110.png"
+  },
+  {
+    "id": "af0987d963",
+    "family": "driver",
+    "s": "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+    "q": "Ktorý muž bol zatknutý za riadenie auta pod vplyvom alkoholu?",
+    "a": "Ten v modrom.",
+    "variant": "source",
+    "axes": {
+      "association": 1,
+      "position": 1,
+      "paint": 1
+    },
+    "image": "pictures/v111.png"
+  },
+  {
+    "id": "f824bc1a02",
+    "family": "driver",
+    "s": "Oboch vodičov policajti po dychovej skúške odviedli v putách.",
+    "q": "Ktorý muž bol zatknutý za riadenie autobusu pod vplyvom alkoholu?",
+    "a": "Ten v červenom.",
+    "variant": "contrast",
+    "axes": {
+      "association": 1,
+      "position": 1,
+      "paint": 1
+    },
+    "image": "pictures/v111.png"
+  },
+  {
+    "id": "7910dc5f1d",
+    "family": "driver",
+    "s": "Hliadka vyrazila hneď po zotmení.",
+    "q": "Bolo vtedy ešte poludnie?",
+    "a": "Nie.",
+    "variant": "control",
+    "axes": {},
+    "image": null
+  },
+  {
+    "id": "e2789daf43",
+    "family": "factory",
+    "s": "Jeho rodina sa v roku 1880 presťahovala do Mníchova, kde jeho otec a jeho strýko otvorili vlastnú továreň.",
+    "q": "Znamenalo to začiatok alebo koniec jej prevádzky?",
+    "a": "Začiatok.",
+    "variant": "source",
+    "axes": {},
+    "image": null
+  },
+  {
+    "id": "88983e3bdf",
+    "family": "factory",
+    "s": "Jeho rodina sa v roku 1880 presťahovala do Mníchova, kde jeho otec a jeho strýko zatvorili vlastnú továreň.",
+    "q": "Znamenalo to začiatok alebo koniec jej prevádzky?",
+    "a": "Koniec.",
+    "variant": "contrast",
+    "axes": {},
+    "image": null
+  },
+  {
+    "id": "dcbcd151af",
+    "family": "visit",
+    "s": "Prišli sme v mieri v mene celého ľudstva.",
+    "q": "Keď to tí ľudia urobili, bolo ich na tom mieste viac alebo menej než tesne predtým?",
+    "a": "Viac.",
+    "variant": "source",
+    "axes": {},
+    "image": null
+  },
+  {
+    "id": "3fe359df01",
+    "family": "visit",
+    "s": "Odišli sme v mieri v mene celého ľudstva.",
+    "q": "Keď to tí ľudia urobili, bolo ich na tom mieste viac alebo menej než tesne predtým?",
+    "a": "Menej.",
+    "variant": "contrast",
+    "axes": {},
+    "image": null
+  },
+  {
+    "id": "4faccd4845",
+    "family": "factory",
+    "s": "Učeň odniesol náradie do skladu.",
+    "q": "Kde ho teraz máme hľadať?",
+    "a": "V sklade.",
+    "variant": "control",
+    "axes": {},
+    "image": null
+  },
+  {
+    "id": "f9b2fd4118",
+    "family": "visit",
+    "s": "V delegácii boli dvaja lekári a jedna učiteľka.",
+    "q": "Koľko osôb tam bolo spolu?",
+    "a": "Tri.",
+    "variant": "control",
+    "axes": {},
+    "image": null
+  }
+]

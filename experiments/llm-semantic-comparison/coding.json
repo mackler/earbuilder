@@ -1,0 +1,6 @@
+{
+  "note": "Post-generation descriptive coding of submitted contrasts. Used only for reporting. Q uses the contrast as a selector among facts; S describes the changed fact.",
+  "A": {"15":"category membership"},
+  "B": {"0":"possessor reference","1":"demonstrative reference","5":"temporal reference or frequency","6":"degree","8":"event identity","9":"entity or material identification","11":"direction of action","12":"entity or material identification","14":"social role or rank","15":"entity or material identification"},
+  "C": {"0":"possessor reference","1":"demonstrative reference","5":"temporal reference","6":"degree","8":"event or institutional identity","9":"entity or material identification","11":"direction of action","12":"entity or material identification","13":"age or birth relation","14":"social role or rank","15":"entity or material identification"}
+}

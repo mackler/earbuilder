@@ -1,0 +1,62 @@
+[
+  {
+    "id": "V-L01",
+    "target_lemma": "pod",
+    "target_form": "pod",
+    "expected": "candidate_pass",
+    "gates": [
+      "AC-08",
+      "AC-09",
+      "AC-10"
+    ],
+    "reason": "The relation changes without altering the objects or question. Either object can be above the other; rotate contexts to avoid a physical-plausibility shortcut.",
+    "variants": [
+      {
+        "statement": "Kľúče sú pod knihou.",
+        "question": "Ktorý predmet je vyššie?",
+        "answer": "Kniha.",
+        "target_placement": "S"
+      },
+      {
+        "statement": "Kľúče sú nad knihou.",
+        "question": "Ktorý predmet je vyššie?",
+        "answer": "Kľúče.",
+        "target_placement": "none"
+      }
+    ],
+    "source_kind": "synthetic",
+    "published_source": null,
+    "review_status": "pending",
+    "production_eligible": false
+  },
+  {
+    "id": "V-L03",
+    "target_lemma": "prvý",
+    "target_form": "prvý",
+    "expected": "candidate_pass",
+    "gates": [
+      "AC-08",
+      "AC-09",
+      "AC-10"
+    ],
+    "reason": "The ordering word in the question determines which name is requested from an explicit sequence.",
+    "variants": [
+      {
+        "statement": "Na pódium vystúpil Peter a po ňom Martin.",
+        "question": "Kto vystúpil ako prvý?",
+        "answer": "Peter.",
+        "target_placement": "Q"
+      },
+      {
+        "statement": "Na pódium vystúpil Peter a po ňom Martin.",
+        "question": "Kto vystúpil ako druhý?",
+        "answer": "Martin.",
+        "target_placement": "none"
+      }
+    ],
+    "source_kind": "synthetic",
+    "published_source": null,
+    "review_status": "pending",
+    "production_eligible": false
+  }
+]

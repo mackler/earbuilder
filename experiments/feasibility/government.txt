@@ -1,0 +1,2 @@
+pod knihou ['4', '7'] ['7'] compatible
+na knihou ['4', '6'] ['7'] conflict

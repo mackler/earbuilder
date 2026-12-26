@@ -1,0 +1,12 @@
+lemma entries senses examples matches referenced
+vziať 1 1 0 0 0
+byť 1 1 0 0 0
+odmietnuť 0 0 0 0 0
+všetok 1 1 0 0 0
+ruka 1 4 13 0 0
+pekný 1 2 0 0 0
+pod 1 1 0 0 0
+už 0 0 0 0 0
+zámok 1 2 0 0 0
+báť 1 4 2 0 0
+brať 1 1 0 0 0

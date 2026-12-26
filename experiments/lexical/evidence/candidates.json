@@ -1,0 +1,914 @@
+[
+  {
+    "arm": "source-first",
+    "population": "enriched",
+    "word": "zajac",
+    "pos": "noun",
+    "dimension": "Kind",
+    "pole": "First",
+    "alternative": "koreň",
+    "locator": "milosferko2:ferko07:ferko07-p10s1",
+    "token": "9",
+    "sentence": "Z pskovských nálezov sú zaujímavé predovšetkým amulety — zajace, objavené v Gdovskej mohyle.",
+    "source_form": "zajace",
+    "tag": "SSip1",
+    "features": "Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur",
+    "offset": 57,
+    "senses": [
+      [
+        "Kind",
+        "First",
+        "skwn:02324045"
+      ],
+      [
+        "Kind",
+        "First",
+        "skwn:02326432"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Kind",
+        "Second",
+        "skwn:13125117"
+      ]
+    ],
+    "status": "compatible tag and literal substitution",
+    "mutated": "Z pskovských nálezov sú zaujímavé predovšetkým amulety — korene, objavené v Gdovskej mohyle.",
+    "alternative_form": "korene",
+    "question": "O čom je reč – o zvierati alebo o rastline?",
+    "answers": [
+      "O zvierati.",
+      "O rastline."
+    ],
+    "independent": "pending"
+  },
+  {
+    "arm": "contrast-first",
+    "population": "enriched",
+    "word": "zajac",
+    "pos": "noun",
+    "dimension": "Kind",
+    "pole": "First",
+    "alternative": "koreň",
+    "locator": "milosferko2:ferko07:ferko07-p10s1",
+    "token": "9",
+    "sentence": "Z pskovských nálezov sú zaujímavé predovšetkým amulety — zajace, objavené v Gdovskej mohyle.",
+    "source_form": "zajace",
+    "tag": "SSip1",
+    "features": "Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur",
+    "offset": 57,
+    "senses": [
+      [
+        "Kind",
+        "First",
+        "skwn:02324045"
+      ],
+      [
+        "Kind",
+        "First",
+        "skwn:02326432"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Kind",
+        "Second",
+        "skwn:13125117"
+      ]
+    ],
+    "status": "compatible tag and literal substitution",
+    "mutated": "Z pskovských nálezov sú zaujímavé predovšetkým amulety — korene, objavené v Gdovskej mohyle.",
+    "alternative_form": "korene",
+    "question": "O čom je reč – o zvierati alebo o rastline?",
+    "answers": [
+      "O zvierati.",
+      "O rastline."
+    ],
+    "independent": "pending"
+  },
+  {
+    "arm": "contrast-first",
+    "population": "enriched",
+    "word": "zajac",
+    "pos": "noun",
+    "dimension": "Kind",
+    "pole": "First",
+    "alternative": "koreň",
+    "locator": "milosferko2:ferko18:ferko18-p1s5",
+    "token": "9",
+    "sentence": "Takýmito duchmi môžu byť medvede, vlky, zajace, jelene, kačky, orly, sovy a vrany.",
+    "source_form": "zajace",
+    "tag": "SSip1",
+    "features": "Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur",
+    "offset": 40,
+    "senses": [
+      [
+        "Kind",
+        "First",
+        "skwn:02324045"
+      ],
+      [
+        "Kind",
+        "First",
+        "skwn:02326432"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Kind",
+        "Second",
+        "skwn:13125117"
+      ]
+    ],
+    "status": "compatible tag and literal substitution",
+    "mutated": "Takýmito duchmi môžu byť medvede, vlky, korene, jelene, kačky, orly, sovy a vrany.",
+    "alternative_form": "korene",
+    "question": "O čom je reč – o zvierati alebo o rastline?",
+    "answers": [
+      "O zvierati.",
+      "O rastline."
+    ],
+    "independent": "pending"
+  },
+  {
+    "arm": "source-first",
+    "population": "enriched",
+    "word": "nahor",
+    "pos": "adv",
+    "dimension": "Direction",
+    "pole": "First",
+    "alternative": "dolu",
+    "locator": "orwell1984:b2125aa2:.t.",
+    "token": "3",
+    "sentence": "Pozdvihol zrak nahor k tej obrovskej tvári.",
+    "source_form": "nahor",
+    "tag": "Dx",
+    "features": "Degree=Pos",
+    "offset": 15,
+    "senses": [
+      [
+        "Direction",
+        "First",
+        "en-nahor-sk-adv-daKIwNaJ"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Direction",
+        "Second",
+        "en-dolu-sk-adv-AmJ3ah-I"
+      ]
+    ],
+    "status": "compatible tag and literal substitution",
+    "mutated": "Pozdvihol zrak dolu k tej obrovskej tvári.",
+    "alternative_form": "dolu",
+    "question": "Ktorým smerom sa to deje?",
+    "answers": [
+      "Smerom nahor.",
+      "Smerom nadol."
+    ],
+    "independent": "pending"
+  },
+  {
+    "arm": "source-first",
+    "population": "enriched",
+    "word": "nahor",
+    "pos": "adv",
+    "dimension": "Direction",
+    "pole": "First",
+    "alternative": "dolu",
+    "locator": "psiakoza:Psia-koza-029:Psia_koza_029-p4s5",
+    "token": "6",
+    "sentence": "Čo bolo v listoch posielaných nahor, nikdy som sa nedozvedel.",
+    "source_form": "nahor",
+    "tag": "Dx",
+    "features": "Degree=Pos",
+    "offset": 30,
+    "senses": [
+      [
+        "Direction",
+        "First",
+        "en-nahor-sk-adv-daKIwNaJ"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Direction",
+        "Second",
+        "en-dolu-sk-adv-AmJ3ah-I"
+      ]
+    ],
+    "status": "compatible tag and literal substitution",
+    "mutated": "Čo bolo v listoch posielaných dolu, nikdy som sa nedozvedel.",
+    "alternative_form": "dolu",
+    "question": "Ktorým smerom sa to deje?",
+    "answers": [
+      "Smerom nahor.",
+      "Smerom nadol."
+    ],
+    "independent": "pending"
+  },
+  {
+    "arm": "contrast-first",
+    "population": "enriched",
+    "word": "nahor",
+    "pos": "adv",
+    "dimension": "Direction",
+    "pole": "First",
+    "alternative": "dolu",
+    "locator": "orwell1984:b2125aa2:.t.",
+    "token": "3",
+    "sentence": "Pozdvihol zrak nahor k tej obrovskej tvári.",
+    "source_form": "nahor",
+    "tag": "Dx",
+    "features": "Degree=Pos",
+    "offset": 15,
+    "senses": [
+      [
+        "Direction",
+        "First",
+        "en-nahor-sk-adv-daKIwNaJ"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Direction",
+        "Second",
+        "en-dolu-sk-adv-AmJ3ah-I"
+      ]
+    ],
+    "status": "compatible tag and literal substitution",
+    "mutated": "Pozdvihol zrak dolu k tej obrovskej tvári.",
+    "alternative_form": "dolu",
+    "question": "Ktorým smerom sa to deje?",
+    "answers": [
+      "Smerom nahor.",
+      "Smerom nadol."
+    ],
+    "independent": "pending"
+  },
+  {
+    "arm": "contrast-first",
+    "population": "enriched",
+    "word": "nahor",
+    "pos": "adv",
+    "dimension": "Direction",
+    "pole": "First",
+    "alternative": "dolu",
+    "locator": "psiakoza:Psia-koza-029:Psia_koza_029-p4s5",
+    "token": "6",
+    "sentence": "Čo bolo v listoch posielaných nahor, nikdy som sa nedozvedel.",
+    "source_form": "nahor",
+    "tag": "Dx",
+    "features": "Degree=Pos",
+    "offset": 30,
+    "senses": [
+      [
+        "Direction",
+        "First",
+        "en-nahor-sk-adv-daKIwNaJ"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Direction",
+        "Second",
+        "en-dolu-sk-adv-AmJ3ah-I"
+      ]
+    ],
+    "status": "compatible tag and literal substitution",
+    "mutated": "Čo bolo v listoch posielaných dolu, nikdy som sa nedozvedel.",
+    "alternative_form": "dolu",
+    "question": "Ktorým smerom sa to deje?",
+    "answers": [
+      "Smerom nahor.",
+      "Smerom nadol."
+    ],
+    "independent": "pending"
+  },
+  {
+    "arm": "source-first",
+    "population": "enriched",
+    "word": "neskôr",
+    "pos": "adv",
+    "dimension": "Temporal",
+    "pole": "Second",
+    "alternative": "skôr",
+    "locator": "wikipedia:wiki-23:wiki_23-p5s6",
+    "token": "3",
+    "sentence": "O rok neskôr potom Turci pristúpili na rokovania mieri, ktoré vyústili do tzv. Karlovackého mieru.",
+    "source_form": "neskôr",
+    "tag": "Dx",
+    "features": "Degree=Pos",
+    "offset": 6,
+    "senses": [
+      [
+        "Temporal",
+        "Second",
+        "en-neskôr-sk-adv-HZKD2Ejq"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Temporal",
+        "First",
+        "en-skôr-sk-adv-pVnCrSQC"
+      ]
+    ],
+    "status": "compatible tag and literal substitution",
+    "mutated": "O rok skôr potom Turci pristúpili na rokovania mieri, ktoré vyústili do tzv. Karlovackého mieru.",
+    "alternative_form": "skôr",
+    "question": "Kedy sa to deje vzhľadom na uvedenú udalosť?",
+    "answers": [
+      "Po nej.",
+      "Pred ňou."
+    ],
+    "independent": "pending"
+  },
+  {
+    "arm": "source-first",
+    "population": "enriched",
+    "word": "neskôr",
+    "pos": "adv",
+    "dimension": "Temporal",
+    "pole": "Second",
+    "alternative": "skôr",
+    "locator": "wikipedia:wiki-27:wiki_27-p5s2",
+    "token": "16",
+    "sentence": "Zenón svoj sľub dodržal: Uväznil svojich zajatcov do prázdnej vodnej nádrže, kde sa neskôr udusili.",
+    "source_form": "neskôr",
+    "tag": "Dx",
+    "features": "Degree=Pos",
+    "offset": 84,
+    "senses": [
+      [
+        "Temporal",
+        "Second",
+        "en-neskôr-sk-adv-HZKD2Ejq"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Temporal",
+        "First",
+        "en-skôr-sk-adv-pVnCrSQC"
+      ]
+    ],
+    "status": "compatible tag and literal substitution",
+    "mutated": "Zenón svoj sľub dodržal: Uväznil svojich zajatcov do prázdnej vodnej nádrže, kde sa skôr udusili.",
+    "alternative_form": "skôr",
+    "question": "Kedy sa to deje vzhľadom na uvedenú udalosť?",
+    "answers": [
+      "Po nej.",
+      "Pred ňou."
+    ],
+    "independent": "pending"
+  },
+  {
+    "arm": "contrast-first",
+    "population": "enriched",
+    "word": "neskôr",
+    "pos": "adv",
+    "dimension": "Temporal",
+    "pole": "Second",
+    "alternative": "skôr",
+    "locator": "wikipedia2:wiki-nove-019:wiki_nove_019-p5s9",
+    "token": "1",
+    "sentence": "Neskôr bol rehabilitovaný.",
+    "source_form": "Neskôr",
+    "tag": "Dx",
+    "features": "Degree=Pos",
+    "offset": 0,
+    "senses": [
+      [
+        "Temporal",
+        "Second",
+        "en-neskôr-sk-adv-HZKD2Ejq"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Temporal",
+        "First",
+        "en-skôr-sk-adv-pVnCrSQC"
+      ]
+    ],
+    "status": "compatible tag and literal substitution",
+    "mutated": "Skôr bol rehabilitovaný.",
+    "alternative_form": "Skôr",
+    "question": "Kedy sa to deje vzhľadom na uvedenú udalosť?",
+    "answers": [
+      "Po nej.",
+      "Pred ňou."
+    ],
+    "independent": "pending"
+  },
+  {
+    "arm": "contrast-first",
+    "population": "enriched",
+    "word": "neskôr",
+    "pos": "adv",
+    "dimension": "Temporal",
+    "pole": "Second",
+    "alternative": "skôr",
+    "locator": "orwell1984:bsnk360:.c.",
+    "token": "1",
+    "sentence": "Neskôr vám zaobstaráme niečo iné.",
+    "source_form": "Neskôr",
+    "tag": "Dx",
+    "features": "Degree=Pos",
+    "offset": 0,
+    "senses": [
+      [
+        "Temporal",
+        "Second",
+        "en-neskôr-sk-adv-HZKD2Ejq"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Temporal",
+        "First",
+        "en-skôr-sk-adv-pVnCrSQC"
+      ]
+    ],
+    "status": "compatible tag and literal substitution",
+    "mutated": "Skôr vám zaobstaráme niečo iné.",
+    "alternative_form": "Skôr",
+    "question": "Kedy sa to deje vzhľadom na uvedenú udalosť?",
+    "answers": [
+      "Po nej.",
+      "Pred ňou."
+    ],
+    "independent": "pending"
+  },
+  {
+    "arm": "source-first",
+    "population": "enriched",
+    "word": "kúpiť",
+    "pos": "verb",
+    "dimension": "Possession",
+    "pole": "First",
+    "alternative": "predať",
+    "locator": "orwell1984:bsnk275:.h.",
+    "token": "16",
+    "sentence": "V rohu na sklápacom stole v pološere sa jasne lesklo sklené ťažidlo, ktoré tam kúpil na poslednej návšteve.",
+    "source_form": "kúpil",
+    "tag": "VLdscm+",
+    "features": "Animacy=Anim|Aspect=Perf|Gender=Masc|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part",
+    "offset": 79,
+    "senses": [
+      [
+        "Possession",
+        "First",
+        "en-kúpiť-sk-verb-fi7Tk9Ul"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Possession",
+        "Second",
+        "en-predať-sk-verb-l6CkWB53"
+      ]
+    ],
+    "status": "compatible tag and literal substitution",
+    "mutated": "V rohu na sklápacom stole v pološere sa jasne lesklo sklené ťažidlo, ktoré tam predal na poslednej návšteve.",
+    "alternative_form": "predal",
+    "question": "Čo sa podľa vety deje s vlastníctvom predmetu?",
+    "answers": [
+      "Konajúca osoba ho získava.",
+      "Konajúca osoba sa ho vzdáva."
+    ],
+    "independent": "pending"
+  },
+  {
+    "arm": "source-first",
+    "population": "enriched",
+    "word": "kúpiť",
+    "pos": "verb",
+    "dimension": "Possession",
+    "pole": "First",
+    "alternative": "oddať",
+    "locator": "orwell1984:bsnk275:.h.",
+    "token": "16",
+    "sentence": "V rohu na sklápacom stole v pološere sa jasne lesklo sklené ťažidlo, ktoré tam kúpil na poslednej návšteve.",
+    "source_form": "kúpil",
+    "tag": "VLdscm+",
+    "features": "Animacy=Anim|Aspect=Perf|Gender=Masc|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part",
+    "offset": 79,
+    "senses": [
+      [
+        "Possession",
+        "First",
+        "en-kúpiť-sk-verb-fi7Tk9Ul"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Possession",
+        "Second",
+        "en-oddať-sk-verb-0ttImiAX"
+      ]
+    ],
+    "status": "compatible tag and literal substitution",
+    "mutated": "V rohu na sklápacom stole v pološere sa jasne lesklo sklené ťažidlo, ktoré tam oddal na poslednej návšteve.",
+    "alternative_form": "oddal",
+    "question": "Čo sa podľa vety deje s vlastníctvom predmetu?",
+    "answers": [
+      "Konajúca osoba ho získava.",
+      "Konajúca osoba sa ho vzdáva."
+    ],
+    "independent": "pending"
+  },
+  {
+    "arm": "contrast-first",
+    "population": "enriched",
+    "word": "kúpiť",
+    "pos": "verb",
+    "dimension": "Possession",
+    "pole": "First",
+    "alternative": "predať",
+    "locator": "psiakoza:Psia-koza-137:Psia_koza_137-p1s4",
+    "token": "1",
+    "sentence": "Kúpil som, čo bolo treba, a odišiel som.",
+    "source_form": "Kúpil",
+    "tag": "VLdsam+",
+    "features": "Animacy=Anim|Aspect=Perf|Gender=Masc|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part",
+    "offset": 0,
+    "senses": [
+      [
+        "Possession",
+        "First",
+        "en-kúpiť-sk-verb-fi7Tk9Ul"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Possession",
+        "Second",
+        "en-predať-sk-verb-l6CkWB53"
+      ]
+    ],
+    "status": "compatible tag and literal substitution",
+    "mutated": "Predal som, čo bolo treba, a odišiel som.",
+    "alternative_form": "Predal",
+    "question": "Čo sa podľa vety deje s vlastníctvom predmetu?",
+    "answers": [
+      "Konajúca osoba ho získava.",
+      "Konajúca osoba sa ho vzdáva."
+    ],
+    "independent": "pending"
+  },
+  {
+    "arm": "contrast-first",
+    "population": "enriched",
+    "word": "kúpiť",
+    "pos": "verb",
+    "dimension": "Possession",
+    "pole": "First",
+    "alternative": "oddať",
+    "locator": "psiakoza:Psia-koza-137:Psia_koza_137-p1s4",
+    "token": "1",
+    "sentence": "Kúpil som, čo bolo treba, a odišiel som.",
+    "source_form": "Kúpil",
+    "tag": "VLdsam+",
+    "features": "Animacy=Anim|Aspect=Perf|Gender=Masc|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part",
+    "offset": 0,
+    "senses": [
+      [
+        "Possession",
+        "First",
+        "en-kúpiť-sk-verb-fi7Tk9Ul"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Possession",
+        "Second",
+        "en-oddať-sk-verb-0ttImiAX"
+      ]
+    ],
+    "status": "compatible tag and literal substitution",
+    "mutated": "Oddal som, čo bolo treba, a odišiel som.",
+    "alternative_form": "Oddal",
+    "question": "Čo sa podľa vety deje s vlastníctvom predmetu?",
+    "answers": [
+      "Konajúca osoba ho získava.",
+      "Konajúca osoba sa ho vzdáva."
+    ],
+    "independent": "pending"
+  },
+  {
+    "arm": "source-first",
+    "population": "enriched",
+    "word": "dostať",
+    "pos": "verb",
+    "dimension": "Possession",
+    "pole": "First",
+    "alternative": "predať",
+    "locator": "wikipedia:wiki2367:wiki2367-p1s115",
+    "token": "10",
+    "sentence": "S pomocou, a odporúčaním Jána Blahoslava Benediktiho ho dostal dňa 5. apríla 1819.",
+    "source_form": "dostal",
+    "tag": "VLdscm+",
+    "features": "Animacy=Anim|Aspect=Perf|Gender=Masc|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part",
+    "offset": 56,
+    "senses": [
+      [
+        "Possession",
+        "First",
+        "en-dostať-sk-verb-Ui8kPOtt"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Possession",
+        "Second",
+        "en-predať-sk-verb-l6CkWB53"
+      ]
+    ],
+    "status": "compatible tag and literal substitution",
+    "mutated": "S pomocou, a odporúčaním Jána Blahoslava Benediktiho ho predal dňa 5. apríla 1819.",
+    "alternative_form": "predal",
+    "question": "Čo sa podľa vety deje s vlastníctvom predmetu?",
+    "answers": [
+      "Konajúca osoba ho získava.",
+      "Konajúca osoba sa ho vzdáva."
+    ],
+    "independent": "pending"
+  },
+  {
+    "arm": "source-first",
+    "population": "enriched",
+    "word": "dostať",
+    "pos": "verb",
+    "dimension": "Possession",
+    "pole": "First",
+    "alternative": "oddať",
+    "locator": "wikipedia:wiki2367:wiki2367-p1s115",
+    "token": "10",
+    "sentence": "S pomocou, a odporúčaním Jána Blahoslava Benediktiho ho dostal dňa 5. apríla 1819.",
+    "source_form": "dostal",
+    "tag": "VLdscm+",
+    "features": "Animacy=Anim|Aspect=Perf|Gender=Masc|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part",
+    "offset": 56,
+    "senses": [
+      [
+        "Possession",
+        "First",
+        "en-dostať-sk-verb-Ui8kPOtt"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Possession",
+        "Second",
+        "en-oddať-sk-verb-0ttImiAX"
+      ]
+    ],
+    "status": "compatible tag and literal substitution",
+    "mutated": "S pomocou, a odporúčaním Jána Blahoslava Benediktiho ho oddal dňa 5. apríla 1819.",
+    "alternative_form": "oddal",
+    "question": "Čo sa podľa vety deje s vlastníctvom predmetu?",
+    "answers": [
+      "Konajúca osoba ho získava.",
+      "Konajúca osoba sa ho vzdáva."
+    ],
+    "independent": "pending"
+  },
+  {
+    "arm": "source-first",
+    "population": "enriched",
+    "word": "dostať",
+    "pos": "verb",
+    "dimension": "Possession",
+    "pole": "First",
+    "alternative": "predať",
+    "locator": "wikipedia:wiki2371:wiki2371-p1s55",
+    "token": "4",
+    "sentence": "Začiatkom roka 1910 dostal novú šancu.",
+    "source_form": "dostal",
+    "tag": "VLdscm+",
+    "features": "Animacy=Anim|Aspect=Perf|Gender=Masc|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part",
+    "offset": 20,
+    "senses": [
+      [
+        "Possession",
+        "First",
+        "en-dostať-sk-verb-Ui8kPOtt"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Possession",
+        "Second",
+        "en-predať-sk-verb-l6CkWB53"
+      ]
+    ],
+    "status": "compatible tag and literal substitution",
+    "mutated": "Začiatkom roka 1910 predal novú šancu.",
+    "alternative_form": "predal",
+    "question": "Čo sa podľa vety deje s vlastníctvom predmetu?",
+    "answers": [
+      "Konajúca osoba ho získava.",
+      "Konajúca osoba sa ho vzdáva."
+    ],
+    "independent": "pending"
+  },
+  {
+    "arm": "source-first",
+    "population": "enriched",
+    "word": "dostať",
+    "pos": "verb",
+    "dimension": "Possession",
+    "pole": "First",
+    "alternative": "oddať",
+    "locator": "wikipedia:wiki2371:wiki2371-p1s55",
+    "token": "4",
+    "sentence": "Začiatkom roka 1910 dostal novú šancu.",
+    "source_form": "dostal",
+    "tag": "VLdscm+",
+    "features": "Animacy=Anim|Aspect=Perf|Gender=Masc|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part",
+    "offset": 20,
+    "senses": [
+      [
+        "Possession",
+        "First",
+        "en-dostať-sk-verb-Ui8kPOtt"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Possession",
+        "Second",
+        "en-oddať-sk-verb-0ttImiAX"
+      ]
+    ],
+    "status": "compatible tag and literal substitution",
+    "mutated": "Začiatkom roka 1910 oddal novú šancu.",
+    "alternative_form": "oddal",
+    "question": "Čo sa podľa vety deje s vlastníctvom predmetu?",
+    "answers": [
+      "Konajúca osoba ho získava.",
+      "Konajúca osoba sa ho vzdáva."
+    ],
+    "independent": "pending"
+  },
+  {
+    "arm": "contrast-first",
+    "population": "enriched",
+    "word": "dostať",
+    "pos": "verb",
+    "dimension": "Possession",
+    "pole": "First",
+    "alternative": "predať",
+    "locator": "psiakoza:Psia-koza-134:Psia_koza_134-p3s6",
+    "token": "1",
+    "sentence": "Dostala guráž.",
+    "source_form": "Dostala",
+    "tag": "VLdscf+",
+    "features": "Aspect=Perf|Gender=Fem|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part",
+    "offset": 0,
+    "senses": [
+      [
+        "Possession",
+        "First",
+        "en-dostať-sk-verb-Ui8kPOtt"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Possession",
+        "Second",
+        "en-predať-sk-verb-l6CkWB53"
+      ]
+    ],
+    "status": "compatible tag and literal substitution",
+    "mutated": "Predala guráž.",
+    "alternative_form": "Predala",
+    "question": "Čo sa podľa vety deje s vlastníctvom predmetu?",
+    "answers": [
+      "Konajúca osoba ho získava.",
+      "Konajúca osoba sa ho vzdáva."
+    ],
+    "independent": "pending"
+  },
+  {
+    "arm": "contrast-first",
+    "population": "enriched",
+    "word": "dostať",
+    "pos": "verb",
+    "dimension": "Possession",
+    "pole": "First",
+    "alternative": "oddať",
+    "locator": "psiakoza:Psia-koza-134:Psia_koza_134-p3s6",
+    "token": "1",
+    "sentence": "Dostala guráž.",
+    "source_form": "Dostala",
+    "tag": "VLdscf+",
+    "features": "Aspect=Perf|Gender=Fem|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part",
+    "offset": 0,
+    "senses": [
+      [
+        "Possession",
+        "First",
+        "en-dostať-sk-verb-Ui8kPOtt"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Possession",
+        "Second",
+        "en-oddať-sk-verb-0ttImiAX"
+      ]
+    ],
+    "status": "compatible tag and literal substitution",
+    "mutated": "Oddala guráž.",
+    "alternative_form": "Oddala",
+    "question": "Čo sa podľa vety deje s vlastníctvom predmetu?",
+    "answers": [
+      "Konajúca osoba ho získava.",
+      "Konajúca osoba sa ho vzdáva."
+    ],
+    "independent": "pending"
+  },
+  {
+    "arm": "contrast-first",
+    "population": "enriched",
+    "word": "dostať",
+    "pos": "verb",
+    "dimension": "Possession",
+    "pole": "First",
+    "alternative": "predať",
+    "locator": "rozpravky:039-ariel:039.ariel-p10s4",
+    "token": "1",
+    "sentence": "Dostane ich.",
+    "source_form": "Dostane",
+    "tag": "VKdsc+",
+    "features": "Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Polarity=Pos|Tense=Pres|VerbForm=Fin",
+    "offset": 0,
+    "senses": [
+      [
+        "Possession",
+        "First",
+        "en-dostať-sk-verb-Ui8kPOtt"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Possession",
+        "Second",
+        "en-predať-sk-verb-l6CkWB53"
+      ]
+    ],
+    "status": "compatible tag and literal substitution",
+    "mutated": "Predá ich.",
+    "alternative_form": "Predá",
+    "question": "Čo sa podľa vety deje s vlastníctvom predmetu?",
+    "answers": [
+      "Konajúca osoba ho získava.",
+      "Konajúca osoba sa ho vzdáva."
+    ],
+    "independent": "pending"
+  },
+  {
+    "arm": "contrast-first",
+    "population": "enriched",
+    "word": "dostať",
+    "pos": "verb",
+    "dimension": "Possession",
+    "pole": "First",
+    "alternative": "oddať",
+    "locator": "rozpravky:039-ariel:039.ariel-p10s4",
+    "token": "1",
+    "sentence": "Dostane ich.",
+    "source_form": "Dostane",
+    "tag": "VKdsc+",
+    "features": "Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Polarity=Pos|Tense=Pres|VerbForm=Fin",
+    "offset": 0,
+    "senses": [
+      [
+        "Possession",
+        "First",
+        "en-dostať-sk-verb-Ui8kPOtt"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Possession",
+        "Second",
+        "en-oddať-sk-verb-0ttImiAX"
+      ]
+    ],
+    "status": "compatible tag and literal substitution",
+    "mutated": "Oddá ich.",
+    "alternative_form": "Oddá",
+    "question": "Čo sa podľa vety deje s vlastníctvom predmetu?",
+    "answers": [
+      "Konajúca osoba ho získava.",
+      "Konajúca osoba sa ho vzdáva."
+    ],
+    "independent": "pending"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "lemma": "odmietnuť",
+  "form": "odmietol",
+  "morphological_tags": [
+    "VLdsai+",
+    "VLdsam+",
+    "VLdsbi+",
+    "VLdsbm+",
+    "VLdsci+",
+    "VLdscm+"
+  ],
+  "published_hits": 1,
+  "pronunciation": null,
+  "morphology": "SNK 2015-02-05, research only",
+  "corpus": "UD Slovak-SNK r2.15 dev, CC BY-SA 4.0; attribute source and identify derivatives"
+}

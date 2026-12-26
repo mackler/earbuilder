@@ -1,0 +1,882 @@
+[
+  {
+    "id": "6815e2eb1fb74d40",
+    "prompts": [
+      "eac69129e59a305a",
+      "ae6cd9cc6683db51"
+    ],
+    "answers": [
+      "Jeho kožuch.",
+      "Jeho nos."
+    ],
+    "placement": "S",
+    "source": {
+      "locator": "rozpravky:kd12:kd12-p5s3",
+      "text": "“ To si mi iba kožuch pošteklil.“",
+      "form": "kožuch",
+      "tag": "Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing",
+      "token": "6"
+    },
+    "masked": "“ To si mi iba […] pošteklil.“"
+  },
+  {
+    "id": "2bc0d4b675365882",
+    "prompts": [
+      "fccbec1073129d2d",
+      "1d0b94f12a4a286f"
+    ],
+    "answers": [
+      "Chris.",
+      "Martin."
+    ],
+    "placement": "Q",
+    "source": {
+      "locator": "mojaprvalaska:laa043:laska043-p8s1",
+      "text": "Chris sa zasmial a pomrvil sa na tvrdých hranatých škridlách.",
+      "form": "škridlách",
+      "tag": "Case=Loc|Gender=Fem|Number=Plur",
+      "token": "10"
+    },
+    "masked": "Kto sedel na […]?"
+  },
+  {
+    "id": "d0e7270000892f36",
+    "prompts": [
+      "aec32e78a97d64ba",
+      "c606b81be01123f5"
+    ],
+    "answers": [
+      "Do Prahy.",
+      "Do Brna."
+    ],
+    "placement": "Q",
+    "source": {
+      "locator": "wikipedia2:wiki-nove-084:wiki_nove_084-p2s3",
+      "text": "Počas komunistickej vlády bol významným predstaviteľom disentu a po nežnej revolúcii sa stal ministrom kultúry a predsedom Poslaneckej snemovne Českej republiky.",
+      "form": "revolúcii",
+      "tag": "Case=Loc|Gender=Fem|Number=Sing",
+      "token": "11"
+    },
+    "masked": "Kam odišiel po nežnej […]?"
+  },
+  {
+    "id": "8c950243d098acb7",
+    "prompts": [
+      "6ca1a7ddd031b79b",
+      "ce1fd3c1738722cd"
+    ],
+    "answers": [
+      "V dátumoch.",
+      "V menách."
+    ],
+    "placement": "Q",
+    "source": {
+      "locator": "orwell1984:b2102aa2:.ap.",
+      "text": "My takéto chyby nerobíme.",
+      "form": "takéto",
+      "tag": "Case=Acc|Gender=Fem|Number=Plur|PronType=Dem",
+      "token": "2"
+    },
+    "masked": "Na tabuli vidíš príklady. Kde v zošite nájdeš […] chyby?"
+  },
+  {
+    "id": "652f54f69944f8be",
+    "prompts": [
+      "84a632ee5b544c25",
+      "7b1bd01cac308522"
+    ],
+    "answers": [
+      "Ktoré si máš dať na seba.",
+      "Ktoré si máš dať zo seba dole."
+    ],
+    "placement": "S",
+    "source": {
+      "locator": "rozpravky:aladin46:aladin46-p12s2",
+      "text": "“ Stále by ti hovorili, kam máš ísť a čo si máš obliecť.“",
+      "form": "obliecť",
+      "tag": "Aspect=Perf|Polarity=Pos|VerbForm=Inf",
+      "token": "14"
+    },
+    "masked": "“ Stále by ti hovorili, kam máš ísť a čo si máš […].“"
+  },
+  {
+    "id": "3c8c2ee12505c9ef",
+    "prompts": [
+      "f9ccf7701a592cf5",
+      "63150d468a86ddbf"
+    ],
+    "answers": [
+      "Chvostom.",
+      "Pierkom."
+    ],
+    "placement": "Q",
+    "source": {
+      "locator": "rozpravky:kd12:kd12-p5s3",
+      "text": "“ To si mi iba kožuch pošteklil.“",
+      "form": "kožuch",
+      "tag": "Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing",
+      "token": "6"
+    },
+    "masked": "Čím jej pošteklil […]?"
+  },
+  {
+    "id": "38e4148d71078774",
+    "prompts": [
+      "78d4839b922c16fa",
+      "c163290fc79123b9"
+    ],
+    "answers": [
+      "Titul kráľovnej.",
+      "Titul princeznej."
+    ],
+    "placement": "S",
+    "source": {
+      "locator": "wikipedia2:wiki-nove-009:wiki_nove_009-p2s2",
+      "text": "Jeho otcom bol kráľ Jazdkart II., matkou kráľovná Dénak.",
+      "form": "kráľovná",
+      "tag": "Case=Nom|Gender=Fem|Number=Sing",
+      "token": "10"
+    },
+    "masked": "Jeho otcom bol kráľ Jazdkart II., matkou […] Dénak."
+  },
+  {
+    "id": "e869c1168630883f",
+    "prompts": [
+      "b29212d93f86fab8",
+      "859a00a8f1b7f729"
+    ],
+    "answers": [
+      "Obilie s klasmi v šúľkoch.",
+      "Pšenicu."
+    ],
+    "placement": "S",
+    "source": {
+      "locator": "rozpravky:maja44:maja44-p8s2",
+      "text": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+      "form": "kukuricu",
+      "tag": "Case=Acc|Gender=Fem|Number=Sing",
+      "token": "11"
+    },
+    "masked": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali […]."
+  },
+  {
+    "id": "8d80fb4a59a1edb3",
+    "prompts": [
+      "2a9957f94272213a",
+      "54be650918529852"
+    ],
+    "answers": [
+      "Po politickom prevrate.",
+      "Po nežnom lúčení."
+    ],
+    "placement": "S",
+    "source": {
+      "locator": "wikipedia2:wiki-nove-084:wiki_nove_084-p2s3",
+      "text": "Počas komunistickej vlády bol významným predstaviteľom disentu a po nežnej revolúcii sa stal ministrom kultúry a predsedom Poslaneckej snemovne Českej republiky.",
+      "form": "revolúcii",
+      "tag": "Case=Loc|Gender=Fem|Number=Sing",
+      "token": "11"
+    },
+    "masked": "Počas komunistickej vlády bol významným predstaviteľom disentu a po nežnej […] sa stal ministrom kultúry a predsedom Poslaneckej snemovne Českej republiky."
+  },
+  {
+    "id": "a44cac4a542d75fb",
+    "prompts": [
+      "a981f23430278481",
+      "3d27b3d8c9d660ff"
+    ],
+    "answers": [
+      "Áno.",
+      "Nie."
+    ],
+    "placement": "Q",
+    "source": {
+      "locator": "rozpravky:maja44:maja44-p8s2",
+      "text": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+      "form": "kukuricu",
+      "tag": "Case=Acc|Gender=Fem|Number=Sing",
+      "token": "11"
+    },
+    "masked": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali […]?"
+  },
+  {
+    "id": "e248ec779daeba02",
+    "prompts": [
+      "2ec79d286e08a45b",
+      "8c6b420e93c1b1d8"
+    ],
+    "answers": [
+      "Domov.",
+      "Do práce."
+    ],
+    "placement": "Q",
+    "source": {
+      "locator": "mojaprvalaska:laa066:laska066-p4s3",
+      "text": "“ Takže musím zavolať tvojmu otcovi,“ povedala.",
+      "form": "tvojmu",
+      "tag": "Animacy=Anim|Case=Dat|Gender=Masc|Number=Sing|Number[psor]=Sing|Person=2|Poss=Yes|PronType=Prs",
+      "token": "5"
+    },
+    "masked": "Kam má Eva zavolať, keď Petrovi povie „Musím zavolať […] otcovi“?"
+  },
+  {
+    "id": "d9a679373e53ce19",
+    "prompts": [
+      "d5369e1a53001a43",
+      "2c149ca45d664fc9"
+    ],
+    "answers": [
+      "Sveter.",
+      "Pyžamo."
+    ],
+    "placement": "Q",
+    "source": {
+      "locator": "rozpravky:aladin46:aladin46-p12s2",
+      "text": "“ Stále by ti hovorili, kam máš ísť a čo si máš obliecť.“",
+      "form": "obliecť",
+      "tag": "Aspect=Perf|Polarity=Pos|VerbForm=Inf",
+      "token": "14"
+    },
+    "masked": "Čo si máš […]?"
+  },
+  {
+    "id": "7db25cd9aa8e37a1",
+    "prompts": [
+      "0a9cc29c0687e40f",
+      "fbf94adaac5e903b"
+    ],
+    "answers": [
+      "Otcovi osloveného človeka.",
+      "Vlastnému otcovi."
+    ],
+    "placement": "S",
+    "source": {
+      "locator": "mojaprvalaska:laa066:laska066-p4s3",
+      "text": "“ Takže musím zavolať tvojmu otcovi,“ povedala.",
+      "form": "tvojmu",
+      "tag": "Animacy=Anim|Case=Dat|Gender=Masc|Number=Sing|Number[psor]=Sing|Person=2|Poss=Yes|PronType=Prs",
+      "token": "5"
+    },
+    "masked": "“ Takže musím zavolať […] otcovi,“ povedala."
+  },
+  {
+    "id": "6df6fc382817d587",
+    "prompts": [
+      "7627954dc3fb060f",
+      "5d473816b73661fd"
+    ],
+    "answers": [
+      "Politický prevrat.",
+      "Vznik republikánskeho zriadenia."
+    ],
+    "placement": "S",
+    "source": {
+      "locator": "wikipedia2:wiki-nove-036:wiki_nove_036-p4s4",
+      "text": "S Francúzskom uzavrel konkordát, ktorý, hoci ho rímska kúria prijala iba s ťažkosťami, bol platný až do Francúzskej revolúcie.",
+      "form": "revolúcie",
+      "tag": "Case=Gen|Gender=Fem|Number=Sing",
+      "token": "22"
+    },
+    "masked": "S Francúzskom uzavrel konkordát, ktorý, hoci ho rímska kúria prijala iba s ťažkosťami, bol platný až do Francúzskej […]."
+  },
+  {
+    "id": "68a7c06b80242d98",
+    "prompts": [
+      "4d280f0a845508c9",
+      "57d42517ddc1dbc7"
+    ],
+    "answers": [
+      "Po kukuricu.",
+      "Po pšenicu."
+    ],
+    "placement": "S",
+    "source": {
+      "locator": "rozpravky:maja44:maja44-p8s2",
+      "text": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+      "form": "kukuricu",
+      "tag": "Case=Acc|Gender=Fem|Number=Sing",
+      "token": "11"
+    },
+    "masked": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali […]."
+  },
+  {
+    "id": "4ee1287a0feb8679",
+    "prompts": [
+      "aa738c315fe688d4",
+      "d4c56a01f90b8937"
+    ],
+    "answers": [
+      "Bol rozsiahly.",
+      "Bol krátky."
+    ],
+    "placement": "S",
+    "source": {
+      "locator": "durovic:durovic013:durovic013-p4s1",
+      "text": "Obsiahly vlastivedný úvod (Praefatio) k Doležalovej gramatike napísal o generáciu starší Matej Bel.",
+      "form": "Obsiahly",
+      "tag": "Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing",
+      "token": "1"
+    },
+    "masked": "[…] vlastivedný úvod (Praefatio) k Doležalovej gramatike napísal o generáciu starší Matej Bel."
+  },
+  {
+    "id": "335b1233ef9fd4d7",
+    "prompts": [
+      "e8bdd272485d0c15",
+      "abec9ffb4253fa3c"
+    ],
+    "answers": [
+      "Na poštu.",
+      "Na stanicu."
+    ],
+    "placement": "Q",
+    "source": {
+      "locator": "rozpravky:ferdo013:ferdo013-p3s1",
+      "text": "Kam teraz?",
+      "form": "teraz",
+      "tag": "Degree=Pos",
+      "token": "2"
+    },
+    "masked": "Kam […]?"
+  },
+  {
+    "id": "0e0861bc38be00a0",
+    "prompts": [
+      "cadf6cefa0e9e90f",
+      "3069a51d2f0cbfd1"
+    ],
+    "answers": [
+      "Na srsti.",
+      "Na čuchovom orgáne."
+    ],
+    "placement": "S",
+    "source": {
+      "locator": "rozpravky:kd12:kd12-p5s3",
+      "text": "“ To si mi iba kožuch pošteklil.“",
+      "form": "kožuch",
+      "tag": "Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing",
+      "token": "6"
+    },
+    "masked": "“ To si mi iba […] pošteklil.“"
+  },
+  {
+    "id": "1583a1e824dbff21",
+    "prompts": [
+      "3ac4cf54aa4d158e",
+      "2f24c6e9f4470a5b"
+    ],
+    "answers": [
+      "Anna.",
+      "Ján."
+    ],
+    "placement": "Q",
+    "source": {
+      "locator": "durovic:durovic013:durovic013-p4s1",
+      "text": "Obsiahly vlastivedný úvod (Praefatio) k Doležalovej gramatike napísal o generáciu starší Matej Bel.",
+      "form": "Obsiahly",
+      "tag": "Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing",
+      "token": "1"
+    },
+    "masked": "[…] úvod napísal kto?"
+  },
+  {
+    "id": "1e93a160464b0943",
+    "prompts": [
+      "675802bf3bcae143",
+      "dfc6269c90fa90fe"
+    ],
+    "answers": [
+      "Suchý sveter.",
+      "Mokrú bundu."
+    ],
+    "placement": "Q",
+    "source": {
+      "locator": "rozpravky:aladin46:aladin46-p12s2",
+      "text": "“ Stále by ti hovorili, kam máš ísť a čo si máš obliecť.“",
+      "form": "obliecť",
+      "tag": "Aspect=Perf|Polarity=Pos|VerbForm=Inf",
+      "token": "14"
+    },
+    "masked": "Čo si máš […]?"
+  },
+  {
+    "id": "1715cc47a9fde66b",
+    "prompts": [
+      "95fba5b08659e7c6",
+      "e24d529294eac501"
+    ],
+    "answers": [
+      "Na strešnej krytine.",
+      "Na tehlách."
+    ],
+    "placement": "S",
+    "source": {
+      "locator": "mojaprvalaska:laa043:laska043-p8s1",
+      "text": "Chris sa zasmial a pomrvil sa na tvrdých hranatých škridlách.",
+      "form": "škridlách",
+      "tag": "Case=Loc|Gender=Fem|Number=Plur",
+      "token": "10"
+    },
+    "masked": "Chris sa zasmial a pomrvil sa na tvrdých hranatých […]."
+  },
+  {
+    "id": "ea3d8fea89d394cf",
+    "prompts": [
+      "5103d5ae78a5cdde",
+      "5220bfe234bd78eb"
+    ],
+    "answers": [
+      "Na severnom.",
+      "Na južnom."
+    ],
+    "placement": "Q",
+    "source": {
+      "locator": "rozpravky:maja44:maja44-p8s2",
+      "text": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+      "form": "kukuricu",
+      "tag": "Case=Acc|Gender=Fem|Number=Sing",
+      "token": "11"
+    },
+    "masked": "Na ktorom poli zbierali […]?"
+  },
+  {
+    "id": "d0032b9e7d7c317d",
+    "prompts": [
+      "663dfbf367f54ddc",
+      "5d08c73713bc3fb9"
+    ],
+    "answers": [
+      "Na súčasnosť.",
+      "Na skoršie obdobie."
+    ],
+    "placement": "S",
+    "source": {
+      "locator": "wikipedia:wiki-31:wiki_31-p8s3",
+      "text": "Teraz pripomína kávový list.",
+      "form": "Teraz",
+      "tag": "Degree=Pos",
+      "token": "1"
+    },
+    "masked": "[…] pripomína kávový list."
+  },
+  {
+    "id": "0d663367f3c9ba94",
+    "prompts": [
+      "6aacbcdfa2a1dba9",
+      "05c9a36149931cbd"
+    ],
+    "answers": [
+      "Domov.",
+      "Na trh."
+    ],
+    "placement": "Q",
+    "source": {
+      "locator": "rozpravky:ferdo013:ferdo013-p3s1",
+      "text": "Kam teraz?",
+      "form": "teraz",
+      "tag": "Degree=Pos",
+      "token": "2"
+    },
+    "masked": "Kam […]?"
+  },
+  {
+    "id": "a15e596a577506dd",
+    "prompts": [
+      "1e4dafd7cf4243ed",
+      "020823bd758146f9"
+    ],
+    "answers": [
+      "V tejto chvíli.",
+      "Za bežných okolností."
+    ],
+    "placement": "S",
+    "source": {
+      "locator": "wikipedia:wiki-31:wiki_31-p8s3",
+      "text": "Teraz pripomína kávový list.",
+      "form": "Teraz",
+      "tag": "Degree=Pos",
+      "token": "1"
+    },
+    "masked": "[…] pripomína kávový list."
+  },
+  {
+    "id": "7ee5247d2a6ecbe7",
+    "prompts": [
+      "79b03f59355f1eaf",
+      "15afec0de133e60c"
+    ],
+    "answers": [
+      "Poslov.",
+      "Kupcov."
+    ],
+    "placement": "Q",
+    "source": {
+      "locator": "wikipedia2:wiki-nove-009:wiki_nove_009-p2s2",
+      "text": "Jeho otcom bol kráľ Jazdkart II., matkou kráľovná Dénak.",
+      "form": "kráľovná",
+      "tag": "Case=Nom|Gender=Fem|Number=Sing",
+      "token": "10"
+    },
+    "masked": "Koho prijala […]?"
+  },
+  {
+    "id": "ca80fb2b940de172",
+    "prompts": [
+      "ddc680487e08a16b",
+      "288efd8ad0536d0e"
+    ],
+    "answers": [
+      "Igor.",
+      "Eva."
+    ],
+    "placement": "Q",
+    "source": {
+      "locator": "mojaprvalaska:laa043:laska043-p8s1",
+      "text": "Chris sa zasmial a pomrvil sa na tvrdých hranatých škridlách.",
+      "form": "škridlách",
+      "tag": "Case=Loc|Gender=Fem|Number=Plur",
+      "token": "10"
+    },
+    "masked": "Kto sedel na tvrdých hranatých […]?"
+  },
+  {
+    "id": "85ee9161466eee59",
+    "prompts": [
+      "fc17dc54f8fca033",
+      "610ab348065d0e78"
+    ],
+    "answers": [
+      "Knihu.",
+      "Mapu."
+    ],
+    "placement": "Q",
+    "source": {
+      "locator": "mojaprvalaska:laa066:laska066-p4s3",
+      "text": "“ Takže musím zavolať tvojmu otcovi,“ povedala.",
+      "form": "tvojmu",
+      "tag": "Animacy=Anim|Case=Dat|Gender=Masc|Number=Sing|Number[psor]=Sing|Person=2|Poss=Yes|PronType=Prs",
+      "token": "5"
+    },
+    "masked": "Čo dala Eva […] otcovi?"
+  },
+  {
+    "id": "183abf18050f80bc",
+    "prompts": [
+      "cb22ae1aefb91d49",
+      "ef648cac929bf8f1"
+    ],
+    "answers": [
+      "Pierkom.",
+      "Steblom trávy."
+    ],
+    "placement": "Q",
+    "source": {
+      "locator": "rozpravky:kd12:kd12-p5s3",
+      "text": "“ To si mi iba kožuch pošteklil.“",
+      "form": "kožuch",
+      "tag": "Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing",
+      "token": "6"
+    },
+    "masked": "Čím si mu pošteklil […]?"
+  },
+  {
+    "id": "c9ae1702a07b60be",
+    "prompts": [
+      "d6b70ab8038b00b8",
+      "6d449aed3005d346"
+    ],
+    "answers": [
+      "Otec oslovenej osoby.",
+      "Otec hovoriacej ženy."
+    ],
+    "placement": "S",
+    "source": {
+      "locator": "mojaprvalaska:laa066:laska066-p4s3",
+      "text": "“ Takže musím zavolať tvojmu otcovi,“ povedala.",
+      "form": "tvojmu",
+      "tag": "Animacy=Anim|Case=Dat|Gender=Masc|Number=Sing|Number[psor]=Sing|Person=2|Poss=Yes|PronType=Prs",
+      "token": "5"
+    },
+    "masked": "“ Takže musím zavolať […] otcovi,“ povedala."
+  },
+  {
+    "id": "20262038be9c657b",
+    "prompts": [
+      "e53de59227688068",
+      "c71ec9ed1967781b"
+    ],
+    "answers": [
+      "Dať si ho na seba.",
+      "Dať si ho zo seba dole."
+    ],
+    "placement": "S",
+    "source": {
+      "locator": "rozpravky:aladin46:aladin46-p12s2",
+      "text": "“ Stále by ti hovorili, kam máš ísť a čo si máš obliecť.“",
+      "form": "obliecť",
+      "tag": "Aspect=Perf|Polarity=Pos|VerbForm=Inf",
+      "token": "14"
+    },
+    "masked": "“ Stále by ti hovorili, kam máš ísť a čo si máš […].“"
+  },
+  {
+    "id": "f8590115be445618",
+    "prompts": [
+      "c86257e003a325c8",
+      "dcf51625dd72e9bd"
+    ],
+    "answers": [
+      "Bola kráľovnou.",
+      "Bola princeznou."
+    ],
+    "placement": "S",
+    "source": {
+      "locator": "wikipedia2:wiki-nove-009:wiki_nove_009-p2s2",
+      "text": "Jeho otcom bol kráľ Jazdkart II., matkou kráľovná Dénak.",
+      "form": "kráľovná",
+      "tag": "Case=Nom|Gender=Fem|Number=Sing",
+      "token": "10"
+    },
+    "masked": "Jeho otcom bol kráľ Jazdkart II., matkou […] Dénak."
+  },
+  {
+    "id": "194a75447a46cada",
+    "prompts": [
+      "37dd11a13914282a",
+      "314f4c219e8ce59d"
+    ],
+    "answers": [
+      "Eva.",
+      "Boris."
+    ],
+    "placement": "Q",
+    "source": {
+      "locator": "orwell1984:b2102aa2:.ap.",
+      "text": "My takéto chyby nerobíme.",
+      "form": "takéto",
+      "tag": "Case=Acc|Gender=Fem|Number=Plur|PronType=Dem",
+      "token": "2"
+    },
+    "masked": "Kto opravuje […] chyby?"
+  },
+  {
+    "id": "95f8c6ab1395b0a9",
+    "prompts": [
+      "9e3294c5b8538241",
+      "8399bc82d41c6a7f"
+    ],
+    "answers": [
+      "Ako rozsiahly.",
+      "Ako krátky."
+    ],
+    "placement": "S",
+    "source": {
+      "locator": "durovic:durovic013:durovic013-p4s1",
+      "text": "Obsiahly vlastivedný úvod (Praefatio) k Doležalovej gramatike napísal o generáciu starší Matej Bel.",
+      "form": "Obsiahly",
+      "tag": "Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing",
+      "token": "1"
+    },
+    "masked": "[…] vlastivedný úvod (Praefatio) k Doležalovej gramatike napísal o generáciu starší Matej Bel."
+  },
+  {
+    "id": "f0c65c9bbb8b428f",
+    "prompts": [
+      "3955e1ed60338869",
+      "b6d46548f4e61877"
+    ],
+    "answers": [
+      "Je ešte nedospelý.",
+      "Narodil sa spolu so súrodencom."
+    ],
+    "placement": "S",
+    "source": {
+      "locator": "rozpravky:kd03:kd03-p5s1",
+      "text": "“ Ľudské mláďa nemôže ostať so svorkou.“",
+      "form": "mláďa",
+      "tag": "Case=Nom|Gender=Neut|Number=Sing",
+      "token": "3"
+    },
+    "masked": "“ Ľudské […] nemôže ostať so svorkou.“"
+  },
+  {
+    "id": "c422181fdc5dbe86",
+    "prompts": [
+      "a0af15ede8ca84d9",
+      "ea61ff28aeaf4f8e"
+    ],
+    "answers": [
+      "Chyby práve ukázaného druhu.",
+      "Chyby odlišného druhu."
+    ],
+    "placement": "S",
+    "source": {
+      "locator": "orwell1984:b2102aa2:.ap.",
+      "text": "My takéto chyby nerobíme.",
+      "form": "takéto",
+      "tag": "Case=Acc|Gender=Fem|Number=Plur|PronType=Dem",
+      "token": "2"
+    },
+    "masked": "My […] chyby nerobíme."
+  },
+  {
+    "id": "a4848264dfe56f45",
+    "prompts": [
+      "b7abfb212c06fba0",
+      "8b4d62f889413dd9"
+    ],
+    "answers": [
+      "K slovníku.",
+      "Ku gramatike."
+    ],
+    "placement": "Q",
+    "source": {
+      "locator": "durovic:durovic013:durovic013-p4s1",
+      "text": "Obsiahly vlastivedný úvod (Praefatio) k Doležalovej gramatike napísal o generáciu starší Matej Bel.",
+      "form": "Obsiahly",
+      "tag": "Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing",
+      "token": "1"
+    },
+    "masked": "[…] úvod napísal Bel ku ktorej knihe?"
+  },
+  {
+    "id": "1bf56a2f9f76adaf",
+    "prompts": [
+      "7599f9d1930216d4",
+      "2ad8da7685cd5be2"
+    ],
+    "answers": [
+      "Na strešnej krytine.",
+      "Na murovacom materiáli."
+    ],
+    "placement": "S",
+    "source": {
+      "locator": "mojaprvalaska:laa043:laska043-p8s1",
+      "text": "Chris sa zasmial a pomrvil sa na tvrdých hranatých škridlách.",
+      "form": "škridlách",
+      "tag": "Case=Loc|Gender=Fem|Number=Plur",
+      "token": "10"
+    },
+    "masked": "Chris sa zasmial a pomrvil sa na tvrdých hranatých […]."
+  },
+  {
+    "id": "2022c690579a7fa9",
+    "prompts": [
+      "67fff9e3c2d41ea6",
+      "b04941a8a75fbcad"
+    ],
+    "answers": [
+      "Na západné pole.",
+      "Na východné pole."
+    ],
+    "placement": "Q",
+    "source": {
+      "locator": "rozpravky:maja44:maja44-p8s2",
+      "text": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+      "form": "kukuricu",
+      "tag": "Case=Acc|Gender=Fem|Number=Sing",
+      "token": "11"
+    },
+    "masked": "Kam vyslala Kasandra včielky, aby nazbierali […]?"
+  },
+  {
+    "id": "f08cb5aa7e6dce39",
+    "prompts": [
+      "fbee1c81847e6d97",
+      "1b003ca822748df6"
+    ],
+    "answers": [
+      "Pri okne.",
+      "Pri dverách."
+    ],
+    "placement": "Q",
+    "source": {
+      "locator": "wikipedia2:wiki-nove-009:wiki_nove_009-p2s2",
+      "text": "Jeho otcom bol kráľ Jazdkart II., matkou kráľovná Dénak.",
+      "form": "kráľovná",
+      "tag": "Case=Nom|Gender=Fem|Number=Sing",
+      "token": "10"
+    },
+    "masked": "Kde sedela […]?"
+  },
+  {
+    "id": "5aeca13f816276c6",
+    "prompts": [
+      "0fb3425dd178e173",
+      "c73c664b2fbfcfcb"
+    ],
+    "answers": [
+      "Prvá.",
+      "Druhá."
+    ],
+    "placement": "Q",
+    "source": {
+      "locator": "wikipedia2:wiki-nove-036:wiki_nove_036-p4s4",
+      "text": "S Francúzskom uzavrel konkordát, ktorý, hoci ho rímska kúria prijala iba s ťažkosťami, bol platný až do Francúzskej revolúcie.",
+      "form": "revolúcie",
+      "tag": "Case=Gen|Gender=Fem|Number=Sing",
+      "token": "22"
+    },
+    "masked": "Ktorá dohoda bola platná až do Francúzskej […]?"
+  },
+  {
+    "id": "18f3d4bedf205868",
+    "prompts": [
+      "a0af15ede8ca84d9",
+      "ea61ff28aeaf4f8e"
+    ],
+    "answers": [
+      "Chyby práve uvedeného druhu.",
+      "Chyby iného druhu."
+    ],
+    "placement": "S",
+    "source": {
+      "locator": "orwell1984:b2102aa2:.ap.",
+      "text": "My takéto chyby nerobíme.",
+      "form": "takéto",
+      "tag": "Case=Acc|Gender=Fem|Number=Plur|PronType=Dem",
+      "token": "2"
+    },
+    "masked": "My […] chyby nerobíme."
+  },
+  {
+    "id": "4eff2ea1d626f39e",
+    "prompts": [
+      "b39c79617bf0d8dc",
+      "38cce7aba4311ddd"
+    ],
+    "answers": [
+      "Eva.",
+      "Ivan."
+    ],
+    "placement": "Q",
+    "source": {
+      "locator": "rozpravky:kd03:kd03-p5s1",
+      "text": "“ Ľudské mláďa nemôže ostať so svorkou.“",
+      "form": "mláďa",
+      "tag": "Case=Nom|Gender=Neut|Number=Sing",
+      "token": "3"
+    },
+    "masked": "Ktoré ľudské […] putuje s vlkmi?"
+  },
+  {
+    "id": "8519bc6250357683",
+    "prompts": [
+      "da5de6ef21908bd4",
+      "7aef81a882ecaf57"
+    ],
+    "answers": [
+      "O rastline.",
+      "O zvierati."
+    ],
+    "placement": "S",
+    "source": {
+      "locator": "rozpravky:maja44:maja44-p8s2",
+      "text": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+      "form": "kukuricu",
+      "tag": "Case=Acc|Gender=Fem|Number=Sing",
+      "token": "11"
+    },
+    "masked": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali […]."
+  }
+]

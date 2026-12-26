@@ -1,0 +1,128 @@
+[
+  {
+    "pop": "primary",
+    "lemma": "maštaľ",
+    "form": "maštaľ",
+    "pos": "noun"
+  },
+  {
+    "pop": "primary",
+    "lemma": "fanatik",
+    "form": "fanatik",
+    "pos": "noun"
+  },
+  {
+    "pop": "primary",
+    "lemma": "algoritmizovať",
+    "form": "algoritmizovať",
+    "pos": "verb"
+  },
+  {
+    "pop": "primary",
+    "lemma": "vakovať",
+    "form": "vakovať",
+    "pos": "verb"
+  },
+  {
+    "pop": "primary",
+    "lemma": "široký",
+    "form": "široký",
+    "pos": "adj"
+  },
+  {
+    "pop": "primary",
+    "lemma": "lascívny",
+    "form": "lascívny",
+    "pos": "adj"
+  },
+  {
+    "pop": "primary",
+    "lemma": "bezchybne",
+    "form": "bezchybne",
+    "pos": "adv"
+  },
+  {
+    "pop": "primary",
+    "lemma": "oveľa",
+    "form": "oveľa",
+    "pos": "adv"
+  },
+  {
+    "pop": "primary",
+    "lemma": "odo",
+    "form": "odo",
+    "pos": "prep"
+  },
+  {
+    "pop": "primary",
+    "lemma": "bezo",
+    "form": "bezo",
+    "pos": "prep"
+  },
+  {
+    "pop": "primary",
+    "lemma": "seba",
+    "form": "seba",
+    "pos": "pron"
+  },
+  {
+    "pop": "primary",
+    "lemma": "každý",
+    "form": "každý",
+    "pos": "pron"
+  },
+  {
+    "pop": "diagnostic",
+    "lemma": "ruka",
+    "form": "ruku",
+    "pos": "noun"
+  },
+  {
+    "pop": "diagnostic",
+    "lemma": "mať",
+    "form": "mám",
+    "pos": "verb"
+  },
+  {
+    "pop": "diagnostic",
+    "lemma": "ísť",
+    "form": "ide",
+    "pos": "verb"
+  },
+  {
+    "pop": "diagnostic",
+    "lemma": "čakať",
+    "form": "čaká",
+    "pos": "verb"
+  },
+  {
+    "pop": "diagnostic",
+    "lemma": "pod",
+    "form": "pod",
+    "pos": "prep"
+  },
+  {
+    "pop": "diagnostic",
+    "lemma": "dobrý",
+    "form": "dobrý",
+    "pos": "adj"
+  },
+  {
+    "pop": "diagnostic",
+    "lemma": "už",
+    "form": "už",
+    "pos": "adv"
+  },
+  {
+    "pop": "diagnostic",
+    "lemma": "čpavkový",
+    "form": "čpavkový",
+    "pos": "adj"
+  },
+  {
+    "pop": "diagnostic",
+    "lemma": "nado",
+    "form": "nado",
+    "pos": "prep"
+  }
+]

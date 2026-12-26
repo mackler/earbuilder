@@ -1,0 +1,202 @@
+[
+  {
+    "origin": "synthetic exploratory carrier",
+    "lemmas": [
+      "dostať",
+      "oddať"
+    ],
+    "pole": "First",
+    "source": "authored carrier Zajtra {finite verb} obraz.",
+    "status": "mechanical only",
+    "commutes": true,
+    "question": "Kto koná a ako sa mení vlastníctvo obrazu?",
+    "cells": [
+      {
+        "statement": "Zajtra dostanem obraz.",
+        "answer": {
+          "person": "Hovoriaci.",
+          "lexical": "Konajúca osoba ho získava."
+        },
+        "lemma": "dostať",
+        "tag": "VKdsa+"
+      },
+      {
+        "statement": "Zajtra dostaneš obraz.",
+        "answer": {
+          "person": "Oslovený.",
+          "lexical": "Konajúca osoba ho získava."
+        },
+        "lemma": "dostať",
+        "tag": "VKdsb+"
+      },
+      {
+        "statement": "Zajtra oddám obraz.",
+        "answer": {
+          "person": "Hovoriaci.",
+          "lexical": "Konajúca osoba sa ho vzdáva."
+        },
+        "lemma": "oddať",
+        "tag": "VKdsa+"
+      },
+      {
+        "statement": "Zajtra oddáš obraz.",
+        "answer": {
+          "person": "Oslovený.",
+          "lexical": "Konajúca osoba sa ho vzdáva."
+        },
+        "lemma": "oddať",
+        "tag": "VKdsb+"
+      }
+    ]
+  },
+  {
+    "origin": "synthetic exploratory carrier",
+    "lemmas": [
+      "dostať",
+      "predať"
+    ],
+    "pole": "First",
+    "source": "authored carrier Zajtra {finite verb} obraz.",
+    "status": "mechanical only",
+    "commutes": true,
+    "question": "Kto koná a ako sa mení vlastníctvo obrazu?",
+    "cells": [
+      {
+        "statement": "Zajtra dostanem obraz.",
+        "answer": {
+          "person": "Hovoriaci.",
+          "lexical": "Konajúca osoba ho získava."
+        },
+        "lemma": "dostať",
+        "tag": "VKdsa+"
+      },
+      {
+        "statement": "Zajtra dostaneš obraz.",
+        "answer": {
+          "person": "Oslovený.",
+          "lexical": "Konajúca osoba ho získava."
+        },
+        "lemma": "dostať",
+        "tag": "VKdsb+"
+      },
+      {
+        "statement": "Zajtra predám obraz.",
+        "answer": {
+          "person": "Hovoriaci.",
+          "lexical": "Konajúca osoba sa ho vzdáva."
+        },
+        "lemma": "predať",
+        "tag": "VKdsa+"
+      },
+      {
+        "statement": "Zajtra predáš obraz.",
+        "answer": {
+          "person": "Oslovený.",
+          "lexical": "Konajúca osoba sa ho vzdáva."
+        },
+        "lemma": "predať",
+        "tag": "VKdsb+"
+      }
+    ]
+  },
+  {
+    "origin": "synthetic exploratory carrier",
+    "lemmas": [
+      "kúpiť",
+      "oddať"
+    ],
+    "pole": "First",
+    "source": "authored carrier Zajtra {finite verb} obraz.",
+    "status": "mechanical only",
+    "commutes": true,
+    "question": "Kto koná a ako sa mení vlastníctvo obrazu?",
+    "cells": [
+      {
+        "statement": "Zajtra kúpim obraz.",
+        "answer": {
+          "person": "Hovoriaci.",
+          "lexical": "Konajúca osoba ho získava."
+        },
+        "lemma": "kúpiť",
+        "tag": "VKdsa+"
+      },
+      {
+        "statement": "Zajtra kúpiš obraz.",
+        "answer": {
+          "person": "Oslovený.",
+          "lexical": "Konajúca osoba ho získava."
+        },
+        "lemma": "kúpiť",
+        "tag": "VKdsb+"
+      },
+      {
+        "statement": "Zajtra oddám obraz.",
+        "answer": {
+          "person": "Hovoriaci.",
+          "lexical": "Konajúca osoba sa ho vzdáva."
+        },
+        "lemma": "oddať",
+        "tag": "VKdsa+"
+      },
+      {
+        "statement": "Zajtra oddáš obraz.",
+        "answer": {
+          "person": "Oslovený.",
+          "lexical": "Konajúca osoba sa ho vzdáva."
+        },
+        "lemma": "oddať",
+        "tag": "VKdsb+"
+      }
+    ]
+  },
+  {
+    "origin": "synthetic exploratory carrier",
+    "lemmas": [
+      "kúpiť",
+      "predať"
+    ],
+    "pole": "First",
+    "source": "authored carrier Zajtra {finite verb} obraz.",
+    "status": "mechanical only",
+    "commutes": true,
+    "question": "Kto koná a ako sa mení vlastníctvo obrazu?",
+    "cells": [
+      {
+        "statement": "Zajtra kúpim obraz.",
+        "answer": {
+          "person": "Hovoriaci.",
+          "lexical": "Konajúca osoba ho získava."
+        },
+        "lemma": "kúpiť",
+        "tag": "VKdsa+"
+      },
+      {
+        "statement": "Zajtra kúpiš obraz.",
+        "answer": {
+          "person": "Oslovený.",
+          "lexical": "Konajúca osoba ho získava."
+        },
+        "lemma": "kúpiť",
+        "tag": "VKdsb+"
+      },
+      {
+        "statement": "Zajtra predám obraz.",
+        "answer": {
+          "person": "Hovoriaci.",
+          "lexical": "Konajúca osoba sa ho vzdáva."
+        },
+        "lemma": "predať",
+        "tag": "VKdsa+"
+      },
+      {
+        "statement": "Zajtra predáš obraz.",
+        "answer": {
+          "person": "Oslovený.",
+          "lexical": "Konajúca osoba sa ho vzdáva."
+        },
+        "lemma": "predať",
+        "tag": "VKdsb+"
+      }
+    ]
+  }
+]

@@ -1,0 +1,380 @@
+[
+  {
+    "file": "listening/01.mp3",
+    "scene": "listening/5ad156691b34.png",
+    "role": "unrelated",
+    "lemma": "okolo",
+    "target_form": "okolo",
+    "original": "Kepler bol prvý, kto vymyslel systém, ktorý správne opisoval detaily pohybov planét okolo Slnka nachádzajúceho sa v strede.",
+    "locator": "wikipedia:wiki704:wiki704-p1s31",
+    "base": "Akú farbu má planéta, ktorej pohyb okolo Slnka znázorňuje schéma?",
+    "contrasted": "Akú farbu má planéta, ktorej pohyb od Slnka znázorňuje schéma?",
+    "utterances": [
+      "Na obrázku sú farebné kotúče.",
+      "Koľko ich je?",
+      "Sú tri."
+    ],
+    "provenance": "UD Slovak-SNK r2.15; CC BY-SA 4.0. See rights.md",
+    "status": "review material",
+    "family_verdict": "fail",
+    "family_reason": "Elicited A/B: Modrú. / Červenú. Keyed A/B: Je modrá. / Je červená. The blue dot lies on an ellipse with a tangent arrow. The red dot lies on a ray pointing away from the yellow center.",
+    "replication": "fail"
+  },
+  {
+    "file": "listening/02.mp3",
+    "scene": "listening/933f4a1fcf90.png",
+    "role": "original",
+    "lemma": "zradiť",
+    "target_form": "nezradil",
+    "original": "\"Ale Júliu som nezradil,\" poznamenal.",
+    "locator": "orwell1984:b2113aa2:.ak.",
+    "base": "Akú farbu má taška človeka, ktorého som nezradil?",
+    "contrasted": "Akú farbu má taška človeka, ktorého som nebránil?",
+    "utterances": [
+      "Ženu som vydal polícii, ale pri výsluchu som ju bránil, jej brata som pred políciou ukryl, no pri výsluchu som sa ho nezastal, a obaja mi potom vrátili svoje tašky, ona s mesiacom a on s hviezdou.",
+      "Akú farbu má taška človeka, ktorého som nezradil?",
+      "Taška je modrá."
+    ],
+    "provenance": "UD Slovak-SNK r2.15; CC BY-SA 4.0. See rights.md",
+    "status": "review material",
+    "family_verdict": "fail",
+    "family_reason": "Elicited A/B: Modrú. / Modrú. Keyed A/B: Taška je modrá. / Taška je červená. Handing the woman over and defending her are compatible. The brother is both sheltered and explicitly denied advocacy. Both questions select him.",
+    "replication": "fail"
+  },
+  {
+    "file": "listening/03.mp3",
+    "scene": "listening/457d65516f84.png",
+    "role": "derived",
+    "lemma": "vonku",
+    "target_form": "vonku",
+    "original": "Dom bol v predstave vtedajších ľudí akýmsi mikrokozmom, svetom samým osebe s prepracovaným systémom magickej obrany pred zlými silami vonku.",
+    "locator": "milosferko2:ferko22:ferko22-p9s5",
+    "base": "Akú farbu majú zlé sily vonku?",
+    "contrasted": "Akú farbu majú zlé sily vnútri?",
+    "utterances": [
+      "Duchovia v tejto rozprávke predstavujú zlé sily.",
+      "Akú farbu majú zlé sily vnútri?",
+      "Sú modré."
+    ],
+    "provenance": "UD Slovak-SNK r2.15; CC BY-SA 4.0. See rights.md",
+    "status": "review material",
+    "family_verdict": "fail",
+    "family_reason": "Elicited A/B: Červenú. / Modrú. Keyed A/B: Sú červené. / Sú modré. The red ghost stands beside the tree outside. The blue ghost is enclosed by the house walls.",
+    "replication": "fail"
+  },
+  {
+    "file": "listening/04.mp3",
+    "scene": "listening/933f4a1fcf90.png",
+    "role": "unrelated",
+    "lemma": "okolo",
+    "target_form": "okolo",
+    "original": "Kepler bol prvý, kto vymyslel systém, ktorý správne opisoval detaily pohybov planét okolo Slnka nachádzajúceho sa v strede.",
+    "locator": "wikipedia:wiki704:wiki704-p1s31",
+    "base": "Akú farbu má taška dieťaťa, ktoré nakreslilo pohyb planéty okolo Slnka?",
+    "contrasted": "Akú farbu má taška dieťaťa, ktoré nakreslilo pohyb planéty od Slnka?",
+    "utterances": [
+      "Na nákup si vezmem obe tašky.",
+      "Koľko tašiek si vezmem?",
+      "Vezmem si dve tašky."
+    ],
+    "provenance": "UD Slovak-SNK r2.15; CC BY-SA 4.0. See rights.md",
+    "status": "review material",
+    "family_verdict": "fail",
+    "family_reason": "Elicited A/B: Modrú. / Červenú. Keyed A/B: Taška je modrá. / Taška je červená. The orbit is explicit. Straight-line escape lacks a stated origin or direction relative to the Sun.",
+    "replication": "inconclusive"
+  },
+  {
+    "file": "listening/05.mp3",
+    "scene": "listening/5ad156691b34.png",
+    "role": "derived",
+    "lemma": "okolo",
+    "target_form": "okolo",
+    "original": "Kepler bol prvý, kto vymyslel systém, ktorý správne opisoval detaily pohybov planét okolo Slnka nachádzajúceho sa v strede.",
+    "locator": "wikipedia:wiki704:wiki704-p1s31",
+    "base": "Akú farbu má planéta, ktorej pohyb okolo Slnka znázorňuje schéma?",
+    "contrasted": "Akú farbu má planéta, ktorej pohyb od Slnka znázorňuje schéma?",
+    "utterances": [
+      "Schéma znázorňuje pohyb dvoch planét.",
+      "Akú farbu má planéta, ktorej pohyb od Slnka znázorňuje schéma?",
+      "Je červená."
+    ],
+    "provenance": "UD Slovak-SNK r2.15; CC BY-SA 4.0. See rights.md",
+    "status": "review material",
+    "family_verdict": "fail",
+    "family_reason": "Elicited A/B: Modrú. / Červenú. Keyed A/B: Je modrá. / Je červená. The blue dot lies on an ellipse with a tangent arrow. The red dot lies on a ray pointing away from the yellow center.",
+    "replication": "fail"
+  },
+  {
+    "file": "listening/06.mp3",
+    "scene": null,
+    "role": "original",
+    "lemma": "stále",
+    "target_form": "Stále",
+    "original": "Stále som mal pred sebou obraz ženy v medailóne.",
+    "locator": "psiakoza:Psia-koza-021:Psia_koza_021-p4s13",
+    "base": "Stále som mal pred sebou obraz ženy v medailóne.",
+    "contrasted": "Včera som mal pred sebou obraz ženy v medailóne.",
+    "utterances": [
+      "Stále som mal pred sebou obraz ženy v medailóne.",
+      "Hovorí rozprávač, ako dlho ho obraz sprevádzal, alebo určuje deň?",
+      "Zdôrazňuje nepretržité trvanie."
+    ],
+    "provenance": "UD Slovak-SNK r2.15; CC BY-SA 4.0. See rights.md",
+    "status": "review material",
+    "family_verdict": "pass",
+    "family_reason": "Continuity versus a named day matches both readings, though duration is unspecified.",
+    "replication": null
+  },
+  {
+    "file": "listening/07.mp3",
+    "scene": "listening/457d65516f84.png",
+    "role": "unrelated",
+    "lemma": "vonku",
+    "target_form": "vonku",
+    "original": "Dom bol v predstave vtedajších ľudí akýmsi mikrokozmom, svetom samým osebe s prepracovaným systémom magickej obrany pred zlými silami vonku.",
+    "locator": "milosferko2:ferko22:ferko22-p9s5",
+    "base": "Akú farbu majú zlé sily vonku?",
+    "contrasted": "Akú farbu majú zlé sily vnútri?",
+    "utterances": [
+      "Pri dome rastie strom.",
+      "Akú farbu má jeho koruna?",
+      "Je zelená."
+    ],
+    "provenance": "UD Slovak-SNK r2.15; CC BY-SA 4.0. See rights.md",
+    "status": "review material",
+    "family_verdict": "fail",
+    "family_reason": "Elicited A/B: Červenú. / Modrú. Keyed A/B: Sú červené. / Sú modré. The red ghost stands beside the tree outside. The blue ghost is enclosed by the house walls.",
+    "replication": "fail"
+  },
+  {
+    "file": "listening/08.mp3",
+    "scene": "listening/933f4a1fcf90.png",
+    "role": "derived",
+    "lemma": "okolo",
+    "target_form": "okolo",
+    "original": "Kepler bol prvý, kto vymyslel systém, ktorý správne opisoval detaily pohybov planét okolo Slnka nachádzajúceho sa v strede.",
+    "locator": "wikipedia:wiki704:wiki704-p1s31",
+    "base": "Akú farbu má taška dieťaťa, ktoré nakreslilo pohyb planéty okolo Slnka?",
+    "contrasted": "Akú farbu má taška dieťaťa, ktoré nakreslilo pohyb planéty od Slnka?",
+    "utterances": [
+      "Chlapec s hviezdou na taške nakreslil obežnú dráhu, dievča s mesiacom nakreslilo únik po priamke a učiteľ rozdal výkresy.",
+      "Akú farbu má taška dieťaťa, ktoré nakreslilo pohyb planéty od Slnka?",
+      "Taška je červená."
+    ],
+    "provenance": "UD Slovak-SNK r2.15; CC BY-SA 4.0. See rights.md",
+    "status": "review material",
+    "family_verdict": "fail",
+    "family_reason": "Elicited A/B: Modrú. / Červenú. Keyed A/B: Taška je modrá. / Taška je červená. The orbit is explicit. Straight-line escape lacks a stated origin or direction relative to the Sun.",
+    "replication": "inconclusive"
+  },
+  {
+    "file": "listening/09.mp3",
+    "scene": null,
+    "role": "derived",
+    "lemma": "stále",
+    "target_form": "Stále",
+    "original": "Stále som mal pred sebou obraz ženy v medailóne.",
+    "locator": "psiakoza:Psia-koza-021:Psia_koza_021-p4s13",
+    "base": "Stále som mal pred sebou obraz ženy v medailóne.",
+    "contrasted": "Včera som mal pred sebou obraz ženy v medailóne.",
+    "utterances": [
+      "Včera som mal pred sebou obraz ženy v medailóne.",
+      "Hovorí rozprávač, ako dlho ho obraz sprevádzal, alebo určuje deň?",
+      "Určuje deň pred dneškom."
+    ],
+    "provenance": "UD Slovak-SNK r2.15; CC BY-SA 4.0. See rights.md",
+    "status": "review material",
+    "family_verdict": "pass",
+    "family_reason": "Continuity versus a named day matches both readings, though duration is unspecified.",
+    "replication": null
+  },
+  {
+    "file": "listening/10.mp3",
+    "scene": "listening/933f4a1fcf90.png",
+    "role": "unrelated",
+    "lemma": "zradiť",
+    "target_form": "nezradil",
+    "original": "\"Ale Júliu som nezradil,\" poznamenal.",
+    "locator": "orwell1984:b2113aa2:.ak.",
+    "base": "Akú farbu má taška človeka, ktorého som nezradil?",
+    "contrasted": "Akú farbu má taška človeka, ktorého som nebránil?",
+    "utterances": [
+      "Na nákup si vezmem obe tašky.",
+      "Koľko tašiek si vezmem?",
+      "Vezmem si dve tašky."
+    ],
+    "provenance": "UD Slovak-SNK r2.15; CC BY-SA 4.0. See rights.md",
+    "status": "review material",
+    "family_verdict": "fail",
+    "family_reason": "Elicited A/B: Modrú. / Modrú. Keyed A/B: Taška je modrá. / Taška je červená. Handing the woman over and defending her are compatible. The brother is both sheltered and explicitly denied advocacy. Both questions select him.",
+    "replication": "fail"
+  },
+  {
+    "file": "listening/11.mp3",
+    "scene": null,
+    "role": "original",
+    "lemma": "viera",
+    "target_form": "viery",
+    "original": "Vo svojich snahách o zachovanie čistoty viery sa opieral väčšinou o inkvizíciu.",
+    "locator": "wikipedia2:wiki-nove-059:wiki_nove_059-p6s3",
+    "base": "O koho sa panovník opieral v snahách o zachovanie čistoty viery?",
+    "contrasted": "O koho sa panovník opieral v snahách o zachovanie čistoty vody?",
+    "utterances": [
+      "Keď chcel panovník chrániť neporušenosť náboženského učenia, pomáhali mu kňazi, pri ochrane pitných zdrojov mu radili lekári a pri ochrane mincí pred falšovaním zlatníci.",
+      "O koho sa panovník opieral v snahách o zachovanie čistoty viery?",
+      "Pomáhali mu kňazi."
+    ],
+    "provenance": "UD Slovak-SNK r2.15; CC BY-SA 4.0. See rights.md",
+    "status": "review material",
+    "family_verdict": "fail",
+    "family_reason": "Ruler's purpose survives but priests replace the Inquisition and unrelated advisory roles replace the original qualification. Religion predicts priests. Water alone does not identify doctors.",
+    "replication": null
+  },
+  {
+    "file": "listening/12.mp3",
+    "scene": null,
+    "role": "derived",
+    "lemma": "viera",
+    "target_form": "viery",
+    "original": "Vo svojich snahách o zachovanie čistoty viery sa opieral väčšinou o inkvizíciu.",
+    "locator": "wikipedia2:wiki-nove-059:wiki_nove_059-p6s3",
+    "base": "O koho sa opieral pri zachovaní čistoty viery?",
+    "contrasted": "O koho sa opieral pri zachovaní čistoty povesti?",
+    "utterances": [
+      "Pri obrane náboženského učenia sa opieral o kňazov, pri ochrane dobrého mena sa spoliehal na priateľov a pri správe majetku mu pomáhali úradníci.",
+      "O koho sa opieral pri zachovaní čistoty povesti?",
+      "Opieral sa o priateľov."
+    ],
+    "provenance": "UD Slovak-SNK r2.15; CC BY-SA 4.0. See rights.md",
+    "status": "review material",
+    "family_verdict": "fail",
+    "family_reason": "Inquisition and majority qualification disappear. Priests are guessable from religion alone. Repeated opieral singles out their clause. Friends fit the reputation clause.",
+    "replication": null
+  },
+  {
+    "file": "listening/13.mp3",
+    "scene": null,
+    "role": "derived",
+    "lemma": "viera",
+    "target_form": "viery",
+    "original": "Vo svojich snahách o zachovanie čistoty viery sa opieral väčšinou o inkvizíciu.",
+    "locator": "wikipedia2:wiki-nove-059:wiki_nove_059-p6s3",
+    "base": "O koho sa panovník opieral v snahách o zachovanie čistoty viery?",
+    "contrasted": "O koho sa panovník opieral v snahách o zachovanie čistoty vody?",
+    "utterances": [
+      "Keď chcel panovník chrániť neporušenosť náboženského učenia, pomáhali mu kňazi, pri ochrane pitných zdrojov mu radili lekári a pri ochrane mincí pred falšovaním zlatníci.",
+      "O koho sa panovník opieral v snahách o zachovanie čistoty vody?",
+      "Radili mu lekári."
+    ],
+    "provenance": "UD Slovak-SNK r2.15; CC BY-SA 4.0. See rights.md",
+    "status": "review material",
+    "family_verdict": "fail",
+    "family_reason": "Ruler's purpose survives but priests replace the Inquisition and unrelated advisory roles replace the original qualification. Religion predicts priests. Water alone does not identify doctors.",
+    "replication": null
+  },
+  {
+    "file": "listening/14.mp3",
+    "scene": "listening/933f4a1fcf90.png",
+    "role": "original",
+    "lemma": "okolo",
+    "target_form": "okolo",
+    "original": "Kepler bol prvý, kto vymyslel systém, ktorý správne opisoval detaily pohybov planét okolo Slnka nachádzajúceho sa v strede.",
+    "locator": "wikipedia:wiki704:wiki704-p1s31",
+    "base": "Akú farbu má taška dieťaťa, ktoré nakreslilo pohyb planéty okolo Slnka?",
+    "contrasted": "Akú farbu má taška dieťaťa, ktoré nakreslilo pohyb planéty od Slnka?",
+    "utterances": [
+      "Chlapec s hviezdou na taške nakreslil obežnú dráhu, dievča s mesiacom nakreslilo únik po priamke a učiteľ rozdal výkresy.",
+      "Akú farbu má taška dieťaťa, ktoré nakreslilo pohyb planéty okolo Slnka?",
+      "Taška je modrá."
+    ],
+    "provenance": "UD Slovak-SNK r2.15; CC BY-SA 4.0. See rights.md",
+    "status": "review material",
+    "family_verdict": "fail",
+    "family_reason": "Elicited A/B: Modrú. / Červenú. Keyed A/B: Taška je modrá. / Taška je červená. The orbit is explicit. Straight-line escape lacks a stated origin or direction relative to the Sun.",
+    "replication": "inconclusive"
+  },
+  {
+    "file": "listening/15.mp3",
+    "scene": "listening/933f4a1fcf90.png",
+    "role": "derived",
+    "lemma": "zradiť",
+    "target_form": "nezradil",
+    "original": "\"Ale Júliu som nezradil,\" poznamenal.",
+    "locator": "orwell1984:b2113aa2:.ak.",
+    "base": "Akú farbu má taška človeka, ktorého som nezradil?",
+    "contrasted": "Akú farbu má taška človeka, ktorého som nebránil?",
+    "utterances": [
+      "Ženu som vydal polícii, ale pri výsluchu som ju bránil, jej brata som pred políciou ukryl, no pri výsluchu som sa ho nezastal, a obaja mi potom vrátili svoje tašky, ona s mesiacom a on s hviezdou.",
+      "Akú farbu má taška človeka, ktorého som nebránil?",
+      "Taška je červená."
+    ],
+    "provenance": "UD Slovak-SNK r2.15; CC BY-SA 4.0. See rights.md",
+    "status": "review material",
+    "family_verdict": "fail",
+    "family_reason": "Elicited A/B: Modrú. / Modrú. Keyed A/B: Taška je modrá. / Taška je červená. Handing the woman over and defending her are compatible. The brother is both sheltered and explicitly denied advocacy. Both questions select him.",
+    "replication": "fail"
+  },
+  {
+    "file": "listening/16.mp3",
+    "scene": "listening/457d65516f84.png",
+    "role": "original",
+    "lemma": "vonku",
+    "target_form": "vonku",
+    "original": "Dom bol v predstave vtedajších ľudí akýmsi mikrokozmom, svetom samým osebe s prepracovaným systémom magickej obrany pred zlými silami vonku.",
+    "locator": "milosferko2:ferko22:ferko22-p9s5",
+    "base": "Akú farbu majú zlé sily vonku?",
+    "contrasted": "Akú farbu majú zlé sily vnútri?",
+    "utterances": [
+      "Duchovia v tejto rozprávke predstavujú zlé sily.",
+      "Akú farbu majú zlé sily vonku?",
+      "Sú červené."
+    ],
+    "provenance": "UD Slovak-SNK r2.15; CC BY-SA 4.0. See rights.md",
+    "status": "review material",
+    "family_verdict": "fail",
+    "family_reason": "Elicited A/B: Červenú. / Modrú. Keyed A/B: Sú červené. / Sú modré. The red ghost stands beside the tree outside. The blue ghost is enclosed by the house walls.",
+    "replication": "fail"
+  },
+  {
+    "file": "listening/17.mp3",
+    "scene": "listening/5ad156691b34.png",
+    "role": "original",
+    "lemma": "okolo",
+    "target_form": "okolo",
+    "original": "Kepler bol prvý, kto vymyslel systém, ktorý správne opisoval detaily pohybov planét okolo Slnka nachádzajúceho sa v strede.",
+    "locator": "wikipedia:wiki704:wiki704-p1s31",
+    "base": "Akú farbu má planéta, ktorej pohyb okolo Slnka znázorňuje schéma?",
+    "contrasted": "Akú farbu má planéta, ktorej pohyb od Slnka znázorňuje schéma?",
+    "utterances": [
+      "Schéma znázorňuje pohyb dvoch planét.",
+      "Akú farbu má planéta, ktorej pohyb okolo Slnka znázorňuje schéma?",
+      "Je modrá."
+    ],
+    "provenance": "UD Slovak-SNK r2.15; CC BY-SA 4.0. See rights.md",
+    "status": "review material",
+    "family_verdict": "fail",
+    "family_reason": "Elicited A/B: Modrú. / Červenú. Keyed A/B: Je modrá. / Je červená. The blue dot lies on an ellipse with a tangent arrow. The red dot lies on a ray pointing away from the yellow center.",
+    "replication": "fail"
+  },
+  {
+    "file": "listening/18.mp3",
+    "scene": null,
+    "role": "original",
+    "lemma": "viera",
+    "target_form": "viery",
+    "original": "Vo svojich snahách o zachovanie čistoty viery sa opieral väčšinou o inkvizíciu.",
+    "locator": "wikipedia2:wiki-nove-059:wiki_nove_059-p6s3",
+    "base": "O koho sa opieral pri zachovaní čistoty viery?",
+    "contrasted": "O koho sa opieral pri zachovaní čistoty povesti?",
+    "utterances": [
+      "Pri obrane náboženského učenia sa opieral o kňazov, pri ochrane dobrého mena sa spoliehal na priateľov a pri správe majetku mu pomáhali úradníci.",
+      "O koho sa opieral pri zachovaní čistoty viery?",
+      "Opieral sa o kňazov."
+    ],
+    "provenance": "UD Slovak-SNK r2.15; CC BY-SA 4.0. See rights.md",
+    "status": "review material",
+    "family_verdict": "fail",
+    "family_reason": "Inquisition and majority qualification disappear. Priests are guessable from religion alone. Repeated opieral singles out their clause. Friends fit the reputation clause.",
+    "replication": null
+  }
+]

@@ -1,0 +1,530 @@
+[
+  {
+    "id": 0,
+    "placement": "S",
+    "locator": "mojaprvalaska:laa066:laska066-p4s3",
+    "s": "“ Takže musím zavolať tvojmu otcovi,“ povedala.",
+    "q": "Komu podľa nej musí zavolať?",
+    "alternative": "môjmu",
+    "a": "Otcovi osloveného človeka.",
+    "b": "Vlastnému otcovi.",
+    "sense": "second-person possessor",
+    "strategy": "Source-first. Identity of the parent through kinship.",
+    "changes": "Identity of the parent through kinship.",
+    "preserved": "speaker, call, father",
+    "necessity": "The shared details (speaker, call, father) fit both keys. Identity of the parent through kinship.",
+    "alternatives": [
+      "Tomu, koho oslovila, má zavolať otcovi.",
+      "Má zavolať svojmu otcovi."
+    ],
+    "assumptions": "Ordinary literal reading.",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+  },
+  {
+    "id": 0,
+    "placement": "Q",
+    "locator": "mojaprvalaska:laa066:laska066-p4s3",
+    "s": "Tvoj otec dostal od Evy knihu a môj otec od nej dostal mapu.",
+    "q": "Čo dala Eva tvojmu otcovi?",
+    "alternative": "môjmu",
+    "a": "Knihu.",
+    "b": "Mapu.",
+    "sense": "second-person possessor",
+    "strategy": "Source-first. Recipient of the gift.",
+    "changes": "Recipient of the gift.",
+    "preserved": "Eva and both gifts",
+    "necessity": "The shared details (Eva and both gifts) fit both keys. Recipient of the gift.",
+    "alternatives": [
+      "Darovala mu knihu.",
+      "Darovala mu mapu."
+    ],
+    "assumptions": "The fixed statement supplies the exercise context.",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+  },
+  {
+    "id": 1,
+    "placement": "S",
+    "locator": "orwell1984:b2102aa2:.ap.",
+    "s": "My takéto chyby nerobíme.",
+    "q": "Ktoré chyby podľa hovoriacich nerobia?",
+    "alternative": "iné",
+    "a": "Chyby práve uvedeného druhu.",
+    "b": "Chyby iného druhu.",
+    "sense": "demonstrative kind",
+    "strategy": "Illustrated kind versus another kind. Relation to the example.",
+    "changes": "Relation to the example.",
+    "preserved": "speakers deny making errors of a specified kind",
+    "necessity": "The shared details (speakers deny making errors of a specified kind) fit both keys. Relation to the example.",
+    "alternatives": [
+      "Také ako v príklade.",
+      "Odlišné od príkladu."
+    ],
+    "assumptions": "Ordinary literal reading.",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+  },
+  {
+    "id": 1,
+    "placement": "Q",
+    "locator": "orwell1984:b2102aa2:.ap.",
+    "s": "Na tabuli je ukážka zámeny číslic. Zámeny číslic opravuje Eva a ostatné chyby opravuje Boris.",
+    "q": "Kto opravuje takéto chyby?",
+    "alternative": "iné",
+    "a": "Eva.",
+    "b": "Boris.",
+    "sense": "demonstrative kind",
+    "strategy": "Illustrated kind versus another kind. Relation to the displayed example.",
+    "changes": "Relation to the displayed example.",
+    "preserved": "one example and two assigned editors",
+    "necessity": "The shared details (one example and two assigned editors) fit both keys. Relation to the displayed example.",
+    "alternatives": [
+      "Opravuje ich Eva.",
+      "Opravuje ich Boris."
+    ],
+    "assumptions": "The fixed statement supplies the exercise context.",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+  },
+  {
+    "id": 2,
+    "placement": "S",
+    "locator": "",
+    "status": "abstain",
+    "reason": "No selected anchor.",
+    "strategy": "Source-first.",
+    "source": "No anchor"
+  },
+  {
+    "id": 2,
+    "placement": "Q",
+    "locator": "",
+    "status": "abstain",
+    "reason": "No selected anchor.",
+    "strategy": "Source-first.",
+    "source": "No anchor"
+  },
+  {
+    "id": 3,
+    "placement": "S",
+    "locator": "",
+    "status": "abstain",
+    "reason": "No selected anchor.",
+    "strategy": "Through versus around.",
+    "source": "No anchor"
+  },
+  {
+    "id": 3,
+    "placement": "Q",
+    "locator": "",
+    "status": "abstain",
+    "reason": "No selected anchor.",
+    "strategy": "Through versus around.",
+    "source": "No anchor"
+  },
+  {
+    "id": 4,
+    "placement": "S",
+    "locator": "",
+    "status": "abstain",
+    "reason": "No selected anchor.",
+    "strategy": "Source-first.",
+    "source": "No anchor"
+  },
+  {
+    "id": 4,
+    "placement": "Q",
+    "locator": "",
+    "status": "abstain",
+    "reason": "No selected anchor.",
+    "strategy": "Source-first.",
+    "source": "No anchor"
+  },
+  {
+    "id": 5,
+    "placement": "S",
+    "locator": "wikipedia:wiki-31:wiki_31-p8s3",
+    "s": "Teraz pripomína kávový list.",
+    "q": "Kedy podľa opisu pripomína kávový list?",
+    "alternative": "Obvykle",
+    "a": "V tejto chvíli.",
+    "b": "Za bežných okolností.",
+    "sense": "current time",
+    "strategy": "Now versus earlier. Present observation versus customary appearance.",
+    "changes": "Present observation versus customary appearance.",
+    "preserved": "resemblance to a coffee leaf",
+    "necessity": "The shared details (resemblance to a coffee leaf) fit both keys. Present observation versus customary appearance.",
+    "alternatives": [
+      "Práve teraz.",
+      "Zvyčajne."
+    ],
+    "assumptions": "The earlier-time nomination conflicts with present-tense pripomína. The contrast uses habitual time.",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+  },
+  {
+    "id": 5,
+    "placement": "Q",
+    "locator": "rozpravky:ferdo013:ferdo013-p3s1",
+    "s": "Pred obedom sme mali namierené na trh. Už sme po obede a mierime domov.",
+    "q": "Kam teraz?",
+    "alternative": "predtým",
+    "a": "Domov.",
+    "b": "Na trh.",
+    "sense": "current destination",
+    "strategy": "Now versus earlier. Current versus earlier destination.",
+    "changes": "Current versus earlier destination.",
+    "preserved": "one trip with two stages",
+    "necessity": "The shared details (one trip with two stages) fit both keys. Current versus earlier destination.",
+    "alternatives": [
+      "Ideme domov.",
+      "Išli sme na trh."
+    ],
+    "assumptions": "The fixed statement supplies the exercise context.",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+  },
+  {
+    "id": 6,
+    "placement": "S",
+    "locator": "durovic:durovic013:durovic013-p4s1",
+    "s": "Obsiahly vlastivedný úvod (Praefatio) k Doležalovej gramatike napísal o generáciu starší Matej Bel.",
+    "q": "Aký rozsah mal podľa vety Belov úvod?",
+    "alternative": "Stručný",
+    "a": "Bol rozsiahly.",
+    "b": "Bol krátky.",
+    "sense": "extensive",
+    "strategy": "Source-first. Extent of the introduction.",
+    "changes": "Extent of the introduction.",
+    "preserved": "author, subject and genre",
+    "necessity": "The shared details (author, subject and genre) fit both keys. Extent of the introduction.",
+    "alternatives": [
+      "Mal veľký rozsah.",
+      "Mal malý rozsah."
+    ],
+    "assumptions": "Ordinary literal reading.",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+  },
+  {
+    "id": 6,
+    "placement": "Q",
+    "locator": "durovic:durovic013:durovic013-p4s1",
+    "s": "Bel napísal dvojstranový úvod ku gramatike a stostranový úvod k slovníku.",
+    "q": "Obsiahly úvod napísal Bel ku ktorej knihe?",
+    "alternative": "Stručný",
+    "a": "K slovníku.",
+    "b": "Ku gramatike.",
+    "sense": "extensive",
+    "strategy": "Source-first. Selection by length.",
+    "changes": "Selection by length.",
+    "preserved": "same author and genre",
+    "necessity": "The shared details (same author and genre) fit both keys. Selection by length.",
+    "alternatives": [
+      "K slovníkovej príručke.",
+      "Ku gramatickej príručke."
+    ],
+    "assumptions": "The fixed statement supplies the exercise context.",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+  },
+  {
+    "id": 7,
+    "placement": "S",
+    "locator": "",
+    "status": "abstain",
+    "reason": "No selected anchor.",
+    "strategy": "Otter versus beaver.",
+    "source": "No anchor"
+  },
+  {
+    "id": 7,
+    "placement": "Q",
+    "locator": "",
+    "status": "abstain",
+    "reason": "No selected anchor.",
+    "strategy": "Otter versus beaver.",
+    "source": "No anchor"
+  },
+  {
+    "id": 8,
+    "placement": "S",
+    "locator": "wikipedia2:wiki-nove-084:wiki_nove_084-p2s3",
+    "s": "Počas komunistickej vlády bol významným predstaviteľom disentu a po nežnej revolúcii sa stal ministrom kultúry a predsedom Poslaneckej snemovne Českej republiky.",
+    "q": "Po akej udalosti sa podľa vety stal ministrom?",
+    "alternative": "rozlúčke",
+    "a": "Po politickom prevrate.",
+    "b": "Po nežnom lúčení.",
+    "sense": "political change",
+    "strategy": "Source-first. Political event versus personal farewell.",
+    "changes": "Political event versus personal farewell.",
+    "preserved": "later ministerial role",
+    "necessity": "The shared details (later ministerial role) fit both keys. Political event versus personal farewell.",
+    "alternatives": [
+      "Po nežnej revolúcii.",
+      "Po rozlúčení."
+    ],
+    "assumptions": "Ordinary literal reading.",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+  },
+  {
+    "id": 8,
+    "placement": "Q",
+    "locator": "wikipedia2:wiki-nove-084:wiki_nove_084-p2s3",
+    "s": "Po pokojnom politickom prevrate odišiel do Prahy. Po nežnom lúčení s dcérou odišiel do Brna.",
+    "q": "Kam odišiel po nežnej revolúcii?",
+    "alternative": "rozlúčke",
+    "a": "Do Prahy.",
+    "b": "Do Brna.",
+    "sense": "political change",
+    "strategy": "Source-first. Which preceding event identifies the journey.",
+    "changes": "Which preceding event identifies the journey.",
+    "preserved": "two journeys and their destinations",
+    "necessity": "The shared details (two journeys and their destinations) fit both keys. Which preceding event identifies the journey.",
+    "alternatives": [
+      "Vybral sa do Prahy.",
+      "Vybral sa do Brna."
+    ],
+    "assumptions": "The fixed statement supplies the exercise context.",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+  },
+  {
+    "id": 9,
+    "placement": "S",
+    "locator": "mojaprvalaska:laa043:laska043-p8s1",
+    "s": "Chris sa zasmial a pomrvil sa na tvrdých hranatých škridlách.",
+    "q": "Na čom sa Chris pomrvil?",
+    "alternative": "tehlách",
+    "a": "Na strešnej krytine.",
+    "b": "Na tehlách.",
+    "sense": "roof tile",
+    "strategy": "Roof tile versus brick. Roof tiles versus bricks.",
+    "changes": "Roof tiles versus bricks.",
+    "preserved": "Chris shifting on hard angular objects",
+    "necessity": "The shared details (Chris shifting on hard angular objects) fit both keys. Roof tiles versus bricks.",
+    "alternatives": [
+      "Na škridlách.",
+      "Na stavebných tehlách."
+    ],
+    "assumptions": "Ordinary literal reading.",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+  },
+  {
+    "id": 9,
+    "placement": "Q",
+    "locator": "mojaprvalaska:laa043:laska043-p8s1",
+    "s": "Na strešnej krytine sedel Chris a na kopci tehál sedel Martin.",
+    "q": "Kto sedel na škridlách?",
+    "alternative": "tehlách",
+    "a": "Chris.",
+    "b": "Martin.",
+    "sense": "roof tile",
+    "strategy": "Roof tile versus brick. Material supporting the person.",
+    "changes": "Material supporting the person.",
+    "preserved": "both people sitting",
+    "necessity": "The shared details (both people sitting) fit both keys. Material supporting the person.",
+    "alternatives": [
+      "Sedel tam Chris.",
+      "Sedel tam Martin."
+    ],
+    "assumptions": "The fixed statement supplies the exercise context.",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+  },
+  {
+    "id": 10,
+    "placement": "S",
+    "locator": "",
+    "status": "abstain",
+    "reason": "No selected anchor.",
+    "strategy": "Source-first.",
+    "source": "No anchor"
+  },
+  {
+    "id": 10,
+    "placement": "Q",
+    "locator": "",
+    "status": "abstain",
+    "reason": "No selected anchor.",
+    "strategy": "Source-first.",
+    "source": "No anchor"
+  },
+  {
+    "id": 11,
+    "placement": "S",
+    "locator": "rozpravky:aladin46:aladin46-p12s2",
+    "s": "“ Stále by ti hovorili, kam máš ísť a čo si máš obliecť.“",
+    "q": "Čo by ti okrem pokynov o ceste hovorili o šatách?",
+    "alternative": "vyzliecť",
+    "a": "Ktoré si máš dať na seba.",
+    "b": "Ktoré si máš dať zo seba dole.",
+    "sense": "put clothing on",
+    "strategy": "Putting clothes on versus taking them off. Direction of dressing.",
+    "changes": "Direction of dressing.",
+    "preserved": "advice about clothes and destination",
+    "necessity": "The shared details (advice about clothes and destination) fit both keys. Direction of dressing.",
+    "alternatives": [
+      "Čo si máš vziať na seba.",
+      "Čo si máš zo seba stiahnuť."
+    ],
+    "assumptions": "Ordinary literal reading.",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+  },
+  {
+    "id": 11,
+    "placement": "Q",
+    "locator": "rozpravky:aladin46:aladin46-p12s2",
+    "s": "Máš na sebe mokrú bundu. Daj si ju dole a natiahni si suchý sveter.",
+    "q": "Čo si máš obliecť?",
+    "alternative": "vyzliecť",
+    "a": "Suchý sveter.",
+    "b": "Mokrú bundu.",
+    "sense": "put clothing on",
+    "strategy": "Putting clothes on versus taking them off. Direction of dressing.",
+    "changes": "Direction of dressing.",
+    "preserved": "two garments and instructions",
+    "necessity": "The shared details (two garments and instructions) fit both keys. Direction of dressing.",
+    "alternatives": [
+      "Sveter.",
+      "Bundu."
+    ],
+    "assumptions": "The fixed statement supplies the exercise context.",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+  },
+  {
+    "id": 12,
+    "placement": "S",
+    "locator": "rozpravky:kd12:kd12-p5s3",
+    "s": "“ To si mi iba kožuch pošteklil.“",
+    "q": "Čo si podľa hovoriaceho pošteklil?",
+    "alternative": "nos",
+    "a": "Jeho kožuch.",
+    "b": "Jeho nos.",
+    "sense": "fur or fur coat",
+    "strategy": "Source-first. Object touched.",
+    "changes": "Object touched.",
+    "preserved": "speaker and tickling",
+    "necessity": "The shared details (speaker and tickling) fit both keys. Object touched.",
+    "alternatives": [
+      "Kožuch hovoriaceho.",
+      "Nos hovoriaceho."
+    ],
+    "assumptions": "The sentence permits fur and fur garment readings. Both differ from a nose.",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+  },
+  {
+    "id": 12,
+    "placement": "Q",
+    "locator": "rozpravky:kd12:kd12-p5s3",
+    "s": "Medveďovi si pierkom pošteklil srsť a steblom trávy si ho pošteklil na nose.",
+    "q": "Čím si mu pošteklil kožuch?",
+    "alternative": "nos",
+    "a": "Pierkom.",
+    "b": "Steblom trávy.",
+    "sense": "animal fur",
+    "strategy": "Source-first. Object touched selects instrument.",
+    "changes": "Object touched selects instrument.",
+    "preserved": "one bear and two instruments",
+    "necessity": "The shared details (one bear and two instruments) fit both keys. Object touched selects instrument.",
+    "alternatives": [
+      "Použil si pierko.",
+      "Použil si steblo."
+    ],
+    "assumptions": "The fixed statement supplies the exercise context.",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+  },
+  {
+    "id": 13,
+    "placement": "S",
+    "locator": "rozpravky:kd17:kd17-p1s2",
+    "status": "abstain",
+    "reason": "Both anchors require neuter agreement with ľudské. A natural adult counterpart would also change the adjective.",
+    "strategy": "Young versus adult.",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+  },
+  {
+    "id": 13,
+    "placement": "Q",
+    "locator": "rozpravky:kd17:kd17-p1s2",
+    "status": "abstain",
+    "reason": "Both anchors require neuter agreement with ľudské. A natural adult counterpart would also change the adjective.",
+    "strategy": "Young versus adult.",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+  },
+  {
+    "id": 14,
+    "placement": "S",
+    "locator": "wikipedia2:wiki-nove-009:wiki_nove_009-p2s2",
+    "s": "Jeho otcom bol kráľ Jazdkart II., matkou kráľovná Dénak.",
+    "q": "Aké postavenie mala podľa vety Dénak?",
+    "alternative": "princezná",
+    "a": "Bola kráľovnou.",
+    "b": "Bola princeznou.",
+    "sense": "royal title",
+    "strategy": "Source-first. Royal rank of the mother.",
+    "changes": "Royal rank of the mother.",
+    "preserved": "mother, father and names",
+    "necessity": "The shared details (mother, father and names) fit both keys. Royal rank of the mother.",
+    "alternatives": [
+      "Mala titul kráľovnej.",
+      "Mala titul princeznej."
+    ],
+    "assumptions": "Ordinary literal reading.",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+  },
+  {
+    "id": 14,
+    "placement": "Q",
+    "locator": "wikipedia2:wiki-nove-009:wiki_nove_009-p2s2",
+    "s": "Dénak panovala v meste a jej dcéra bola princeznou. Dénak prijala poslov a dcéra privítala kupcov.",
+    "q": "Koho prijala kráľovná?",
+    "alternative": "princezná",
+    "a": "Poslov.",
+    "b": "Kupcov.",
+    "sense": "royal title",
+    "strategy": "Source-first. Rank selects the host.",
+    "changes": "Rank selects the host.",
+    "preserved": "two women and two sets of visitors",
+    "necessity": "The shared details (two women and two sets of visitors) fit both keys. Rank selects the host.",
+    "alternatives": [
+      "Vyslaných poslov.",
+      "Obchodníkov."
+    ],
+    "assumptions": "The fixed statement supplies the exercise context.",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+  },
+  {
+    "id": 15,
+    "placement": "S",
+    "locator": "rozpravky:maja44:maja44-p8s2",
+    "s": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+    "q": "Po akú plodinu vyslala Kasandra včielky?",
+    "alternative": "pšenicu",
+    "a": "Po kukuricu.",
+    "b": "Po pšenicu.",
+    "sense": "maize",
+    "strategy": "Maize versus wheat. Crop to be gathered.",
+    "changes": "Crop to be gathered.",
+    "preserved": "afternoon trip to the field",
+    "necessity": "The shared details (afternoon trip to the field) fit both keys. Crop to be gathered.",
+    "alternatives": [
+      "Po kukuričnú úrodu.",
+      "Po pšeničnú úrodu."
+    ],
+    "assumptions": "Ordinary literal reading.",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+  },
+  {
+    "id": 15,
+    "placement": "Q",
+    "locator": "rozpravky:maja44:maja44-p8s2",
+    "s": "Na severnom poli zbierali kukuričné klasy a na južnom poli zbierali pšeničné klasy.",
+    "q": "Na ktorom poli zbierali kukuricu?",
+    "alternative": "pšenicu",
+    "a": "Na severnom.",
+    "b": "Na južnom.",
+    "sense": "maize",
+    "strategy": "Maize versus wheat. Crop identifies the field.",
+    "changes": "Crop identifies the field.",
+    "preserved": "two fields and harvesting",
+    "necessity": "The shared details (two fields and harvesting) fit both keys. Crop identifies the field.",
+    "alternatives": [
+      "Na poli na severe.",
+      "Na poli na juhu."
+    ],
+    "assumptions": "The fixed statement supplies the exercise context.",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+  }
+]

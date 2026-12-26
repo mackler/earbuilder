@@ -1,0 +1,38 @@
+{
+  "V-M01/0": {
+    "structure": "pass",
+    "exact_placement": {
+      "exact_form": "[Statement]",
+      "possible_lemma": "[Statement]"
+    },
+    "automated": "inconclusive",
+    "linguistic": {
+      "decision": "inconclusive",
+      "reasons": [
+        "no recorded judgment"
+      ],
+      "provider": "manually-constructed-replay-v1",
+      "simulated": true,
+      "prompt": "adversarial-v1"
+    },
+    "independent": null
+  },
+  "V-M01/1": {
+    "structure": "pass",
+    "exact_placement": {
+      "exact_form": "[]",
+      "possible_lemma": "[Statement]"
+    },
+    "automated": "inconclusive",
+    "linguistic": {
+      "decision": "inconclusive",
+      "reasons": [
+        "no recorded judgment"
+      ],
+      "provider": "manually-constructed-replay-v1",
+      "simulated": true,
+      "prompt": "adversarial-v1"
+    },
+    "independent": null
+  }
+}

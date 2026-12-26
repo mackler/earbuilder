@@ -1,0 +1,1 @@
+57 seconds from first successful input read through judgment verification. Automated evaluation. Pre-key answers fixed in command, disk write failed before key display, identical answers recovered afterward.

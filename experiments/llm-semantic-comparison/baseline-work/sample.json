@@ -1,0 +1,62 @@
+{
+  "seed": 261226,
+  "frame_sizes": {
+    "quantifier": 0,
+    "pron": 44,
+    "prep": 37,
+    "adv": 162,
+    "adj": 1336,
+    "noun": 5171,
+    "verb": 635
+  },
+  "draw": [
+    [
+      "pron",
+      "tvoj"
+    ],
+    [
+      "pron",
+      "takýto"
+    ],
+    [
+      "prep",
+      "vo"
+    ],
+    [
+      "prep",
+      "skrz"
+    ],
+    [
+      "adv",
+      "aj"
+    ],
+    [
+      "adv",
+      "teraz"
+    ],
+    [
+      "adj",
+      "obsiahly"
+    ],
+    [
+      "adj",
+      "vydrí"
+    ],
+    [
+      "noun",
+      "revolúcia"
+    ],
+    [
+      "noun",
+      "škridla"
+    ],
+    [
+      "verb",
+      "odstať"
+    ],
+    [
+      "verb",
+      "obliecť"
+    ]
+  ]
+}

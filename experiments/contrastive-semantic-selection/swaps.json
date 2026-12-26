@@ -1,0 +1,114 @@
+[
+  {
+    "id": 4,
+    "attempt": 1,
+    "family": "2512ad42f71fc6b",
+    "locator": "milosferko2:ferko22:ferko22-p9s5",
+    "prior_source": "Dom bol v predstave vtedajších ľudí akýmsi mikrokozmom, svetom samým osebe s prepracovaným systémom magickej obrany pred zlými silami vonku.",
+    "questions": [
+      "Pred akými zlými silami vonku sa ľudia bránili?",
+      "Pred akými zlými silami vnútri sa ľudia bránili?"
+    ],
+    "original_statement": "Pred domom ľudí ohrozovali tiene a v dome ich ohrozovali prízraky.",
+    "original_keys": [
+      "Bránili sa pred tieňmi.",
+      "Bránili sa pred prízrakmi."
+    ],
+    "simultaneous_literal_edits": [
+      [
+        "tiene",
+        "prízraky"
+      ],
+      [
+        "prízraky",
+        "tiene"
+      ]
+    ],
+    "swapped_statement": "Pred domom ľudí ohrozovali prízraky a v dome ich ohrozovali tiene.",
+    "swapped_keys": [
+      "Bránili sa pred prízrakmi.",
+      "Bránili sa pred tieňmi."
+    ],
+    "answers_to_swapped_questions": [
+      "Pred prízrakmi.",
+      "Pred tieňmi."
+    ],
+    "ambiguity": "The threats identify the likely answers. Neither clause says the people defended themselves. The location can describe the forces or the defence."
+  },
+  {
+    "id": 5,
+    "attempt": 2,
+    "family": "ebe8a0e8b158d1c",
+    "locator": "psiakoza:Psia-koza-021:Psia_koza_021-p4s13",
+    "prior_source": "Stále som mal pred sebou obraz ženy v medailóne.",
+    "questions": [
+      "Stále som mal pred sebou obraz ktorej ženy?",
+      "Občas som mal pred sebou obraz ktorej ženy?"
+    ],
+    "original_statement": "Otcov zostal v zásuvke, matkin portrét som mal na očiach bez prestávky a sestrin sa mi ukázal len z času na čas.",
+    "original_keys": [
+      "Bol to obraz matky.",
+      "Bol to obraz sestry."
+    ],
+    "simultaneous_literal_edits": [
+      [
+        "Otcov zostal",
+        "Otcov portrét zostal"
+      ],
+      [
+        "matkin",
+        "sestrin"
+      ],
+      [
+        "sestrin",
+        "matkin"
+      ]
+    ],
+    "swapped_statement": "Otcov portrét zostal v zásuvke, sestrin portrét som mal na očiach bez prestávky a matkin sa mi ukázal len z času na čas.",
+    "swapped_keys": [
+      "Bol to obraz sestry.",
+      "Bol to obraz matky."
+    ],
+    "answers_to_swapped_questions": [
+      "Obraz sestry.",
+      "Obraz matky."
+    ],
+    "ambiguity": "The distractor now names its noun on first mention. On the ordinary contrastive reading, occasional means intermittent. A continuously visible portrait is also visible at individual moments."
+  },
+  {
+    "id": 13,
+    "attempt": 1,
+    "family": "e467f3f0e05c460",
+    "locator": "wikipedia2:wiki-nove-008:wiki_nove_008-p21s4",
+    "prior_source": "Posledná revízia vyšla v roku 1984.",
+    "questions": [
+      "Kedy posledná revízia vyšla?",
+      "Kedy posledná revízia vznikla?"
+    ],
+    "original_statement": "Vydavateľ ju uverejnil v júni, čitatelia ju dostali v júli a poslednú revíziu autori dokončili v marci.",
+    "original_keys": [
+      "Bolo to v júni.",
+      "Bolo to v marci."
+    ],
+    "simultaneous_literal_edits": [
+      [
+        "v júni",
+        "v marci"
+      ],
+      [
+        "v marci",
+        "v júni predchádzajúceho roka"
+      ]
+    ],
+    "swapped_statement": "Vydavateľ ju uverejnil v marci, čitatelia ju dostali v júli a poslednú revíziu autori dokončili v júni predchádzajúceho roka.",
+    "swapped_keys": [
+      "Bolo to v marci.",
+      "Bolo to v júni."
+    ],
+    "answers_to_swapped_questions": [
+      "V marci.",
+      "V júni predchádzajúceho roka."
+    ],
+    "ambiguity": "The previous-year qualifier places completion before publication. Completion supplies a plausible creation date, although work could have begun earlier. The extra qualifier may itself cue chronology."
+  }
+]

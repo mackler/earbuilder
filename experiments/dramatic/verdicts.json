@@ -1,0 +1,56 @@
+[
+  {
+    "id": 0,
+    "verdict": "pass",
+    "reasons": "The exact source question is idiomatic. Both tasks reverse under the context swap, while the purpose and length questions select opposite answers in each context.",
+    "limitations": "The repeated clause order offers a positional cue across trials. The jacket control supplies its own answer."
+  },
+  {
+    "id": 1,
+    "verdict": "pass",
+    "reasons": "The source line is intact. Idem and ideme naturally distinguish singular and plural subjects. The one-person control is clear.",
+    "limitations": "The question awkwardly conflates inclusion in a plan with authority to speak for others. It tests grammatical number under the ordinary reading."
+  },
+  {
+    "id": 2,
+    "verdict": "inconclusive",
+    "reasons": "The source line is intact and odmietam gives a clear negative. The note-location control is unambiguous.",
+    "limitations": "Idem states an intention. Someone can intend a reluctant farewell. The positive key is plausible, while refusal alone gives away the negative."
+  },
+  {
+    "id": 3,
+    "verdict": "pass",
+    "reasons": "The source phrase ruku stískal survives in an adapted question. Palm versus shoulder identifies the guest even when ages swap.",
+    "limitations": "The anatomical description sounds contrived. A glass and cup also satisfy the control, so its key must allow alternatives."
+  },
+  {
+    "id": 4,
+    "verdict": "pass",
+    "reasons": "The source destination phrase survives in the question. Family and flat establish home, and k nám establishes the hotel as here. Swapping names reverses both answers. The lift control works.",
+    "limitations": "Navráti is literary. Fixed destination order allows a positional shortcut across trials."
+  },
+  {
+    "id": 5,
+    "verdict": "pass",
+    "reasons": "The exact theatrical question survives. With the picture, sama asks about the second person and bosá about the red figure’s feet. Both judgments reverse in the second scene.",
+    "limitations": "Tuná is marked in everyday speech. Solitude and footwear covary. The coat control is less clear because the garment is a plain silhouette."
+  },
+  {
+    "id": 6,
+    "verdict": "pass",
+    "reasons": "The original rhyming line is intact. Dám and dáme identify one donor versus several despite unchanged dáte. The fruit control is clear.",
+    "limitations": "The question sounds grammatical rather than conversational. Plural gives no exact count and the donor group need not all be speaking aloud."
+  },
+  {
+    "id": 7,
+    "verdict": "pass",
+    "reasons": "The exact source exclamation and its ešte variant are idiomatic. Skôr appropriately asks for the likely reading of arrival versus continued presence. The theatre control works.",
+    "limitations": "These are context-sensitive readings. The supplied alternatives test recognition only."
+  },
+  {
+    "id": 8,
+    "verdict": "fail",
+    "reasons": "The authentic line is intact and natural, and the clock control gives eight strikes. Both main keys are negative, so ignoring the temporal word succeeds.",
+    "limitations": "Teraz nejde describes current movement or plans and leaves location open. The waiting question itself suggests absence."
+  }
+]

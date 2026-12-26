@@ -1,0 +1,722 @@
+[
+  {
+    "form": "ruku",
+    "arm": "A",
+    "n": 1,
+    "ordering": "random",
+    "available": 1,
+    "selected": "UD/mojaprvalaska:laa109:laska109-p1s1",
+    "response": 3,
+    "verdict": "fail"
+  },
+  {
+    "form": "ruku",
+    "arm": "A",
+    "n": 1,
+    "ordering": "source-priority",
+    "available": 1,
+    "selected": "UD/mojaprvalaska:laa109:laska109-p1s1",
+    "response": 3,
+    "verdict": "fail"
+  },
+  {
+    "form": "ruku",
+    "arm": "A",
+    "n": 1,
+    "ordering": "ranked",
+    "available": 1,
+    "selected": "UD/mojaprvalaska:laa109:laska109-p1s1",
+    "response": 3,
+    "verdict": "fail"
+  },
+  {
+    "form": "ruku",
+    "arm": "A",
+    "n": 5,
+    "ordering": "random",
+    "available": 5,
+    "selected": "UD/mojaprvalaska:laa109:laska109-p1s1",
+    "response": 3,
+    "verdict": "fail"
+  },
+  {
+    "form": "ruku",
+    "arm": "A",
+    "n": 5,
+    "ordering": "source-priority",
+    "available": 5,
+    "selected": "UD/mojaprvalaska:laa109:laska109-p1s1",
+    "response": 3,
+    "verdict": "fail"
+  },
+  {
+    "form": "ruku",
+    "arm": "A",
+    "n": 5,
+    "ordering": "ranked",
+    "available": 5,
+    "selected": "UD/mojaprvalaska:laa070:laska070-p6s1",
+    "response": 2,
+    "verdict": "fail"
+  },
+  {
+    "form": "ruku",
+    "arm": "A",
+    "n": 10,
+    "ordering": "random",
+    "available": 10,
+    "selected": "UD/mojaprvalaska:laa109:laska109-p1s1",
+    "response": 3,
+    "verdict": "fail"
+  },
+  {
+    "form": "ruku",
+    "arm": "A",
+    "n": 10,
+    "ordering": "source-priority",
+    "available": 10,
+    "selected": "UD/mojaprvalaska:laa109:laska109-p1s1",
+    "response": 3,
+    "verdict": "fail"
+  },
+  {
+    "form": "ruku",
+    "arm": "A",
+    "n": 10,
+    "ordering": "ranked",
+    "available": 10,
+    "selected": "UD/mojaprvalaska:laa005:laska005-p8s3",
+    "response": 1,
+    "verdict": "fail"
+  },
+  {
+    "form": "ruku",
+    "arm": "A",
+    "n": 20,
+    "ordering": "random",
+    "available": 20,
+    "selected": "UD/mojaprvalaska:laa109:laska109-p1s1",
+    "response": 3,
+    "verdict": "fail"
+  },
+  {
+    "form": "ruku",
+    "arm": "A",
+    "n": 20,
+    "ordering": "source-priority",
+    "available": 20,
+    "selected": "UD/mojaprvalaska:laa109:laska109-p1s1",
+    "response": 3,
+    "verdict": "fail"
+  },
+  {
+    "form": "ruku",
+    "arm": "A",
+    "n": 20,
+    "ordering": "ranked",
+    "available": 20,
+    "selected": "UD/mojaprvalaska:laa005:laska005-p8s3",
+    "response": 1,
+    "verdict": "fail"
+  },
+  {
+    "form": "ruku",
+    "arm": "B",
+    "n": 1,
+    "ordering": "random",
+    "available": 1,
+    "selected": "UD/mojaprvalaska:laa109:laska109-p1s1",
+    "response": 3,
+    "verdict": "fail"
+  },
+  {
+    "form": "ruku",
+    "arm": "B",
+    "n": 1,
+    "ordering": "source-priority",
+    "available": 1,
+    "selected": "UD/mojaprvalaska:laa109:laska109-p1s1",
+    "response": 3,
+    "verdict": "fail"
+  },
+  {
+    "form": "ruku",
+    "arm": "B",
+    "n": 1,
+    "ordering": "ranked",
+    "available": 1,
+    "selected": "UD/mojaprvalaska:laa109:laska109-p1s1",
+    "response": 3,
+    "verdict": "fail"
+  },
+  {
+    "form": "ruku",
+    "arm": "B",
+    "n": 5,
+    "ordering": "random",
+    "available": 5,
+    "selected": "UD/mojaprvalaska:laa109:laska109-p1s1",
+    "response": 3,
+    "verdict": "fail"
+  },
+  {
+    "form": "ruku",
+    "arm": "B",
+    "n": 5,
+    "ordering": "source-priority",
+    "available": 5,
+    "selected": "UD/mojaprvalaska:laa109:laska109-p1s1",
+    "response": 3,
+    "verdict": "fail"
+  },
+  {
+    "form": "ruku",
+    "arm": "B",
+    "n": 5,
+    "ordering": "ranked",
+    "available": 5,
+    "selected": "Tatoeba/12690800",
+    "response": 8,
+    "verdict": "abstain"
+  },
+  {
+    "form": "ruku",
+    "arm": "B",
+    "n": 10,
+    "ordering": "random",
+    "available": 10,
+    "selected": "UD/mojaprvalaska:laa109:laska109-p1s1",
+    "response": 3,
+    "verdict": "fail"
+  },
+  {
+    "form": "ruku",
+    "arm": "B",
+    "n": 10,
+    "ordering": "source-priority",
+    "available": 10,
+    "selected": "UD/mojaprvalaska:laa109:laska109-p1s1",
+    "response": 3,
+    "verdict": "fail"
+  },
+  {
+    "form": "ruku",
+    "arm": "B",
+    "n": 10,
+    "ordering": "ranked",
+    "available": 10,
+    "selected": "Tatoeba/13911484",
+    "response": 12,
+    "verdict": "abstain"
+  },
+  {
+    "form": "ruku",
+    "arm": "B",
+    "n": 20,
+    "ordering": "random",
+    "available": 20,
+    "selected": "UD/mojaprvalaska:laa109:laska109-p1s1",
+    "response": 3,
+    "verdict": "fail"
+  },
+  {
+    "form": "ruku",
+    "arm": "B",
+    "n": 20,
+    "ordering": "source-priority",
+    "available": 20,
+    "selected": "UD/mojaprvalaska:laa109:laska109-p1s1",
+    "response": 3,
+    "verdict": "fail"
+  },
+  {
+    "form": "ruku",
+    "arm": "B",
+    "n": 20,
+    "ordering": "ranked",
+    "available": 20,
+    "selected": "UD/mojaprvalaska:laa005:laska005-p8s3",
+    "response": 1,
+    "verdict": "fail"
+  },
+  {
+    "form": "mám",
+    "arm": "A",
+    "n": 1,
+    "ordering": "random",
+    "available": 1,
+    "selected": "UD/psiakoza:Psia-koza-132:Psia_koza_132-p1s12",
+    "response": 5,
+    "verdict": "fail"
+  },
+  {
+    "form": "mám",
+    "arm": "A",
+    "n": 1,
+    "ordering": "source-priority",
+    "available": 1,
+    "selected": "UD/psiakoza:Psia-koza-132:Psia_koza_132-p1s12",
+    "response": 5,
+    "verdict": "fail"
+  },
+  {
+    "form": "mám",
+    "arm": "A",
+    "n": 1,
+    "ordering": "ranked",
+    "available": 1,
+    "selected": "UD/psiakoza:Psia-koza-132:Psia_koza_132-p1s12",
+    "response": 5,
+    "verdict": "fail"
+  },
+  {
+    "form": "mám",
+    "arm": "A",
+    "n": 5,
+    "ordering": "random",
+    "available": 5,
+    "selected": "UD/psiakoza:Psia-koza-132:Psia_koza_132-p1s12",
+    "response": 5,
+    "verdict": "fail"
+  },
+  {
+    "form": "mám",
+    "arm": "A",
+    "n": 5,
+    "ordering": "source-priority",
+    "available": 5,
+    "selected": "UD/psiakoza:Psia-koza-132:Psia_koza_132-p1s12",
+    "response": 5,
+    "verdict": "fail"
+  },
+  {
+    "form": "mám",
+    "arm": "A",
+    "n": 5,
+    "ordering": "ranked",
+    "available": 5,
+    "selected": "UD/psiakoza:Psia-koza-132:Psia_koza_132-p1s12",
+    "response": 5,
+    "verdict": "fail"
+  },
+  {
+    "form": "mám",
+    "arm": "A",
+    "n": 10,
+    "ordering": "random",
+    "available": 10,
+    "selected": "UD/psiakoza:Psia-koza-132:Psia_koza_132-p1s12",
+    "response": 5,
+    "verdict": "fail"
+  },
+  {
+    "form": "mám",
+    "arm": "A",
+    "n": 10,
+    "ordering": "source-priority",
+    "available": 10,
+    "selected": "UD/psiakoza:Psia-koza-132:Psia_koza_132-p1s12",
+    "response": 5,
+    "verdict": "fail"
+  },
+  {
+    "form": "mám",
+    "arm": "A",
+    "n": 10,
+    "ordering": "ranked",
+    "available": 10,
+    "selected": "UD/psiakoza:Psia-koza-132:Psia_koza_132-p1s12",
+    "response": 5,
+    "verdict": "fail"
+  },
+  {
+    "form": "mám",
+    "arm": "A",
+    "n": 20,
+    "ordering": "random",
+    "available": 18,
+    "selected": "UD/psiakoza:Psia-koza-132:Psia_koza_132-p1s12",
+    "response": 5,
+    "verdict": "fail"
+  },
+  {
+    "form": "mám",
+    "arm": "A",
+    "n": 20,
+    "ordering": "source-priority",
+    "available": 18,
+    "selected": "UD/psiakoza:Psia-koza-132:Psia_koza_132-p1s12",
+    "response": 5,
+    "verdict": "fail"
+  },
+  {
+    "form": "mám",
+    "arm": "A",
+    "n": 20,
+    "ordering": "ranked",
+    "available": 18,
+    "selected": "UD/psiakoza:Psia-koza-132:Psia_koza_132-p1s12",
+    "response": 5,
+    "verdict": "fail"
+  },
+  {
+    "form": "mám",
+    "arm": "B",
+    "n": 1,
+    "ordering": "random",
+    "available": 1,
+    "selected": "Tatoeba/13659607",
+    "response": 11,
+    "verdict": "fail"
+  },
+  {
+    "form": "mám",
+    "arm": "B",
+    "n": 1,
+    "ordering": "source-priority",
+    "available": 1,
+    "selected": "Tatoeba/13659607",
+    "response": 11,
+    "verdict": "fail"
+  },
+  {
+    "form": "mám",
+    "arm": "B",
+    "n": 1,
+    "ordering": "ranked",
+    "available": 1,
+    "selected": "Tatoeba/13659607",
+    "response": 11,
+    "verdict": "fail"
+  },
+  {
+    "form": "mám",
+    "arm": "B",
+    "n": 5,
+    "ordering": "random",
+    "available": 5,
+    "selected": "Tatoeba/13659607",
+    "response": 11,
+    "verdict": "fail"
+  },
+  {
+    "form": "mám",
+    "arm": "B",
+    "n": 5,
+    "ordering": "source-priority",
+    "available": 5,
+    "selected": "Tatoeba/13659607",
+    "response": 11,
+    "verdict": "fail"
+  },
+  {
+    "form": "mám",
+    "arm": "B",
+    "n": 5,
+    "ordering": "ranked",
+    "available": 5,
+    "selected": "Tatoeba/13659607",
+    "response": 11,
+    "verdict": "fail"
+  },
+  {
+    "form": "mám",
+    "arm": "B",
+    "n": 10,
+    "ordering": "random",
+    "available": 10,
+    "selected": "Tatoeba/13659607",
+    "response": 11,
+    "verdict": "fail"
+  },
+  {
+    "form": "mám",
+    "arm": "B",
+    "n": 10,
+    "ordering": "source-priority",
+    "available": 10,
+    "selected": "UD/psiakoza:Psia-koza-132:Psia_koza_132-p1s12",
+    "response": 5,
+    "verdict": "fail"
+  },
+  {
+    "form": "mám",
+    "arm": "B",
+    "n": 10,
+    "ordering": "ranked",
+    "available": 10,
+    "selected": "Tatoeba/13659607",
+    "response": 11,
+    "verdict": "fail"
+  },
+  {
+    "form": "mám",
+    "arm": "B",
+    "n": 20,
+    "ordering": "random",
+    "available": 20,
+    "selected": "Tatoeba/13659607",
+    "response": 11,
+    "verdict": "fail"
+  },
+  {
+    "form": "mám",
+    "arm": "B",
+    "n": 20,
+    "ordering": "source-priority",
+    "available": 20,
+    "selected": "UD/psiakoza:Psia-koza-132:Psia_koza_132-p1s12",
+    "response": 5,
+    "verdict": "fail"
+  },
+  {
+    "form": "mám",
+    "arm": "B",
+    "n": 20,
+    "ordering": "ranked",
+    "available": 20,
+    "selected": "Tatoeba/12668839",
+    "response": 7,
+    "verdict": "abstain"
+  },
+  {
+    "form": "pod",
+    "arm": "A",
+    "n": 1,
+    "ordering": "random",
+    "available": 1,
+    "selected": "UD/orwell1984:bsnk131:.k.",
+    "response": 4,
+    "verdict": "abstain"
+  },
+  {
+    "form": "pod",
+    "arm": "A",
+    "n": 1,
+    "ordering": "source-priority",
+    "available": 1,
+    "selected": "UD/orwell1984:bsnk131:.k.",
+    "response": 4,
+    "verdict": "abstain"
+  },
+  {
+    "form": "pod",
+    "arm": "A",
+    "n": 1,
+    "ordering": "ranked",
+    "available": 1,
+    "selected": "UD/orwell1984:bsnk131:.k.",
+    "response": 4,
+    "verdict": "abstain"
+  },
+  {
+    "form": "pod",
+    "arm": "A",
+    "n": 5,
+    "ordering": "random",
+    "available": 5,
+    "selected": "UD/orwell1984:bsnk131:.k.",
+    "response": 4,
+    "verdict": "abstain"
+  },
+  {
+    "form": "pod",
+    "arm": "A",
+    "n": 5,
+    "ordering": "source-priority",
+    "available": 5,
+    "selected": "UD/orwell1984:bsnk131:.k.",
+    "response": 4,
+    "verdict": "abstain"
+  },
+  {
+    "form": "pod",
+    "arm": "A",
+    "n": 5,
+    "ordering": "ranked",
+    "available": 5,
+    "selected": "UD/orwell1984:bsnk131:.k.",
+    "response": 4,
+    "verdict": "abstain"
+  },
+  {
+    "form": "pod",
+    "arm": "A",
+    "n": 10,
+    "ordering": "random",
+    "available": 10,
+    "selected": "UD/orwell1984:bsnk131:.k.",
+    "response": 4,
+    "verdict": "abstain"
+  },
+  {
+    "form": "pod",
+    "arm": "A",
+    "n": 10,
+    "ordering": "source-priority",
+    "available": 10,
+    "selected": "UD/orwell1984:bsnk131:.k.",
+    "response": 4,
+    "verdict": "abstain"
+  },
+  {
+    "form": "pod",
+    "arm": "A",
+    "n": 10,
+    "ordering": "ranked",
+    "available": 10,
+    "selected": "UD/orwell1984:bsnk131:.k.",
+    "response": 4,
+    "verdict": "abstain"
+  },
+  {
+    "form": "pod",
+    "arm": "A",
+    "n": 20,
+    "ordering": "random",
+    "available": 20,
+    "selected": "UD/orwell1984:bsnk131:.k.",
+    "response": 4,
+    "verdict": "abstain"
+  },
+  {
+    "form": "pod",
+    "arm": "A",
+    "n": 20,
+    "ordering": "source-priority",
+    "available": 20,
+    "selected": "UD/orwell1984:bsnk131:.k.",
+    "response": 4,
+    "verdict": "abstain"
+  },
+  {
+    "form": "pod",
+    "arm": "A",
+    "n": 20,
+    "ordering": "ranked",
+    "available": 20,
+    "selected": "UD/durovic:durovic06-002:durovic06-002-p2s2",
+    "response": 0,
+    "verdict": "abstain"
+  },
+  {
+    "form": "pod",
+    "arm": "B",
+    "n": 1,
+    "ordering": "random",
+    "available": 1,
+    "selected": "Tatoeba/6366540",
+    "response": 6,
+    "verdict": "fail"
+  },
+  {
+    "form": "pod",
+    "arm": "B",
+    "n": 1,
+    "ordering": "source-priority",
+    "available": 1,
+    "selected": "Tatoeba/6366540",
+    "response": 6,
+    "verdict": "fail"
+  },
+  {
+    "form": "pod",
+    "arm": "B",
+    "n": 1,
+    "ordering": "ranked",
+    "available": 1,
+    "selected": "Tatoeba/6366540",
+    "response": 6,
+    "verdict": "fail"
+  },
+  {
+    "form": "pod",
+    "arm": "B",
+    "n": 5,
+    "ordering": "random",
+    "available": 5,
+    "selected": "Tatoeba/6366540",
+    "response": 6,
+    "verdict": "fail"
+  },
+  {
+    "form": "pod",
+    "arm": "B",
+    "n": 5,
+    "ordering": "source-priority",
+    "available": 5,
+    "selected": "UD/orwell1984:bsnk131:.k.",
+    "response": 4,
+    "verdict": "abstain"
+  },
+  {
+    "form": "pod",
+    "arm": "B",
+    "n": 5,
+    "ordering": "ranked",
+    "available": 5,
+    "selected": "UD/orwell1984:bsnk131:.k.",
+    "response": 4,
+    "verdict": "abstain"
+  },
+  {
+    "form": "pod",
+    "arm": "B",
+    "n": 10,
+    "ordering": "random",
+    "available": 10,
+    "selected": "Tatoeba/6366540",
+    "response": 6,
+    "verdict": "fail"
+  },
+  {
+    "form": "pod",
+    "arm": "B",
+    "n": 10,
+    "ordering": "source-priority",
+    "available": 10,
+    "selected": "UD/orwell1984:bsnk131:.k.",
+    "response": 4,
+    "verdict": "abstain"
+  },
+  {
+    "form": "pod",
+    "arm": "B",
+    "n": 10,
+    "ordering": "ranked",
+    "available": 10,
+    "selected": "Tatoeba/13085848",
+    "response": 9,
+    "verdict": "abstain"
+  },
+  {
+    "form": "pod",
+    "arm": "B",
+    "n": 20,
+    "ordering": "random",
+    "available": 20,
+    "selected": "Tatoeba/6366540",
+    "response": 6,
+    "verdict": "fail"
+  },
+  {
+    "form": "pod",
+    "arm": "B",
+    "n": 20,
+    "ordering": "source-priority",
+    "available": 20,
+    "selected": "UD/orwell1984:bsnk131:.k.",
+    "response": 4,
+    "verdict": "abstain"
+  },
+  {
+    "form": "pod",
+    "arm": "B",
+    "n": 20,
+    "ordering": "ranked",
+    "available": 20,
+    "selected": "Tatoeba/13085869",
+    "response": 10,
+    "verdict": "abstain"
+  }
+]

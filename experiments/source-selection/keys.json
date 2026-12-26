@@ -1,0 +1,167 @@
+[
+  {
+    "family": 1,
+    "ids": [
+      "778de47c3ea8",
+      "5b60c2decd8c"
+    ],
+    "source": "Chytil ma za ruku, aby som sa spamätala.",
+    "form": "ruku",
+    "placement": "Q",
+    "keys": [
+      "Ján.",
+      "Peter."
+    ],
+    "alternative": "Kto ma chytil za lakeť, aby som sa spamätala?"
+  },
+  {
+    "family": 2,
+    "ids": [
+      "d97450722523",
+      "a0567d7a233a"
+    ],
+    "source": "Chytil ma za ruku a bežali sme dolu kopcom až k svetlám.",
+    "form": "ruku",
+    "placement": "Q",
+    "keys": [
+      "Adam.",
+      "Boris."
+    ],
+    "alternative": "Kto ma chytil za predlaktie, keď sme bežali dolu kopcom až k svetlám?"
+  },
+  {
+    "family": 3,
+    "ids": [
+      "36b62a02d5f8",
+      "6aadc10a88ca"
+    ],
+    "source": "Chris mi stisol ruku.",
+    "form": "ruku",
+    "placement": "Q",
+    "keys": [
+      "Pri privítaní.",
+      "Pri odchode."
+    ],
+    "alternative": "Kedy mi Chris stisol rameno?"
+  },
+  {
+    "family": 5,
+    "ids": [
+      "55702436fccd",
+      "7ea18f8ea7b2"
+    ],
+    "source": "Prvý raz mám príležitosť byť so spisovateľom a filmovým scenáristom, povedala.",
+    "form": "mám",
+    "placement": "Q",
+    "keys": [
+      "So scenáristom.",
+      "So spisovateľom."
+    ],
+    "alternative": "S kým chcem príležitosť byť prvý raz?"
+  },
+  {
+    "family": 6,
+    "ids": [
+      "5758a90df311",
+      "6edd7f0c698e"
+    ],
+    "source": "Celé mesto bolo pod vodou.",
+    "form": "pod",
+    "placement": "Q",
+    "keys": [
+      "Dolná Ves.",
+      "Horná Ves."
+    ],
+    "alternative": "Ktoré mesto bolo nad vodou?"
+  },
+  {
+    "family": 11,
+    "ids": [
+      "ab65ddcd2c36",
+      "7120bf48a14e"
+    ],
+    "source": "Čo mám robiť ak som COVID 19 pozitívny?",
+    "form": "mám",
+    "placement": "Q",
+    "keys": [
+      "Zostať doma.",
+      "Čítať."
+    ],
+    "alternative": "Čo smieš robiť ak som COVID 19 pozitívny?"
+  },
+  {
+    "family": 13,
+    "ids": [
+      "accca37d7afb",
+      "b098d390b9c6"
+    ],
+    "source": "Môžem ťa držať za ruku?",
+    "form": "ruku",
+    "placement": "Q",
+    "keys": [
+      "Áno, pri prechode cez cestu.",
+      "Áno, pri výstupe."
+    ],
+    "alternative": "Môžem ťa držať za rameno?"
+  },
+  {
+    "family": 14,
+    "ids": [
+      "7e4dc59d8b3f",
+      "06e5c0f0f365"
+    ],
+    "source": "Kam to mám položiť?",
+    "form": "mám",
+    "placement": "Q",
+    "keys": [
+      "Do skladu.",
+      "Na recepciu."
+    ],
+    "alternative": "Kam to smiem položiť?"
+  },
+  {
+    "family": 15,
+    "ids": [
+      "0a6fdc320478",
+      "183e28ed46fd"
+    ],
+    "source": "Utečenci sa skryli pod mostom.",
+    "form": "pod",
+    "placement": "Q",
+    "keys": [
+      "Rodina.",
+      "Chlapci."
+    ],
+    "alternative": "Kto sa skryl nad mostom?"
+  },
+  {
+    "family": 16,
+    "ids": [
+      "b967c660a765",
+      "b60e657be349"
+    ],
+    "source": "Utečenci sa skryli pod mostom.",
+    "form": "pod",
+    "placement": "S",
+    "keys": [
+      "Nižšie než most.",
+      "Vyššie než most."
+    ],
+    "alternative": "Utečenci sa skryli nad mostom."
+  },
+  {
+    "family": 17,
+    "ids": [
+      "4e7f4436fee5",
+      "4e7f4436fee5"
+    ],
+    "source": "Utečenci sa skryli pod mostom.",
+    "form": "pod",
+    "placement": "answer",
+    "keys": [
+      "Utečenci sa skryli pod mostom.",
+      "Utečenci sa skryli nad mostom."
+    ],
+    "alternative": "Utečenci sa skryli nad mostom."
+  }
+]

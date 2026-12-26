@@ -1,0 +1,200 @@
+[
+  {
+    "file": "01.mp3",
+    "family": "2dabb9d2037bc47",
+    "variant": "unrelated",
+    "s": "Na obrázku sú farebné kotúče.",
+    "q": "Koľko ich je?",
+    "a": "Sú tri.",
+    "pause": 3.0,
+    "seconds": 7.754648526077098,
+    "image": "5ad156691b34.png"
+  },
+  {
+    "file": "02.mp3",
+    "family": "333c424329d816a",
+    "variant": "original",
+    "s": "Ženu som vydal polícii, ale pri výsluchu som ju bránil, jej brata som pred políciou ukryl, no pri výsluchu som sa ho nezastal, a obaja mi potom vrátili svoje tašky, ona s mesiacom a on s hviezdou.",
+    "q": "Akú farbu má taška človeka, ktorého som nezradil?",
+    "a": "Taška je modrá.",
+    "pause": 3.0,
+    "seconds": 19.399455782312923,
+    "image": "933f4a1fcf90.png"
+  },
+  {
+    "file": "03.mp3",
+    "family": "6b4cc96ca93a277",
+    "variant": "derived",
+    "s": "Duchovia v tejto rozprávke predstavujú zlé sily.",
+    "q": "Akú farbu majú zlé sily vnútri?",
+    "a": "Sú modré.",
+    "pause": 3.0,
+    "seconds": 9.426485260770976,
+    "image": "457d65516f84.png"
+  },
+  {
+    "file": "04.mp3",
+    "family": "01e9750f4e52816",
+    "variant": "unrelated",
+    "s": "Na nákup si vezmem obe tašky.",
+    "q": "Koľko tašiek si vezmem?",
+    "a": "Vezmem si dve tašky.",
+    "pause": 3.0,
+    "seconds": 8.729886621315194,
+    "image": "933f4a1fcf90.png"
+  },
+  {
+    "file": "05.mp3",
+    "family": "2dabb9d2037bc47",
+    "variant": "derived",
+    "s": "Schéma znázorňuje pohyb dvoch planét.",
+    "q": "Akú farbu má planéta, ktorej pohyb od Slnka znázorňuje schéma?",
+    "a": "Je červená.",
+    "pause": 3.0,
+    "seconds": 11.005442176870748,
+    "image": "5ad156691b34.png"
+  },
+  {
+    "file": "06.mp3",
+    "family": "29e14d51aaf97a8",
+    "variant": "original",
+    "s": "Stále som mal pred sebou obraz ženy v medailóne.",
+    "q": "Hovorí rozprávač, ako dlho ho obraz sprevádzal, alebo určuje deň?",
+    "a": "Zdôrazňuje nepretržité trvanie.",
+    "pause": 3.0,
+    "seconds": 12.6540589569161,
+    "image": ""
+  },
+  {
+    "file": "07.mp3",
+    "family": "6b4cc96ca93a277",
+    "variant": "unrelated",
+    "s": "Pri dome rastie strom.",
+    "q": "Akú farbu má jeho koruna?",
+    "a": "Je zelená.",
+    "pause": 3.0,
+    "seconds": 7.835918367346939,
+    "image": "457d65516f84.png"
+  },
+  {
+    "file": "08.mp3",
+    "family": "01e9750f4e52816",
+    "variant": "derived",
+    "s": "Chlapec s hviezdou na taške nakreslil obežnú dráhu, dievča s mesiacom nakreslilo únik po priamke a učiteľ rozdal výkresy.",
+    "q": "Akú farbu má taška dieťaťa, ktoré nakreslilo pohyb planéty od Slnka?",
+    "a": "Taška je červená.",
+    "pause": 3.0,
+    "seconds": 16.392471655328798,
+    "image": "933f4a1fcf90.png"
+  },
+  {
+    "file": "09.mp3",
+    "family": "29e14d51aaf97a8",
+    "variant": "derived",
+    "s": "Včera som mal pred sebou obraz ženy v medailóne.",
+    "q": "Hovorí rozprávač, ako dlho ho obraz sprevádzal, alebo určuje deň?",
+    "a": "Určuje deň pred dneškom.",
+    "pause": 3.0,
+    "seconds": 11.957460317460317,
+    "image": ""
+  },
+  {
+    "file": "10.mp3",
+    "family": "333c424329d816a",
+    "variant": "unrelated",
+    "s": "Na nákup si vezmem obe tašky.",
+    "q": "Koľko tašiek si vezmem?",
+    "a": "Vezmem si dve tašky.",
+    "pause": 3.0,
+    "seconds": 8.729886621315194,
+    "image": "933f4a1fcf90.png"
+  },
+  {
+    "file": "11.mp3",
+    "family": "0688e227f55d351",
+    "variant": "original",
+    "s": "Keď chcel panovník chrániť neporušenosť náboženského učenia, pomáhali mu kňazi, pri ochrane pitných zdrojov mu radili lekári a pri ochrane mincí pred falšovaním zlatníci.",
+    "q": "O koho sa panovník opieral v snahách o zachovanie čistoty viery?",
+    "a": "Pomáhali mu kňazi.",
+    "pause": 3.0,
+    "seconds": 18.3081179138322,
+    "image": ""
+  },
+  {
+    "file": "12.mp3",
+    "family": "01e1dcb3feb00f0",
+    "variant": "derived",
+    "s": "Pri obrane náboženského učenia sa opieral o kňazov, pri ochrane dobrého mena sa spoliehal na priateľov a pri správe majetku mu pomáhali úradníci.",
+    "q": "O koho sa opieral pri zachovaní čistoty povesti?",
+    "a": "Opieral sa o priateľov.",
+    "pause": 3.0,
+    "seconds": 16.82204081632653,
+    "image": ""
+  },
+  {
+    "file": "13.mp3",
+    "family": "0688e227f55d351",
+    "variant": "derived",
+    "s": "Keď chcel panovník chrániť neporušenosť náboženského učenia, pomáhali mu kňazi, pri ochrane pitných zdrojov mu radili lekári a pri ochrane mincí pred falšovaním zlatníci.",
+    "q": "O koho sa panovník opieral v snahách o zachovanie čistoty vody?",
+    "a": "Radili mu lekári.",
+    "pause": 3.0,
+    "seconds": 18.22684807256236,
+    "image": ""
+  },
+  {
+    "file": "14.mp3",
+    "family": "01e9750f4e52816",
+    "variant": "original",
+    "s": "Chlapec s hviezdou na taške nakreslil obežnú dráhu, dievča s mesiacom nakreslilo únik po priamke a učiteľ rozdal výkresy.",
+    "q": "Akú farbu má taška dieťaťa, ktoré nakreslilo pohyb planéty okolo Slnka?",
+    "a": "Taška je modrá.",
+    "pause": 3.0,
+    "seconds": 16.380861678004536,
+    "image": "933f4a1fcf90.png"
+  },
+  {
+    "file": "15.mp3",
+    "family": "333c424329d816a",
+    "variant": "derived",
+    "s": "Ženu som vydal polícii, ale pri výsluchu som ju bránil, jej brata som pred políciou ukryl, no pri výsluchu som sa ho nezastal, a obaja mi potom vrátili svoje tašky, ona s mesiacom a on s hviezdou.",
+    "q": "Akú farbu má taška človeka, ktorého som nebránil?",
+    "a": "Taška je červená.",
+    "pause": 3.0,
+    "seconds": 19.503945578231292,
+    "image": "933f4a1fcf90.png"
+  },
+  {
+    "file": "16.mp3",
+    "family": "6b4cc96ca93a277",
+    "variant": "original",
+    "s": "Duchovia v tejto rozprávke predstavujú zlé sily.",
+    "q": "Akú farbu majú zlé sily vonku?",
+    "a": "Sú červené.",
+    "pause": 3.0,
+    "seconds": 9.658684807256236,
+    "image": "457d65516f84.png"
+  },
+  {
+    "file": "17.mp3",
+    "family": "2dabb9d2037bc47",
+    "variant": "original",
+    "s": "Schéma znázorňuje pohyb dvoch planét.",
+    "q": "Akú farbu má planéta, ktorej pohyb okolo Slnka znázorňuje schéma?",
+    "a": "Je modrá.",
+    "pause": 3.0,
+    "seconds": 11.0518820861678,
+    "image": "5ad156691b34.png"
+  },
+  {
+    "file": "18.mp3",
+    "family": "01e1dcb3feb00f0",
+    "variant": "original",
+    "s": "Pri obrane náboženského učenia sa opieral o kňazov, pri ochrane dobrého mena sa spoliehal na priateľov a pri správe majetku mu pomáhali úradníci.",
+    "q": "O koho sa opieral pri zachovaní čistoty viery?",
+    "a": "Opieral sa o kňazov.",
+    "pause": 3.0,
+    "seconds": 16.543401360544216,
+    "image": ""
+  }
+]

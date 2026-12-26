@@ -1,0 +1,376 @@
+[
+  {
+    "key": "09252bc21785d8e",
+    "ids": [
+      "fc1e4a27c2fc05a",
+      "387977b1022e34a"
+    ],
+    "answers": [
+      "Áno, ocitla si sa vnútri.",
+      "Nie, ocitla si sa vnútri."
+    ],
+    "source": "Vošla som do tichého bytu.",
+    "form": "Vošla",
+    "alt": "Nazrela",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "249dc57e3429549",
+    "ids": [
+      "c7e6e0f33d6eb87",
+      "f6dd057ac45544e"
+    ],
+    "answers": [
+      "Teleso rotuje.",
+      "Teleso postupuje v smere osi."
+    ],
+    "source": "Jeden obeh ukončí za rok, okolo osi sa otočí za 24 hviezdnych hodín.",
+    "form": "okolo",
+    "alt": "pozdĺž",
+    "placement": "S",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "29e14d51aaf97a8",
+    "ids": [
+      "e097b601a977379",
+      "22a892bbebd82ba"
+    ],
+    "answers": [
+      "Zdôrazňuje nepretržité trvanie.",
+      "Určuje deň pred dneškom."
+    ],
+    "source": "Stále som mal pred sebou obraz ženy v medailóne.",
+    "form": "Stále",
+    "alt": "Včera",
+    "placement": "S",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "2ae54e14152894e",
+    "ids": [
+      "6357e52a3586fd7",
+      "a185ec40540cc7c"
+    ],
+    "answers": [
+      "Vydali ju v roku 1984.",
+      "Hotová bola v roku 1981."
+    ],
+    "source": "Posledná revízia vyšla v roku 1984.",
+    "form": "vyšla",
+    "alt": "vznikla",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "41b168d00dae268",
+    "ids": [
+      "87f3c9c36c712ab",
+      "bd714d63966751d"
+    ],
+    "answers": [
+      "Meníme jeho osobnosť.",
+      "Napodobňujeme ho."
+    ],
+    "source": "Obraciame ho, zmocňujeme sa jeho myslenia, pretvárame ho.",
+    "form": "pretvárame",
+    "alt": "kopírujeme",
+    "placement": "S",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "4425b9c5233b0f3",
+    "ids": [
+      "36e2df9425c7ce6",
+      "ef6e7aa9611f8d0"
+    ],
+    "answers": [
+      "Nie, pôvod zvuku nechala neurčitý.",
+      "Áno, podľa nej šumelo celé krovie."
+    ],
+    "source": "Najprv som začula, ako čosi v kríkoch zašumelo.",
+    "form": "čosi",
+    "alt": "všetko",
+    "placement": "S",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "4c87b1ced405ba9",
+    "ids": [
+      "daa6aa23e6e0e15",
+      "4a53923a78890fe"
+    ],
+    "answers": [
+      "Áno, obraz ma sprevádzal celý deň.",
+      "Nie, obraz ma sprevádzal celý deň."
+    ],
+    "source": "Stále som mal pred sebou obraz ženy v medailóne.",
+    "form": "Stále",
+    "alt": "Občas",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "663732e9947e546",
+    "ids": [
+      "9b0404979d2f432",
+      "6f86f5dd8a3b602"
+    ],
+    "answers": [
+      "Eve som zostal verný.",
+      "Pri Júlii som zostal."
+    ],
+    "source": "\"Ale Júliu som nezradil,\" poznamenal.",
+    "form": "nezradil",
+    "alt": "neopustil",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "684cf375fd7b878",
+    "ids": [
+      "ea7df640eb5cd8e",
+      "51bb697af767272"
+    ],
+    "answers": [
+      "Usiloval sa uchrániť náboženské presvedčenie.",
+      "Usiloval sa uchrániť rodový pôvod pred miešaním."
+    ],
+    "source": "Vo svojich snahách o zachovanie čistoty viery sa opieral väčšinou o inkvizíciu.",
+    "form": "viery",
+    "alt": "krvi",
+    "placement": "S",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "8d851dfd84ea302",
+    "ids": [
+      "cfad8d32f5b3e88",
+      "56099beea1ddb25"
+    ],
+    "answers": [
+      "Opisuje živú aktivitu v meste.",
+      "Opisuje výmenu tovaru."
+    ],
+    "source": "V meste včiel pri starej striebornej jedli panoval čulý ruch.",
+    "form": "ruch",
+    "alt": "obchod",
+    "placement": "S",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "92b22d701fa796e",
+    "ids": [
+      "e72c4eb3d7e9da7",
+      "2694c13096b338d"
+    ],
+    "answers": [
+      "Áno, ozval sa jeden list.",
+      "Nie, ozval sa iba jeden list."
+    ],
+    "source": "Najprv som začula, ako čosi v kríkoch zašumelo.",
+    "form": "čosi",
+    "alt": "všetko",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "a2e2a177ffa8f6e",
+    "ids": [
+      "983f4f4d036f044",
+      "7d5bbdf2afcfb9a"
+    ],
+    "answers": [
+      "Áno, dostala sa dnu.",
+      "Nie, stačil pohľad cez dvere."
+    ],
+    "source": "Vošla som do tichého bytu.",
+    "form": "Vošla",
+    "alt": "Nazrela",
+    "placement": "S",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "a8dd6ff8583c1a4",
+    "ids": [
+      "898bdf9be90710b",
+      "8db728b282f70ea"
+    ],
+    "answers": [
+      "Áno, lúka je nádherná.",
+      "Nie, izba pôsobí neútulne."
+    ],
+    "source": "“ Nie, ale vonku je tak krásne,“ odvetila som, i keď v hlave som mala len Chrisa.",
+    "form": "vonku",
+    "alt": "vnútri",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "be40be1d898b013",
+    "ids": [
+      "5b21b5c3f12ad47",
+      "28af0d6e7d7ec97"
+    ],
+    "answers": [
+      "Datuje sprístupnenie textu čitateľom.",
+      "Datuje vytvorenie textu."
+    ],
+    "source": "Posledná revízia vyšla v roku 1984.",
+    "form": "vyšla",
+    "alt": "vznikla",
+    "placement": "S",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "be884a496595cc1",
+    "ids": [
+      "e4e357adc30be34",
+      "399f36ae0a6ae75"
+    ],
+    "answers": [
+      "Hrozba bola za múrmi domu.",
+      "Hrozba bola v dome."
+    ],
+    "source": "Dom bol v predstave vtedajších ľudí akýmsi mikrokozmom, svetom samým osebe s prepracovaným systémom magickej obrany pred zlými silami vonku.",
+    "form": "vonku",
+    "alt": "vnútri",
+    "placement": "S",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "ccb84cd19ca1fb7",
+    "ids": [
+      "8fdc6ae842b1563",
+      "be271f8b95aed7d"
+    ],
+    "answers": [
+      "Meníme Petra.",
+      "Pozorujeme Jána."
+    ],
+    "source": "Obraciame ho, zmocňujeme sa jeho myslenia, pretvárame ho.",
+    "form": "pretvárame",
+    "alt": "sledujeme",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "d3c1c076636f3d5",
+    "ids": [
+      "0bbbb9128559566",
+      "6dea4db286e7458"
+    ],
+    "answers": [
+      "Nie, pri prekročení prahu bola s tebou sestra.",
+      "Áno, pri dverách si bola ešte sama."
+    ],
+    "source": "Vošla som do tichého bytu.",
+    "form": "Vošla",
+    "alt": "Nazrela",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "d435c9d6bcd54fa",
+    "ids": [
+      "c3157dec91c8630",
+      "ae9131d71dce875"
+    ],
+    "answers": [
+      "Popiera porušenie vernosti voči Júlii.",
+      "Popiera, že od Júlie odišiel."
+    ],
+    "source": "\"Ale Júliu som nezradil,\" poznamenal.",
+    "form": "nezradil",
+    "alt": "neopustil",
+    "placement": "S",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "e755b4569111cdc",
+    "ids": [
+      "fdb1292512b21f4",
+      "0d82e4b0ca46b9e"
+    ],
+    "answers": [
+      "Áno, včely tam usilovne pracovali.",
+      "Nie, med sa predával pri potoku."
+    ],
+    "source": "V meste včiel pri starej striebornej jedli panoval čulý ruch.",
+    "form": "ruch",
+    "alt": "obchod",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "eda4bc7c6d4e4e3",
+    "ids": [
+      "f4ab6a805068448",
+      "c4f9139794e53a4"
+    ],
+    "answers": [
+      "Opieral sa o cirkevný súd.",
+      "Opieral sa o matriky."
+    ],
+    "source": "Vo svojich snahách o zachovanie čistoty viery sa opieral väčšinou o inkvizíciu.",
+    "form": "viery",
+    "alt": "krvi",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "f748d6d4b8aefb5",
+    "ids": [
+      "281c5440041e4e6",
+      "5a5336760d3ec91"
+    ],
+    "answers": [
+      "Áno, sprevádzala ťa bez prestávky.",
+      "Nie, prvý raz si ju videl až dnes."
+    ],
+    "source": "Stále som mal pred sebou obraz ženy v medailóne.",
+    "form": "Stále",
+    "alt": "Včera",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {}
+  },
+  {
+    "key": "f97d928bce5300e",
+    "ids": [
+      "827e18187f64b41",
+      "a3fb5baea3809ae"
+    ],
+    "answers": [
+      "Je to model A.",
+      "Je to model B."
+    ],
+    "source": "Kepler bol prvý, kto vymyslel systém, ktorý správne opisoval detaily pohybov planét okolo Slnka nachádzajúceho sa v strede.",
+    "form": "okolo",
+    "alt": "od",
+    "placement": "Q",
+    "alternate_image": null,
+    "counterbalance": {}
+  }
+]

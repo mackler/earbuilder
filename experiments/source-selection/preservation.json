@@ -1,0 +1,112 @@
+[
+  {
+    "family": 1,
+    "source": "UD/mojaprvalaska:laa005:laska005-p8s3",
+    "mode": "fixed",
+    "placement": "Q",
+    "verbatim": false,
+    "source_tokens": 8,
+    "unchanged": 7,
+    "verdict": "fail"
+  },
+  {
+    "family": 2,
+    "source": "UD/mojaprvalaska:laa070:laska070-p6s1",
+    "mode": "fixed",
+    "placement": "Q",
+    "verbatim": false,
+    "source_tokens": 12,
+    "unchanged": 9,
+    "verdict": "fail"
+  },
+  {
+    "family": 3,
+    "source": "UD/mojaprvalaska:laa109:laska109-p1s1",
+    "mode": "fixed",
+    "placement": "Q",
+    "verbatim": false,
+    "source_tokens": 4,
+    "unchanged": 3,
+    "verdict": "fail"
+  },
+  {
+    "family": 5,
+    "source": "UD/psiakoza:Psia-koza-132:Psia_koza_132-p1s12",
+    "mode": "fixed",
+    "placement": "Q",
+    "verbatim": false,
+    "source_tokens": 11,
+    "unchanged": 3,
+    "verdict": "fail"
+  },
+  {
+    "family": 6,
+    "source": "Tatoeba/6366540",
+    "mode": "fixed",
+    "placement": "Q",
+    "verbatim": false,
+    "source_tokens": 5,
+    "unchanged": 4,
+    "verdict": "fail"
+  },
+  {
+    "family": 11,
+    "source": "Tatoeba/13659607",
+    "mode": "fixed",
+    "placement": "Q",
+    "verbatim": true,
+    "source_tokens": 8,
+    "unchanged": 8,
+    "verdict": "fail"
+  },
+  {
+    "family": 13,
+    "source": "Tatoeba/9038292",
+    "mode": "adaptive",
+    "placement": "Q",
+    "verbatim": true,
+    "source_tokens": 5,
+    "unchanged": 5,
+    "verdict": "fail"
+  },
+  {
+    "family": 14,
+    "source": "Tatoeba/4739592",
+    "mode": "adaptive",
+    "placement": "Q",
+    "verbatim": true,
+    "source_tokens": 4,
+    "unchanged": 4,
+    "verdict": "fail"
+  },
+  {
+    "family": 15,
+    "source": "Tatoeba/1044707",
+    "mode": "adaptive",
+    "placement": "Q",
+    "verbatim": false,
+    "source_tokens": 5,
+    "unchanged": 3,
+    "verdict": "fail"
+  },
+  {
+    "family": 16,
+    "source": "Tatoeba/1044707",
+    "mode": "placement-control",
+    "placement": "S",
+    "verbatim": true,
+    "source_tokens": 5,
+    "unchanged": 5,
+    "verdict": "fail"
+  },
+  {
+    "family": 17,
+    "source": "Tatoeba/1044707",
+    "mode": "placement-control",
+    "placement": "answer",
+    "verbatim": true,
+    "source_tokens": 5,
+    "unchanged": 5,
+    "verdict": "fail"
+  }
+]

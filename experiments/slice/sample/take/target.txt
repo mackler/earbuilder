@@ -1,0 +1,1 @@
+Target Vziat TakePossession Verb FirstSingularPerfective "vezmem"

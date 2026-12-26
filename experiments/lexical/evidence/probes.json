@@ -1,0 +1,700 @@
+[
+  {
+    "family": "milosferko2:ferko07:ferko07-p10s1/9/koreň",
+    "original": "Z pskovských nálezov sú zaujímavé predovšetkým amulety — zajace, objavené v Gdovskej mohyle.",
+    "substitute": "Z pskovských nálezov sú zaujímavé predovšetkým amulety — korene, objavené v Gdovskej mohyle.",
+    "question": "O čom je reč – o zvierati alebo o rastline?",
+    "masked": "Z pskovských nálezov sú zaujímavé predovšetkým amulety — […], objavené v Gdovskej mohyle.",
+    "grammar_view": "Z pskovských nálezov sú zaujímavé predovšetkým amulety — [Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur], objavené v Gdovskej mohyle.",
+    "masked_pair_identical": true,
+    "morphology_only_pair_identical": true,
+    "alternate_potential_fillers": [],
+    "reduced_clause": "Z pskovských nálezov sú zaujímavé predovšetkým amulety — zajace",
+    "reduced_context_changed": true,
+    "root_overlap": [],
+    "polarity_prefix_asymmetric": false,
+    "dev_unigram": [
+      0,
+      0
+    ],
+    "dev_local_pairs": [
+      0,
+      0
+    ],
+    "frequency_origin_prediction": "abstain",
+    "collocation_origin_prediction": "abstain",
+    "real_world_and_valency_flags": [
+      "check reference or figurative classification"
+    ],
+    "resource_class_answer_change": true,
+    "contextual_answer_change": "unknown",
+    "explicit_lemma_leak": false,
+    "distractor_form_collisions": [],
+    "alternative_sentences": []
+  },
+  {
+    "family": "milosferko2:ferko18:ferko18-p1s5/9/koreň",
+    "original": "Takýmito duchmi môžu byť medvede, vlky, zajace, jelene, kačky, orly, sovy a vrany.",
+    "substitute": "Takýmito duchmi môžu byť medvede, vlky, korene, jelene, kačky, orly, sovy a vrany.",
+    "question": "O čom je reč – o zvierati alebo o rastline?",
+    "masked": "Takýmito duchmi môžu byť medvede, vlky, […], jelene, kačky, orly, sovy a vrany.",
+    "grammar_view": "Takýmito duchmi môžu byť medvede, vlky, [Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur], jelene, kačky, orly, sovy a vrany.",
+    "masked_pair_identical": true,
+    "morphology_only_pair_identical": true,
+    "alternate_potential_fillers": [],
+    "reduced_clause": "zajace",
+    "reduced_context_changed": true,
+    "root_overlap": [],
+    "polarity_prefix_asymmetric": false,
+    "dev_unigram": [
+      0,
+      0
+    ],
+    "dev_local_pairs": [
+      0,
+      0
+    ],
+    "frequency_origin_prediction": "abstain",
+    "collocation_origin_prediction": "abstain",
+    "real_world_and_valency_flags": [
+      "check reference or figurative classification"
+    ],
+    "resource_class_answer_change": true,
+    "contextual_answer_change": "unknown",
+    "explicit_lemma_leak": false,
+    "distractor_form_collisions": [],
+    "alternative_sentences": []
+  },
+  {
+    "family": "orwell1984:b2125aa2:.t./3/dolu",
+    "original": "Pozdvihol zrak nahor k tej obrovskej tvári.",
+    "substitute": "Pozdvihol zrak dolu k tej obrovskej tvári.",
+    "question": "Ktorým smerom sa to deje?",
+    "masked": "Pozdvihol zrak […] k tej obrovskej tvári.",
+    "grammar_view": "Pozdvihol zrak [Degree=Pos] k tej obrovskej tvári.",
+    "masked_pair_identical": true,
+    "morphology_only_pair_identical": true,
+    "alternate_potential_fillers": [],
+    "reduced_clause": "Pozdvihol zrak nahor k tej obrovskej tvári.",
+    "reduced_context_changed": false,
+    "root_overlap": [],
+    "polarity_prefix_asymmetric": false,
+    "dev_unigram": [
+      0,
+      0
+    ],
+    "dev_local_pairs": [
+      0,
+      0
+    ],
+    "frequency_origin_prediction": "abstain",
+    "collocation_origin_prediction": "abstain",
+    "real_world_and_valency_flags": [
+      "check direction of actual motion versus gaze or metaphor"
+    ],
+    "resource_class_answer_change": true,
+    "contextual_answer_change": "unknown",
+    "explicit_lemma_leak": false,
+    "distractor_form_collisions": [],
+    "alternative_sentences": []
+  },
+  {
+    "family": "psiakoza:Psia-koza-029:Psia_koza_029-p4s5/6/dolu",
+    "original": "Čo bolo v listoch posielaných nahor, nikdy som sa nedozvedel.",
+    "substitute": "Čo bolo v listoch posielaných dolu, nikdy som sa nedozvedel.",
+    "question": "Ktorým smerom sa to deje?",
+    "masked": "Čo bolo v listoch posielaných […], nikdy som sa nedozvedel.",
+    "grammar_view": "Čo bolo v listoch posielaných [Degree=Pos], nikdy som sa nedozvedel.",
+    "masked_pair_identical": true,
+    "morphology_only_pair_identical": true,
+    "alternate_potential_fillers": [],
+    "reduced_clause": "Čo bolo v listoch posielaných nahor",
+    "reduced_context_changed": true,
+    "root_overlap": [],
+    "polarity_prefix_asymmetric": false,
+    "dev_unigram": [
+      0,
+      0
+    ],
+    "dev_local_pairs": [
+      0,
+      0
+    ],
+    "frequency_origin_prediction": "abstain",
+    "collocation_origin_prediction": "abstain",
+    "real_world_and_valency_flags": [],
+    "resource_class_answer_change": true,
+    "contextual_answer_change": "unknown",
+    "explicit_lemma_leak": false,
+    "distractor_form_collisions": [],
+    "alternative_sentences": []
+  },
+  {
+    "family": "wikipedia:wiki-23:wiki_23-p5s6/3/skôr",
+    "original": "O rok neskôr potom Turci pristúpili na rokovania mieri, ktoré vyústili do tzv. Karlovackého mieru.",
+    "substitute": "O rok skôr potom Turci pristúpili na rokovania mieri, ktoré vyústili do tzv. Karlovackého mieru.",
+    "question": "Kedy sa to deje vzhľadom na uvedenú udalosť?",
+    "masked": "O rok […] potom Turci pristúpili na rokovania mieri, ktoré vyústili do tzv. Karlovackého mieru.",
+    "grammar_view": "O rok [Degree=Pos] potom Turci pristúpili na rokovania mieri, ktoré vyústili do tzv. Karlovackého mieru.",
+    "masked_pair_identical": true,
+    "morphology_only_pair_identical": true,
+    "alternate_potential_fillers": [],
+    "reduced_clause": "O rok neskôr potom Turci pristúpili na rokovania mieri",
+    "reduced_context_changed": true,
+    "root_overlap": [],
+    "polarity_prefix_asymmetric": true,
+    "dev_unigram": [
+      6,
+      1
+    ],
+    "dev_local_pairs": [
+      0,
+      0
+    ],
+    "frequency_origin_prediction": "correct",
+    "collocation_origin_prediction": "abstain",
+    "real_world_and_valency_flags": [
+      "reference event needs contextual grounding"
+    ],
+    "resource_class_answer_change": true,
+    "contextual_answer_change": "unknown",
+    "explicit_lemma_leak": false,
+    "distractor_form_collisions": [],
+    "alternative_sentences": []
+  },
+  {
+    "family": "wikipedia:wiki-27:wiki_27-p5s2/16/skôr",
+    "original": "Zenón svoj sľub dodržal: Uväznil svojich zajatcov do prázdnej vodnej nádrže, kde sa neskôr udusili.",
+    "substitute": "Zenón svoj sľub dodržal: Uväznil svojich zajatcov do prázdnej vodnej nádrže, kde sa skôr udusili.",
+    "question": "Kedy sa to deje vzhľadom na uvedenú udalosť?",
+    "masked": "Zenón svoj sľub dodržal: Uväznil svojich zajatcov do prázdnej vodnej nádrže, kde sa […] udusili.",
+    "grammar_view": "Zenón svoj sľub dodržal: Uväznil svojich zajatcov do prázdnej vodnej nádrže, kde sa [Degree=Pos] udusili.",
+    "masked_pair_identical": true,
+    "morphology_only_pair_identical": true,
+    "alternate_potential_fillers": [],
+    "reduced_clause": "kde sa neskôr udusili.",
+    "reduced_context_changed": true,
+    "root_overlap": [],
+    "polarity_prefix_asymmetric": true,
+    "dev_unigram": [
+      6,
+      1
+    ],
+    "dev_local_pairs": [
+      0,
+      0
+    ],
+    "frequency_origin_prediction": "correct",
+    "collocation_origin_prediction": "abstain",
+    "real_world_and_valency_flags": [
+      "reference event needs contextual grounding"
+    ],
+    "resource_class_answer_change": true,
+    "contextual_answer_change": "unknown",
+    "explicit_lemma_leak": false,
+    "distractor_form_collisions": [],
+    "alternative_sentences": []
+  },
+  {
+    "family": "wikipedia2:wiki-nove-019:wiki_nove_019-p5s9/1/skôr",
+    "original": "Neskôr bol rehabilitovaný.",
+    "substitute": "Skôr bol rehabilitovaný.",
+    "question": "Kedy sa to deje vzhľadom na uvedenú udalosť?",
+    "masked": "[…] bol rehabilitovaný.",
+    "grammar_view": "[Degree=Pos] bol rehabilitovaný.",
+    "masked_pair_identical": true,
+    "morphology_only_pair_identical": true,
+    "alternate_potential_fillers": [],
+    "reduced_clause": "Neskôr bol rehabilitovaný.",
+    "reduced_context_changed": false,
+    "root_overlap": [],
+    "polarity_prefix_asymmetric": true,
+    "dev_unigram": [
+      6,
+      1
+    ],
+    "dev_local_pairs": [
+      1,
+      0
+    ],
+    "frequency_origin_prediction": "correct",
+    "collocation_origin_prediction": "correct",
+    "real_world_and_valency_flags": [
+      "reference event needs contextual grounding"
+    ],
+    "resource_class_answer_change": true,
+    "contextual_answer_change": "unknown",
+    "explicit_lemma_leak": false,
+    "distractor_form_collisions": [],
+    "alternative_sentences": []
+  },
+  {
+    "family": "orwell1984:bsnk360:.c./1/skôr",
+    "original": "Neskôr vám zaobstaráme niečo iné.",
+    "substitute": "Skôr vám zaobstaráme niečo iné.",
+    "question": "Kedy sa to deje vzhľadom na uvedenú udalosť?",
+    "masked": "[…] vám zaobstaráme niečo iné.",
+    "grammar_view": "[Degree=Pos] vám zaobstaráme niečo iné.",
+    "masked_pair_identical": true,
+    "morphology_only_pair_identical": true,
+    "alternate_potential_fillers": [],
+    "reduced_clause": "Neskôr vám zaobstaráme niečo iné.",
+    "reduced_context_changed": false,
+    "root_overlap": [],
+    "polarity_prefix_asymmetric": true,
+    "dev_unigram": [
+      6,
+      1
+    ],
+    "dev_local_pairs": [
+      0,
+      0
+    ],
+    "frequency_origin_prediction": "correct",
+    "collocation_origin_prediction": "abstain",
+    "real_world_and_valency_flags": [
+      "reference event needs contextual grounding"
+    ],
+    "resource_class_answer_change": true,
+    "contextual_answer_change": "unknown",
+    "explicit_lemma_leak": false,
+    "distractor_form_collisions": [],
+    "alternative_sentences": []
+  },
+  {
+    "family": "orwell1984:bsnk275:.h./16/predať",
+    "original": "V rohu na sklápacom stole v pološere sa jasne lesklo sklené ťažidlo, ktoré tam kúpil na poslednej návšteve.",
+    "substitute": "V rohu na sklápacom stole v pološere sa jasne lesklo sklené ťažidlo, ktoré tam predal na poslednej návšteve.",
+    "question": "Čo sa podľa vety deje s vlastníctvom predmetu?",
+    "masked": "V rohu na sklápacom stole v pološere sa jasne lesklo sklené ťažidlo, ktoré tam […] na poslednej návšteve.",
+    "grammar_view": "V rohu na sklápacom stole v pološere sa jasne lesklo sklené ťažidlo, ktoré tam [Animacy=Anim|Aspect=Perf|Gender=Masc|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part] na poslednej návšteve.",
+    "masked_pair_identical": true,
+    "morphology_only_pair_identical": true,
+    "alternate_potential_fillers": [
+      "oddal"
+    ],
+    "reduced_clause": "ktoré tam kúpil na poslednej návšteve.",
+    "reduced_context_changed": true,
+    "root_overlap": [
+      "predmetu"
+    ],
+    "polarity_prefix_asymmetric": false,
+    "dev_unigram": [
+      0,
+      1
+    ],
+    "dev_local_pairs": [
+      0,
+      0
+    ],
+    "frequency_origin_prediction": "incorrect",
+    "collocation_origin_prediction": "abstain",
+    "real_world_and_valency_flags": [],
+    "resource_class_answer_change": true,
+    "contextual_answer_change": "unknown",
+    "explicit_lemma_leak": false,
+    "distractor_form_collisions": [],
+    "alternative_sentences": [
+      "V rohu na sklápacom stole v pološere sa jasne lesklo sklené ťažidlo, ktoré tam oddal na poslednej návšteve."
+    ]
+  },
+  {
+    "family": "orwell1984:bsnk275:.h./16/oddať",
+    "original": "V rohu na sklápacom stole v pološere sa jasne lesklo sklené ťažidlo, ktoré tam kúpil na poslednej návšteve.",
+    "substitute": "V rohu na sklápacom stole v pološere sa jasne lesklo sklené ťažidlo, ktoré tam oddal na poslednej návšteve.",
+    "question": "Čo sa podľa vety deje s vlastníctvom predmetu?",
+    "masked": "V rohu na sklápacom stole v pološere sa jasne lesklo sklené ťažidlo, ktoré tam […] na poslednej návšteve.",
+    "grammar_view": "V rohu na sklápacom stole v pološere sa jasne lesklo sklené ťažidlo, ktoré tam [Animacy=Anim|Aspect=Perf|Gender=Masc|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part] na poslednej návšteve.",
+    "masked_pair_identical": true,
+    "morphology_only_pair_identical": true,
+    "alternate_potential_fillers": [
+      "predal"
+    ],
+    "reduced_clause": "ktoré tam kúpil na poslednej návšteve.",
+    "reduced_context_changed": true,
+    "root_overlap": [],
+    "polarity_prefix_asymmetric": false,
+    "dev_unigram": [
+      0,
+      0
+    ],
+    "dev_local_pairs": [
+      0,
+      0
+    ],
+    "frequency_origin_prediction": "abstain",
+    "collocation_origin_prediction": "abstain",
+    "real_world_and_valency_flags": [],
+    "resource_class_answer_change": true,
+    "contextual_answer_change": "unknown",
+    "explicit_lemma_leak": false,
+    "distractor_form_collisions": [],
+    "alternative_sentences": [
+      "V rohu na sklápacom stole v pološere sa jasne lesklo sklené ťažidlo, ktoré tam predal na poslednej návšteve."
+    ]
+  },
+  {
+    "family": "psiakoza:Psia-koza-137:Psia_koza_137-p1s4/1/predať",
+    "original": "Kúpil som, čo bolo treba, a odišiel som.",
+    "substitute": "Predal som, čo bolo treba, a odišiel som.",
+    "question": "Čo sa podľa vety deje s vlastníctvom predmetu?",
+    "masked": "[…] som, čo bolo treba, a odišiel som.",
+    "grammar_view": "[Animacy=Anim|Aspect=Perf|Gender=Masc|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part] som, čo bolo treba, a odišiel som.",
+    "masked_pair_identical": true,
+    "morphology_only_pair_identical": true,
+    "alternate_potential_fillers": [
+      "Oddal"
+    ],
+    "reduced_clause": "Kúpil som",
+    "reduced_context_changed": true,
+    "root_overlap": [
+      "predmetu"
+    ],
+    "polarity_prefix_asymmetric": false,
+    "dev_unigram": [
+      0,
+      1
+    ],
+    "dev_local_pairs": [
+      0,
+      0
+    ],
+    "frequency_origin_prediction": "incorrect",
+    "collocation_origin_prediction": "abstain",
+    "real_world_and_valency_flags": [
+      "no annotated direct object for ownership question"
+    ],
+    "resource_class_answer_change": true,
+    "contextual_answer_change": "unknown",
+    "explicit_lemma_leak": false,
+    "distractor_form_collisions": [],
+    "alternative_sentences": [
+      "Oddal som, čo bolo treba, a odišiel som."
+    ]
+  },
+  {
+    "family": "psiakoza:Psia-koza-137:Psia_koza_137-p1s4/1/oddať",
+    "original": "Kúpil som, čo bolo treba, a odišiel som.",
+    "substitute": "Oddal som, čo bolo treba, a odišiel som.",
+    "question": "Čo sa podľa vety deje s vlastníctvom predmetu?",
+    "masked": "[…] som, čo bolo treba, a odišiel som.",
+    "grammar_view": "[Animacy=Anim|Aspect=Perf|Gender=Masc|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part] som, čo bolo treba, a odišiel som.",
+    "masked_pair_identical": true,
+    "morphology_only_pair_identical": true,
+    "alternate_potential_fillers": [
+      "Predal"
+    ],
+    "reduced_clause": "Kúpil som",
+    "reduced_context_changed": true,
+    "root_overlap": [],
+    "polarity_prefix_asymmetric": false,
+    "dev_unigram": [
+      0,
+      0
+    ],
+    "dev_local_pairs": [
+      0,
+      0
+    ],
+    "frequency_origin_prediction": "abstain",
+    "collocation_origin_prediction": "abstain",
+    "real_world_and_valency_flags": [
+      "no annotated direct object for ownership question"
+    ],
+    "resource_class_answer_change": true,
+    "contextual_answer_change": "unknown",
+    "explicit_lemma_leak": false,
+    "distractor_form_collisions": [],
+    "alternative_sentences": [
+      "Predal som, čo bolo treba, a odišiel som."
+    ]
+  },
+  {
+    "family": "wikipedia:wiki2367:wiki2367-p1s115/10/predať",
+    "original": "S pomocou, a odporúčaním Jána Blahoslava Benediktiho ho dostal dňa 5. apríla 1819.",
+    "substitute": "S pomocou, a odporúčaním Jána Blahoslava Benediktiho ho predal dňa 5. apríla 1819.",
+    "question": "Čo sa podľa vety deje s vlastníctvom predmetu?",
+    "masked": "S pomocou, a odporúčaním Jána Blahoslava Benediktiho ho […] dňa 5. apríla 1819.",
+    "grammar_view": "S pomocou, a odporúčaním Jána Blahoslava Benediktiho ho [Animacy=Anim|Aspect=Perf|Gender=Masc|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part] dňa 5. apríla 1819.",
+    "masked_pair_identical": true,
+    "morphology_only_pair_identical": true,
+    "alternate_potential_fillers": [
+      "oddal"
+    ],
+    "reduced_clause": "a odporúčaním Jána Blahoslava Benediktiho ho dostal dňa 5. apríla 1819.",
+    "reduced_context_changed": true,
+    "root_overlap": [
+      "predmetu"
+    ],
+    "polarity_prefix_asymmetric": false,
+    "dev_unigram": [
+      7,
+      1
+    ],
+    "dev_local_pairs": [
+      0,
+      0
+    ],
+    "frequency_origin_prediction": "correct",
+    "collocation_origin_prediction": "abstain",
+    "real_world_and_valency_flags": [],
+    "resource_class_answer_change": true,
+    "contextual_answer_change": "unknown",
+    "explicit_lemma_leak": false,
+    "distractor_form_collisions": [],
+    "alternative_sentences": [
+      "S pomocou, a odporúčaním Jána Blahoslava Benediktiho ho oddal dňa 5. apríla 1819."
+    ]
+  },
+  {
+    "family": "wikipedia:wiki2367:wiki2367-p1s115/10/oddať",
+    "original": "S pomocou, a odporúčaním Jána Blahoslava Benediktiho ho dostal dňa 5. apríla 1819.",
+    "substitute": "S pomocou, a odporúčaním Jána Blahoslava Benediktiho ho oddal dňa 5. apríla 1819.",
+    "question": "Čo sa podľa vety deje s vlastníctvom predmetu?",
+    "masked": "S pomocou, a odporúčaním Jána Blahoslava Benediktiho ho […] dňa 5. apríla 1819.",
+    "grammar_view": "S pomocou, a odporúčaním Jána Blahoslava Benediktiho ho [Animacy=Anim|Aspect=Perf|Gender=Masc|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part] dňa 5. apríla 1819.",
+    "masked_pair_identical": true,
+    "morphology_only_pair_identical": true,
+    "alternate_potential_fillers": [
+      "predal"
+    ],
+    "reduced_clause": "a odporúčaním Jána Blahoslava Benediktiho ho dostal dňa 5. apríla 1819.",
+    "reduced_context_changed": true,
+    "root_overlap": [],
+    "polarity_prefix_asymmetric": false,
+    "dev_unigram": [
+      7,
+      0
+    ],
+    "dev_local_pairs": [
+      0,
+      0
+    ],
+    "frequency_origin_prediction": "correct",
+    "collocation_origin_prediction": "abstain",
+    "real_world_and_valency_flags": [],
+    "resource_class_answer_change": true,
+    "contextual_answer_change": "unknown",
+    "explicit_lemma_leak": false,
+    "distractor_form_collisions": [],
+    "alternative_sentences": [
+      "S pomocou, a odporúčaním Jána Blahoslava Benediktiho ho predal dňa 5. apríla 1819."
+    ]
+  },
+  {
+    "family": "wikipedia:wiki2371:wiki2371-p1s55/4/predať",
+    "original": "Začiatkom roka 1910 dostal novú šancu.",
+    "substitute": "Začiatkom roka 1910 predal novú šancu.",
+    "question": "Čo sa podľa vety deje s vlastníctvom predmetu?",
+    "masked": "Začiatkom roka 1910 […] novú šancu.",
+    "grammar_view": "Začiatkom roka 1910 [Animacy=Anim|Aspect=Perf|Gender=Masc|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part] novú šancu.",
+    "masked_pair_identical": true,
+    "morphology_only_pair_identical": true,
+    "alternate_potential_fillers": [
+      "oddal"
+    ],
+    "reduced_clause": "Začiatkom roka 1910 dostal novú šancu.",
+    "reduced_context_changed": false,
+    "root_overlap": [
+      "predmetu"
+    ],
+    "polarity_prefix_asymmetric": false,
+    "dev_unigram": [
+      7,
+      1
+    ],
+    "dev_local_pairs": [
+      0,
+      0
+    ],
+    "frequency_origin_prediction": "correct",
+    "collocation_origin_prediction": "abstain",
+    "real_world_and_valency_flags": [],
+    "resource_class_answer_change": true,
+    "contextual_answer_change": "unknown",
+    "explicit_lemma_leak": false,
+    "distractor_form_collisions": [],
+    "alternative_sentences": [
+      "Začiatkom roka 1910 oddal novú šancu."
+    ]
+  },
+  {
+    "family": "wikipedia:wiki2371:wiki2371-p1s55/4/oddať",
+    "original": "Začiatkom roka 1910 dostal novú šancu.",
+    "substitute": "Začiatkom roka 1910 oddal novú šancu.",
+    "question": "Čo sa podľa vety deje s vlastníctvom predmetu?",
+    "masked": "Začiatkom roka 1910 […] novú šancu.",
+    "grammar_view": "Začiatkom roka 1910 [Animacy=Anim|Aspect=Perf|Gender=Masc|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part] novú šancu.",
+    "masked_pair_identical": true,
+    "morphology_only_pair_identical": true,
+    "alternate_potential_fillers": [
+      "predal"
+    ],
+    "reduced_clause": "Začiatkom roka 1910 dostal novú šancu.",
+    "reduced_context_changed": false,
+    "root_overlap": [],
+    "polarity_prefix_asymmetric": false,
+    "dev_unigram": [
+      7,
+      0
+    ],
+    "dev_local_pairs": [
+      0,
+      0
+    ],
+    "frequency_origin_prediction": "correct",
+    "collocation_origin_prediction": "abstain",
+    "real_world_and_valency_flags": [],
+    "resource_class_answer_change": true,
+    "contextual_answer_change": "unknown",
+    "explicit_lemma_leak": false,
+    "distractor_form_collisions": [],
+    "alternative_sentences": [
+      "Začiatkom roka 1910 predal novú šancu."
+    ]
+  },
+  {
+    "family": "psiakoza:Psia-koza-134:Psia_koza_134-p3s6/1/predať",
+    "original": "Dostala guráž.",
+    "substitute": "Predala guráž.",
+    "question": "Čo sa podľa vety deje s vlastníctvom predmetu?",
+    "masked": "[…] guráž.",
+    "grammar_view": "[Aspect=Perf|Gender=Fem|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part] guráž.",
+    "masked_pair_identical": true,
+    "morphology_only_pair_identical": true,
+    "alternate_potential_fillers": [
+      "Oddala"
+    ],
+    "reduced_clause": "Dostala guráž.",
+    "reduced_context_changed": false,
+    "root_overlap": [
+      "predmetu"
+    ],
+    "polarity_prefix_asymmetric": false,
+    "dev_unigram": [
+      7,
+      1
+    ],
+    "dev_local_pairs": [
+      0,
+      0
+    ],
+    "frequency_origin_prediction": "correct",
+    "collocation_origin_prediction": "abstain",
+    "real_world_and_valency_flags": [],
+    "resource_class_answer_change": true,
+    "contextual_answer_change": "unknown",
+    "explicit_lemma_leak": false,
+    "distractor_form_collisions": [],
+    "alternative_sentences": [
+      "Oddala guráž."
+    ]
+  },
+  {
+    "family": "psiakoza:Psia-koza-134:Psia_koza_134-p3s6/1/oddať",
+    "original": "Dostala guráž.",
+    "substitute": "Oddala guráž.",
+    "question": "Čo sa podľa vety deje s vlastníctvom predmetu?",
+    "masked": "[…] guráž.",
+    "grammar_view": "[Aspect=Perf|Gender=Fem|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part] guráž.",
+    "masked_pair_identical": true,
+    "morphology_only_pair_identical": true,
+    "alternate_potential_fillers": [
+      "Predala"
+    ],
+    "reduced_clause": "Dostala guráž.",
+    "reduced_context_changed": false,
+    "root_overlap": [],
+    "polarity_prefix_asymmetric": false,
+    "dev_unigram": [
+      7,
+      0
+    ],
+    "dev_local_pairs": [
+      0,
+      0
+    ],
+    "frequency_origin_prediction": "correct",
+    "collocation_origin_prediction": "abstain",
+    "real_world_and_valency_flags": [],
+    "resource_class_answer_change": true,
+    "contextual_answer_change": "unknown",
+    "explicit_lemma_leak": false,
+    "distractor_form_collisions": [],
+    "alternative_sentences": [
+      "Predala guráž."
+    ]
+  },
+  {
+    "family": "rozpravky:039-ariel:039.ariel-p10s4/1/predať",
+    "original": "Dostane ich.",
+    "substitute": "Predá ich.",
+    "question": "Čo sa podľa vety deje s vlastníctvom predmetu?",
+    "masked": "[…] ich.",
+    "grammar_view": "[Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Polarity=Pos|Tense=Pres|VerbForm=Fin] ich.",
+    "masked_pair_identical": true,
+    "morphology_only_pair_identical": true,
+    "alternate_potential_fillers": [
+      "Oddá"
+    ],
+    "reduced_clause": "Dostane ich.",
+    "reduced_context_changed": false,
+    "root_overlap": [
+      "predmetu"
+    ],
+    "polarity_prefix_asymmetric": false,
+    "dev_unigram": [
+      7,
+      1
+    ],
+    "dev_local_pairs": [
+      0,
+      0
+    ],
+    "frequency_origin_prediction": "correct",
+    "collocation_origin_prediction": "abstain",
+    "real_world_and_valency_flags": [],
+    "resource_class_answer_change": true,
+    "contextual_answer_change": "unknown",
+    "explicit_lemma_leak": false,
+    "distractor_form_collisions": [],
+    "alternative_sentences": [
+      "Oddá ich."
+    ]
+  },
+  {
+    "family": "rozpravky:039-ariel:039.ariel-p10s4/1/oddať",
+    "original": "Dostane ich.",
+    "substitute": "Oddá ich.",
+    "question": "Čo sa podľa vety deje s vlastníctvom predmetu?",
+    "masked": "[…] ich.",
+    "grammar_view": "[Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Polarity=Pos|Tense=Pres|VerbForm=Fin] ich.",
+    "masked_pair_identical": true,
+    "morphology_only_pair_identical": true,
+    "alternate_potential_fillers": [
+      "Predá"
+    ],
+    "reduced_clause": "Dostane ich.",
+    "reduced_context_changed": false,
+    "root_overlap": [],
+    "polarity_prefix_asymmetric": false,
+    "dev_unigram": [
+      7,
+      0
+    ],
+    "dev_local_pairs": [
+      0,
+      0
+    ],
+    "frequency_origin_prediction": "correct",
+    "collocation_origin_prediction": "abstain",
+    "real_world_and_valency_flags": [],
+    "resource_class_answer_change": true,
+    "contextual_answer_change": "unknown",
+    "explicit_lemma_leak": false,
+    "distractor_form_collisions": [],
+    "alternative_sentences": [
+      "Predá ich."
+    ]
+  }
+]

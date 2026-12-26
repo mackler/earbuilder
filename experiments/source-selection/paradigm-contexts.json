@@ -1,0 +1,398 @@
+{
+  "mať": {
+    "word": "mať",
+    "tags": [
+      "VIe+"
+    ],
+    "UD": [
+      "VIe+"
+    ],
+    "automatic": {
+      "VERB|Aspect=Imp|Polarity=Pos|VerbForm=Inf": {
+        "id": "2428677",
+        "credit": "slovak"
+      }
+    }
+  },
+  "mám": {
+    "word": "mať",
+    "tags": [
+      "VKesa+"
+    ],
+    "UD": [
+      "VKesa+"
+    ],
+    "automatic": {
+      "VERB|Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Polarity=Pos|Tense=Pres|VerbForm=Fin": {
+        "id": "408366",
+        "credit": "Rin"
+      }
+    }
+  },
+  "máš": {
+    "word": "mať",
+    "tags": [
+      "VKesb+"
+    ],
+    "UD": [
+      "VKesb+"
+    ],
+    "automatic": {
+      "VERB|Aspect=Imp|Mood=Ind|Number=Sing|Person=2|Polarity=Pos|Tense=Pres|VerbForm=Fin": {
+        "id": "637904",
+        "credit": "Aleksandro40"
+      }
+    }
+  },
+  "má": {
+    "word": "mať",
+    "tags": [
+      "VKesc+"
+    ],
+    "UD": [
+      "VKesc+"
+    ],
+    "automatic": {
+      "VERB|Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Polarity=Pos|Tense=Pres|VerbForm=Fin": {
+        "id": "409164",
+        "credit": "Rin"
+      }
+    }
+  },
+  "máme": {
+    "word": "mať",
+    "tags": [
+      "VKepa+"
+    ],
+    "UD": [
+      "VKepa+"
+    ],
+    "automatic": {
+      "VERB|Aspect=Imp|Mood=Ind|Number=Plur|Person=1|Polarity=Pos|Tense=Pres|VerbForm=Fin": {
+        "id": "5016934",
+        "credit": "tinnatay"
+      }
+    }
+  },
+  "máte": {
+    "word": "mať",
+    "tags": [
+      "VKepb+"
+    ],
+    "UD": [
+      "VKepb+"
+    ],
+    "automatic": {
+      "VERB|Aspect=Imp|Mood=Ind|Number=Plur|Person=2|Polarity=Pos|Tense=Pres|VerbForm=Fin": {
+        "id": "748399",
+        "credit": "julius"
+      }
+    }
+  },
+  "majú": {
+    "word": "mať",
+    "tags": [
+      "VKepc+"
+    ],
+    "UD": [
+      "VKepc+"
+    ],
+    "automatic": {
+      "VERB|Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Polarity=Pos|Tense=Pres|VerbForm=Fin": {
+        "id": "532210",
+        "credit": "Mofli"
+      }
+    }
+  },
+  "maj": {
+    "word": "mať",
+    "tags": [
+      "VMesb+"
+    ],
+    "UD": [
+      "VMesb+"
+    ],
+    "automatic": {
+      "VERB|Aspect=Imp|Mood=Imp|Number=Sing|Person=2|Polarity=Pos|VerbForm=Fin": {
+        "id": "9946428",
+        "credit": "Dominika7"
+      }
+    }
+  },
+  "majme": {
+    "word": "mať",
+    "tags": [
+      "VMepa+"
+    ],
+    "UD": [],
+    "automatic": {}
+  },
+  "majte": {
+    "word": "mať",
+    "tags": [
+      "VMepb+"
+    ],
+    "UD": [],
+    "automatic": {}
+  },
+  "majúc": {
+    "word": "mať",
+    "tags": [
+      "VHe+"
+    ],
+    "UD": [],
+    "automatic": {}
+  },
+  "mal": {
+    "word": "mať",
+    "tags": [
+      "VLesai+",
+      "VLesam+",
+      "VLesbi+",
+      "VLesbm+",
+      "VLesci+",
+      "VLescm+"
+    ],
+    "UD": [
+      "VLesam+",
+      "VLesbm+",
+      "VLesci+",
+      "VLescm+"
+    ],
+    "automatic": {
+      "VERB|Animacy=Anim|Aspect=Imp|Gender=Masc|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part": {
+        "id": "878895",
+        "credit": "Rukkee"
+      },
+      "VERB|Animacy=Inan|Aspect=Imp|Gender=Masc|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part": {
+        "id": "6141395",
+        "credit": "miro"
+      }
+    }
+  },
+  "mala": {
+    "word": "mať",
+    "tags": [
+      "VLesaf+",
+      "VLesbf+",
+      "VLescf+"
+    ],
+    "UD": [
+      "VLesaf+",
+      "VLescf+"
+    ],
+    "automatic": {
+      "VERB|Aspect=Imp|Gender=Fem|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part": {
+        "id": "1036387",
+        "credit": "Soninka"
+      }
+    }
+  },
+  "malo": {
+    "word": "mať",
+    "tags": [
+      "VLesan+",
+      "VLesbn+",
+      "VLescn+"
+    ],
+    "UD": [
+      "VLescn+"
+    ],
+    "automatic": {
+      "VERB|Aspect=Imp|Gender=Neut|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part": {
+        "id": "2233453",
+        "credit": "inet"
+      }
+    }
+  },
+  "mali": {
+    "word": "mať",
+    "tags": [
+      "VLepah+",
+      "VLepbh+",
+      "VLepcf+",
+      "VLepci+",
+      "VLepcm+",
+      "VLepcn+",
+      "VLepco+"
+    ],
+    "UD": [
+      "VLepah+",
+      "VLepbh+",
+      "VLepcf+",
+      "VLepci+",
+      "VLepcm+",
+      "VLepcn+",
+      "VLepco+"
+    ],
+    "automatic": {
+      "VERB|Aspect=Imp|Number=Plur|Polarity=Pos|Tense=Past|VerbForm=Part": {
+        "id": "1035708",
+        "credit": "Soninka"
+      },
+      "VERB|Animacy=Anim|Aspect=Imp|Gender=Masc|Number=Plur|Polarity=Pos|Tense=Past|VerbForm=Part": {
+        "id": "5013363",
+        "credit": "tinnatay"
+      },
+      "VERB|Animacy=Inan|Aspect=Imp|Gender=Masc|Number=Plur|Polarity=Pos|Tense=Past|VerbForm=Part": {
+        "id": "7584496",
+        "credit": "stanyas"
+      },
+      "VERB|Aspect=Imp|Gender=Neut|Number=Plur|Polarity=Pos|Tense=Past|VerbForm=Part": {
+        "id": "8954819",
+        "credit": "Dominika7"
+      },
+      "VERB|Aspect=Imp|Gender=Fem|Number=Plur|Polarity=Pos|Tense=Past|VerbForm=Part": {
+        "id": "12694108",
+        "credit": "Dominika7"
+      }
+    }
+  },
+  "ruka": {
+    "word": "ruka",
+    "tags": [
+      "SSfs1",
+      "SSfs5"
+    ],
+    "UD": [
+      "SSfs1"
+    ],
+    "automatic": {
+      "NOUN|Animacy=Anim|Case=Acc|Gender=Masc|Number=Sing": {
+        "id": "10013983",
+        "credit": "Dominika7"
+      },
+      "NOUN|Case=Nom|Gender=Fem|Number=Sing": {
+        "id": "10147586",
+        "credit": "Dominika7"
+      }
+    }
+  },
+  "ruky": {
+    "word": "ruka",
+    "tags": [
+      "SSfp1",
+      "SSfp4",
+      "SSfp5",
+      "SSfs2"
+    ],
+    "UD": [
+      "SSfp1",
+      "SSfp4",
+      "SSfs2"
+    ],
+    "automatic": {
+      "NOUN|Case=Acc|Gender=Fem|Number=Plur": {
+        "id": "2913754",
+        "credit": "springfield"
+      },
+      "NOUN|Case=Nom|Gender=Fem|Number=Plur": {
+        "id": "9960864",
+        "credit": "Vincent68"
+      },
+      "NOUN|Case=Gen|Gender=Fem|Number=Sing": {
+        "id": "11456652",
+        "credit": "Dominika7"
+      }
+    }
+  },
+  "ruke": {
+    "word": "ruka",
+    "tags": [
+      "SSfs3",
+      "SSfs6"
+    ],
+    "UD": [
+      "SSfs6"
+    ],
+    "automatic": {
+      "NOUN|Case=Loc|Gender=Fem|Number=Sing": {
+        "id": "5375700",
+        "credit": "tinnatay"
+      }
+    }
+  },
+  "ruku": {
+    "word": "ruka",
+    "tags": [
+      "SSfs4"
+    ],
+    "UD": [
+      "SSfs4"
+    ],
+    "automatic": {
+      "NOUN|Case=Acc|Gender=Fem|Number=Sing": {
+        "id": "691710",
+        "credit": "Aleksandro40"
+      }
+    }
+  },
+  "rukou": {
+    "word": "ruka",
+    "tags": [
+      "SSfs7"
+    ],
+    "UD": [
+      "SSfs7"
+    ],
+    "automatic": {
+      "NOUN|Case=Ins|Gender=Fem|Number=Sing": {
+        "id": "8923898",
+        "credit": "Dominika7"
+      }
+    }
+  },
+  "rúk": {
+    "word": "ruka",
+    "tags": [
+      "SSfp2"
+    ],
+    "UD": [
+      "SSfp2"
+    ],
+    "automatic": {
+      "NOUN|Case=Gen|Gender=Fem|Number=Plur": {
+        "id": "12632473",
+        "credit": "Dominika7"
+      }
+    }
+  },
+  "rukám": {
+    "word": "ruka",
+    "tags": [
+      "SSfp3"
+    ],
+    "UD": [],
+    "automatic": {}
+  },
+  "rukách": {
+    "word": "ruka",
+    "tags": [
+      "SSfp6"
+    ],
+    "UD": [
+      "SSfp6"
+    ],
+    "automatic": {
+      "NOUN|Case=Loc|Gender=Fem|Number=Plur": {
+        "id": "4989819",
+        "credit": "tinnatay"
+      }
+    }
+  },
+  "rukami": {
+    "word": "ruka",
+    "tags": [
+      "SSfp7"
+    ],
+    "UD": [
+      "SSfp7"
+    ],
+    "automatic": {
+      "NOUN|Case=Ins|Gender=Fem|Number=Plur": {
+        "id": "8927439",
+        "credit": "Dominika7"
+      }
+    }
+  }
+}

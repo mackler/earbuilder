@@ -1,0 +1,540 @@
+[
+  {
+    "id": 0,
+    "placement": "S",
+    "locator": "mojaprvalaska:laa066:laska066-p4s3",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+    "s": "“ Takže musím zavolať tvojmu otcovi,“ povedala.",
+    "q": "Čí otec má dostať telefonát?",
+    "alternative": "svojmu",
+    "a": "Otec oslovenej osoby.",
+    "b": "Otec hovoriacej ženy.",
+    "sense": "vlastník príbuzenského vzťahu",
+    "strategy": "source-first",
+    "changes": "tvojmu → svojmu",
+    "preserved": "Čí otec má dostať telefonát?",
+    "necessity": "vlastník príbuzenského vzťahu rozhoduje medzi odpoveďami.",
+    "alternatives": [
+      "otec oslovenej osoby",
+      "otec hovoriacej ženy"
+    ],
+    "assumptions": "Ordinary literal reading."
+  },
+  {
+    "id": 0,
+    "placement": "Q",
+    "locator": "mojaprvalaska:laa066:laska066-p4s3",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+    "s": "Eva hovorí s Petrom. Jej otec je v práci a Petrov doma.",
+    "q": "Kam má Eva zavolať, keď Petrovi povie „Musím zavolať tvojmu otcovi“?",
+    "alternative": "svojmu",
+    "a": "Domov.",
+    "b": "Do práce.",
+    "sense": "miesto podľa vlastníka",
+    "strategy": "source-first",
+    "changes": "tvojmu → svojmu",
+    "preserved": "Eva hovorí s Petrom. Jej otec je v práci a Petrov doma.",
+    "necessity": "miesto podľa vlastníka rozhoduje medzi odpoveďami.",
+    "alternatives": [
+      "domov",
+      "do práce"
+    ],
+    "assumptions": "Ordinary literal reading."
+  },
+  {
+    "id": 1,
+    "placement": "S",
+    "nomination": "this kind versus a different kind",
+    "locator": "orwell1984:b2102aa2:.ap.",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+    "s": "My takéto chyby nerobíme.",
+    "q": "Ktoré chyby podľa hovoriacich nerobia?",
+    "alternative": "iné",
+    "a": "Chyby práve ukázaného druhu.",
+    "b": "Chyby odlišného druhu.",
+    "sense": "vzťah k predvedenému príkladu",
+    "strategy": "contrast-first",
+    "changes": "takéto → iné",
+    "preserved": "Ktoré chyby podľa hovoriacich nerobia?",
+    "necessity": "vzťah k predvedenému príkladu rozhoduje medzi odpoveďami.",
+    "alternatives": [
+      "chyby práve ukázaného druhu",
+      "chyby odlišného druhu"
+    ],
+    "assumptions": "The example is salient."
+  },
+  {
+    "id": 1,
+    "placement": "Q",
+    "nomination": "this kind versus a different kind",
+    "locator": "orwell1984:b2102aa2:.ap.",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+    "s": "Na tabuli sú ukázané chyby v dátumoch. V zošite sú okrem nich aj chyby v menách.",
+    "q": "Na tabuli vidíš príklady. Kde v zošite nájdeš takéto chyby?",
+    "alternative": "iné",
+    "a": "V dátumoch.",
+    "b": "V menách.",
+    "sense": "zhoda s príkladom",
+    "strategy": "contrast-first",
+    "changes": "takéto → iné",
+    "preserved": "Na tabuli sú ukázané chyby v dátumoch. V zošite sú okrem nich aj chyby v menách.",
+    "necessity": "zhoda s príkladom rozhoduje medzi odpoveďami.",
+    "alternatives": [
+      "v dátumoch",
+      "v menách"
+    ],
+    "assumptions": "The example is salient."
+  },
+  {
+    "id": 2,
+    "placement": "S",
+    "status": "abstain",
+    "reason": "No supplied anchor."
+  },
+  {
+    "id": 2,
+    "placement": "Q",
+    "status": "abstain",
+    "reason": "No supplied anchor."
+  },
+  {
+    "id": 3,
+    "placement": "S",
+    "nomination": "through versus around",
+    "status": "abstain",
+    "reason": "No supplied anchor."
+  },
+  {
+    "id": 3,
+    "placement": "Q",
+    "nomination": "through versus around",
+    "status": "abstain",
+    "reason": "No supplied anchor."
+  },
+  {
+    "id": 4,
+    "placement": "S",
+    "status": "abstain",
+    "reason": "No supplied anchor."
+  },
+  {
+    "id": 4,
+    "placement": "Q",
+    "status": "abstain",
+    "reason": "No supplied anchor."
+  },
+  {
+    "id": 5,
+    "placement": "S",
+    "nomination": "now versus earlier",
+    "locator": "wikipedia:wiki-31:wiki_31-p8s3",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+    "s": "Teraz pripomína kávový list.",
+    "q": "Na ktoré obdobie sa vzťahuje prirovnanie?",
+    "alternative": "Predtým",
+    "a": "Na súčasnosť.",
+    "b": "Na skoršie obdobie.",
+    "sense": "čas podobnosti",
+    "strategy": "contrast-first",
+    "changes": "Teraz → Predtým",
+    "preserved": "Na ktoré obdobie sa vzťahuje prirovnanie?",
+    "necessity": "čas podobnosti rozhoduje medzi odpoveďami.",
+    "alternatives": [
+      "na súčasnosť",
+      "na skoršie obdobie"
+    ],
+    "assumptions": "Temporal reading."
+  },
+  {
+    "id": 5,
+    "placement": "Q",
+    "nomination": "now versus earlier",
+    "locator": "rozpravky:ferdo013:ferdo013-p3s1",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+    "s": "Najprv treba ísť na poštu a odtiaľ na stanicu. Ešte sme nevyrazili.",
+    "q": "Kam teraz?",
+    "alternative": "potom",
+    "a": "Na poštu.",
+    "b": "Na stanicu.",
+    "sense": "aktuálny alebo nasledujúci krok",
+    "strategy": "contrast-first",
+    "changes": "teraz → potom",
+    "preserved": "Najprv treba ísť na poštu a odtiaľ na stanicu. Ešte sme nevyrazili.",
+    "necessity": "aktuálny alebo nasledujúci krok rozhoduje medzi odpoveďami.",
+    "alternatives": [
+      "na poštu",
+      "na stanicu"
+    ],
+    "assumptions": "The route starts now."
+  },
+  {
+    "id": 6,
+    "placement": "S",
+    "locator": "durovic:durovic013:durovic013-p4s1",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+    "s": "Obsiahly vlastivedný úvod (Praefatio) k Doležalovej gramatike napísal o generáciu starší Matej Bel.",
+    "q": "Ako autor charakterizuje rozsah úvodu?",
+    "alternative": "Stručný",
+    "a": "Ako rozsiahly.",
+    "b": "Ako krátky.",
+    "sense": "rozsah textu",
+    "strategy": "source-first",
+    "changes": "Obsiahly → Stručný",
+    "preserved": "Ako autor charakterizuje rozsah úvodu?",
+    "necessity": "rozsah textu rozhoduje medzi odpoveďami.",
+    "alternatives": [
+      "ako rozsiahly",
+      "ako krátky"
+    ],
+    "assumptions": "Ordinary literal reading."
+  },
+  {
+    "id": 6,
+    "placement": "Q",
+    "locator": "durovic:durovic013:durovic013-p4s1",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+    "s": "Anna napísala úvod na šesťdesiat strán a Ján svoj zhrnul do troch viet.",
+    "q": "Obsiahly úvod napísal kto?",
+    "alternative": "Stručný",
+    "a": "Anna.",
+    "b": "Ján.",
+    "sense": "rozsah textu",
+    "strategy": "source-first",
+    "changes": "Obsiahly → Stručný",
+    "preserved": "Anna napísala úvod na šesťdesiat strán a Ján svoj zhrnul do troch viet.",
+    "necessity": "rozsah textu rozhoduje medzi odpoveďami.",
+    "alternatives": [
+      "anna",
+      "ján"
+    ],
+    "assumptions": "Ordinary literal reading."
+  },
+  {
+    "id": 7,
+    "placement": "S",
+    "nomination": "otter versus beaver",
+    "status": "abstain",
+    "reason": "No supplied anchor."
+  },
+  {
+    "id": 7,
+    "placement": "Q",
+    "nomination": "otter versus beaver",
+    "status": "abstain",
+    "reason": "No supplied anchor."
+  },
+  {
+    "id": 8,
+    "placement": "S",
+    "locator": "wikipedia2:wiki-nove-036:wiki_nove_036-p4s4",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+    "s": "S Francúzskom uzavrel konkordát, ktorý, hoci ho rímska kúria prijala iba s ťažkosťami, bol platný až do Francúzskej revolúcie.",
+    "q": "Aký medzník vo Francúzsku ohraničuje platnosť dohody?",
+    "alternative": "republiky",
+    "a": "Politický prevrat.",
+    "b": "Vznik republikánskeho zriadenia.",
+    "sense": "udalosť alebo štátne zriadenie",
+    "strategy": "source-first",
+    "changes": "revolúcie → republiky",
+    "preserved": "Aký medzník vo Francúzsku ohraničuje platnosť dohody?",
+    "necessity": "udalosť alebo štátne zriadenie rozhoduje medzi odpoveďami.",
+    "alternatives": [
+      "politický prevrat",
+      "vznik republikánskeho zriadenia"
+    ],
+    "assumptions": "The political milestone is read as the start of the regime."
+  },
+  {
+    "id": 8,
+    "placement": "Q",
+    "locator": "wikipedia2:wiki-nove-036:wiki_nove_036-p4s4",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+    "s": "V príbehu platila prvá dohoda do prevratu vo Francúzsku a druhá do zmeny francúzskeho školstva.",
+    "q": "Ktorá dohoda bola platná až do Francúzskej revolúcie?",
+    "alternative": "reformy",
+    "a": "Prvá.",
+    "b": "Druhá.",
+    "sense": "medzník platnosti",
+    "strategy": "source-first",
+    "changes": "revolúcie → reformy",
+    "preserved": "V príbehu platila prvá dohoda do prevratu vo Francúzsku a druhá do zmeny francúzskeho školstva.",
+    "necessity": "medzník platnosti rozhoduje medzi odpoveďami.",
+    "alternatives": [
+      "prvá",
+      "druhá"
+    ],
+    "assumptions": "Invented story; reform refers to the school change."
+  },
+  {
+    "id": 9,
+    "placement": "S",
+    "nomination": "roof tile versus brick",
+    "locator": "mojaprvalaska:laa043:laska043-p8s1",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+    "s": "Chris sa zasmial a pomrvil sa na tvrdých hranatých škridlách.",
+    "q": "Na akom stavebnom materiáli sa Chris pomrvil?",
+    "alternative": "tehlách",
+    "a": "Na strešnej krytine.",
+    "b": "Na murovacom materiáli.",
+    "sense": "druh stavebného materiálu",
+    "strategy": "contrast-first",
+    "changes": "škridlách → tehlách",
+    "preserved": "Na akom stavebnom materiáli sa Chris pomrvil?",
+    "necessity": "druh stavebného materiálu rozhoduje medzi odpoveďami.",
+    "alternatives": [
+      "na strešnej krytine",
+      "na murovacom materiáli"
+    ],
+    "assumptions": "Conventional uses of roof tiles and bricks."
+  },
+  {
+    "id": 9,
+    "placement": "Q",
+    "nomination": "roof tile versus brick",
+    "locator": "mojaprvalaska:laa043:laska043-p8s1",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+    "s": "Igor sedel na kope strešnej krytiny a Eva na kope materiálu na murovanie.",
+    "q": "Kto sedel na tvrdých hranatých škridlách?",
+    "alternative": "tehlách",
+    "a": "Igor.",
+    "b": "Eva.",
+    "sense": "materiál pod osobou",
+    "strategy": "contrast-first",
+    "changes": "škridlách → tehlách",
+    "preserved": "Igor sedel na kope strešnej krytiny a Eva na kope materiálu na murovanie.",
+    "necessity": "materiál pod osobou rozhoduje medzi odpoveďami.",
+    "alternatives": [
+      "igor",
+      "eva"
+    ],
+    "assumptions": "Conventional uses of roof tiles and bricks."
+  },
+  {
+    "id": 10,
+    "placement": "S",
+    "status": "abstain",
+    "reason": "No supplied anchor."
+  },
+  {
+    "id": 10,
+    "placement": "Q",
+    "status": "abstain",
+    "reason": "No supplied anchor."
+  },
+  {
+    "id": 11,
+    "placement": "S",
+    "nomination": "put on versus take off",
+    "locator": "rozpravky:aladin46:aladin46-p12s2",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+    "s": "“ Stále by ti hovorili, kam máš ísť a čo si máš obliecť.“",
+    "q": "Čo by mu prikazovali robiť s vybraným oblečením?",
+    "alternative": "vyzliecť",
+    "a": "Dať si ho na seba.",
+    "b": "Dať si ho zo seba dole.",
+    "sense": "smer zmeny oblečenia",
+    "strategy": "contrast-first",
+    "changes": "obliecť → vyzliecť",
+    "preserved": "Čo by mu prikazovali robiť s vybraným oblečením?",
+    "necessity": "smer zmeny oblečenia rozhoduje medzi odpoveďami.",
+    "alternatives": [
+      "dať si ho na seba",
+      "dať si ho zo seba dole"
+    ],
+    "assumptions": "Ordinary literal reading."
+  },
+  {
+    "id": 11,
+    "placement": "Q",
+    "nomination": "put on versus take off",
+    "locator": "rozpravky:aladin46:aladin46-p12s2",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+    "s": "Pred odchodom si daj dole pyžamo a natiahni si sveter.",
+    "q": "Čo si máš obliecť?",
+    "alternative": "vyzliecť",
+    "a": "Sveter.",
+    "b": "Pyžamo.",
+    "sense": "opačné úkony pri prezliekaní",
+    "strategy": "contrast-first",
+    "changes": "obliecť → vyzliecť",
+    "preserved": "Pred odchodom si daj dole pyžamo a natiahni si sveter.",
+    "necessity": "opačné úkony pri prezliekaní rozhoduje medzi odpoveďami.",
+    "alternatives": [
+      "sveter",
+      "pyžamo"
+    ],
+    "assumptions": "Ordinary literal reading."
+  },
+  {
+    "id": 12,
+    "placement": "S",
+    "locator": "rozpravky:kd12:kd12-p5s3",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+    "s": "“ To si mi iba kožuch pošteklil.“",
+    "q": "Kde pocítil pošteklenie?",
+    "alternative": "nos",
+    "a": "Na srsti.",
+    "b": "Na čuchovom orgáne.",
+    "sense": "zasiahnutá časť tela",
+    "strategy": "source-first",
+    "changes": "kožuch → nos",
+    "preserved": "Kde pocítil pošteklenie?",
+    "necessity": "zasiahnutá časť tela rozhoduje medzi odpoveďami.",
+    "alternatives": [
+      "na srsti",
+      "na čuchovom orgáne"
+    ],
+    "assumptions": "Animal-fur reading; supplied plant alternatives rejected."
+  },
+  {
+    "id": 12,
+    "placement": "Q",
+    "locator": "rozpravky:kd12:kd12-p5s3",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+    "s": "Líške pošteklil srsť chvostom a ňufák pierkom.",
+    "q": "Čím jej pošteklil kožuch?",
+    "alternative": "nos",
+    "a": "Chvostom.",
+    "b": "Pierkom.",
+    "sense": "miesto dotyku určuje nástroj",
+    "strategy": "source-first",
+    "changes": "kožuch → nos",
+    "preserved": "Líške pošteklil srsť chvostom a ňufák pierkom.",
+    "necessity": "miesto dotyku určuje nástroj rozhoduje medzi odpoveďami.",
+    "alternatives": [
+      "chvostom",
+      "pierkom"
+    ],
+    "assumptions": "Animal-fur reading; supplied plant alternatives rejected."
+  },
+  {
+    "id": 13,
+    "placement": "S",
+    "nomination": "young versus adult animal",
+    "locator": "rozpravky:kd03:kd03-p5s1",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+    "s": "“ Ľudské mláďa nemôže ostať so svorkou.“",
+    "q": "Čo sa dozvedáme o človeku, ktorý nemôže ostať so svorkou?",
+    "alternative": "dvojča",
+    "a": "Je ešte nedospelý.",
+    "b": "Narodil sa spolu so súrodencom.",
+    "sense": "vek alebo okolnosti narodenia",
+    "strategy": "contrast-first",
+    "changes": "mláďa → dvojča",
+    "preserved": "Čo sa dozvedáme o človeku, ktorý nemôže ostať so svorkou?",
+    "necessity": "vek alebo okolnosti narodenia rozhoduje medzi odpoveďami.",
+    "alternatives": [
+      "je ešte nedospelý",
+      "narodil sa spolu so súrodencom"
+    ],
+    "assumptions": "Human adult replacement conflicts with neuter agreement; twin supplies a different identifying fact. Seed proposals rejected."
+  },
+  {
+    "id": 13,
+    "placement": "Q",
+    "nomination": "young versus adult animal",
+    "locator": "rozpravky:kd03:kd03-p5s1",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+    "s": "Zo skupiny ľudí s vlkmi putuje malé dieťa menom Eva a dospelý Ivan, ktorý má brata narodeného v ten istý deň z toho istého pôrodu.",
+    "q": "Ktoré ľudské mláďa putuje s vlkmi?",
+    "alternative": "dvojča",
+    "a": "Eva.",
+    "b": "Ivan.",
+    "sense": "vek alebo okolnosti narodenia",
+    "strategy": "contrast-first",
+    "changes": "mláďa → dvojča",
+    "preserved": "Zo skupiny ľudí s vlkmi putuje malé dieťa menom Eva a dospelý Ivan, ktorý má brata narodeného v ten istý deň z toho istého pôrodu.",
+    "necessity": "vek alebo okolnosti narodenia rozhoduje medzi odpoveďami.",
+    "alternatives": [
+      "eva",
+      "ivan"
+    ],
+    "assumptions": "Human adult replacement conflicts with neuter agreement; twin supplies a different identifying fact. Seed proposals rejected."
+  },
+  {
+    "id": 14,
+    "placement": "S",
+    "locator": "wikipedia2:wiki-nove-009:wiki_nove_009-p2s2",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+    "s": "Jeho otcom bol kráľ Jazdkart II., matkou kráľovná Dénak.",
+    "q": "Aký titul mala jeho matka?",
+    "alternative": "princezná",
+    "a": "Titul kráľovnej.",
+    "b": "Titul princeznej.",
+    "sense": "hodnosť matky",
+    "strategy": "source-first",
+    "changes": "kráľovná → princezná",
+    "preserved": "Aký titul mala jeho matka?",
+    "necessity": "hodnosť matky rozhoduje medzi odpoveďami.",
+    "alternatives": [
+      "titul kráľovnej",
+      "titul princeznej"
+    ],
+    "assumptions": "Royal family reading; supplied options lack suitable forms."
+  },
+  {
+    "id": 14,
+    "placement": "Q",
+    "locator": "wikipedia2:wiki-nove-009:wiki_nove_009-p2s2",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+    "s": "V príbehu sedela panovníčka pri okne a jej dcéra pri dverách.",
+    "q": "Kde sedela kráľovná?",
+    "alternative": "princezná",
+    "a": "Pri okne.",
+    "b": "Pri dverách.",
+    "sense": "hodnosť určuje miesto",
+    "strategy": "source-first",
+    "changes": "kráľovná → princezná",
+    "preserved": "V príbehu sedela panovníčka pri okne a jej dcéra pri dverách.",
+    "necessity": "hodnosť určuje miesto rozhoduje medzi odpoveďami.",
+    "alternatives": [
+      "pri okne",
+      "pri dverách"
+    ],
+    "assumptions": "Royal family reading; supplied options lack suitable forms."
+  },
+  {
+    "id": 15,
+    "placement": "S",
+    "nomination": "maize versus wheat",
+    "locator": "rozpravky:maja44:maja44-p8s2",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+    "s": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+    "q": "Akú plodinu mali včielky priniesť?",
+    "alternative": "pšenicu",
+    "a": "Obilie s klasmi v šúľkoch.",
+    "b": "Pšenicu.",
+    "sense": "druh obilniny",
+    "strategy": "contrast-first",
+    "changes": "kukuricu → pšenicu",
+    "preserved": "Akú plodinu mali včielky priniesť?",
+    "necessity": "druh obilniny rozhoduje medzi odpoveďami.",
+    "alternatives": [
+      "obilie s klasmi v šúľkoch",
+      "pšenicu"
+    ],
+    "assumptions": "Story-world gathering; animal options rejected."
+  },
+  {
+    "id": 15,
+    "placement": "Q",
+    "nomination": "maize versus wheat",
+    "locator": "rozpravky:maja44:maja44-p8s2",
+    "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+    "s": "Na západnom poli dozreli šúľky a na východnom dozreli klasy pšenice.",
+    "q": "Kam vyslala Kasandra včielky, aby nazbierali kukuricu?",
+    "alternative": "pšenicu",
+    "a": "Na západné pole.",
+    "b": "Na východné pole.",
+    "sense": "plodina určuje miesto",
+    "strategy": "contrast-first",
+    "changes": "kukuricu → pšenicu",
+    "preserved": "Na západnom poli dozreli šúľky a na východnom dozreli klasy pšenice.",
+    "necessity": "plodina určuje miesto rozhoduje medzi odpoveďami.",
+    "alternatives": [
+      "na západné pole",
+      "na východné pole"
+    ],
+    "assumptions": "Story-world gathering; animal options rejected."
+  }
+]

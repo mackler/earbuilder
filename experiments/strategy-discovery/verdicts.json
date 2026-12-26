@@ -1,0 +1,22 @@
+[
+  {
+    "family": "leg",
+    "verdict": "pass",
+    "reason": "Otázka zachováva zdrojové spojenie „v jednej z pacientových nôh“. Zámena za „rúk“ je gramatická. V každom zo štyroch textových kontextov je aj druhý pacient dôveryhodnou možnosťou. Zámena mien a poradia vyradí stratégie založené na pevnom mene či prvej zmienke. Otázka je štylisticky ťažkopádna a vykonanie operácie je len predpokladané."
+  },
+  {
+    "family": "driver",
+    "verdict": "pass",
+    "reason": "Otázka zachováva zdrojové „za riadenie auta“ a gramaticky pripúšťa „autobusu“. Obaja muži sú možnými odpoveďami. Na každom z ôsmich obrázkov zmena otázky obráti výber. Strana, náter vozidla ani pevná farba odevu spoľahlivo neurčia odpoveď. Na určenie farby odevu treba obrázok a typ vozidla z otázky. Sprievodnú vetu možno vynechať a dôvod zatknutia je predpokladom otázky."
+  },
+  {
+    "family": "factory",
+    "verdict": "fail",
+    "reason": "Text zachováva zdrojovú vetu a gramatickú väzbu „otvorili vlastnú továreň“ aj po zámene slovesa. V oboch textových položkách však stačí mapovať otvorili na začiatok a zatvorili na koniec. Chýba skrížený kontext, v ktorom by rovnaké sloveso vyžadovalo inú odpoveď. Zatvorenie môže byť dočasné. V kontrolnej otázke môže „ho“ označovať náradie aj učňa."
+  },
+  {
+    "family": "visit",
+    "verdict": "fail",
+    "reason": "Zdrojová veta aj zámena „Prišli sme“ za „Odišli sme“ sú gramatické. Pri pevne ponúkaných možnostiach viac a menej stačí prečítať prvé slovo. Chýba textový kontext, ktorý by pri rovnakom slovese zmenil odpoveď, napríklad otázka na počet ľudí na opačnom konci presunu. Samostatné počítanie členov delegácie túto skratku neskúša."
+  }
+]

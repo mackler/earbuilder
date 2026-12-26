@@ -1,0 +1,377 @@
+[
+  {
+    "id": 0,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "internal": "fail",
+    "reason": "Tried identifying the listener by her bag after a rustle in the bushes. A named rustler also satisfies čosi. Using nič would require changing polarity elsewhere.",
+    "repair": "No repair or replacement.",
+    "considered_locators": [
+      "mojaprvalaska:laa107:laska107-p5s1",
+      "psiakoza:Psia-koza-037:Psia_koza_037-p2s3"
+    ],
+    "run_metadata": {
+      "elapsed_seconds": 72,
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0; packet.json",
+      "order_deviation": "The first read exposed packet anchors before separate contrast-first and scene-first passes could be documented."
+    }
+  },
+  {
+    "id": 1,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "internal": "fail",
+    "reason": "Tried contrasting čo and kto after toho in the astronomy anchor. The personal reading invents an agent driving celestial objects. In the name gloss, replacing the relative subject loses the parenthetical construction.",
+    "repair": "No repair or replacement.",
+    "considered_locators": [
+      "wikipedia:wiki704:wiki704-p1s6",
+      "wikipedia2:wiki-nove-005:wiki_nove_005-p2s1"
+    ]
+  },
+  {
+    "id": 2,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "internal": "fail",
+    "reason": "No source anchor in packet.",
+    "repair": "No repair or replacement."
+  },
+  {
+    "id": 3,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "internal": "pass",
+    "reason": "Both color keys reverse on emblem or image change.",
+    "repair": "No repair or replacement.",
+    "locator": "wikipedia:wiki704:wiki704-p1s31",
+    "s": "Chlapec s hviezdou na taške nakreslil obežnú dráhu, dievča s mesiacom nakreslilo únik po priamke a učiteľ rozdal výkresy.",
+    "q": "Akú farbu má taška dieťaťa, ktoré nakreslilo pohyb planéty okolo Slnka?",
+    "alt": "Akú farbu má taška dieťaťa, ktoré nakreslilo pohyb planéty od Slnka?",
+    "a": "Taška je modrá.",
+    "b": "Taška je červená.",
+    "facts": [
+      "Chlapec nakreslil obežnú dráhu.",
+      "Dievča nakreslilo únik po priamke.",
+      "Učiteľ rozdal výkresy."
+    ],
+    "positions": [
+      1,
+      2
+    ],
+    "strategy": "Resolve the spoken event to an emblem, then report its pictured bag color.",
+    "image": "E-assets/bags.png",
+    "alternate_image": "E-assets/bags-swapped.png",
+    "alternate_image_answers": {
+      "a": "Taška je červená.",
+      "b": "Taška je modrá."
+    },
+    "alternative_answers": [
+      "Modrú.",
+      "Červenú."
+    ],
+    "contextual_assumptions": "Fictional classroom models of solar motion. The straight escape path points away from the Sun.",
+    "scene": "Two handled totes. Left crescent, right star. Main colors red/blue, alternate blue/red.",
+    "internal_critique": "The picture supplies only the color mapping. Repeated use could teach the fixed emblem positions. The star and crescent have different visual salience.",
+    "visual_uncertainty": "The crescent represents the moon. Correct color naming assumes the two hues can be distinguished.",
+    "control": {
+      "s": "Na nákup si vezmem obe tašky.",
+      "q": "Koľko tašiek si vezmem?",
+      "a": "Vezmem si dve tašky."
+    }
+  },
+  {
+    "id": 4,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "internal": "pass",
+    "reason": "Both color keys reverse on emblem or image change.",
+    "repair": "No repair or replacement.",
+    "locator": "mojaprvalaska:laa059:laska059-p4s1",
+    "s": "Turistke s mesiacom na taške sa páči iba záhrada a turistke s hviezdou iba interiér chaty.",
+    "q": "Akú farbu má taška turistky, podľa ktorej je vonku krásne?",
+    "alt": "Akú farbu má taška turistky, podľa ktorej je vnútri krásne?",
+    "a": "Taška je červená.",
+    "b": "Taška je modrá.",
+    "facts": [
+      "Prvá turistka obdivuje iba záhradu.",
+      "Druhá obdivuje iba interiér."
+    ],
+    "positions": [
+      1,
+      2
+    ],
+    "strategy": "Resolve the spoken event to an emblem, then report its pictured bag color.",
+    "image": "E-assets/bags.png",
+    "alternate_image": "E-assets/bags-swapped.png",
+    "alternate_image_answers": {
+      "a": "Taška je modrá.",
+      "b": "Taška je červená."
+    },
+    "alternative_answers": [
+      "Červenú.",
+      "Modrú."
+    ],
+    "contextual_assumptions": "Two tourists assess the same cottage and grounds.",
+    "scene": "Two handled totes. Left crescent, right star. Main colors red/blue, alternate blue/red.",
+    "internal_critique": "The picture supplies only the color mapping. Repeated use could teach the fixed emblem positions. The star and crescent have different visual salience.",
+    "visual_uncertainty": "The crescent represents the moon. Correct color naming assumes the two hues can be distinguished.",
+    "control": {
+      "s": "Na nákup si vezmem obe tašky.",
+      "q": "Koľko tašiek si vezmem?",
+      "a": "Vezmem si dve tašky."
+    }
+  },
+  {
+    "id": 5,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "internal": "fail",
+    "reason": "Tried contrasting Stále and Občas for the remembered portrait. Separate sightings leave persistence indeterminate, and a sentence-initial direct yes/no question does not uniquely select two bag colors.",
+    "repair": "No repair or replacement.",
+    "considered_locators": [
+      "mojaprvalaska:laa007:laska007-p6s3",
+      "psiakoza:Psia-koza-021:Psia_koza_021-p4s13"
+    ]
+  },
+  {
+    "id": 6,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "internal": "fail",
+    "reason": "No source anchor in packet.",
+    "repair": "No repair or replacement."
+  },
+  {
+    "id": 7,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "internal": "fail",
+    "reason": "No source anchor in packet.",
+    "repair": "No repair or replacement."
+  },
+  {
+    "id": 8,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "internal": "fail",
+    "reason": "No source anchor in packet.",
+    "repair": "No repair or replacement."
+  },
+  {
+    "id": 9,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "internal": "fail",
+    "reason": "No source anchor in packet.",
+    "repair": "No repair or replacement."
+  },
+  {
+    "id": 10,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "internal": "fail",
+    "reason": "Tried pretvárame versus presviedčame with two bag owners. A change in thinking and successful persuasion can describe the same person. A change in bag shape would switch the source sense.",
+    "repair": "No repair or replacement.",
+    "considered_locators": [
+      "orwell1984:b2103aa2:.o."
+    ]
+  },
+  {
+    "id": 11,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "internal": "pass",
+    "reason": "Both color keys reverse on emblem or image change.",
+    "repair": "No repair or replacement.",
+    "locator": "orwell1984:b2113aa2:.ak.",
+    "s": "Ženu som vydal polícii, ale pri výsluchu som ju bránil, jej brata som pred políciou ukryl, no pri výsluchu som sa ho nezastal, a obaja mi potom vrátili svoje tašky, ona s mesiacom a on s hviezdou.",
+    "q": "Akú farbu má taška človeka, ktorého som nezradil?",
+    "alt": "Akú farbu má taška človeka, ktorého som nebránil?",
+    "a": "Taška je modrá.",
+    "b": "Taška je červená.",
+    "facts": [
+      "Ženu som udal, ale zastal som sa jej.",
+      "Brata som ukryl, ale nezastal som sa ho.",
+      "Každý mi vrátil svoju tašku."
+    ],
+    "positions": [
+      2,
+      1
+    ],
+    "strategy": "Resolve the spoken event to an emblem, then report its pictured bag color.",
+    "image": "E-assets/bags.png",
+    "alternate_image": "E-assets/bags-swapped.png",
+    "alternate_image_answers": {
+      "a": "Taška je červená.",
+      "b": "Taška je modrá."
+    },
+    "alternative_answers": [
+      "Modrú.",
+      "Červenú."
+    ],
+    "contextual_assumptions": "Betrayal refers specifically to handing someone over to police in this episode.",
+    "scene": "Two handled totes. Left crescent, right star. Main colors red/blue, alternate blue/red.",
+    "internal_critique": "The picture supplies only the color mapping. Repeated use could teach the fixed emblem positions. The star and crescent have different visual salience.",
+    "visual_uncertainty": "The crescent represents the moon. Correct color naming assumes the two hues can be distinguished.",
+    "control": {
+      "s": "Na nákup si vezmem obe tašky.",
+      "q": "Koľko tašiek si vezmem?",
+      "a": "Vezmem si dve tašky."
+    }
+  },
+  {
+    "id": 12,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "internal": "pass",
+    "reason": "Both color keys reverse on emblem or image change.",
+    "repair": "No repair or replacement.",
+    "locator": "mojaprvalaska:laa100:laska100-p9s1",
+    "s": "S taškou s hviezdou som zostala na chodbe a len som sa pozrela cez otvorené dvere, ale s taškou s mesiacom som prekročila prah bez toho, aby som sa predtým pozrela dnu.",
+    "q": "Vošla som do tichého bytu s taškou akej farby?",
+    "alt": "Nazrela som do tichého bytu s taškou akej farby?",
+    "a": "Taška je červená.",
+    "b": "Taška je modrá.",
+    "facts": [
+      "Pri prvej návšteve som iba pozrela dnu.",
+      "Pri druhej som rovno prekročila prah."
+    ],
+    "positions": [
+      2,
+      1
+    ],
+    "strategy": "Resolve the spoken event to an emblem, then report its pictured bag color.",
+    "image": "E-assets/bags.png",
+    "alternate_image": "E-assets/bags-swapped.png",
+    "alternate_image_answers": {
+      "a": "Taška je modrá.",
+      "b": "Taška je červená."
+    },
+    "alternative_answers": [
+      "Červenej.",
+      "Modrej."
+    ],
+    "contextual_assumptions": "Two visits to the same quiet apartment. Question uses marked final focus on color.",
+    "scene": "Two handled totes. Left crescent, right star. Main colors red/blue, alternate blue/red.",
+    "internal_critique": "The picture supplies only the color mapping. Repeated use could teach the fixed emblem positions. The star and crescent have different visual salience.",
+    "visual_uncertainty": "The crescent represents the moon. Correct color naming assumes the two hues can be distinguished.",
+    "control": {
+      "s": "Na nákup si vezmem obe tašky.",
+      "q": "Koľko tašiek si vezmem?",
+      "a": "Vezmem si dve tašky."
+    }
+  },
+  {
+    "id": 13,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "internal": "pass",
+    "reason": "Both color keys reverse on emblem or image change.",
+    "repair": "No repair or replacement.",
+    "locator": "wikipedia2:wiki-nove-008:wiki_nove_008-p21s4",
+    "s": "V taške s mesiacom je rukopis, ktorý autorka v januári dokončila a v marci vydala, v taške s hviezdou je rukopis, ktorý v decembri dokončila a v januári vydala, a oba sú to posledné revízie jej učebníc.",
+    "q": "Akú farbu má taška s rukopisom učebnice, ktorej posledná revízia vyšla v januári?",
+    "alt": "Akú farbu má taška s rukopisom učebnice, ktorej posledná revízia vznikla v januári?",
+    "a": "Taška je modrá.",
+    "b": "Taška je červená.",
+    "facts": [
+      "Prvú revíziu dokončila v januári a vydala v marci.",
+      "Druhú dokončila v decembri a vydala v januári.",
+      "Ide o posledné revízie dvoch učebníc."
+    ],
+    "positions": [
+      2,
+      1
+    ],
+    "strategy": "Resolve the spoken event to an emblem, then report its pictured bag color.",
+    "image": "E-assets/bags.png",
+    "alternate_image": "E-assets/bags-swapped.png",
+    "alternate_image_answers": {
+      "a": "Taška je červená.",
+      "b": "Taška je modrá."
+    },
+    "alternative_answers": [
+      "Modrú.",
+      "Červenú."
+    ],
+    "contextual_assumptions": "Fictional publication dates. Vznikla refers to completion of the revision.",
+    "scene": "Two handled totes. Left crescent, right star. Main colors red/blue, alternate blue/red.",
+    "internal_critique": "The picture supplies only the color mapping. Repeated use could teach the fixed emblem positions. The star and crescent have different visual salience.",
+    "visual_uncertainty": "The crescent represents the moon. Correct color naming assumes the two hues can be distinguished.",
+    "control": {
+      "s": "Na nákup si vezmem obe tašky.",
+      "q": "Koľko tašiek si vezmem?",
+      "a": "Vezmem si dve tašky."
+    }
+  },
+  {
+    "id": 14,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "internal": "pass",
+    "reason": "Both color keys reverse on emblem or image change.",
+    "repair": "No repair or replacement.",
+    "locator": "mojaprvalaska:laa006:laska006-p9s2",
+    "s": "Predavačka s hviezdou na taške obsluhovala zástup zákazníkov a jej sestra s mesiacom na taške zatiaľ sedela sama v prázdnej čitárni.",
+    "q": "Akú farbu má taška ženy, na ktorej pracovisku vládol ruch?",
+    "alt": "Akú farbu má taška ženy, na ktorej pracovisku vládol pokoj?",
+    "a": "Taška je modrá.",
+    "b": "Taška je červená.",
+    "facts": [
+      "Predavačku obklopovali zákazníci.",
+      "Sestra sedela sama v čitárni."
+    ],
+    "positions": [
+      1,
+      2
+    ],
+    "strategy": "Resolve the spoken event to an emblem, then report its pictured bag color.",
+    "image": "E-assets/bags.png",
+    "alternate_image": "E-assets/bags-swapped.png",
+    "alternate_image_answers": {
+      "a": "Taška je červená.",
+      "b": "Taška je modrá."
+    },
+    "alternative_answers": [
+      "Modrú.",
+      "Červenú."
+    ],
+    "contextual_assumptions": "The sisters are at their respective workplaces during the episode.",
+    "scene": "Two handled totes. Left crescent, right star. Main colors red/blue, alternate blue/red.",
+    "internal_critique": "The picture supplies only the color mapping. Repeated use could teach the fixed emblem positions. The star and crescent have different visual salience.",
+    "visual_uncertainty": "The crescent represents the moon. Correct color naming assumes the two hues can be distinguished.",
+    "control": {
+      "s": "Na nákup si vezmem obe tašky.",
+      "q": "Koľko tašiek si vezmem?",
+      "a": "Vezmem si dve tašky."
+    }
+  },
+  {
+    "id": 15,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "internal": "fail",
+    "reason": "Tried viery versus nádeje after čistoty. The parallel phrase čistoty nádeje lacks a clear natural interpretation here. Depicting worship would also leave the stated aim of preserving purity undetermined.",
+    "repair": "No repair or replacement.",
+    "considered_locators": [
+      "wikipedia2:wiki-nove-002:wiki_nove_002-p17s2",
+      "wikipedia2:wiki-nove-059:wiki_nove_059-p6s3"
+    ]
+  }
+]

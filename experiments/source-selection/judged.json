@@ -1,0 +1,57 @@
+[
+  {
+    "family": 1,
+    "verdict": "fail",
+    "reason": "Pôvodná otázka zachováva účel chytenia a prirodzene vedie k Jánovi cez stisnutie dlane. Zámena ruku → lakeť je gramatická a Peter je podložený, ale opakovanie „za lakeť“ prezradí druhý kľúč aj bez pochopenia rozdielu."
+  },
+  {
+    "family": 2,
+    "verdict": "fail",
+    "reason": "Zámena ruku → predlaktie je priama a obe otázky sú gramatické. Dlaň ukazuje na Adama a miesto nad zápästím na Borisa, ale ruka môže zahŕňať aj predlaktie. Smer a cieľ behu pochádzajú zo zdroja, v situácii však chýbajú. „Držal za dlaň“ znie neprirodzene."
+  },
+  {
+    "family": 3,
+    "verdict": "fail",
+    "reason": "Obe otázky sú prirodzené a líšia sa iba predmetom. Podanie a potrasenie rukou pri privítaní vysvetľuje prvý odhad, hoci „potriasol dlaňou“ je nezvyčajné. Objatie pri odchode nedokladá stisnutie ramena. Druhý čas možno vybrať vylúčením prvého."
+  },
+  {
+    "family": 5,
+    "verdict": "fail",
+    "reason": "Zámena mám → chcem je doslovná. Možnosť stretnutia ukazuje na scenáristu a túžba na spisovateľa. Zdroj však opisuje prvú príležitosť a situácia neuvádza, čo sa deje prvý raz. Umiestnenie „prvý raz“ mení dosah výrazu a spojenie „chcem príležitosť byť“ pôsobí neprirodzene."
+  },
+  {
+    "family": 6,
+    "verdict": "fail",
+    "reason": "Doslovná zámena pod → nad zachováva gramatiku aj zmysel otázok o povodni. Zaplavené ulice podporujú Dolnú Ves a poloha nad hladinou Hornú Ves. Samotné názvy Dolná a Horná však prezrádzajú očakávanú dvojicu aj bez čítania situácie."
+  },
+  {
+    "family": 11,
+    "verdict": "fail",
+    "reason": "Prvá otázka preberá zdroj aj s chýbajúcou čiarkou pred „ak“. Príkaz podporuje odpoveď zostať doma. Doslovné nahradenie mám slovom smieš mení osobu. Povolenie čítať dostal hovoriaci, no druhá otázka sa pýta na adresáta. Ani podmienku o ochorení situácia nespomína."
+  },
+  {
+    "family": 13,
+    "verdict": "fail",
+    "reason": "Prvá otázka zodpovedá zdroju a priama zámena ruku → rameno je prirodzená. Dlaň a rameno odlišujú obe situácie, ale „dovoľ“ vyjadruje žiadosť. Ani pri ceste, ani pri výstupe nikto súhlas neudelil. Navyše „pri ramene“ neurčuje úchop za rameno."
+  },
+  {
+    "family": 14,
+    "verdict": "fail",
+    "reason": "Prvá otázka je verná zdroju a príkaz určuje sklad. Doslovná zámena mám → smiem dáva prirodzenú otázku o povolení. Slovo „aj“ však pripúšťa obe miesta. Sklad preto v druhej polovici nefunguje ako nesprávna možnosť a samotná recepcia nevystihuje celú odpoveď."
+  },
+  {
+    "family": 15,
+    "verdict": "fail",
+    "reason": "Priama zámena pod → nad dáva dve gramatické otázky so zdrojovým priestorovým vzťahom. Piliere naznačujú rodinu pod mostom, no neurčujú to jednoznačne. Vysoký kopec neudáva polohu chlapcov vzhľadom na most. Navyše predstava, že ich tam most kryje, pôsobí neprirodzene."
+  },
+  {
+    "family": 16,
+    "verdict": "fail",
+    "reason": "Prvá veta presne zachováva zdroj. Doslovná zámena pod → nad je gramatická, hoci úkryt nad mostom bez bližšej situácie pôsobí nezvyčajne. Obe výškové odpovede sú zrozumiteľné, ale stačí zopakovať „pod mostom“ alebo „nad mostom“. Otázka nevyžaduje rozlíšiť medzi dvoma možnými úkrytmi."
+  },
+  {
+    "family": 17,
+    "verdict": "fail",
+    "reason": "Oba kľúče patria k tomu istému podnetu. Rodina je nižšie než vozovka, čo ešte neurčuje úkryt priamo pod mostom ani to, že ide o utečencov. Gramatická zámena pod → nad je iba v kľúči. Pre druhú polohu chýba situácia a na otázku možno prirodzene odpovedať bez oboch predložiek."
+  }
+]

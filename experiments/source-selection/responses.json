@@ -1,0 +1,175 @@
+[
+  {
+    "source": "UD/durovic:durovic06-002:durovic06-002-p2s2",
+    "mode": "fixed",
+    "placement": "Q",
+    "status": "abstain",
+    "reason": "Institutional supervision has no single-word spatial opposite with compatible scope in this sentence."
+  },
+  {
+    "source": "UD/mojaprvalaska:laa005:laska005-p8s3",
+    "mode": "fixed",
+    "placement": "Q",
+    "status": "candidate",
+    "s": "Ján ma prebral stisnutím dlane a Peter ma prebral potiahnutím za lakeť.",
+    "q": "Kto ma chytil za ruku, aby som sa spamätala?",
+    "alt": "lakeť",
+    "a": "Ján.",
+    "b": "Peter."
+  },
+  {
+    "source": "UD/mojaprvalaska:laa070:laska070-p6s1",
+    "mode": "fixed",
+    "placement": "Q",
+    "status": "candidate",
+    "s": "Adam ma pri behu držal za dlaň a Boris ma pri behu držal tesne nad zápästím.",
+    "q": "Kto ma chytil za ruku, keď sme bežali dolu kopcom až k svetlám?",
+    "alt": "predlaktie",
+    "a": "Adam.",
+    "b": "Boris."
+  },
+  {
+    "source": "UD/mojaprvalaska:laa109:laska109-p1s1",
+    "mode": "fixed",
+    "placement": "Q",
+    "status": "candidate",
+    "s": "Chris mi na privítanie potriasol dlaňou a pri odchode ma objal.",
+    "q": "Kedy mi Chris stisol ruku?",
+    "alt": "rameno",
+    "a": "Pri privítaní.",
+    "b": "Pri odchode."
+  },
+  {
+    "source": "UD/orwell1984:bsnk131:.k.",
+    "mode": "fixed",
+    "placement": "Q",
+    "status": "abstain",
+    "reason": "Anatomical idiom and offensive characterization are poor material for the listening goal."
+  },
+  {
+    "source": "UD/psiakoza:Psia-koza-132:Psia_koza_132-p1s12",
+    "mode": "fixed",
+    "placement": "Q",
+    "status": "candidate",
+    "s": "Môžem sa stretnúť so scenáristom a túžim sa stretnúť so spisovateľom.",
+    "q": "S kým mám príležitosť byť prvý raz?",
+    "alt": "chcem",
+    "a": "So scenáristom.",
+    "b": "So spisovateľom."
+  },
+  {
+    "source": "Tatoeba/6366540",
+    "mode": "fixed",
+    "placement": "Q",
+    "status": "candidate",
+    "s": "V Dolnej Vsi povodeň zatopila všetky ulice a Horná Ves zostala vysoko nad hladinou.",
+    "q": "Ktoré mesto bolo pod vodou?",
+    "alt": "nad",
+    "a": "Dolná Ves.",
+    "b": "Horná Ves."
+  },
+  {
+    "source": "Tatoeba/12668839",
+    "mode": "fixed",
+    "placement": "Q",
+    "status": "abstain",
+    "reason": "Source contains a riddle plus a second sentence. The riddle discloses the answer by background knowledge."
+  },
+  {
+    "source": "Tatoeba/12690800",
+    "mode": "fixed",
+    "placement": "Q",
+    "status": "abstain",
+    "reason": "An alternative body part destroys the idiomatic construction."
+  },
+  {
+    "source": "Tatoeba/13085848",
+    "mode": "fixed",
+    "placement": "Q",
+    "status": "abstain",
+    "reason": "Fixed expression pod zub and apparent spelling error; no compatible contrast."
+  },
+  {
+    "source": "Tatoeba/13085869",
+    "mode": "fixed",
+    "placement": "Q",
+    "status": "abstain",
+    "reason": "Changing only the preposition destroys the food idiom."
+  },
+  {
+    "source": "Tatoeba/13659607",
+    "mode": "fixed",
+    "placement": "Q",
+    "status": "candidate",
+    "s": "Lekár mi prikázal zostať doma a dovolil mi čítať.",
+    "q": "Čo mám robiť ak som COVID 19 pozitívny?",
+    "alt": "smieš",
+    "a": "Zostať doma.",
+    "b": "Čítať."
+  },
+  {
+    "source": "Tatoeba/13911484",
+    "mode": "fixed",
+    "placement": "Q",
+    "status": "abstain",
+    "reason": "Helping-hand idiom has no single-word body-part contrast licensed by its adjective."
+  },
+  {
+    "source": "Tatoeba/9038292",
+    "mode": "adaptive",
+    "placement": "Q",
+    "status": "candidate",
+    "s": "Pri prechode cez cestu mi dovoľ zovrieť tvoju dlaň a pri výstupe mi dovoľ chytiť ťa pri ramene.",
+    "q": "Môžem ťa držať za ruku?",
+    "alt": "rameno",
+    "a": "Áno, pri prechode cez cestu.",
+    "b": "Áno, pri výstupe.",
+    "query": "seek published question containing a literal body part"
+  },
+  {
+    "source": "Tatoeba/4739592",
+    "mode": "adaptive",
+    "placement": "Q",
+    "status": "candidate",
+    "s": "Vedúca mi prikázala nechať balík v sklade, no dovolila mi nechať ho aj na recepcii.",
+    "q": "Kam to mám položiť?",
+    "alt": "smiem",
+    "a": "Do skladu.",
+    "b": "Na recepciu.",
+    "query": "seek a verbatim question supporting obligation versus permission"
+  },
+  {
+    "source": "Tatoeba/1044707",
+    "mode": "adaptive",
+    "placement": "Q",
+    "status": "candidate",
+    "s": "Most poskytoval úkryt rodine pri pilieroch aj chlapcom vysoko na kopci.",
+    "q": "Kto sa skryl pod mostom?",
+    "alt": "nad",
+    "a": "Rodina.",
+    "b": "Chlapci.",
+    "query": "seek locative scene with exchangeable spatial relations"
+  },
+  {
+    "source": "Tatoeba/1044707",
+    "mode": "placement-control",
+    "placement": "S",
+    "status": "candidate",
+    "s": "Utečenci sa skryli pod mostom.",
+    "q": "Kde ich hľadať vzhľadom na most?",
+    "alt": "nad",
+    "a": "Nižšie než most.",
+    "b": "Vyššie než most."
+  },
+  {
+    "source": "Tatoeba/1044707",
+    "mode": "placement-control",
+    "placement": "answer",
+    "status": "candidate",
+    "s": "Rodina sa ukryla nižšie než vozovka na moste.",
+    "q": "Ako opíšeš ich úkryt pomocou slova most?",
+    "alt": "nad",
+    "a": "Utečenci sa skryli pod mostom.",
+    "b": "Utečenci sa skryli nad mostom."
+  }
+]

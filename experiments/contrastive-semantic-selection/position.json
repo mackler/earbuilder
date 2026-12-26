@@ -1,0 +1,38 @@
+[
+  {
+    "arm": "B",
+    "context": "base",
+    "pairs": 11,
+    "correct": 10,
+    "trials": 22,
+    "expected_random_correct": 9.0,
+    "original_first": 9
+  },
+  {
+    "arm": "C",
+    "context": "base",
+    "pairs": 9,
+    "correct": 7,
+    "trials": 18,
+    "expected_random_correct": 7.333333333333333,
+    "original_first": 7
+  },
+  {
+    "arm": "C",
+    "context": "counterbalanced",
+    "pairs": 9,
+    "correct": 8,
+    "trials": 18,
+    "expected_random_correct": 7.333333333333333,
+    "original_first": 2
+  },
+  {
+    "arm": "E",
+    "context": "base",
+    "pairs": 6,
+    "correct": 6,
+    "trials": 12,
+    "expected_random_correct": 5.0,
+    "original_first": 3
+  }
+]

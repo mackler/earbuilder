@@ -1,0 +1,170 @@
+[
+  {
+    "id": "083bbc9c57e6",
+    "conversational": "yes",
+    "needs_context": "no",
+    "sense": "is waiting for someone",
+    "reason": "A direct everyday question names Tom and asks who he is waiting for."
+  },
+  {
+    "id": "971d4badabad",
+    "conversational": "no",
+    "needs_context": "no",
+    "sense": "under the control of an authority",
+    "reason": "The long historical explanation and abstract phrasing sound like written exposition. The empire and the controlling group are identified."
+  },
+  {
+    "id": "3d7b7f1c0206",
+    "conversational": "yes",
+    "needs_context": "yes",
+    "sense": "much, intensifying a comparative",
+    "reason": "Došlo mi gives the realization a spoken quality. The joke compares pieces of evidence without identifying the stronger one."
+  },
+  {
+    "id": "56b846f4c210",
+    "conversational": "yes",
+    "needs_context": "no",
+    "sense": "have options available to me",
+    "reason": "An ordinary request for alternatives makes sense even if the listener has not heard the first suggestion."
+  },
+  {
+    "id": "44f4e73019f2",
+    "conversational": "yes",
+    "needs_context": "no",
+    "sense": "no longer, marking a discontinued habit",
+    "reason": "The speaker names the pets and their former sleeping place in a plausible household observation."
+  },
+  {
+    "id": "24f4415e3890",
+    "conversational": "no",
+    "needs_context": "no",
+    "sense": "as early as elementary school",
+    "reason": "The opening definition sounds textbook-like despite the personal recollection. It supplies its own subject."
+  },
+  {
+    "id": "a2b8994727b7",
+    "conversational": "yes",
+    "needs_context": "no",
+    "sense": "to yourself, as the focus of attention",
+    "reason": "A speaker could use this directly as a warning. The verb identifies the addressee as the person attracting attention."
+  },
+  {
+    "id": "c04737cfe051",
+    "conversational": "uncertain",
+    "needs_context": "no",
+    "sense": "already, by the time described",
+    "reason": "The stacked coat details sound literary, while riadne zodratý fits spoken recollection. The description stands on its own."
+  },
+  {
+    "id": "63f06414dd41",
+    "conversational": "yes",
+    "needs_context": "no",
+    "sense": "hand, as in taking someone by the hand",
+    "reason": "The simple action would fit an oral retelling of a fairy tale. Both participants are identified."
+  },
+  {
+    "id": "0093ec2e239d",
+    "conversational": "yes",
+    "needs_context": "no",
+    "sense": "already here, marking arrival by now",
+    "reason": "A passenger could announce this at a station. The train and its arrival are explicit."
+  },
+  {
+    "id": "76443c5d2018",
+    "conversational": "uncertain",
+    "needs_context": "no",
+    "sense": "no longer able to tolerate something",
+    "reason": "Reported speech and špicľovanie fit conversation, though život v takomto špicľovaní sounds awkward. The complaint identifies what she cannot bear."
+  },
+  {
+    "id": "5ccc86fae6ca",
+    "conversational": "yes",
+    "needs_context": "no",
+    "sense": "yourself, as the object of self-criticism",
+    "reason": "This is a familiar way to reassure someone directly and expresses a complete piece of advice."
+  },
+  {
+    "id": "d2938ce57672",
+    "conversational": "yes",
+    "needs_context": "no",
+    "sense": "for two days now, marking elapsed duration",
+    "reason": "A classmate could report this absence. The sentence supplies the person, place and duration."
+  },
+  {
+    "id": "4d36dbd97bcf",
+    "conversational": "yes",
+    "needs_context": "yes",
+    "sense": "upon themselves, as part of taking on a form",
+    "reason": "The blunt insults fit spoken argument. Ale aj signals a comparison with another group that the listener has not heard about."
+  },
+  {
+    "id": "7d1773cf9713",
+    "conversational": "yes",
+    "needs_context": "no",
+    "sense": "be in a particular mood",
+    "reason": "A speaker can describe their own habitual mood in these words without any lead-in."
+  },
+  {
+    "id": "87e7d3b10437",
+    "conversational": "yes",
+    "needs_context": "yes",
+    "sense": "each other, in the adjacent position of the graves",
+    "reason": "Mama and the repeated Sunday visits sound like a personal recollection. The people whose graves are side by side go unnamed."
+  },
+  {
+    "id": "2cea83f007bd",
+    "conversational": "no",
+    "needs_context": "yes",
+    "sense": "under a release title",
+    "reason": "The schedule and numeric date read like a film notice. The film due for release is an implicit subject carried over from earlier material."
+  },
+  {
+    "id": "1955f73a0abc",
+    "conversational": "no",
+    "needs_context": "yes",
+    "sense": "as early as the time of Saint Stephen",
+    "reason": "This sounds like a history of legal texts. Týchto points to particular fasting periods that the excerpt never specifies."
+  },
+  {
+    "id": "95b3e0a19773",
+    "conversational": "yes",
+    "needs_context": "no",
+    "sense": "ever before, up to now",
+    "reason": "The speaker asks directly about past compliments and supplies the compliment within the question."
+  },
+  {
+    "id": "11041f344493",
+    "conversational": "yes",
+    "needs_context": "no",
+    "sense": "yet, asking whether completion has occurred by now",
+    "reason": "A routine progress question makes the action clear even without naming the reader or the book."
+  },
+  {
+    "id": "ada0caf5cd5e",
+    "conversational": "yes",
+    "needs_context": "no",
+    "sense": "am supposed to, asking what is expected",
+    "reason": "The first speaker directs attention somewhere. The reply naturally asks what the listener is expected to see, completing the exchange."
+  },
+  {
+    "id": "a002f5850e03",
+    "conversational": "no",
+    "needs_context": "no",
+    "sense": "as early as the year indicated",
+    "reason": "The imperial title and dated appointment sound like a historical chronology. The sentence names the participants and the event."
+  },
+  {
+    "id": "fe9525547a36",
+    "conversational": "yes",
+    "needs_context": "no",
+    "sense": "hand, placed on someone's shoulder",
+    "reason": "This simple first-person recollection gives a complete physical action even without naming the recipient."
+  },
+  {
+    "id": "84bff4a06ed7",
+    "conversational": "yes",
+    "needs_context": "no",
+    "sense": "already, by the time an action was completed",
+    "reason": "This could be part of a spoken moving-day story. Carrying up the last chair supplies the time reference for the darkness."
+  }
+]

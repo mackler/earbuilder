@@ -1,0 +1,186 @@
+[
+  {
+    "lemma": "pod",
+    "strategy": "SourceFirst",
+    "requested_forms": 1,
+    "retrieved_tokens": 6,
+    "examined_sentences": 2,
+    "attempted": 2,
+    "literal_mutations": 2,
+    "grammar_confirmed": null,
+    "explicit_case_conflicts": 0,
+    "template_answer_changes": 0,
+    "provisional_families": 0,
+    "rejection_reasons": {
+      "reject: no supported vertical object pair": 2
+    },
+    "review_pending": 0,
+    "source_utilization": [
+      0,
+      2
+    ],
+    "mutation_candidate_yield": [
+      0,
+      2
+    ],
+    "eligible_for_promotion": [
+      0,
+      0
+    ],
+    "model_calls": 0,
+    "model_cost_eur": 0
+  },
+  {
+    "lemma": "pod",
+    "strategy": "ContrastFirst",
+    "requested_forms": 1,
+    "retrieved_tokens": 6,
+    "examined_sentences": 2,
+    "attempted": 4,
+    "literal_mutations": 4,
+    "grammar_confirmed": null,
+    "explicit_case_conflicts": 2,
+    "template_answer_changes": 2,
+    "provisional_families": 2,
+    "rejection_reasons": {
+      "reject: case government requires repair": 2
+    },
+    "review_pending": 2,
+    "source_utilization": [
+      2,
+      2
+    ],
+    "mutation_candidate_yield": [
+      2,
+      4
+    ],
+    "eligible_for_promotion": [
+      0,
+      2
+    ],
+    "model_calls": 0,
+    "model_cost_eur": 0
+  },
+  {
+    "lemma": "odmietnuť",
+    "strategy": "SourceFirst",
+    "requested_forms": 1,
+    "retrieved_tokens": 1,
+    "examined_sentences": 1,
+    "attempted": 2,
+    "literal_mutations": 2,
+    "grammar_confirmed": null,
+    "explicit_case_conflicts": 0,
+    "template_answer_changes": 0,
+    "provisional_families": 0,
+    "rejection_reasons": {
+      "reject: invariant semantic answer": 1,
+      "reject: unsupported answer": 1
+    },
+    "review_pending": 0,
+    "source_utilization": [
+      0,
+      1
+    ],
+    "mutation_candidate_yield": [
+      0,
+      2
+    ],
+    "eligible_for_promotion": [
+      0,
+      0
+    ],
+    "model_calls": 0,
+    "model_cost_eur": 0
+  },
+  {
+    "lemma": "odmietnuť",
+    "strategy": "ContrastFirst",
+    "requested_forms": 1,
+    "retrieved_tokens": 1,
+    "examined_sentences": 1,
+    "attempted": 2,
+    "literal_mutations": 2,
+    "grammar_confirmed": null,
+    "explicit_case_conflicts": 0,
+    "template_answer_changes": 0,
+    "provisional_families": 0,
+    "rejection_reasons": {
+      "reject: invariant semantic answer": 1,
+      "reject: unsupported answer": 1
+    },
+    "review_pending": 0,
+    "source_utilization": [
+      0,
+      1
+    ],
+    "mutation_candidate_yield": [
+      0,
+      2
+    ],
+    "eligible_for_promotion": [
+      0,
+      0
+    ],
+    "model_calls": 0,
+    "model_cost_eur": 0
+  },
+  {
+    "lemma": "vziať",
+    "strategy": "SourceFirst",
+    "requested_forms": 1,
+    "retrieved_tokens": 0,
+    "examined_sentences": 0,
+    "attempted": 0,
+    "literal_mutations": 0,
+    "grammar_confirmed": null,
+    "explicit_case_conflicts": 0,
+    "template_answer_changes": 0,
+    "provisional_families": 0,
+    "rejection_reasons": {},
+    "review_pending": 0,
+    "source_utilization": [
+      0,
+      0
+    ],
+    "mutation_candidate_yield": [
+      0,
+      0
+    ],
+    "eligible_for_promotion": [
+      0,
+      0
+    ],
+    "model_calls": 0,
+    "model_cost_eur": 0
+  },
+  {
+    "lemma": "vziať",
+    "strategy": "ContrastFirst",
+    "requested_forms": 1,
+    "retrieved_tokens": 0,
+    "examined_sentences": 0,
+    "attempted": 0,
+    "literal_mutations": 0,
+    "grammar_confirmed": null,
+    "explicit_case_conflicts": 0,
+    "template_answer_changes": 0,
+    "provisional_families": 0,
+    "rejection_reasons": {},
+    "review_pending": 0,
+    "source_utilization": [
+      0,
+      0
+    ],
+    "mutation_candidate_yield": [
+      0,
+      0
+    ],
+    "eligible_for_promotion": [
+      0,
+      0
+    ],
+    "model_calls": 0,
+    "model_cost_eur": 0
+  }
+]

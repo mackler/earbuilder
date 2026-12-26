@@ -1,0 +1,640 @@
+[
+  {
+    "key": "01e1dcb3feb00f0",
+    "verdict": "fail",
+    "reason": "Inquisition and majority qualification disappear. Priests are guessable from religion alone. Repeated opieral singles out their clause. Friends fit the reputation clause.",
+    "fidelity": "Inquisition and majority qualification disappear.",
+    "grammar": "Čistota povesti is a strained collocation.",
+    "changed": {
+      "blind_answers": [
+        "O kňazov.",
+        "O priateľov."
+      ],
+      "keys": [
+        "Opieral sa o kňazov.",
+        "Opieral sa o priateľov."
+      ],
+      "blind_agreement": [
+        true,
+        true
+      ],
+      "counterbalance": "Reordered clauses retain O kňazov. / O priateľov.. Both keys remain supported."
+    },
+    "shortcut": "Priests are guessable from religion alone. Repeated opieral singles out their clause. Friends fit the reputation clause.",
+    "partial_inputs": {
+      "question_only": "Priests plausible for faith; second helper uncertain.",
+      "sentence_only": "Same sentence for both prompts. No unique selection.",
+      "differing_expression_withheld": "Residual questions identical; both receive the same candidate set.",
+      "image_only": "No image supplied."
+    }
+  },
+  {
+    "key": "0688e227f55d351",
+    "verdict": "fail",
+    "reason": "Ruler's purpose survives but priests replace the Inquisition and unrelated advisory roles replace the original qualification. Religion predicts priests. Water alone does not identify doctors.",
+    "fidelity": "Ruler's purpose survives but priests replace the Inquisition and unrelated advisory roles replace the original qualification.",
+    "grammar": "Both questions permit ordinary Slovak agreement and case.",
+    "changed": {
+      "blind_answers": [
+        "O kňazov.",
+        "O lekárov."
+      ],
+      "keys": [
+        "Pomáhali mu kňazi.",
+        "Radili mu lekári."
+      ],
+      "blind_agreement": [
+        true,
+        true
+      ],
+      "counterbalance": "No inverse context supplied."
+    },
+    "shortcut": "Religion predicts priests. Water alone does not identify doctors.",
+    "partial_inputs": {
+      "question_only": "Priests plausible for faith; second helper uncertain.",
+      "sentence_only": "Same sentence for both prompts. No unique selection.",
+      "differing_expression_withheld": "Residual questions identical; both receive the same candidate set.",
+      "image_only": "No image supplied."
+    }
+  },
+  {
+    "key": "0ee4e8de8024fc2",
+    "verdict": "fail",
+    "reason": "Embedded perception survives but a single indefinite sound becomes two distinct events. Čosi includes the hedgehog. Creaking branches do not establish rustling at the gate. Only the animal prompt locates the bench.",
+    "fidelity": "Embedded perception survives but a single indefinite sound becomes two distinct events.",
+    "grammar": "Both questions permit ordinary Slovak agreement and case.",
+    "changed": {
+      "blind_answers": [
+        "Nedá sa určiť.",
+        "Na lavičke."
+      ],
+      "keys": [
+        "Bola som pri bráne.",
+        "Sedela som na lavičke."
+      ],
+      "blind_agreement": [
+        false,
+        true
+      ],
+      "counterbalance": "No inverse context supplied."
+    },
+    "shortcut": "Čosi includes the hedgehog. Creaking branches do not establish rustling at the gate. Only the animal prompt locates the bench.",
+    "partial_inputs": {
+      "question_only": "Specific answer pair undetermined.",
+      "sentence_only": "Same sentence for both prompts. No unique selection.",
+      "differing_expression_withheld": "Residual questions identical; both receive the same candidate set.",
+      "image_only": "No image supplied."
+    }
+  },
+  {
+    "key": "1b1ea8809776204",
+    "verdict": "fail",
+    "reason": "The reply and concession about thinking of Chris disappear. Inside and outside locate objects but neither establishes the narrator's evaluation or motive.",
+    "fidelity": "The reply and concession about thinking of Chris disappear.",
+    "grammar": "Both questions permit ordinary Slovak agreement and case.",
+    "changed": {
+      "blind_answers": [
+        "Lebo na dvore kvitnú čerešne.",
+        "Lebo v izbe svietia farebné lampy."
+      ],
+      "keys": [
+        "Páčia sa jej rozkvitnuté čerešne.",
+        "Páčia sa jej farebné lampy."
+      ],
+      "blind_agreement": [
+        true,
+        true
+      ],
+      "counterbalance": "No inverse context supplied."
+    },
+    "shortcut": "Inside and outside locate objects but neither establishes the narrator's evaluation or motive.",
+    "partial_inputs": {
+      "question_only": "Specific answer pair undetermined.",
+      "sentence_only": "Same sentence for both prompts. No unique selection.",
+      "differing_expression_withheld": "Residual questions identical; both receive the same candidate set.",
+      "image_only": "No image supplied."
+    }
+  },
+  {
+    "key": "1b44137eeda3693",
+    "verdict": "pass",
+    "reason": "Fir, bees and bustle preserve the scene and predicate. Age, colour and bee-city metaphor disappear. Tree names alone give no mapping. Buzzing versus silence resolves both.",
+    "fidelity": "Fir, bees and bustle preserve the scene and predicate. Age, colour and bee-city metaphor disappear.",
+    "grammar": "Both questions permit ordinary Slovak agreement and case.",
+    "changed": {
+      "blind_answers": [
+        "Pri jedli.",
+        "Pri lipe."
+      ],
+      "keys": [
+        "Bolo to pri jedli.",
+        "Bolo to pri lipe."
+      ],
+      "blind_agreement": [
+        true,
+        true
+      ],
+      "counterbalance": "Reordered clauses retain Pri jedli. / Pri lipe.. Both keys remain supported."
+    },
+    "shortcut": "Tree names alone give no mapping. Buzzing versus silence resolves both.",
+    "partial_inputs": {
+      "question_only": "Specific answer pair undetermined.",
+      "sentence_only": "Same sentence for both prompts. No unique selection.",
+      "differing_expression_withheld": "Residual questions identical; both receive the same candidate set.",
+      "image_only": "No image supplied."
+    }
+  },
+  {
+    "key": "1d15f887624b31c",
+    "verdict": "fail",
+    "reason": "Transformation survives but conversion and taking possession of his thinking disappear. Transformation and observation select distinct people. Names alone give no mapping.",
+    "fidelity": "Transformation survives but conversion and taking possession of his thinking disappear.",
+    "grammar": "Both questions permit ordinary Slovak agreement and case.",
+    "changed": {
+      "blind_answers": [
+        "Petra.",
+        "Jána."
+      ],
+      "keys": [
+        "Je to Peter.",
+        "Je to Ján."
+      ],
+      "blind_agreement": [
+        true,
+        true
+      ],
+      "counterbalance": "No inverse context supplied."
+    },
+    "shortcut": "Transformation and observation select distinct people. Names alone give no mapping.",
+    "partial_inputs": {
+      "question_only": "Specific answer pair undetermined.",
+      "sentence_only": "Same sentence for both prompts. No unique selection.",
+      "differing_expression_withheld": "Residual questions identical; both receive the same candidate set.",
+      "image_only": "No image supplied."
+    }
+  },
+  {
+    "key": "2512ad42f71fc6b",
+    "verdict": "fail",
+    "reason": "The historical conception of a house as a microcosm with magical defences disappears. Location selects a threat but neither clause establishes defence. Location can modify the force or the defending.",
+    "fidelity": "The historical conception of a house as a microcosm with magical defences disappears.",
+    "grammar": "Both questions permit ordinary Slovak agreement and case.",
+    "changed": {
+      "blind_answers": [
+        "Pred tieňmi.",
+        "Pred prízrakmi."
+      ],
+      "keys": [
+        "Bránili sa pred tieňmi.",
+        "Bránili sa pred prízrakmi."
+      ],
+      "blind_agreement": [
+        true,
+        true
+      ],
+      "counterbalance": "Reordered clauses retain Pred tieňmi. / Pred prízrakmi.. Threats still do not establish defence."
+    },
+    "shortcut": "Location selects a threat but neither clause establishes defence. Location can modify the force or the defending.",
+    "partial_inputs": {
+      "question_only": "Specific answer pair undetermined.",
+      "sentence_only": "Same sentence for both prompts. No unique selection.",
+      "differing_expression_withheld": "Residual questions identical; both receive the same candidate set.",
+      "image_only": "No image supplied."
+    }
+  },
+  {
+    "key": "2a03502ff42c162",
+    "verdict": "fail",
+    "reason": "Central sun and orbit survive but Kepler's priority and nested description of his system disappear. The guide is invented. Direction selects red or blue. Od repeats in the alternative.",
+    "fidelity": "Central sun and orbit survive but Kepler's priority and nested description of his system disappear. The guide is invented.",
+    "grammar": "Both questions permit ordinary Slovak agreement and case.",
+    "changed": {
+      "blind_answers": [
+        "Červenú.",
+        "Modrú."
+      ],
+      "keys": [
+        "Má červenú farbu.",
+        "Má modrú farbu."
+      ],
+      "blind_agreement": [
+        true,
+        true
+      ],
+      "counterbalance": "No inverse context supplied."
+    },
+    "shortcut": "Direction selects red or blue. Od repeats in the alternative.",
+    "partial_inputs": {
+      "question_only": "Specific answer pair undetermined.",
+      "sentence_only": "Same sentence for both prompts. No unique selection.",
+      "differing_expression_withheld": "Residual questions identical; both receive the same candidate set.",
+      "image_only": "No image supplied."
+    }
+  },
+  {
+    "key": "35b9b460a1671bd",
+    "verdict": "fail",
+    "reason": "Keeping a secret exemplifies loyalty but the quoted denial and reporting clause disappear. Interrogation and attempted phone contact strongly cue the events.",
+    "fidelity": "Keeping a secret exemplifies loyalty but the quoted denial and reporting clause disappear.",
+    "grammar": "Both questions permit ordinary Slovak agreement and case.",
+    "changed": {
+      "blind_answers": [
+        "Pri výsluchu.",
+        "Pri pokuse dovolať sa jej po odkaze."
+      ],
+      "keys": [
+        "Bolo to pri výsluchu.",
+        "Bolo to po jej odkaze."
+      ],
+      "blind_agreement": [
+        true,
+        true
+      ],
+      "counterbalance": "No inverse context supplied."
+    },
+    "shortcut": "Interrogation and attempted phone contact strongly cue the events.",
+    "partial_inputs": {
+      "question_only": "Specific answer pair undetermined.",
+      "sentence_only": "Same sentence for both prompts. No unique selection.",
+      "differing_expression_withheld": "Residual questions identical; both receive the same candidate set.",
+      "image_only": "No image supplied."
+    }
+  },
+  {
+    "key": "3e2b9e878656807",
+    "verdict": "pass",
+    "reason": "The revision, publication event and exact year survive. Prešla is colloquial for approval. The usual order of discussion, approval and sale also predicts the dates from their rank.",
+    "fidelity": "The revision, publication event and exact year survive.",
+    "grammar": "Prešla is elliptical but intelligible.",
+    "changed": {
+      "blind_answers": [
+        "V roku 1984.",
+        "V roku 1982."
+      ],
+      "keys": [
+        "Bolo to v roku 1984.",
+        "Bolo to v roku 1982."
+      ],
+      "blind_agreement": [
+        true,
+        true
+      ],
+      "counterbalance": "No inverse context supplied."
+    },
+    "shortcut": "Prešla is colloquial for approval. The usual order of discussion, approval and sale also predicts the dates from their rank.",
+    "partial_inputs": {
+      "question_only": "Specific answer pair undetermined.",
+      "sentence_only": "Same sentence for both prompts. No unique selection.",
+      "differing_expression_withheld": "Residual questions identical; both receive the same candidate set.",
+      "image_only": "No image supplied."
+    }
+  },
+  {
+    "key": "4198e3e94ad4581",
+    "verdict": "pass",
+    "reason": "First-person feminine entry into the quiet apartment survives through threshold crossing. The question supplies both times. Looking and crossing distinguish the two.",
+    "fidelity": "First-person feminine entry into the quiet apartment survives through threshold crossing.",
+    "grammar": "Both questions permit ordinary Slovak agreement and case.",
+    "changed": {
+      "blind_answers": [
+        "Večer.",
+        "Ráno."
+      ],
+      "keys": [
+        "Bolo to večer.",
+        "Bolo to ráno."
+      ],
+      "blind_agreement": [
+        true,
+        true
+      ],
+      "counterbalance": "No inverse context supplied."
+    },
+    "shortcut": "The question supplies both times. Looking and crossing distinguish the two.",
+    "partial_inputs": {
+      "question_only": "Both time choices supplied; mapping unknown.",
+      "sentence_only": "Same sentence for both prompts. No unique selection.",
+      "differing_expression_withheld": "Residual questions identical; both receive the same candidate set.",
+      "image_only": "No image supplied."
+    }
+  },
+  {
+    "key": "48e002e5f777cfa",
+    "verdict": "fail",
+    "reason": "Júlia's reactions replace the speaker's reported denial as the requested predicate. Thanks for discretion can be guessed. The phone clause supports reproach specifically.",
+    "fidelity": "Júlia's reactions replace the speaker's reported denial as the requested predicate.",
+    "grammar": "Both questions permit ordinary Slovak agreement and case.",
+    "changed": {
+      "blind_answers": [
+        "Poďakovala mi.",
+        "Vyčítala mi to."
+      ],
+      "keys": [
+        "Poďakovala mi.",
+        "Vyčítala mi neúspešný telefonát."
+      ],
+      "blind_agreement": [
+        true,
+        true
+      ],
+      "counterbalance": "No inverse context supplied."
+    },
+    "shortcut": "Thanks for discretion can be guessed. The phone clause supports reproach specifically.",
+    "partial_inputs": {
+      "question_only": "Specific answer pair undetermined.",
+      "sentence_only": "Same sentence for both prompts. No unique selection.",
+      "differing_expression_withheld": "Residual questions identical; both receive the same candidate set.",
+      "image_only": "No image supplied."
+    }
+  },
+  {
+    "key": "533a889840e99b2",
+    "verdict": "pass",
+    "reason": "First-person entry and apartment survive. Quietness is lost. Numbers alone give no mapping. Looking from the hallway distinguishes the second apartment.",
+    "fidelity": "First-person entry and apartment survive. Quietness is lost.",
+    "grammar": "Postposed do ktorého bytu is marked but grammatical.",
+    "changed": {
+      "blind_answers": [
+        "Do bytu číslo päť.",
+        "Do bytu číslo tri."
+      ],
+      "keys": [
+        "Vstúpila som do päťky.",
+        "Nazrela som do trojky."
+      ],
+      "blind_agreement": [
+        true,
+        true
+      ],
+      "counterbalance": "Reordered clauses retain Do bytu číslo päť. / Do bytu číslo tri.. Both keys remain supported."
+    },
+    "shortcut": "Numbers alone give no mapping. Looking from the hallway distinguishes the second apartment.",
+    "partial_inputs": {
+      "question_only": "Specific answer pair undetermined.",
+      "sentence_only": "Same sentence for both prompts. No unique selection.",
+      "differing_expression_withheld": "Residual questions identical; both receive the same candidate set.",
+      "image_only": "No image supplied."
+    }
+  },
+  {
+    "key": "69b6f60ed9d2d97",
+    "verdict": "fail",
+    "reason": "The revision and dates survive but reader receipt replaces publication. Receiving copies in 1984 does not date publication securely. Completion in 1982 is a plausible reading of vznikla. Chronological rank helps.",
+    "fidelity": "The revision and dates survive but reader receipt replaces publication.",
+    "grammar": "Both questions permit ordinary Slovak agreement and case.",
+    "changed": {
+      "blind_answers": [
+        "V roku 1984.",
+        "V roku 1982."
+      ],
+      "keys": [
+        "Bolo to v roku 1984.",
+        "Bolo to v roku 1982."
+      ],
+      "blind_agreement": [
+        true,
+        true
+      ],
+      "counterbalance": "No inverse context supplied."
+    },
+    "shortcut": "Receiving copies in 1984 does not date publication securely. Completion in 1982 is a plausible reading of vznikla. Chronological rank helps.",
+    "partial_inputs": {
+      "question_only": "Specific answer pair undetermined.",
+      "sentence_only": "Same sentence for both prompts. No unique selection.",
+      "differing_expression_withheld": "Residual questions identical; both receive the same candidate set.",
+      "image_only": "No image supplied."
+    }
+  },
+  {
+    "key": "b3b780b97b466ee",
+    "verdict": "fail",
+    "reason": "Reported denial becomes a list of relationships. Júlia and loyalty survive. Not knowing Eva personally does not entail never having met her. Negation and accusative Evu cue elimination.",
+    "fidelity": "Reported denial becomes a list of relationships. Júlia and loyalty survive.",
+    "grammar": "Both questions permit ordinary Slovak agreement and case.",
+    "changed": {
+      "blind_answers": [
+        "Júliu.",
+        "Evu."
+      ],
+      "keys": [
+        "Zostal som verný Júlii.",
+        "S Evou som sa nestretol."
+      ],
+      "blind_agreement": [
+        true,
+        true
+      ],
+      "counterbalance": "Reordered clauses retain Júliu. / Evu.. Eva remains an inference."
+    },
+    "shortcut": "Not knowing Eva personally does not entail never having met her. Negation and accusative Evu cue elimination.",
+    "partial_inputs": {
+      "question_only": "Specific answer pair undetermined.",
+      "sentence_only": "Same sentence for both prompts. No unique selection.",
+      "differing_expression_withheld": "Residual questions identical; both receive the same candidate set.",
+      "image_only": "No image supplied."
+    }
+  },
+  {
+    "key": "b9888edb840386f",
+    "verdict": "fail",
+    "reason": "Transformation survives but conversion and control of thought and the three-part construction disappear. Two paraphrases discriminate the verbs. Names alone give no mapping.",
+    "fidelity": "Transformation survives but conversion and control of thought and the three-part construction disappear.",
+    "grammar": "Both questions permit ordinary Slovak agreement and case.",
+    "changed": {
+      "blind_answers": [
+        "Petra.",
+        "Jána."
+      ],
+      "keys": [
+        "Meníme Petra.",
+        "Sledujeme Jána."
+      ],
+      "blind_agreement": [
+        true,
+        true
+      ],
+      "counterbalance": "Reordered clauses retain Petra. / Jána.. Both keys remain supported."
+    },
+    "shortcut": "Two paraphrases discriminate the verbs. Names alone give no mapping.",
+    "partial_inputs": {
+      "question_only": "Specific answer pair undetermined.",
+      "sentence_only": "Same sentence for both prompts. No unique selection.",
+      "differing_expression_withheld": "Residual questions identical; both receive the same candidate set.",
+      "image_only": "No image supplied."
+    }
+  },
+  {
+    "key": "d144911e9995208",
+    "verdict": "fail",
+    "reason": "Continuous mental image and medallion survive with two added faces. Raz repeats verbatim for the hat. The alternative can be solved by string matching.",
+    "fidelity": "Continuous mental image and medallion survive with two added faces.",
+    "grammar": "Both questions permit ordinary Slovak agreement and case.",
+    "changed": {
+      "blind_answers": [
+        "Ženy s vrkočom.",
+        "Ženy s klobúkom."
+      ],
+      "keys": [
+        "Bola to žena s vrkočom.",
+        "Bola to žena s klobúkom."
+      ],
+      "blind_agreement": [
+        true,
+        true
+      ],
+      "counterbalance": "No inverse context supplied."
+    },
+    "shortcut": "Raz repeats verbatim for the hat. The alternative can be solved by string matching.",
+    "partial_inputs": {
+      "question_only": "Specific answer pair undetermined.",
+      "sentence_only": "Same sentence for both prompts. No unique selection.",
+      "differing_expression_withheld": "Residual questions identical; both receive the same candidate set.",
+      "image_only": "No image supplied."
+    }
+  },
+  {
+    "key": "d51788c59a2f7fe",
+    "verdict": "fail",
+    "reason": "The contrast between determining motion and understanding physical causes becomes team assignments. The energy question supports blue. Tracking orbits does not identify who powers stars.",
+    "fidelity": "The contrast between determining motion and understanding physical causes becomes team assignments.",
+    "grammar": "Kto requires an agent absent from the account.",
+    "changed": {
+      "blind_answers": [
+        "Modrý tím.",
+        "Neviem."
+      ],
+      "keys": [
+        "Je to modrý tím.",
+        "Je to zelený tím."
+      ],
+      "blind_agreement": [
+        true,
+        false
+      ],
+      "counterbalance": "No inverse context supplied."
+    },
+    "shortcut": "The energy question supports blue. Tracking orbits does not identify who powers stars.",
+    "partial_inputs": {
+      "question_only": "Specific answer pair undetermined.",
+      "sentence_only": "Same sentence for both prompts. No unique selection.",
+      "differing_expression_withheld": "Residual questions identical; both receive the same candidate set.",
+      "image_only": "No image supplied."
+    }
+  },
+  {
+    "key": "dfba55c013ac48e",
+    "verdict": "fail",
+    "reason": "Mental image in a medallion becomes viewing relatives' portraits. All day supports the mother. Morning gives no frequency evidence for occasionally seeing the sister. Gender excludes the father.",
+    "fidelity": "Mental image in a medallion becomes viewing relatives' portraits.",
+    "grammar": "Both questions permit ordinary Slovak agreement and case.",
+    "changed": {
+      "blind_answers": [
+        "Matky.",
+        "Sestry."
+      ],
+      "keys": [
+        "Bol to obraz matky.",
+        "Bol to obraz sestry."
+      ],
+      "blind_agreement": [
+        true,
+        true
+      ],
+      "counterbalance": "Reordered clauses retain Matky. / Sestry.. Morning still does not mean occasionally."
+    },
+    "shortcut": "All day supports the mother. Morning gives no frequency evidence for occasionally seeing the sister. Gender excludes the father.",
+    "partial_inputs": {
+      "question_only": "Specific answer pair undetermined.",
+      "sentence_only": "Same sentence for both prompts. No unique selection.",
+      "differing_expression_withheld": "Residual questions identical; both receive the same candidate set.",
+      "image_only": "No image supplied."
+    }
+  },
+  {
+    "key": "e467f3f0e05c460",
+    "verdict": "pass",
+    "reason": "Publication of the final revision survives but months replace the source year. Completion and publication distinguish March and June. July separately represents receipt.",
+    "fidelity": "Publication of the final revision survives but months replace the source year.",
+    "grammar": "Both questions permit ordinary Slovak agreement and case.",
+    "changed": {
+      "blind_answers": [
+        "V júni.",
+        "V marci."
+      ],
+      "keys": [
+        "Bolo to v júni.",
+        "Bolo to v marci."
+      ],
+      "blind_agreement": [
+        true,
+        true
+      ],
+      "counterbalance": "Reordered clauses retain V júni. / V marci.. Both keys remain supported."
+    },
+    "shortcut": "Completion and publication distinguish March and June. July separately represents receipt.",
+    "partial_inputs": {
+      "question_only": "Specific answer pair undetermined.",
+      "sentence_only": "Same sentence for both prompts. No unique selection.",
+      "differing_expression_withheld": "Residual questions identical; both receive the same candidate set.",
+      "image_only": "No image supplied."
+    }
+  },
+  {
+    "key": "ebe8a0e8b158d1c",
+    "verdict": "fail",
+    "reason": "The persistent medallion image becomes physical portraits seen at intervals. Paraphrases support both frequencies. Gender excludes the father.",
+    "fidelity": "The persistent medallion image becomes physical portraits seen at intervals.",
+    "grammar": "Initial Otcov requires forward resolution to portrét.",
+    "changed": {
+      "blind_answers": [
+        "Matky.",
+        "Sestry."
+      ],
+      "keys": [
+        "Bol to obraz matky.",
+        "Bol to obraz sestry."
+      ],
+      "blind_agreement": [
+        true,
+        true
+      ],
+      "counterbalance": "Reordered clauses retain Matky. / Sestry.. Both keys remain supported."
+    },
+    "shortcut": "Paraphrases support both frequencies. Gender excludes the father.",
+    "partial_inputs": {
+      "question_only": "Specific answer pair undetermined.",
+      "sentence_only": "Same sentence for both prompts. No unique selection.",
+      "differing_expression_withheld": "Residual questions identical; both receive the same candidate set.",
+      "image_only": "No image supplied."
+    }
+  },
+  {
+    "key": "f09c27892e399dd",
+    "verdict": "fail",
+    "reason": "Bustle survives but the concession that Chris maintained concentration disappears. A station is stereotypically busy. Only the passage locates the silent waiting room.",
+    "fidelity": "Bustle survives but the concession that Chris maintained concentration disappears.",
+    "grammar": "Both questions permit ordinary Slovak agreement and case.",
+    "changed": {
+      "blind_answers": [
+        "Na stanici pri vlakoch.",
+        "V čakárni."
+      ],
+      "keys": [
+        "Bolo to na stanici pri vlakoch.",
+        "Bolo to v čakárni."
+      ],
+      "blind_agreement": [
+        true,
+        true
+      ],
+      "counterbalance": "No inverse context supplied."
+    },
+    "shortcut": "A station is stereotypically busy. Only the passage locates the silent waiting room.",
+    "partial_inputs": {
+      "question_only": "Station plausible for bustle; quiet location unresolved.",
+      "sentence_only": "Same sentence for both prompts. No unique selection.",
+      "differing_expression_withheld": "Residual questions identical; both receive the same candidate set.",
+      "image_only": "No image supplied."
+    }
+  }
+]

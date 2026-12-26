@@ -1,0 +1,2928 @@
+[
+  {
+    "key": "4425b9c5233b0f3",
+    "arm": "A",
+    "id": 0,
+    "placement": "S",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "candidate",
+    "fail": [],
+    "s": "Najprv som začula, ako čosi v kríkoch zašumelo.",
+    "q": "Určila rozprávačka, či sa ozvalo celé krovie?",
+    "a": "Nie, pôvod zvuku nechala neurčitý.",
+    "b": "Áno, podľa nej šumelo celé krovie.",
+    "mutated": "Najprv som začula, ako všetko v kríkoch zašumelo.",
+    "source": "Najprv som začula, ako čosi v kríkoch zašumelo.",
+    "form": "čosi",
+    "locator": "mojaprvalaska:laa107:laska107-p5s1",
+    "alt": "všetko",
+    "image": null,
+    "source_words": 8,
+    "unchanged_words": 8,
+    "changes": []
+  },
+  {
+    "key": "92b22d701fa796e",
+    "arm": "A",
+    "id": 0,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "candidate",
+    "fail": [],
+    "s": "V živom plote sa pohol jediný suchý list a ostatné lístie zostalo bez pohybu.",
+    "q": "Začula som, ako čosi v kríkoch zašumelo?",
+    "a": "Áno, ozval sa jeden list.",
+    "b": "Nie, ozval sa iba jeden list.",
+    "mutated": "Začula som, ako všetko v kríkoch zašumelo?",
+    "source": "Najprv som začula, ako čosi v kríkoch zašumelo.",
+    "form": "čosi",
+    "locator": "mojaprvalaska:laa107:laska107-p5s1",
+    "alt": "všetko",
+    "image": null,
+    "source_words": 8,
+    "unchanged_words": 4,
+    "changes": [
+      [
+        "replace",
+        [
+          "Najprv",
+          "som",
+          "začula,"
+        ],
+        [
+          "Začula",
+          "som,"
+        ]
+      ],
+      [
+        "replace",
+        [
+          "zašumelo."
+        ],
+        [
+          "zašumelo?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "f3e4415907356d0",
+    "arm": "A",
+    "id": 1,
+    "placement": "S",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "5152b47f04a6390",
+    "arm": "A",
+    "id": 1,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "11be140e84cd669",
+    "arm": "A",
+    "id": 2,
+    "placement": "S",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "7fe46da370f5f81",
+    "arm": "A",
+    "id": 2,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "249dc57e3429549",
+    "arm": "A",
+    "id": 3,
+    "placement": "S",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "candidate",
+    "fail": [],
+    "s": "Jeden obeh ukončí za rok, okolo osi sa otočí za 24 hviezdnych hodín.",
+    "q": "Aký tvar má opísaný pohyb telesa vzhľadom na os?",
+    "a": "Teleso rotuje.",
+    "b": "Teleso postupuje v smere osi.",
+    "mutated": "Jeden obeh ukončí za rok, pozdĺž osi sa otočí za 24 hviezdnych hodín.",
+    "source": "Jeden obeh ukončí za rok, okolo osi sa otočí za 24 hviezdnych hodín.",
+    "form": "okolo",
+    "locator": "wikipedia:wiki995:wiki995-p1s3",
+    "alt": "pozdĺž",
+    "image": null,
+    "source_words": 13,
+    "unchanged_words": 13,
+    "changes": []
+  },
+  {
+    "key": "f97d928bce5300e",
+    "arm": "A",
+    "id": 3,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "V modeli A planéty obiehajú centrálnu hviezdu a v modeli B od nej priamo unikajú.",
+    "q": "Ktorý model opisuje pohyb planét okolo Slnka?",
+    "a": "Je to model A.",
+    "b": "Je to model B.",
+    "mutated": "Ktorý model opisuje pohyb planét od Slnka?",
+    "source": "Kepler bol prvý, kto vymyslel systém, ktorý správne opisoval detaily pohybov planét okolo Slnka nachádzajúceho sa v strede.",
+    "form": "okolo",
+    "locator": "wikipedia:wiki704:wiki704-p1s31",
+    "alt": "od",
+    "image": null,
+    "source_words": 18,
+    "unchanged_words": 2,
+    "changes": [
+      [
+        "replace",
+        [
+          "Kepler",
+          "bol",
+          "prvý,",
+          "kto",
+          "vymyslel",
+          "systém,",
+          "ktorý",
+          "správne",
+          "opisoval",
+          "detaily",
+          "pohybov"
+        ],
+        [
+          "Ktorý",
+          "model",
+          "opisuje",
+          "pohyb"
+        ]
+      ],
+      [
+        "replace",
+        [
+          "Slnka",
+          "nachádzajúceho",
+          "sa",
+          "v",
+          "strede."
+        ],
+        [
+          "Slnka?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "be884a496595cc1",
+    "arm": "A",
+    "id": 4,
+    "placement": "S",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Dom bol v predstave vtedajších ľudí akýmsi mikrokozmom, svetom samým osebe s prepracovaným systémom magickej obrany pred zlými silami vonku.",
+    "q": "Na ktorej strane múrov ľudia očakávali nebezpečenstvo?",
+    "a": "Hrozba bola za múrmi domu.",
+    "b": "Hrozba bola v dome.",
+    "mutated": "Dom bol v predstave vtedajších ľudí akýmsi mikrokozmom, svetom samým osebe s prepracovaným systémom magickej obrany pred zlými silami vnútri.",
+    "source": "Dom bol v predstave vtedajších ľudí akýmsi mikrokozmom, svetom samým osebe s prepracovaným systémom magickej obrany pred zlými silami vonku.",
+    "form": "vonku",
+    "locator": "milosferko2:ferko22:ferko22-p9s5",
+    "alt": "vnútri",
+    "image": null,
+    "source_words": 20,
+    "unchanged_words": 20,
+    "changes": []
+  },
+  {
+    "key": "a8dd6ff8583c1a4",
+    "arm": "A",
+    "id": 4,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "candidate",
+    "fail": [],
+    "s": "Na lúke svieti slnko a kvitnú kvety, zatiaľ čo izba je pochmúrna a neútulná.",
+    "q": "Je vonku krásne?",
+    "a": "Áno, lúka je nádherná.",
+    "b": "Nie, izba pôsobí neútulne.",
+    "mutated": "Je vnútri krásne?",
+    "source": "“ Nie, ale vonku je tak krásne,“ odvetila som, i keď v hlave som mala len Chrisa.",
+    "form": "vonku",
+    "locator": "mojaprvalaska:laa059:laska059-p4s1",
+    "alt": "vnútri",
+    "image": null,
+    "source_words": 17,
+    "unchanged_words": 1,
+    "changes": [
+      [
+        "replace",
+        [
+          "“",
+          "Nie,",
+          "ale"
+        ],
+        [
+          "Je"
+        ]
+      ],
+      [
+        "replace",
+        [
+          "je",
+          "tak",
+          "krásne,“",
+          "odvetila",
+          "som,",
+          "i",
+          "keď",
+          "v",
+          "hlave",
+          "som",
+          "mala",
+          "len",
+          "Chrisa."
+        ],
+        [
+          "krásne?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "29e14d51aaf97a8",
+    "arm": "A",
+    "id": 5,
+    "placement": "S",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Stále som mal pred sebou obraz ženy v medailóne.",
+    "q": "Hovorí rozprávač, ako dlho ho obraz sprevádzal, alebo určuje deň?",
+    "a": "Zdôrazňuje nepretržité trvanie.",
+    "b": "Určuje deň pred dneškom.",
+    "mutated": "Včera som mal pred sebou obraz ženy v medailóne.",
+    "source": "Stále som mal pred sebou obraz ženy v medailóne.",
+    "form": "Stále",
+    "locator": "psiakoza:Psia-koza-021:Psia_koza_021-p4s13",
+    "alt": "Včera",
+    "image": null,
+    "source_words": 9,
+    "unchanged_words": 9,
+    "changes": []
+  },
+  {
+    "key": "4c87b1ced405ba9",
+    "arm": "A",
+    "id": 5,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "candidate",
+    "fail": [],
+    "s": "Tvár ženy z medailónu som videl pred očami od rána do večera bez prestávky.",
+    "q": "Stále som mal pred sebou obraz ženy v medailóne?",
+    "a": "Áno, obraz ma sprevádzal celý deň.",
+    "b": "Nie, obraz ma sprevádzal celý deň.",
+    "mutated": "Občas som mal pred sebou obraz ženy v medailóne?",
+    "source": "Stále som mal pred sebou obraz ženy v medailóne.",
+    "form": "Stále",
+    "locator": "psiakoza:Psia-koza-021:Psia_koza_021-p4s13",
+    "alt": "Občas",
+    "image": null,
+    "source_words": 9,
+    "unchanged_words": 8,
+    "changes": [
+      [
+        "replace",
+        [
+          "medailóne."
+        ],
+        [
+          "medailóne?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "f748d6d4b8aefb5",
+    "arm": "A",
+    "id": 5,
+    "placement": "Q",
+    "attempt": 2,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Tvár z medailónu sa mi dnes od rána ani na chvíľu nestratila spred očí, hoci pred dneškom som ju nikdy nevidel.",
+    "q": "Stále som mal pred sebou obraz ženy v medailóne?",
+    "a": "Áno, sprevádzala ťa bez prestávky.",
+    "b": "Nie, prvý raz si ju videl až dnes.",
+    "mutated": "Včera som mal pred sebou obraz ženy v medailóne?",
+    "source": "Stále som mal pred sebou obraz ženy v medailóne.",
+    "form": "Stále",
+    "locator": "psiakoza:Psia-koza-021:Psia_koza_021-p4s13",
+    "alt": "Včera",
+    "image": null,
+    "source_words": 9,
+    "unchanged_words": 8,
+    "changes": [
+      [
+        "replace",
+        [
+          "medailóne."
+        ],
+        [
+          "medailóne?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "d753bf522efa0d5",
+    "arm": "A",
+    "id": 6,
+    "placement": "S",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "dc3de440176c472",
+    "arm": "A",
+    "id": 6,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "ca39bd879850b8b",
+    "arm": "A",
+    "id": 7,
+    "placement": "S",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "009a786f6f26249",
+    "arm": "A",
+    "id": 7,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "752d6fe4dd85a26",
+    "arm": "A",
+    "id": 8,
+    "placement": "S",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "e95c26c10ee1875",
+    "arm": "A",
+    "id": 8,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "ffab851e3dada32",
+    "arm": "A",
+    "id": 9,
+    "placement": "S",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "18db78a324d1b12",
+    "arm": "A",
+    "id": 9,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "41b168d00dae268",
+    "arm": "A",
+    "id": 10,
+    "placement": "S",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Obraciame ho, zmocňujeme sa jeho myslenia, pretvárame ho.",
+    "q": "Čo podľa poslednej časti výpovede robíme s tým človekom?",
+    "a": "Meníme jeho osobnosť.",
+    "b": "Napodobňujeme ho.",
+    "mutated": "Obraciame ho, zmocňujeme sa jeho myslenia, kopírujeme ho.",
+    "source": "Obraciame ho, zmocňujeme sa jeho myslenia, pretvárame ho.",
+    "form": "pretvárame",
+    "locator": "orwell1984:b2103aa2:.o.",
+    "alt": "kopírujeme",
+    "image": null,
+    "source_words": 8,
+    "unchanged_words": 8,
+    "changes": []
+  },
+  {
+    "key": "ccb84cd19ca1fb7",
+    "arm": "A",
+    "id": 10,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Z Petra robíme iného človeka a na Jána iba dávame pozor.",
+    "q": "Koho pretvárame?",
+    "a": "Meníme Petra.",
+    "b": "Pozorujeme Jána.",
+    "mutated": "Koho sledujeme?",
+    "source": "Obraciame ho, zmocňujeme sa jeho myslenia, pretvárame ho.",
+    "form": "pretvárame",
+    "locator": "orwell1984:b2103aa2:.o.",
+    "alt": "sledujeme",
+    "image": null,
+    "source_words": 8,
+    "unchanged_words": 0,
+    "changes": [
+      [
+        "replace",
+        [
+          "Obraciame",
+          "ho,",
+          "zmocňujeme",
+          "sa",
+          "jeho",
+          "myslenia,",
+          "pretvárame",
+          "ho."
+        ],
+        [
+          "Koho",
+          "pretvárame?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "d435c9d6bcd54fa",
+    "arm": "A",
+    "id": 11,
+    "placement": "S",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "\"Ale Júliu som nezradil,\" poznamenal.",
+    "q": "Aký čin muž svojimi slovami popiera?",
+    "a": "Popiera porušenie vernosti voči Júlii.",
+    "b": "Popiera, že od Júlie odišiel.",
+    "mutated": "\"Ale Júliu som neopustil,\" poznamenal.",
+    "source": "\"Ale Júliu som nezradil,\" poznamenal.",
+    "form": "nezradil",
+    "locator": "orwell1984:b2113aa2:.ak.",
+    "alt": "neopustil",
+    "image": null,
+    "source_words": 5,
+    "unchanged_words": 5,
+    "changes": []
+  },
+  {
+    "key": "663732e9947e546",
+    "arm": "A",
+    "id": 11,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Júliu som vydal polícii a zostal pri nej, kým Evu som nechal samu, ale jej úkryt som udržal v tajnosti.",
+    "q": "Koho som nezradil?",
+    "a": "Eve som zostal verný.",
+    "b": "Pri Júlii som zostal.",
+    "mutated": "Koho som neopustil?",
+    "source": "\"Ale Júliu som nezradil,\" poznamenal.",
+    "form": "nezradil",
+    "locator": "orwell1984:b2113aa2:.ak.",
+    "alt": "neopustil",
+    "image": null,
+    "source_words": 5,
+    "unchanged_words": 1,
+    "changes": [
+      [
+        "replace",
+        [
+          "\"Ale",
+          "Júliu"
+        ],
+        [
+          "Koho"
+        ]
+      ],
+      [
+        "replace",
+        [
+          "nezradil,\"",
+          "poznamenal."
+        ],
+        [
+          "nezradil?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "a2e2a177ffa8f6e",
+    "arm": "A",
+    "id": 12,
+    "placement": "S",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Vošla som do tichého bytu.",
+    "q": "Musela rozprávačka podľa svojich slov prekročiť prah?",
+    "a": "Áno, dostala sa dnu.",
+    "b": "Nie, stačil pohľad cez dvere.",
+    "mutated": "Nazrela som do tichého bytu.",
+    "source": "Vošla som do tichého bytu.",
+    "form": "Vošla",
+    "locator": "mojaprvalaska:laa100:laska100-p9s1",
+    "alt": "Nazrela",
+    "image": null,
+    "source_words": 5,
+    "unchanged_words": 5,
+    "changes": []
+  },
+  {
+    "key": "09252bc21785d8e",
+    "arm": "A",
+    "id": 12,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "candidate",
+    "fail": [],
+    "s": "Prekročila som prah tichého bytu a zavrela som za sebou dvere.",
+    "q": "Vošla som do tichého bytu?",
+    "a": "Áno, ocitla si sa vnútri.",
+    "b": "Nie, ocitla si sa vnútri.",
+    "mutated": "Nazrela som do tichého bytu?",
+    "source": "Vošla som do tichého bytu.",
+    "form": "Vošla",
+    "locator": "mojaprvalaska:laa100:laska100-p9s1",
+    "alt": "Nazrela",
+    "image": null,
+    "source_words": 5,
+    "unchanged_words": 4,
+    "changes": [
+      [
+        "replace",
+        [
+          "bytu."
+        ],
+        [
+          "bytu?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "d3c1c076636f3d5",
+    "arm": "A",
+    "id": 12,
+    "placement": "Q",
+    "attempt": 2,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Cez otvorené dvere tichého bytu som najprv sama nakukla dnu, ale prah sme potom so sestrou prekročili spolu.",
+    "q": "Vošla som do tichého bytu sama?",
+    "a": "Nie, pri prekročení prahu bola s tebou sestra.",
+    "b": "Áno, pri dverách si bola ešte sama.",
+    "mutated": "Nazrela som do tichého bytu sama?",
+    "source": "Vošla som do tichého bytu.",
+    "form": "Vošla",
+    "locator": "mojaprvalaska:laa100:laska100-p9s1",
+    "alt": "Nazrela",
+    "image": null,
+    "source_words": 5,
+    "unchanged_words": 4,
+    "changes": [
+      [
+        "replace",
+        [
+          "bytu."
+        ],
+        [
+          "bytu",
+          "sama?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "be40be1d898b013",
+    "arm": "A",
+    "id": 13,
+    "placement": "S",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Posledná revízia vyšla v roku 1984.",
+    "q": "Akú udalosť datuje uvedený letopočet?",
+    "a": "Datuje sprístupnenie textu čitateľom.",
+    "b": "Datuje vytvorenie textu.",
+    "mutated": "Posledná revízia vznikla v roku 1984.",
+    "source": "Posledná revízia vyšla v roku 1984.",
+    "form": "vyšla",
+    "locator": "wikipedia2:wiki-nove-008:wiki_nove_008-p21s4",
+    "alt": "vznikla",
+    "image": null,
+    "source_words": 6,
+    "unchanged_words": 6,
+    "changes": []
+  },
+  {
+    "key": "2ae54e14152894e",
+    "arm": "A",
+    "id": 13,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Konečnú podobu text dostal v roku 1981 a k čitateľom sa prvýkrát dostal o tri roky neskôr.",
+    "q": "V ktorom roku vyšla posledná revízia?",
+    "a": "Vydali ju v roku 1984.",
+    "b": "Hotová bola v roku 1981.",
+    "mutated": "V ktorom roku vznikla posledná revízia?",
+    "source": "Posledná revízia vyšla v roku 1984.",
+    "form": "vyšla",
+    "locator": "wikipedia2:wiki-nove-008:wiki_nove_008-p21s4",
+    "alt": "vznikla",
+    "image": null,
+    "source_words": 6,
+    "unchanged_words": 1,
+    "changes": [
+      [
+        "replace",
+        [
+          "Posledná",
+          "revízia"
+        ],
+        [
+          "V",
+          "ktorom",
+          "roku"
+        ]
+      ],
+      [
+        "replace",
+        [
+          "v",
+          "roku",
+          "1984."
+        ],
+        [
+          "posledná",
+          "revízia?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "8d851dfd84ea302",
+    "arm": "A",
+    "id": 14,
+    "placement": "S",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "V meste včiel pri starej striebornej jedli panoval čulý ruch.",
+    "q": "Opisuje veta všeobecnú aktivitu alebo výmenu tovaru?",
+    "a": "Opisuje živú aktivitu v meste.",
+    "b": "Opisuje výmenu tovaru.",
+    "mutated": "V meste včiel pri starej striebornej jedli panoval čulý obchod.",
+    "source": "V meste včiel pri starej striebornej jedli panoval čulý ruch.",
+    "form": "ruch",
+    "locator": "rozpravky:maja02:maja02-p2s1",
+    "alt": "obchod",
+    "image": null,
+    "source_words": 10,
+    "unchanged_words": 10,
+    "changes": []
+  },
+  {
+    "key": "e755b4569111cdc",
+    "arm": "A",
+    "id": 14,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Pri jedli včely usilovne opravovali úle bez kupovania a predávania, kým pri potoku celý deň predávali med.",
+    "q": "Panoval v meste včiel pri starej striebornej jedli čulý ruch?",
+    "a": "Áno, včely tam usilovne pracovali.",
+    "b": "Nie, med sa predával pri potoku.",
+    "mutated": "Panoval v meste včiel pri starej striebornej jedli čulý obchod?",
+    "source": "V meste včiel pri starej striebornej jedli panoval čulý ruch.",
+    "form": "ruch",
+    "locator": "rozpravky:maja02:maja02-p2s1",
+    "alt": "obchod",
+    "image": null,
+    "source_words": 10,
+    "unchanged_words": 7,
+    "changes": [
+      [
+        "replace",
+        [
+          "V"
+        ],
+        [
+          "Panoval",
+          "v"
+        ]
+      ],
+      [
+        "delete",
+        [
+          "panoval"
+        ],
+        []
+      ],
+      [
+        "replace",
+        [
+          "ruch."
+        ],
+        [
+          "ruch?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "684cf375fd7b878",
+    "arm": "A",
+    "id": 15,
+    "placement": "S",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Vo svojich snahách o zachovanie čistoty viery sa opieral väčšinou o inkvizíciu.",
+    "q": "Čo sa muž podľa vety usiloval uchrániť pred narušením?",
+    "a": "Usiloval sa uchrániť náboženské presvedčenie.",
+    "b": "Usiloval sa uchrániť rodový pôvod pred miešaním.",
+    "mutated": "Vo svojich snahách o zachovanie čistoty krvi sa opieral väčšinou o inkvizíciu.",
+    "source": "Vo svojich snahách o zachovanie čistoty viery sa opieral väčšinou o inkvizíciu.",
+    "form": "viery",
+    "locator": "wikipedia2:wiki-nove-059:wiki_nove_059-p6s3",
+    "alt": "krvi",
+    "image": null,
+    "source_words": 12,
+    "unchanged_words": 12,
+    "changes": []
+  },
+  {
+    "key": "eda4bc7c6d4e4e3",
+    "arm": "A",
+    "id": 15,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Proti odklonu od učenia využíval cirkevný súd, kým pôvod rodín preveroval pomocou matrík.",
+    "q": "O čo sa opieral vo svojich snahách o zachovanie čistoty viery?",
+    "a": "Opieral sa o cirkevný súd.",
+    "b": "Opieral sa o matriky.",
+    "mutated": "O čo sa opieral vo svojich snahách o zachovanie čistoty krvi?",
+    "source": "Vo svojich snahách o zachovanie čistoty viery sa opieral väčšinou o inkvizíciu.",
+    "form": "viery",
+    "locator": "wikipedia2:wiki-nove-059:wiki_nove_059-p6s3",
+    "alt": "krvi",
+    "image": null,
+    "source_words": 12,
+    "unchanged_words": 5,
+    "changes": [
+      [
+        "replace",
+        [
+          "Vo"
+        ],
+        [
+          "O",
+          "čo",
+          "sa",
+          "opieral",
+          "vo"
+        ]
+      ],
+      [
+        "replace",
+        [
+          "viery",
+          "sa",
+          "opieral",
+          "väčšinou",
+          "o",
+          "inkvizíciu."
+        ],
+        [
+          "viery?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "0ee4e8de8024fc2",
+    "arm": "B",
+    "id": 0,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "candidate",
+    "fail": [],
+    "s": "Keď v kroví zaškrípali iba konáre, stála som pri bráne, a keď sa neskôr v lístí ozval aj jež, už som sedela na lavičke.",
+    "q": "Kde som stála alebo sedela, keď som začula, ako čosi v kríkoch zašumelo?",
+    "a": "Bola som pri bráne.",
+    "b": "Sedela som na lavičke.",
+    "mutated": "Kde som stála alebo sedela, keď som začula, ako zviera v kríkoch zašumelo?",
+    "source": "Najprv som začula, ako čosi v kríkoch zašumelo.",
+    "form": "čosi",
+    "locator": "mojaprvalaska:laa107:laska107-p5s1",
+    "alt": "zviera",
+    "image": null,
+    "source_words": 8,
+    "unchanged_words": 6,
+    "changes": [
+      [
+        "replace",
+        [
+          "Najprv"
+        ],
+        [
+          "Kde",
+          "som",
+          "stála",
+          "alebo",
+          "sedela,",
+          "keď"
+        ]
+      ],
+      [
+        "replace",
+        [
+          "zašumelo."
+        ],
+        [
+          "zašumelo?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "d51788c59a2f7fe",
+    "arm": "B",
+    "id": 1,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "candidate",
+    "fail": [],
+    "s": "Modrý tím skúma zdroj energie hviezd, zelený sleduje ich dráhy a biely meria ich teplotu.",
+    "q": "Ktorý tím sa zameriava na pochopenie toho, čo ich poháňa?",
+    "a": "Je to modrý tím.",
+    "b": "Je to zelený tím.",
+    "mutated": "Ktorý tím sa zameriava na pochopenie toho, kto ich poháňa?",
+    "source": "Pohyby a polohy objektov sú dnes ľahko určovateľné a moderná astronómia sa zameriava viac na pozorovanie a pochopenie skutočnej fyzickej podstaty nebeských objektov — toho, čo ich poháňa.",
+    "form": "čo",
+    "locator": "wikipedia:wiki704:wiki704-p1s6",
+    "alt": "kto",
+    "image": null,
+    "source_words": 28,
+    "unchanged_words": 7,
+    "changes": [
+      [
+        "replace",
+        [
+          "Pohyby",
+          "a",
+          "polohy",
+          "objektov",
+          "sú",
+          "dnes",
+          "ľahko",
+          "určovateľné",
+          "a",
+          "moderná",
+          "astronómia"
+        ],
+        [
+          "Ktorý",
+          "tím"
+        ]
+      ],
+      [
+        "delete",
+        [
+          "viac"
+        ],
+        []
+      ],
+      [
+        "delete",
+        [
+          "pozorovanie",
+          "a"
+        ],
+        []
+      ],
+      [
+        "delete",
+        [
+          "skutočnej",
+          "fyzickej",
+          "podstaty",
+          "nebeských",
+          "objektov",
+          "—"
+        ],
+        []
+      ],
+      [
+        "replace",
+        [
+          "poháňa."
+        ],
+        [
+          "poháňa?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "9bd857bae701dcc",
+    "arm": "B",
+    "id": 2,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "2a03502ff42c162",
+    "arm": "B",
+    "id": 3,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "V modeli krúži červená planéta po uzavretej dráhe so žltým slnkom v strede, modrá letí priamo od neho a zelená stojí.",
+    "q": "Akú farbu má v modeli planéta, ktorej pohyb okolo slnka opisuje sprievodca?",
+    "a": "Má červenú farbu.",
+    "b": "Má modrú farbu.",
+    "mutated": "Akú farbu má v modeli planéta, ktorej pohyb od slnka opisuje sprievodca?",
+    "source": "Kepler bol prvý, kto vymyslel systém, ktorý správne opisoval detaily pohybov planét okolo Slnka nachádzajúceho sa v strede.",
+    "form": "okolo",
+    "locator": "wikipedia:wiki704:wiki704-p1s31",
+    "alt": "od",
+    "image": null,
+    "source_words": 18,
+    "unchanged_words": 1,
+    "changes": [
+      [
+        "replace",
+        [
+          "Kepler",
+          "bol",
+          "prvý,",
+          "kto",
+          "vymyslel",
+          "systém,",
+          "ktorý",
+          "správne",
+          "opisoval",
+          "detaily",
+          "pohybov",
+          "planét"
+        ],
+        [
+          "Akú",
+          "farbu",
+          "má",
+          "v",
+          "modeli",
+          "planéta,",
+          "ktorej",
+          "pohyb"
+        ]
+      ],
+      [
+        "replace",
+        [
+          "Slnka",
+          "nachádzajúceho",
+          "sa",
+          "v",
+          "strede."
+        ],
+        [
+          "slnka",
+          "opisuje",
+          "sprievodca?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "1b1ea8809776204",
+    "arm": "B",
+    "id": 4,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Na dvore kvitnú čerešne a v izbe svietia farebné lampy.",
+    "q": "Prečo je podľa rozprávačky vonku tak krásne?",
+    "a": "Páčia sa jej rozkvitnuté čerešne.",
+    "b": "Páčia sa jej farebné lampy.",
+    "mutated": "Prečo je podľa rozprávačky vnútri tak krásne?",
+    "source": "“ Nie, ale vonku je tak krásne,“ odvetila som, i keď v hlave som mala len Chrisa.",
+    "form": "vonku",
+    "locator": "mojaprvalaska:laa059:laska059-p4s1",
+    "alt": "vnútri",
+    "image": null,
+    "source_words": 17,
+    "unchanged_words": 2,
+    "changes": [
+      [
+        "replace",
+        [
+          "“",
+          "Nie,",
+          "ale"
+        ],
+        [
+          "Prečo",
+          "je",
+          "podľa",
+          "rozprávačky"
+        ]
+      ],
+      [
+        "delete",
+        [
+          "je"
+        ],
+        []
+      ],
+      [
+        "replace",
+        [
+          "krásne,“",
+          "odvetila",
+          "som,",
+          "i",
+          "keď",
+          "v",
+          "hlave",
+          "som",
+          "mala",
+          "len",
+          "Chrisa."
+        ],
+        [
+          "krásne?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "c2e3c0dd1b5e572",
+    "arm": "B",
+    "id": 5,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "candidate",
+    "fail": [
+      "literal one-word contrast",
+      "target in control"
+    ],
+    "s": "Tvár ženy s vrkočom mi ani na chvíľu nezmizla spred očí, podobizeň ženy s klobúkom sa mi vybavila iba raz a portrét ženy so šatkou som si vôbec nevedel vybaviť.",
+    "q": "Obraz ktorej ženy som mal stále pred sebou?",
+    "a": "Bola to žena s vrkočom.",
+    "b": "Bola to žena s klobúkom.",
+    "mutated": "Obraz ktorej ženy som mal stále pred sebou?",
+    "source": "Stále som mal pred sebou obraz ženy v medailóne.",
+    "form": "Stále",
+    "locator": "psiakoza:Psia-koza-021:Psia_koza_021-p4s13",
+    "alt": "Obraz ktorej ženy som mal raz pred sebou?",
+    "image": null,
+    "source_words": 9,
+    "unchanged_words": 3,
+    "changes": [
+      [
+        "replace",
+        [
+          "Stále"
+        ],
+        [
+          "Obraz",
+          "ktorej",
+          "ženy"
+        ]
+      ],
+      [
+        "insert",
+        [],
+        [
+          "stále"
+        ]
+      ],
+      [
+        "replace",
+        [
+          "sebou",
+          "obraz",
+          "ženy",
+          "v",
+          "medailóne."
+        ],
+        [
+          "sebou?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "d144911e9995208",
+    "arm": "B",
+    "id": 5,
+    "placement": "Q",
+    "attempt": 2,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "V medailóne boli tri tváre: žena s vrkočom mi neschádzala z mysle, ženu s klobúkom som si vybavil iba raz a ženu so šatkou som si nevedel vybaviť vôbec.",
+    "q": "Stále som mal pred sebou obraz ktorej ženy z medailónu?",
+    "a": "Bola to žena s vrkočom.",
+    "b": "Bola to žena s klobúkom.",
+    "mutated": "Raz som mal pred sebou obraz ktorej ženy z medailónu?",
+    "source": "Stále som mal pred sebou obraz ženy v medailóne.",
+    "form": "Stále",
+    "locator": "psiakoza:Psia-koza-021:Psia_koza_021-p4s13",
+    "alt": "Raz",
+    "image": null,
+    "source_words": 9,
+    "unchanged_words": 7,
+    "changes": [
+      [
+        "insert",
+        [],
+        [
+          "ktorej"
+        ]
+      ],
+      [
+        "replace",
+        [
+          "v",
+          "medailóne."
+        ],
+        [
+          "z",
+          "medailónu?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "bed5bfc8b096461",
+    "arm": "B",
+    "id": 6,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "ca05c414a3cb016",
+    "arm": "B",
+    "id": 7,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "fa54adc701d9921",
+    "arm": "B",
+    "id": 8,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "42e7a869c94d321",
+    "arm": "B",
+    "id": 9,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "1d15f887624b31c",
+    "arm": "B",
+    "id": 10,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Z Petra postupne robíme celkom iného človeka, kým Jána len pozorne sledujeme.",
+    "q": "Ktorého z nich pretvárame?",
+    "a": "Je to Peter.",
+    "b": "Je to Ján.",
+    "mutated": "Ktorého z nich pozorujeme?",
+    "source": "Obraciame ho, zmocňujeme sa jeho myslenia, pretvárame ho.",
+    "form": "pretvárame",
+    "locator": "orwell1984:b2103aa2:.o.",
+    "alt": "pozorujeme",
+    "image": null,
+    "source_words": 8,
+    "unchanged_words": 0,
+    "changes": [
+      [
+        "replace",
+        [
+          "Obraciame",
+          "ho,",
+          "zmocňujeme",
+          "sa",
+          "jeho",
+          "myslenia,",
+          "pretvárame",
+          "ho."
+        ],
+        [
+          "Ktorého",
+          "z",
+          "nich",
+          "pretvárame?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "35b9b460a1671bd",
+    "arm": "B",
+    "id": 11,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "candidate",
+    "fail": [],
+    "s": "Júliino tajomstvo som si pri výsluchu nechal pre seba, po jej odkaze som jej márne skúšal zavolať a pri nehode som jej priniesol lieky.",
+    "q": "Pri ktorej udalosti som Júliu nezradil?",
+    "a": "Bolo to pri výsluchu.",
+    "b": "Bolo to po jej odkaze.",
+    "mutated": "Pri ktorej udalosti som Júliu nezastihol?",
+    "source": "\"Ale Júliu som nezradil,\" poznamenal.",
+    "form": "nezradil",
+    "locator": "orwell1984:b2113aa2:.ak.",
+    "alt": "nezastihol",
+    "image": null,
+    "source_words": 5,
+    "unchanged_words": 1,
+    "changes": [
+      [
+        "replace",
+        [
+          "\"Ale"
+        ],
+        [
+          "Pri",
+          "ktorej",
+          "udalosti",
+          "som"
+        ]
+      ],
+      [
+        "replace",
+        [
+          "som",
+          "nezradil,\"",
+          "poznamenal."
+        ],
+        [
+          "nezradil?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "48e002e5f777cfa",
+    "arm": "B",
+    "id": 11,
+    "placement": "Q",
+    "attempt": 2,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Po výsluchu mi Júlia poďakovala, že som udržal jej tajomstvo, po neúspešnom telefonáte mi vyčítala, že som sa jej nedovolal, a po nehode mi vrátila peniaze za lieky.",
+    "q": "Ako Júlia reagovala na to, že som ju nezradil?",
+    "a": "Poďakovala mi.",
+    "b": "Vyčítala mi neúspešný telefonát.",
+    "mutated": "Ako Júlia reagovala na to, že som ju nezastihol?",
+    "source": "\"Ale Júliu som nezradil,\" poznamenal.",
+    "form": "nezradil",
+    "locator": "orwell1984:b2113aa2:.ak.",
+    "alt": "nezastihol",
+    "image": null,
+    "source_words": 5,
+    "unchanged_words": 1,
+    "changes": [
+      [
+        "replace",
+        [
+          "\"Ale",
+          "Júliu"
+        ],
+        [
+          "Ako",
+          "Júlia",
+          "reagovala",
+          "na",
+          "to,",
+          "že"
+        ]
+      ],
+      [
+        "replace",
+        [
+          "nezradil,\"",
+          "poznamenal."
+        ],
+        [
+          "ju",
+          "nezradil?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "4198e3e94ad4581",
+    "arm": "B",
+    "id": 12,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Ráno som sa do tichého bytu iba pozrela cez prah a až večer som ho prekročila.",
+    "q": "Vošla som do tichého bytu ráno alebo večer?",
+    "a": "Bolo to večer.",
+    "b": "Bolo to ráno.",
+    "mutated": "Nazrela som do tichého bytu ráno alebo večer?",
+    "source": "Vošla som do tichého bytu.",
+    "form": "Vošla",
+    "locator": "mojaprvalaska:laa100:laska100-p9s1",
+    "alt": "Nazrela",
+    "image": null,
+    "source_words": 5,
+    "unchanged_words": 4,
+    "changes": [
+      [
+        "replace",
+        [
+          "bytu."
+        ],
+        [
+          "bytu",
+          "ráno",
+          "alebo",
+          "večer?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "69b6f60ed9d2d97",
+    "arm": "B",
+    "id": 13,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "candidate",
+    "fail": [],
+    "s": "Redaktori poslednú revíziu začali písať v roku 1980, hotová bola v roku 1982 a čitatelia ju dostali prvý raz do rúk v roku 1984.",
+    "q": "V ktorom roku vyšla posledná revízia?",
+    "a": "Bolo to v roku 1984.",
+    "b": "Bolo to v roku 1982.",
+    "mutated": "V ktorom roku vznikla posledná revízia?",
+    "source": "Posledná revízia vyšla v roku 1984.",
+    "form": "vyšla",
+    "locator": "wikipedia2:wiki-nove-008:wiki_nove_008-p21s4",
+    "alt": "vznikla",
+    "image": null,
+    "source_words": 6,
+    "unchanged_words": 1,
+    "changes": [
+      [
+        "replace",
+        [
+          "Posledná",
+          "revízia"
+        ],
+        [
+          "V",
+          "ktorom",
+          "roku"
+        ]
+      ],
+      [
+        "replace",
+        [
+          "v",
+          "roku",
+          "1984."
+        ],
+        [
+          "posledná",
+          "revízia?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "3e2b9e878656807",
+    "arm": "B",
+    "id": 13,
+    "placement": "Q",
+    "attempt": 2,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "O poslednej revízii sa začalo rokovať v roku 1980, komisia ju schválila v roku 1982 a v tlačenej podobe sa prvýkrát dostala na pulty v roku 1984.",
+    "q": "V ktorom roku posledná revízia vyšla?",
+    "a": "Bolo to v roku 1984.",
+    "b": "Bolo to v roku 1982.",
+    "mutated": "V ktorom roku posledná revízia prešla?",
+    "source": "Posledná revízia vyšla v roku 1984.",
+    "form": "vyšla",
+    "locator": "wikipedia2:wiki-nove-008:wiki_nove_008-p21s4",
+    "alt": "prešla",
+    "image": null,
+    "source_words": 6,
+    "unchanged_words": 1,
+    "changes": [
+      [
+        "replace",
+        [
+          "Posledná"
+        ],
+        [
+          "V",
+          "ktorom",
+          "roku",
+          "posledná"
+        ]
+      ],
+      [
+        "replace",
+        [
+          "vyšla",
+          "v",
+          "roku",
+          "1984."
+        ],
+        [
+          "vyšla?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "f09c27892e399dd",
+    "arm": "B",
+    "id": 14,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Na stanici sa ľudia ponáhľali od vlaku k vlaku, kým v čakárni za zatvorenými dverami sedeli všetci bez pohybu a mlčali.",
+    "q": "Kde vládol ruch?",
+    "a": "Bolo to na stanici pri vlakoch.",
+    "b": "Bolo to v čakárni.",
+    "mutated": "Kde vládol pokoj?",
+    "source": "Vládol tu čulý ruch, no Chrisa nevyrušil zo sústredenia.",
+    "form": "ruch",
+    "locator": "mojaprvalaska:laa006:laska006-p9s2",
+    "alt": "pokoj",
+    "image": null,
+    "source_words": 9,
+    "unchanged_words": 0,
+    "changes": [
+      [
+        "replace",
+        [
+          "Vládol",
+          "tu",
+          "čulý",
+          "ruch,",
+          "no",
+          "Chrisa",
+          "nevyrušil",
+          "zo",
+          "sústredenia."
+        ],
+        [
+          "Kde",
+          "vládol",
+          "ruch?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "0688e227f55d351",
+    "arm": "B",
+    "id": 15,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Keď chcel panovník chrániť neporušenosť náboženského učenia, pomáhali mu kňazi, pri ochrane pitných zdrojov mu radili lekári a pri ochrane mincí pred falšovaním zlatníci.",
+    "q": "O koho sa panovník opieral v snahách o zachovanie čistoty viery?",
+    "a": "Pomáhali mu kňazi.",
+    "b": "Radili mu lekári.",
+    "mutated": "O koho sa panovník opieral v snahách o zachovanie čistoty vody?",
+    "source": "Vo svojich snahách o zachovanie čistoty viery sa opieral väčšinou o inkvizíciu.",
+    "form": "viery",
+    "locator": "wikipedia2:wiki-nove-059:wiki_nove_059-p6s3",
+    "alt": "vody",
+    "image": null,
+    "source_words": 12,
+    "unchanged_words": 4,
+    "changes": [
+      [
+        "replace",
+        [
+          "Vo",
+          "svojich"
+        ],
+        [
+          "O",
+          "koho",
+          "sa",
+          "panovník",
+          "opieral",
+          "v"
+        ]
+      ],
+      [
+        "replace",
+        [
+          "viery",
+          "sa",
+          "opieral",
+          "väčšinou",
+          "o",
+          "inkvizíciu."
+        ],
+        [
+          "viery?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "82e2b5001ae9545",
+    "arm": "C",
+    "id": 0,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "3026464665d9bcf",
+    "arm": "C",
+    "id": 1,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "04dd38032653327",
+    "arm": "C",
+    "id": 2,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "5a2605065b44051",
+    "arm": "C",
+    "id": 3,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [
+      "target in control"
+    ],
+    "s": "Modrá guľa sa krúti okolo kovovej tyče, žltá guľa rotuje bez akejkoľvek tyče a biela guľa leží na stole.",
+    "q": "Ktorá guľa sa otočí okolo tyče?",
+    "a": "Otočí sa modrá guľa.",
+    "b": "Otočí sa žltá guľa.",
+    "mutated": "Ktorá guľa sa otočí bez tyče?",
+    "source": "Jeden obeh ukončí za rok, okolo osi sa otočí za 24 hviezdnych hodín.",
+    "form": "okolo",
+    "locator": "wikipedia:wiki995:wiki995-p1s3",
+    "alt": "bez",
+    "image": null,
+    "source_words": 13,
+    "unchanged_words": 2,
+    "changes": [
+      [
+        "replace",
+        [
+          "Jeden",
+          "obeh",
+          "ukončí",
+          "za",
+          "rok,",
+          "okolo",
+          "osi"
+        ],
+        [
+          "Ktorá",
+          "guľa"
+        ]
+      ],
+      [
+        "replace",
+        [
+          "za",
+          "24",
+          "hviezdnych",
+          "hodín."
+        ],
+        [
+          "okolo",
+          "tyče?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "2512ad42f71fc6b",
+    "arm": "C",
+    "id": 4,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Pred domom ľudí ohrozovali tiene a v dome ich ohrozovali prízraky.",
+    "q": "Pred akými zlými silami vonku sa ľudia bránili?",
+    "a": "Bránili sa pred tieňmi.",
+    "b": "Bránili sa pred prízrakmi.",
+    "mutated": "Pred akými zlými silami vnútri sa ľudia bránili?",
+    "source": "Dom bol v predstave vtedajších ľudí akýmsi mikrokozmom, svetom samým osebe s prepracovaným systémom magickej obrany pred zlými silami vonku.",
+    "form": "vonku",
+    "locator": "milosferko2:ferko22:ferko22-p9s5",
+    "alt": "vnútri",
+    "image": null,
+    "source_words": 20,
+    "unchanged_words": 2,
+    "changes": [
+      [
+        "replace",
+        [
+          "Dom",
+          "bol",
+          "v",
+          "predstave",
+          "vtedajších",
+          "ľudí",
+          "akýmsi",
+          "mikrokozmom,",
+          "svetom",
+          "samým",
+          "osebe",
+          "s",
+          "prepracovaným",
+          "systémom",
+          "magickej",
+          "obrany",
+          "pred"
+        ],
+        [
+          "Pred",
+          "akými"
+        ]
+      ],
+      [
+        "replace",
+        [
+          "vonku."
+        ],
+        [
+          "vonku",
+          "sa",
+          "ľudia",
+          "bránili?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "dfba55c013ac48e",
+    "arm": "C",
+    "id": 5,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "candidate",
+    "fail": [],
+    "s": "Otcov portrét zostal v zásuvke, matkin portrét som videl celý deň a sestrin portrét som videl ráno.",
+    "q": "Stále som mal pred sebou obraz ktorej ženy?",
+    "a": "Bol to obraz matky.",
+    "b": "Bol to obraz sestry.",
+    "mutated": "Občas som mal pred sebou obraz ktorej ženy?",
+    "source": "Stále som mal pred sebou obraz ženy v medailóne.",
+    "form": "Stále",
+    "locator": "psiakoza:Psia-koza-021:Psia_koza_021-p4s13",
+    "alt": "Občas",
+    "image": null,
+    "source_words": 9,
+    "unchanged_words": 6,
+    "changes": [
+      [
+        "replace",
+        [
+          "ženy",
+          "v",
+          "medailóne."
+        ],
+        [
+          "ktorej",
+          "ženy?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "ebe8a0e8b158d1c",
+    "arm": "C",
+    "id": 5,
+    "placement": "Q",
+    "attempt": 2,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Otcov zostal v zásuvke, matkin portrét som mal na očiach bez prestávky a sestrin sa mi ukázal len z času na čas.",
+    "q": "Stále som mal pred sebou obraz ktorej ženy?",
+    "a": "Bol to obraz matky.",
+    "b": "Bol to obraz sestry.",
+    "mutated": "Občas som mal pred sebou obraz ktorej ženy?",
+    "source": "Stále som mal pred sebou obraz ženy v medailóne.",
+    "form": "Stále",
+    "locator": "psiakoza:Psia-koza-021:Psia_koza_021-p4s13",
+    "alt": "Občas",
+    "image": null,
+    "source_words": 9,
+    "unchanged_words": 6,
+    "changes": [
+      [
+        "replace",
+        [
+          "ženy",
+          "v",
+          "medailóne."
+        ],
+        [
+          "ktorej",
+          "ženy?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "dd3e09145a4f1d5",
+    "arm": "C",
+    "id": 6,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "47720a20b9254ff",
+    "arm": "C",
+    "id": 7,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "28b056fe6bb3319",
+    "arm": "C",
+    "id": 8,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "7511ade5a117dda",
+    "arm": "C",
+    "id": 9,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "b9888edb840386f",
+    "arm": "C",
+    "id": 10,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Z nesmelého Petra robíme odvážneho rečníka a Jána len z diaľky sledujeme.",
+    "q": "Koho pretvárame?",
+    "a": "Meníme Petra.",
+    "b": "Sledujeme Jána.",
+    "mutated": "Koho pozorujeme?",
+    "source": "Obraciame ho, zmocňujeme sa jeho myslenia, pretvárame ho.",
+    "form": "pretvárame",
+    "locator": "orwell1984:b2103aa2:.o.",
+    "alt": "pozorujeme",
+    "image": null,
+    "source_words": 8,
+    "unchanged_words": 0,
+    "changes": [
+      [
+        "replace",
+        [
+          "Obraciame",
+          "ho,",
+          "zmocňujeme",
+          "sa",
+          "jeho",
+          "myslenia,",
+          "pretvárame",
+          "ho."
+        ],
+        [
+          "Koho",
+          "pretvárame?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "b3b780b97b466ee",
+    "arm": "C",
+    "id": 11,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "candidate",
+    "fail": [],
+    "s": "S Annou som sa stretol včera, Júlii som zostal verný a Evu som osobne nepoznal.",
+    "q": "Ktorú ženu som nezradil?",
+    "a": "Zostal som verný Júlii.",
+    "b": "S Evou som sa nestretol.",
+    "mutated": "Ktorú ženu som nestretol?",
+    "source": "\"Ale Júliu som nezradil,\" poznamenal.",
+    "form": "nezradil",
+    "locator": "orwell1984:b2113aa2:.ak.",
+    "alt": "nestretol",
+    "image": null,
+    "source_words": 5,
+    "unchanged_words": 1,
+    "changes": [
+      [
+        "replace",
+        [
+          "\"Ale",
+          "Júliu"
+        ],
+        [
+          "Ktorú",
+          "ženu"
+        ]
+      ],
+      [
+        "replace",
+        [
+          "nezradil,\"",
+          "poznamenal."
+        ],
+        [
+          "nezradil?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "cb40e70fc4daa63",
+    "arm": "C",
+    "id": 11,
+    "placement": "Q",
+    "attempt": 2,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [
+      "target in control"
+    ],
+    "s": "Annu som pri osobnom stretnutí zradil, Júlii som pri našom stretnutí zostal verný a Evu som zradil listom bez toho, aby sme sa kedy stretli.",
+    "q": "Ktorú ženu som nezradil?",
+    "a": "Zostal som verný Júlii.",
+    "b": "S Evou som sa nestretol.",
+    "mutated": "Ktorú ženu som nestretol?",
+    "source": "\"Ale Júliu som nezradil,\" poznamenal.",
+    "form": "nezradil",
+    "locator": "orwell1984:b2113aa2:.ak.",
+    "alt": "nestretol",
+    "image": null,
+    "source_words": 5,
+    "unchanged_words": 1,
+    "changes": [
+      [
+        "replace",
+        [
+          "\"Ale",
+          "Júliu"
+        ],
+        [
+          "Ktorú",
+          "ženu"
+        ]
+      ],
+      [
+        "replace",
+        [
+          "nezradil,\"",
+          "poznamenal."
+        ],
+        [
+          "nezradil?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "533a889840e99b2",
+    "arm": "C",
+    "id": 12,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Prekročila som prah bytu číslo päť a do bytu číslo tri som sa len pozrela z chodby.",
+    "q": "Vošla som do ktorého bytu?",
+    "a": "Vstúpila som do päťky.",
+    "b": "Nazrela som do trojky.",
+    "mutated": "Nazrela som do ktorého bytu?",
+    "source": "Vošla som do tichého bytu.",
+    "form": "Vošla",
+    "locator": "mojaprvalaska:laa100:laska100-p9s1",
+    "alt": "Nazrela",
+    "image": null,
+    "source_words": 5,
+    "unchanged_words": 3,
+    "changes": [
+      [
+        "replace",
+        [
+          "tichého",
+          "bytu."
+        ],
+        [
+          "ktorého",
+          "bytu?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "e467f3f0e05c460",
+    "arm": "C",
+    "id": 13,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Vydavateľ ju uverejnil v júni, čitatelia ju dostali v júli a poslednú revíziu autori dokončili v marci.",
+    "q": "Kedy posledná revízia vyšla?",
+    "a": "Bolo to v júni.",
+    "b": "Bolo to v marci.",
+    "mutated": "Kedy posledná revízia vznikla?",
+    "source": "Posledná revízia vyšla v roku 1984.",
+    "form": "vyšla",
+    "locator": "wikipedia2:wiki-nove-008:wiki_nove_008-p21s4",
+    "alt": "vznikla",
+    "image": null,
+    "source_words": 6,
+    "unchanged_words": 1,
+    "changes": [
+      [
+        "replace",
+        [
+          "Posledná"
+        ],
+        [
+          "Kedy",
+          "posledná"
+        ]
+      ],
+      [
+        "replace",
+        [
+          "vyšla",
+          "v",
+          "roku",
+          "1984."
+        ],
+        [
+          "vyšla?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "1b44137eeda3693",
+    "arm": "C",
+    "id": 14,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Pri jedli sa včely hmýrili a bzučali a pri lipe bolo všetko tiché a nehybné.",
+    "q": "Pri ktorom strome panoval ruch?",
+    "a": "Bolo to pri jedli.",
+    "b": "Bolo to pri lipe.",
+    "mutated": "Pri ktorom strome panoval pokoj?",
+    "source": "V meste včiel pri starej striebornej jedli panoval čulý ruch.",
+    "form": "ruch",
+    "locator": "rozpravky:maja02:maja02-p2s1",
+    "alt": "pokoj",
+    "image": null,
+    "source_words": 10,
+    "unchanged_words": 1,
+    "changes": [
+      [
+        "replace",
+        [
+          "V",
+          "meste",
+          "včiel",
+          "pri",
+          "starej",
+          "striebornej",
+          "jedli"
+        ],
+        [
+          "Pri",
+          "ktorom",
+          "strome"
+        ]
+      ],
+      [
+        "replace",
+        [
+          "čulý",
+          "ruch."
+        ],
+        [
+          "ruch?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "01e1dcb3feb00f0",
+    "arm": "C",
+    "id": 15,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Pri obrane náboženského učenia sa opieral o kňazov, pri ochrane dobrého mena sa spoliehal na priateľov a pri správe majetku mu pomáhali úradníci.",
+    "q": "O koho sa opieral pri zachovaní čistoty viery?",
+    "a": "Opieral sa o kňazov.",
+    "b": "Opieral sa o priateľov.",
+    "mutated": "O koho sa opieral pri zachovaní čistoty povesti?",
+    "source": "Vo svojich snahách o zachovanie čistoty viery sa opieral väčšinou o inkvizíciu.",
+    "form": "viery",
+    "locator": "wikipedia2:wiki-nove-059:wiki_nove_059-p6s3",
+    "alt": "povesti",
+    "image": null,
+    "source_words": 12,
+    "unchanged_words": 2,
+    "changes": [
+      [
+        "replace",
+        [
+          "Vo",
+          "svojich",
+          "snahách",
+          "o",
+          "zachovanie",
+          "čistoty",
+          "viery"
+        ],
+        [
+          "O",
+          "koho"
+        ]
+      ],
+      [
+        "replace",
+        [
+          "väčšinou",
+          "o",
+          "inkvizíciu."
+        ],
+        [
+          "pri",
+          "zachovaní",
+          "čistoty",
+          "viery?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "4da07a8e0dfb970",
+    "arm": "D",
+    "id": 0,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "ccd2675a8ea4a1c",
+    "arm": "D",
+    "id": 1,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "40653725dd47866",
+    "arm": "D",
+    "id": 2,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "2dabb9d2037bc47",
+    "arm": "D",
+    "id": 3,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Schéma znázorňuje pohyb dvoch planét.",
+    "q": "Akú farbu má planéta, ktorej pohyb okolo Slnka znázorňuje schéma?",
+    "a": "Je modrá.",
+    "b": "Je červená.",
+    "mutated": "Akú farbu má planéta, ktorej pohyb od Slnka znázorňuje schéma?",
+    "source": "Kepler bol prvý, kto vymyslel systém, ktorý správne opisoval detaily pohybov planét okolo Slnka nachádzajúceho sa v strede.",
+    "form": "okolo",
+    "locator": "wikipedia:wiki704:wiki704-p1s31",
+    "alt": "od",
+    "image": "D-images/orbits-0.png",
+    "source_words": 18,
+    "unchanged_words": 2,
+    "changes": [
+      [
+        "replace",
+        [
+          "Kepler",
+          "bol",
+          "prvý,",
+          "kto",
+          "vymyslel",
+          "systém,",
+          "ktorý",
+          "správne",
+          "opisoval",
+          "detaily",
+          "pohybov",
+          "planét"
+        ],
+        [
+          "Akú",
+          "farbu",
+          "má",
+          "planéta,",
+          "ktorej",
+          "pohyb"
+        ]
+      ],
+      [
+        "replace",
+        [
+          "nachádzajúceho",
+          "sa",
+          "v",
+          "strede."
+        ],
+        [
+          "znázorňuje",
+          "schéma?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "6b4cc96ca93a277",
+    "arm": "D",
+    "id": 4,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Duchovia v tejto rozprávke predstavujú zlé sily.",
+    "q": "Akú farbu majú zlé sily vonku?",
+    "a": "Sú červené.",
+    "b": "Sú modré.",
+    "mutated": "Akú farbu majú zlé sily vnútri?",
+    "source": "Dom bol v predstave vtedajších ľudí akýmsi mikrokozmom, svetom samým osebe s prepracovaným systémom magickej obrany pred zlými silami vonku.",
+    "form": "vonku",
+    "locator": "milosferko2:ferko22:ferko22-p9s5",
+    "alt": "vnútri",
+    "image": "D-images/spirits-0.png",
+    "source_words": 20,
+    "unchanged_words": 0,
+    "changes": [
+      [
+        "replace",
+        [
+          "Dom",
+          "bol",
+          "v",
+          "predstave",
+          "vtedajších",
+          "ľudí",
+          "akýmsi",
+          "mikrokozmom,",
+          "svetom",
+          "samým",
+          "osebe",
+          "s",
+          "prepracovaným",
+          "systémom",
+          "magickej",
+          "obrany",
+          "pred",
+          "zlými",
+          "silami",
+          "vonku."
+        ],
+        [
+          "Akú",
+          "farbu",
+          "majú",
+          "zlé",
+          "sily",
+          "vonku?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "025f4ffe73ddcfc",
+    "arm": "D",
+    "id": 5,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "836443138b55e49",
+    "arm": "D",
+    "id": 6,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "ead57422f678b21",
+    "arm": "D",
+    "id": 7,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "bc6291977fd3f04",
+    "arm": "D",
+    "id": 8,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "8ae7cb316ee3530",
+    "arm": "D",
+    "id": 9,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "33507d3bac3679e",
+    "arm": "D",
+    "id": 10,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "44f1884f078f23b",
+    "arm": "D",
+    "id": 11,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "ae90ef12ff9610d",
+    "arm": "D",
+    "id": 12,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "candidate",
+    "fail": [],
+    "s": "Na oboch obrázkoch som ja.",
+    "q": "Vošla som do modrého alebo červeného bytu?",
+    "a": "Do modrého bytu.",
+    "b": "Do červeného bytu.",
+    "mutated": "Volala som do modrého alebo červeného bytu?",
+    "source": "Vošla som do tichého bytu.",
+    "form": "Vošla",
+    "locator": "mojaprvalaska:laa100:laska100-p9s1",
+    "alt": "Volala",
+    "image": "D-images/apartments-0.png",
+    "source_words": 5,
+    "unchanged_words": 3,
+    "changes": [
+      [
+        "replace",
+        [
+          "tichého",
+          "bytu."
+        ],
+        [
+          "modrého",
+          "alebo",
+          "červeného",
+          "bytu?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "f15b566dbccdc96",
+    "arm": "D",
+    "id": 13,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "72955be40a8048f",
+    "arm": "D",
+    "id": 14,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Včelár spomína na dva úle.",
+    "q": "Pri ktorom úli panoval ruch?",
+    "a": "Pri modrom úli.",
+    "b": "Pri červenom úli.",
+    "mutated": "Pri ktorom úli panoval pokoj?",
+    "source": "V meste včiel pri starej striebornej jedli panoval čulý ruch.",
+    "form": "ruch",
+    "locator": "rozpravky:maja02:maja02-p2s1",
+    "alt": "pokoj",
+    "image": "D-images/hives-0.png",
+    "source_words": 10,
+    "unchanged_words": 1,
+    "changes": [
+      [
+        "replace",
+        [
+          "V",
+          "meste",
+          "včiel",
+          "pri",
+          "starej",
+          "striebornej",
+          "jedli"
+        ],
+        [
+          "Pri",
+          "ktorom",
+          "úli"
+        ]
+      ],
+      [
+        "replace",
+        [
+          "čulý",
+          "ruch."
+        ],
+        [
+          "ruch?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "c7479583b24ad46",
+    "arm": "D",
+    "id": 15,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "419283c78fc1cc4",
+    "arm": "E",
+    "id": 0,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "2d6244a55ffc7bf",
+    "arm": "E",
+    "id": 1,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "7ddc98d4ca98a97",
+    "arm": "E",
+    "id": 2,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "01e9750f4e52816",
+    "arm": "E",
+    "id": 3,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Chlapec s hviezdou na taške nakreslil obežnú dráhu, dievča s mesiacom nakreslilo únik po priamke a učiteľ rozdal výkresy.",
+    "q": "Akú farbu má taška dieťaťa, ktoré nakreslilo pohyb planéty okolo Slnka?",
+    "a": "Taška je modrá.",
+    "b": "Taška je červená.",
+    "mutated": "Akú farbu má taška dieťaťa, ktoré nakreslilo pohyb planéty od Slnka?",
+    "source": "Kepler bol prvý, kto vymyslel systém, ktorý správne opisoval detaily pohybov planét okolo Slnka nachádzajúceho sa v strede.",
+    "form": "okolo",
+    "locator": "wikipedia:wiki704:wiki704-p1s31",
+    "alt": "od",
+    "image": "E-assets/bags.png",
+    "source_words": 18,
+    "unchanged_words": 1,
+    "changes": [
+      [
+        "replace",
+        [
+          "Kepler",
+          "bol",
+          "prvý,",
+          "kto",
+          "vymyslel",
+          "systém,",
+          "ktorý",
+          "správne",
+          "opisoval",
+          "detaily",
+          "pohybov",
+          "planét"
+        ],
+        [
+          "Akú",
+          "farbu",
+          "má",
+          "taška",
+          "dieťaťa,",
+          "ktoré",
+          "nakreslilo",
+          "pohyb",
+          "planéty"
+        ]
+      ],
+      [
+        "replace",
+        [
+          "Slnka",
+          "nachádzajúceho",
+          "sa",
+          "v",
+          "strede."
+        ],
+        [
+          "Slnka?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "9349e44e6dfe52f",
+    "arm": "E",
+    "id": 4,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Turistke s mesiacom na taške sa páči iba záhrada a turistke s hviezdou iba interiér chaty.",
+    "q": "Akú farbu má taška turistky, podľa ktorej je vonku krásne?",
+    "a": "Taška je červená.",
+    "b": "Taška je modrá.",
+    "mutated": "Akú farbu má taška turistky, podľa ktorej je vnútri krásne?",
+    "source": "“ Nie, ale vonku je tak krásne,“ odvetila som, i keď v hlave som mala len Chrisa.",
+    "form": "vonku",
+    "locator": "mojaprvalaska:laa059:laska059-p4s1",
+    "alt": "vnútri",
+    "image": "E-assets/bags.png",
+    "source_words": 17,
+    "unchanged_words": 1,
+    "changes": [
+      [
+        "replace",
+        [
+          "“",
+          "Nie,",
+          "ale"
+        ],
+        [
+          "Akú",
+          "farbu",
+          "má",
+          "taška",
+          "turistky,",
+          "podľa",
+          "ktorej",
+          "je"
+        ]
+      ],
+      [
+        "replace",
+        [
+          "je",
+          "tak",
+          "krásne,“",
+          "odvetila",
+          "som,",
+          "i",
+          "keď",
+          "v",
+          "hlave",
+          "som",
+          "mala",
+          "len",
+          "Chrisa."
+        ],
+        [
+          "krásne?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "4734f286b8522cc",
+    "arm": "E",
+    "id": 5,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "77264896c5d7ecc",
+    "arm": "E",
+    "id": 6,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "4a5e2d79ed1233a",
+    "arm": "E",
+    "id": 7,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "81da57eb317abba",
+    "arm": "E",
+    "id": 8,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "649b197d7e1478e",
+    "arm": "E",
+    "id": 9,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "425fd7d3c0868e5",
+    "arm": "E",
+    "id": 10,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  },
+  {
+    "key": "333c424329d816a",
+    "arm": "E",
+    "id": 11,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Ženu som vydal polícii, ale pri výsluchu som ju bránil, jej brata som pred políciou ukryl, no pri výsluchu som sa ho nezastal, a obaja mi potom vrátili svoje tašky, ona s mesiacom a on s hviezdou.",
+    "q": "Akú farbu má taška človeka, ktorého som nezradil?",
+    "a": "Taška je modrá.",
+    "b": "Taška je červená.",
+    "mutated": "Akú farbu má taška človeka, ktorého som nebránil?",
+    "source": "\"Ale Júliu som nezradil,\" poznamenal.",
+    "form": "nezradil",
+    "locator": "orwell1984:b2113aa2:.ak.",
+    "alt": "nebránil",
+    "image": "E-assets/bags.png",
+    "source_words": 5,
+    "unchanged_words": 1,
+    "changes": [
+      [
+        "replace",
+        [
+          "\"Ale",
+          "Júliu"
+        ],
+        [
+          "Akú",
+          "farbu",
+          "má",
+          "taška",
+          "človeka,",
+          "ktorého"
+        ]
+      ],
+      [
+        "replace",
+        [
+          "nezradil,\"",
+          "poznamenal."
+        ],
+        [
+          "nezradil?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "af0220c1811d64e",
+    "arm": "E",
+    "id": 12,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "S taškou s hviezdou som zostala na chodbe a len som sa pozrela cez otvorené dvere, ale s taškou s mesiacom som prekročila prah bez toho, aby som sa predtým pozrela dnu.",
+    "q": "Vošla som do tichého bytu s taškou akej farby?",
+    "a": "Taška je červená.",
+    "b": "Taška je modrá.",
+    "mutated": "Nazrela som do tichého bytu s taškou akej farby?",
+    "source": "Vošla som do tichého bytu.",
+    "form": "Vošla",
+    "locator": "mojaprvalaska:laa100:laska100-p9s1",
+    "alt": "Nazrela",
+    "image": "E-assets/bags.png",
+    "source_words": 5,
+    "unchanged_words": 4,
+    "changes": [
+      [
+        "replace",
+        [
+          "bytu."
+        ],
+        [
+          "bytu",
+          "s",
+          "taškou",
+          "akej",
+          "farby?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "b4945aa0180024a",
+    "arm": "E",
+    "id": 13,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "V taške s mesiacom je rukopis, ktorý autorka v januári dokončila a v marci vydala, v taške s hviezdou je rukopis, ktorý v decembri dokončila a v januári vydala, a oba sú to posledné revízie jej učebníc.",
+    "q": "Akú farbu má taška s rukopisom učebnice, ktorej posledná revízia vyšla v januári?",
+    "a": "Taška je modrá.",
+    "b": "Taška je červená.",
+    "mutated": "Akú farbu má taška s rukopisom učebnice, ktorej posledná revízia vznikla v januári?",
+    "source": "Posledná revízia vyšla v roku 1984.",
+    "form": "vyšla",
+    "locator": "wikipedia2:wiki-nove-008:wiki_nove_008-p21s4",
+    "alt": "vznikla",
+    "image": "E-assets/bags.png",
+    "source_words": 6,
+    "unchanged_words": 3,
+    "changes": [
+      [
+        "replace",
+        [
+          "Posledná"
+        ],
+        [
+          "Akú",
+          "farbu",
+          "má",
+          "taška",
+          "s",
+          "rukopisom",
+          "učebnice,",
+          "ktorej",
+          "posledná"
+        ]
+      ],
+      [
+        "replace",
+        [
+          "roku",
+          "1984."
+        ],
+        [
+          "januári?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "697b7374b132b95",
+    "arm": "E",
+    "id": 14,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "pass",
+    "status": "candidate",
+    "fail": [],
+    "s": "Predavačka s hviezdou na taške obsluhovala zástup zákazníkov a jej sestra s mesiacom na taške zatiaľ sedela sama v prázdnej čitárni.",
+    "q": "Akú farbu má taška ženy, na ktorej pracovisku vládol ruch?",
+    "a": "Taška je modrá.",
+    "b": "Taška je červená.",
+    "mutated": "Akú farbu má taška ženy, na ktorej pracovisku vládol pokoj?",
+    "source": "Vládol tu čulý ruch, no Chrisa nevyrušil zo sústredenia.",
+    "form": "ruch",
+    "locator": "mojaprvalaska:laa006:laska006-p9s2",
+    "alt": "pokoj",
+    "image": "E-assets/bags.png",
+    "source_words": 9,
+    "unchanged_words": 0,
+    "changes": [
+      [
+        "replace",
+        [
+          "Vládol",
+          "tu",
+          "čulý",
+          "ruch,",
+          "no",
+          "Chrisa",
+          "nevyrušil",
+          "zo",
+          "sústredenia."
+        ],
+        [
+          "Akú",
+          "farbu",
+          "má",
+          "taška",
+          "ženy,",
+          "na",
+          "ktorej",
+          "pracovisku",
+          "vládol",
+          "ruch?"
+        ]
+      ]
+    ]
+  },
+  {
+    "key": "08a6191ba62eae9",
+    "arm": "E",
+    "id": 15,
+    "placement": "Q",
+    "attempt": 1,
+    "internal": "fail",
+    "status": "abstain"
+  }
+]

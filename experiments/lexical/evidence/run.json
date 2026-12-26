@@ -1,0 +1,15 @@
+{
+  "elapsed_seconds": 37.033508458174765,
+  "wordnet_literals": {
+    "20": 297,
+    "05": 443
+  },
+  "source_hashes": {
+    "/tmp/vocab-ud215.conllu": "f3b4d37ac0c4baf08758aaa590f914c9dfbe3afbaa55b1a46c20caf52e11c2d4",
+    "/tmp/vocab-ud215-test.conllu": "ed843ed9dd26b22586fd7b550a807cf020320bb426c7225f4355195bc00caf3a",
+    "/tmp/vocab-ud215-train.conllu": "886953abbb9eab9d807af619a6a138903bac6a2892c92e611ed33289e6e7c91f",
+    "/tmp/vocab-kaikki.jsonl": "3bdaf508a2ba385e629316c49905bf3f533af9361a5a90e6ae3dd802e69bb805",
+    "/tmp/vocab-skwn.gz": "30c9a581b902feb17b7e42529f90fcfbf824cdc20d39324e5ae4d58f14ccd0db",
+    "/tmp/vocab-ma.xz": "1367796465abb0262019fb2c112d33ed45584efd3e8fc989a93dbd4efb388753"
+  }
+}

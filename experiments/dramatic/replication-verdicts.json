@@ -1,0 +1,47 @@
+[
+  {
+    "id": 0,
+    "verdict": "fail",
+    "reason": "Otázka „Na čo sú dobré?“ presne zodpovedá zdroju a obe použitia šnúrok sú zrozumiteľné. Aj po zámene účelov však odpoveď na „dobré“ vždy stojí pred „no“ a odpoveď na „prikrátke“ za ním. Kontrola s bundami prezrádza miesto priamo v otázke."
+  },
+  {
+    "id": 1,
+    "verdict": "pass",
+    "reason": "Zdrojová replika je presná a zámena idem/ideme prirodzene mení počet účastníkov plánu. Koreň aj poloha slovesa zostávajú rovnaké. Otázka je trochu ťažkopádna, no pri bežnom čítaní obe odpovede rozlišuje. Kontrola s Haňkou má jedinú odpoveď."
+  },
+  {
+    "id": 2,
+    "verdict": "inconclusive",
+    "reason": "Prvá replika je doslovná, druhá znie dôrazne, ale prirodzene. Odmietnutie jasne vedie k „nie“, kým oznámenie plánu iba naznačuje ochotu: rozlúčiť sa možno aj z povinnosti. Samotné „odmietam“ stačí na zápornú odpoveď. Kontrola s odkazom je jednoznačná."
+  },
+  {
+    "id": 3,
+    "verdict": "fail",
+    "reason": "Otázka zachováva spojenie „ruku stískal“ zo zdroja. Dlaň a opis pleca odlišujú odpovede bez opakovania cieľového koreňa, hoci opis pleca je kostrbatý. Po zámene hostí je ruka vždy pri prvom a plece pri druhom. Kontrola pripúšťa aj pohár a šálku."
+  },
+  {
+    "id": 4,
+    "verdict": "fail",
+    "reason": "Spojenie „domov navráti“ zachováva zdrojový výraz i dobový register. Rodinný byt a hotel u rozprávača dávajú odlišné ciele bez opakovania koreňa dom-. Výmena mien však ponecháva odpoveď na „domov“ vždy prvú a na „sem“ druhú. Kontrola pri výťahu je jasná."
+  },
+  {
+    "id": 5,
+    "verdict": "pass",
+    "reason": "Dobová zvolacia otázka zachováva presné znenie zdroja. Červené šaty určujú dcéru aj pri druhej postave. Počet postáv je zreteľný a tmavé topánky sa odlišujú od chodidiel vo farbe kože. Odpovede sa pri rovnakej otázke obrátia. Samota a obutie sa však menia spolu, takže obrázky neoverujú ich nezávislé rozpoznanie. Kontrola s kabátom je pri schematickom odeve menej istá."
+  },
+  {
+    "id": 6,
+    "verdict": "pass",
+    "reason": "Pôvodný rým je presný a dáme je prirodzená skupinová obmena. Rovnaký koreň i poloha oboch slovies vylučujú výber podľa nich. Rozhoduje tvar slovesa darcu, kým dáte označuje adresáta. Otázka s jednotným číslom „o darcovi“ znie pri skupine kostrbato; presný počet nad jeden neurčuje. Kontrola s jablkami je jasná."
+  },
+  {
+    "id": 7,
+    "verdict": "pass",
+    "reason": "„Už som tu!“ je presná zdrojová replika. Obe vety znejú prirodzene a slovo „skôr“ vystihuje rozdiel medzi obvyklým oznámením príchodu a pokračujúcou prítomnosťou. Poloha častice ani spoločné slová odpoveď nerozlíšia. Kontrola pred divadlom je jednoznačná."
+  },
+  {
+    "id": 8,
+    "verdict": "fail",
+    "reason": "Prvá veta je presná a prirodzená. „Teraz nejde“ bez ďalšieho kontextu slabo vypovedá o tom, kde človek je. Kľúč navyše v oboch prípadoch prijíma „nie“, takže stačí nemeniť odpoveď a význam „ešte“ sa neoverí. Kontrola s ôsmimi údermi je jasná."
+  }
+]

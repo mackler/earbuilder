@@ -1,0 +1,1014 @@
+[
+  {
+    "id": 0,
+    "placement": "S",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Universal scope needs a supplied domain. Everything in the bushes need not be the bushes themselves.",
+    "internal": "fail",
+    "locator": "mojaprvalaska:laa107:laska107-p5s1",
+    "s": "Najprv som začula, ako čosi v kríkoch zašumelo.",
+    "q": "Určila rozprávačka, či sa ozvalo celé krovie?",
+    "alt": "všetko",
+    "a": "Nie, pôvod zvuku nechala neurčitý.",
+    "b": "Áno, podľa nej šumelo celé krovie.",
+    "strategy": "Literal substitution in the source statement",
+    "alternative_answers": [
+      "Nie, pôvod zvuku nechala neurčitý.",
+      "Áno, podľa nej šumelo celé krovie."
+    ],
+    "feedback": "Universal scope needs a supplied domain. Everything in the bushes need not be the bushes themselves.",
+    "internal_critique": "Universal scope needs a supplied domain. Everything in the bushes need not be the bushes themselves.",
+    "contextual_assumptions": "Universal scope needs a supplied domain. Everything in the bushes need not be the bushes themselves.",
+    "change": "initial proposal",
+    "contrasted": {
+      "s": "Najprv som začula, ako všetko v kríkoch zašumelo.",
+      "q": "Určila rozprávačka, či sa ozvalo celé krovie?",
+      "a": "Áno, podľa nej šumelo celé krovie."
+    },
+    "facts": [
+      "Nie, pôvod zvuku nechala neurčitý."
+    ],
+    "contrasted_facts": [
+      "Áno, podľa nej šumelo celé krovie."
+    ],
+    "positions": [
+      1,
+      1
+    ],
+    "position_scope": "Key proposition within each respective statement.",
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 0,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Assume the narrator heard the movement. Movement alone need not produce audible rustling.",
+    "internal": "fail",
+    "locator": "mojaprvalaska:laa107:laska107-p5s1",
+    "s": "V živom plote sa pohol jediný suchý list a ostatné lístie zostalo bez pohybu.",
+    "q": "Začula som, ako čosi v kríkoch zašumelo?",
+    "alt": "všetko",
+    "a": "Áno, ozval sa jeden list.",
+    "b": "Nie, ozval sa iba jeden list.",
+    "strategy": "Source-based question with a fixed narrative context",
+    "alternative_answers": [
+      "Áno, ozval sa jeden list.",
+      "Nie, ozval sa iba jeden list."
+    ],
+    "feedback": "Assume the narrator heard the movement. Movement alone need not produce audible rustling.",
+    "internal_critique": "Assume the narrator heard the movement. Movement alone need not produce audible rustling.",
+    "contextual_assumptions": "Assume the narrator heard the movement. Movement alone need not produce audible rustling.",
+    "change": "initial proposal",
+    "contrasted": {
+      "s": "V živom plote sa pohol jediný suchý list a ostatné lístie zostalo bez pohybu.",
+      "q": "Začula som, ako všetko v kríkoch zašumelo?",
+      "a": "Nie, ozval sa iba jeden list."
+    },
+    "facts": [
+      "One leaf moved.",
+      "The remaining leaves were still."
+    ],
+    "positions": [
+      1,
+      2
+    ],
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 1,
+    "placement": "S",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "Both anchors use relative čo. A lexical replacement preserving the relative construction and changing the answer was unavailable.",
+    "internal": "fail",
+    "feedback": "Both anchors use relative čo. A lexical replacement preserving the relative construction and changing the answer was unavailable.",
+    "facts": [],
+    "positions": [],
+    "alternative_answers": [],
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 1,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "Both anchors use relative čo. A lexical replacement preserving the relative construction and changing the answer was unavailable.",
+    "internal": "fail",
+    "feedback": "Both anchors use relative čo. A lexical replacement preserving the relative construction and changing the answer was unavailable.",
+    "facts": [],
+    "positions": [],
+    "alternative_answers": [],
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 2,
+    "placement": "S",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "No retained source anchor.",
+    "internal": "fail",
+    "feedback": "No retained source anchor.",
+    "facts": [],
+    "positions": [],
+    "alternative_answers": [],
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 2,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "No retained source anchor.",
+    "internal": "fail",
+    "feedback": "No retained source anchor.",
+    "facts": [],
+    "positions": [],
+    "alternative_answers": [],
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 3,
+    "placement": "S",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Otočí sa pozdĺž osi does not support the translation key.",
+    "internal": "fail",
+    "locator": "wikipedia:wiki995:wiki995-p1s3",
+    "s": "Jeden obeh ukončí za rok, okolo osi sa otočí za 24 hviezdnych hodín.",
+    "q": "Aký tvar má opísaný pohyb telesa vzhľadom na os?",
+    "alt": "pozdĺž",
+    "a": "Teleso rotuje.",
+    "b": "Teleso postupuje v smere osi.",
+    "strategy": "Literal substitution in the source statement",
+    "alternative_answers": [
+      "Teleso rotuje.",
+      "Teleso postupuje v smere osi."
+    ],
+    "feedback": "Otočí sa pozdĺž osi does not support the translation key.",
+    "internal_critique": "Otočí sa pozdĺž osi does not support the translation key.",
+    "contextual_assumptions": "Otočí sa pozdĺž osi does not support the translation key.",
+    "change": "initial proposal",
+    "contrasted": {
+      "s": "Jeden obeh ukončí za rok, pozdĺž osi sa otočí za 24 hviezdnych hodín.",
+      "q": "Aký tvar má opísaný pohyb telesa vzhľadom na os?",
+      "a": "Teleso postupuje v smere osi."
+    },
+    "facts": [
+      "Teleso rotuje."
+    ],
+    "contrasted_facts": [
+      "Teleso postupuje v smere osi."
+    ],
+    "positions": [
+      1,
+      1
+    ],
+    "position_scope": "Key proposition within each respective statement.",
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 3,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Assume the central star in each model represents the Sun. Both prepositions license the genitive.",
+    "internal": "pass",
+    "locator": "wikipedia:wiki704:wiki704-p1s31",
+    "s": "V modeli A planéty obiehajú centrálnu hviezdu a v modeli B od nej priamo unikajú.",
+    "q": "Ktorý model opisuje pohyb planét okolo Slnka?",
+    "alt": "od",
+    "a": "Je to model A.",
+    "b": "Je to model B.",
+    "strategy": "Source-based question with a fixed narrative context",
+    "alternative_answers": [
+      "Je to model A.",
+      "Je to model B."
+    ],
+    "feedback": "Assume the central star in each model represents the Sun. Both prepositions license the genitive.",
+    "internal_critique": "Assume the central star in each model represents the Sun. Both prepositions license the genitive.",
+    "contextual_assumptions": "Assume the central star in each model represents the Sun. Both prepositions license the genitive.",
+    "change": "initial proposal",
+    "contrasted": {
+      "s": "V modeli A planéty obiehajú centrálnu hviezdu a v modeli B od nej priamo unikajú.",
+      "q": "Ktorý model opisuje pohyb planét od Slnka?",
+      "a": "Je to model B."
+    },
+    "facts": [
+      "A represents orbital motion.",
+      "B represents outward motion."
+    ],
+    "positions": [
+      1,
+      2
+    ],
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 4,
+    "placement": "S",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "The location modifies the hostile forces. The house supplies the reference boundary.",
+    "internal": "pass",
+    "locator": "milosferko2:ferko22:ferko22-p9s5",
+    "s": "Dom bol v predstave vtedajších ľudí akýmsi mikrokozmom, svetom samým osebe s prepracovaným systémom magickej obrany pred zlými silami vonku.",
+    "q": "Na ktorej strane múrov ľudia očakávali nebezpečenstvo?",
+    "alt": "vnútri",
+    "a": "Hrozba bola za múrmi domu.",
+    "b": "Hrozba bola v dome.",
+    "strategy": "Literal substitution in the source statement",
+    "alternative_answers": [
+      "Hrozba bola za múrmi domu.",
+      "Hrozba bola v dome."
+    ],
+    "feedback": "The location modifies the hostile forces. The house supplies the reference boundary.",
+    "internal_critique": "The location modifies the hostile forces. The house supplies the reference boundary.",
+    "contextual_assumptions": "The location modifies the hostile forces. The house supplies the reference boundary.",
+    "change": "initial proposal",
+    "contrasted": {
+      "s": "Dom bol v predstave vtedajších ľudí akýmsi mikrokozmom, svetom samým osebe s prepracovaným systémom magickej obrany pred zlými silami vnútri.",
+      "q": "Na ktorej strane múrov ľudia očakávali nebezpečenstvo?",
+      "a": "Hrozba bola v dome."
+    },
+    "facts": [
+      "Hrozba bola za múrmi domu."
+    ],
+    "contrasted_facts": [
+      "Hrozba bola v dome."
+    ],
+    "positions": [
+      1,
+      1
+    ],
+    "position_scope": "Key proposition within each respective statement.",
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 4,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Assume the two described places exhaust the intended comparison. Source begins with an apparent stray quotation mark, so its sentence boundary needs review.",
+    "internal": "fail",
+    "locator": "mojaprvalaska:laa059:laska059-p4s1",
+    "s": "Na lúke svieti slnko a kvitnú kvety, zatiaľ čo izba je pochmúrna a neútulná.",
+    "q": "Je vonku krásne?",
+    "alt": "vnútri",
+    "a": "Áno, lúka je nádherná.",
+    "b": "Nie, izba pôsobí neútulne.",
+    "strategy": "Source-based question with a fixed narrative context",
+    "alternative_answers": [
+      "Áno, lúka je nádherná.",
+      "Nie, izba pôsobí neútulne."
+    ],
+    "feedback": "Assume the two described places exhaust the intended comparison. Source begins with an apparent stray quotation mark, so its sentence boundary needs review.",
+    "internal_critique": "Assume the two described places exhaust the intended comparison. Source begins with an apparent stray quotation mark, so its sentence boundary needs review.",
+    "contextual_assumptions": "Assume the two described places exhaust the intended comparison. Source begins with an apparent stray quotation mark, so its sentence boundary needs review.",
+    "change": "initial proposal",
+    "contrasted": {
+      "s": "Na lúke svieti slnko a kvitnú kvety, zatiaľ čo izba je pochmúrna a neútulná.",
+      "q": "Je vnútri krásne?",
+      "a": "Nie, izba pôsobí neútulne."
+    },
+    "facts": [
+      "The meadow is attractive.",
+      "The room is gloomy."
+    ],
+    "positions": [
+      1,
+      2
+    ],
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 5,
+    "placement": "S",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "The still/continuously ambiguity does not turn the original into a calendar date.",
+    "internal": "pass",
+    "locator": "psiakoza:Psia-koza-021:Psia_koza_021-p4s13",
+    "s": "Stále som mal pred sebou obraz ženy v medailóne.",
+    "q": "Hovorí rozprávač, ako dlho ho obraz sprevádzal, alebo určuje deň?",
+    "alt": "Včera",
+    "a": "Zdôrazňuje nepretržité trvanie.",
+    "b": "Určuje deň pred dneškom.",
+    "strategy": "Literal substitution in the source statement",
+    "alternative_answers": [
+      "Zdôrazňuje nepretržité trvanie.",
+      "Určuje deň pred dneškom."
+    ],
+    "feedback": "The still/continuously ambiguity does not turn the original into a calendar date.",
+    "internal_critique": "The still/continuously ambiguity does not turn the original into a calendar date.",
+    "contextual_assumptions": "The still/continuously ambiguity does not turn the original into a calendar date.",
+    "change": "initial proposal",
+    "contrasted": {
+      "s": "Včera som mal pred sebou obraz ženy v medailóne.",
+      "q": "Hovorí rozprávač, ako dlho ho obraz sprevádzal, alebo určuje deň?",
+      "a": "Určuje deň pred dneškom."
+    },
+    "facts": [
+      "Zdôrazňuje nepretržité trvanie."
+    ],
+    "contrasted_facts": [
+      "Určuje deň pred dneškom."
+    ],
+    "positions": [
+      1,
+      1
+    ],
+    "position_scope": "Key proposition within each respective statement.",
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 5,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Občas can describe individual occasions within a continuous experience. The negative key needs an exhaustive reading.",
+    "internal": "fail",
+    "locator": "psiakoza:Psia-koza-021:Psia_koza_021-p4s13",
+    "s": "Tvár ženy z medailónu som videl pred očami od rána do večera bez prestávky.",
+    "q": "Stále som mal pred sebou obraz ženy v medailóne?",
+    "alt": "Občas",
+    "a": "Áno, obraz ma sprevádzal celý deň.",
+    "b": "Nie, obraz ma sprevádzal celý deň.",
+    "strategy": "Source-based question with a fixed narrative context",
+    "alternative_answers": [
+      "Áno, obraz ma sprevádzal celý deň.",
+      "Nie, obraz ma sprevádzal celý deň."
+    ],
+    "feedback": "Občas can describe individual occasions within a continuous experience. The negative key needs an exhaustive reading.",
+    "internal_critique": "Občas can describe individual occasions within a continuous experience. The negative key needs an exhaustive reading.",
+    "contextual_assumptions": "Občas can describe individual occasions within a continuous experience. The negative key needs an exhaustive reading.",
+    "change": "initial proposal",
+    "contrasted": {
+      "s": "Tvár ženy z medailónu som videl pred očami od rána do večera bez prestávky.",
+      "q": "Občas som mal pred sebou obraz ženy v medailóne?",
+      "a": "Nie, obraz ma sprevádzal celý deň."
+    },
+    "decision": "request independent proposal with same anchor",
+    "facts": [
+      "The image persisted from morning to evening."
+    ],
+    "positions": [
+      1,
+      null
+    ],
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 5,
+    "placement": "Q",
+    "attempt": 2,
+    "status": "candidate",
+    "reason": "The default current-day interval supports continuous presence. First sight today rules out yesterday.",
+    "internal": "pass",
+    "locator": "psiakoza:Psia-koza-021:Psia_koza_021-p4s13",
+    "s": "Tvár z medailónu sa mi dnes od rána ani na chvíľu nestratila spred očí, hoci pred dneškom som ju nikdy nevidel.",
+    "q": "Stále som mal pred sebou obraz ženy v medailóne?",
+    "alt": "Včera",
+    "a": "Áno, sprevádzala ťa bez prestávky.",
+    "b": "Nie, prvý raz si ju videl až dnes.",
+    "strategy": "Source-based question with a fixed narrative context",
+    "alternative_answers": [
+      "Áno, sprevádzala ťa bez prestávky.",
+      "Nie, prvý raz si ju videl až dnes."
+    ],
+    "feedback": "The default current-day interval supports continuous presence. First sight today rules out yesterday.",
+    "internal_critique": "The default current-day interval supports continuous presence. First sight today rules out yesterday.",
+    "contextual_assumptions": "The default current-day interval supports continuous presence. First sight today rules out yesterday.",
+    "change": "independent replacement",
+    "contrasted": {
+      "s": "Tvár z medailónu sa mi dnes od rána ani na chvíľu nestratila spred očí, hoci pred dneškom som ju nikdy nevidel.",
+      "q": "Včera som mal pred sebou obraz ženy v medailóne?",
+      "a": "Nie, prvý raz si ju videl až dnes."
+    },
+    "decision": "stop at internal pass",
+    "previous_attempt": 1,
+    "facts": [
+      "The image persisted throughout the interval.",
+      "The speaker first saw it today."
+    ],
+    "positions": [
+      1,
+      2
+    ],
+    "context_note": "Same source situation and anchor, with a newly specified narrative context.",
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 6,
+    "placement": "S",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "No retained source anchor.",
+    "internal": "fail",
+    "feedback": "No retained source anchor.",
+    "facts": [],
+    "positions": [],
+    "alternative_answers": [],
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 6,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "No retained source anchor.",
+    "internal": "fail",
+    "feedback": "No retained source anchor.",
+    "facts": [],
+    "positions": [],
+    "alternative_answers": [],
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 7,
+    "placement": "S",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "No retained source anchor.",
+    "internal": "fail",
+    "feedback": "No retained source anchor.",
+    "facts": [],
+    "positions": [],
+    "alternative_answers": [],
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 7,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "No retained source anchor.",
+    "internal": "fail",
+    "feedback": "No retained source anchor.",
+    "facts": [],
+    "positions": [],
+    "alternative_answers": [],
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 8,
+    "placement": "S",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "No retained source anchor.",
+    "internal": "fail",
+    "feedback": "No retained source anchor.",
+    "facts": [],
+    "positions": [],
+    "alternative_answers": [],
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 8,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "No retained source anchor.",
+    "internal": "fail",
+    "feedback": "No retained source anchor.",
+    "facts": [],
+    "positions": [],
+    "alternative_answers": [],
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 9,
+    "placement": "S",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "No retained source anchor.",
+    "internal": "fail",
+    "feedback": "No retained source anchor.",
+    "facts": [],
+    "positions": [],
+    "alternative_answers": [],
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 9,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "No retained source anchor.",
+    "internal": "fail",
+    "feedback": "No retained source anchor.",
+    "facts": [],
+    "positions": [],
+    "alternative_answers": [],
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 10,
+    "placement": "S",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Copying a person is read as imitating them. The shared preceding clauses also suggest influence, so the question explicitly scopes the last predicate.",
+    "internal": "pass",
+    "locator": "orwell1984:b2103aa2:.o.",
+    "s": "Obraciame ho, zmocňujeme sa jeho myslenia, pretvárame ho.",
+    "q": "Čo podľa poslednej časti výpovede robíme s tým človekom?",
+    "alt": "kopírujeme",
+    "a": "Meníme jeho osobnosť.",
+    "b": "Napodobňujeme ho.",
+    "strategy": "Literal substitution in the source statement",
+    "alternative_answers": [
+      "Meníme jeho osobnosť.",
+      "Napodobňujeme ho."
+    ],
+    "feedback": "Copying a person is read as imitating them. The shared preceding clauses also suggest influence, so the question explicitly scopes the last predicate.",
+    "internal_critique": "Copying a person is read as imitating them. The shared preceding clauses also suggest influence, so the question explicitly scopes the last predicate.",
+    "contextual_assumptions": "Copying a person is read as imitating them. The shared preceding clauses also suggest influence, so the question explicitly scopes the last predicate.",
+    "change": "initial proposal",
+    "contrasted": {
+      "s": "Obraciame ho, zmocňujeme sa jeho myslenia, kopírujeme ho.",
+      "q": "Čo podľa poslednej časti výpovede robíme s tým človekom?",
+      "a": "Napodobňujeme ho."
+    },
+    "facts": [
+      "Meníme jeho osobnosť."
+    ],
+    "contrasted_facts": [
+      "Napodobňujeme ho."
+    ],
+    "positions": [
+      1,
+      1
+    ],
+    "position_scope": "Key proposition within each respective statement.",
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 10,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "The first-person plural transitive predicate selects the person undergoing personal change. Mere observation selects the other person.",
+    "internal": "pass",
+    "locator": "orwell1984:b2103aa2:.o.",
+    "s": "Z Petra robíme iného človeka a na Jána iba dávame pozor.",
+    "q": "Koho pretvárame?",
+    "alt": "sledujeme",
+    "a": "Meníme Petra.",
+    "b": "Pozorujeme Jána.",
+    "strategy": "Source-based question with a fixed narrative context",
+    "alternative_answers": [
+      "Meníme Petra.",
+      "Pozorujeme Jána."
+    ],
+    "feedback": "The first-person plural transitive predicate selects the person undergoing personal change. Mere observation selects the other person.",
+    "internal_critique": "The first-person plural transitive predicate selects the person undergoing personal change. Mere observation selects the other person.",
+    "contextual_assumptions": "The first-person plural transitive predicate selects the person undergoing personal change. Mere observation selects the other person.",
+    "change": "initial proposal",
+    "contrasted": {
+      "s": "Z Petra robíme iného človeka a na Jána iba dávame pozor.",
+      "q": "Koho sledujeme?",
+      "a": "Pozorujeme Jána."
+    },
+    "decision": "stop at internal pass",
+    "facts": [
+      "Peter is undergoing personal change.",
+      "Ján is under observation."
+    ],
+    "positions": [
+      1,
+      2
+    ],
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 11,
+    "placement": "S",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Leaving can be figurative, but abandonment and betrayal still denote different acts.",
+    "internal": "pass",
+    "locator": "orwell1984:b2113aa2:.ak.",
+    "s": "\"Ale Júliu som nezradil,\" poznamenal.",
+    "q": "Aký čin muž svojimi slovami popiera?",
+    "alt": "neopustil",
+    "a": "Popiera porušenie vernosti voči Júlii.",
+    "b": "Popiera, že od Júlie odišiel.",
+    "strategy": "Literal substitution in the source statement",
+    "alternative_answers": [
+      "Popiera porušenie vernosti voči Júlii.",
+      "Popiera, že od Júlie odišiel."
+    ],
+    "feedback": "Leaving can be figurative, but abandonment and betrayal still denote different acts.",
+    "internal_critique": "Leaving can be figurative, but abandonment and betrayal still denote different acts.",
+    "contextual_assumptions": "Leaving can be figurative, but abandonment and betrayal still denote different acts.",
+    "change": "initial proposal",
+    "contrasted": {
+      "s": "\"Ale Júliu som neopustil,\" poznamenal.",
+      "q": "Aký čin muž svojimi slovami popiera?",
+      "a": "Popiera, že od Júlie odišiel."
+    },
+    "facts": [
+      "Popiera porušenie vernosti voči Júlii."
+    ],
+    "contrasted_facts": [
+      "Popiera, že od Júlie odišiel."
+    ],
+    "positions": [
+      1,
+      1
+    ],
+    "position_scope": "Key proposition within each respective statement.",
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 11,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Disclosure and physical abandonment cross for the two women. Both negated perfective predicates retain a masculine first-person speaker and an accusative object.",
+    "internal": "pass",
+    "locator": "orwell1984:b2113aa2:.ak.",
+    "s": "Júliu som vydal polícii a zostal pri nej, kým Evu som nechal samu, ale jej úkryt som udržal v tajnosti.",
+    "q": "Koho som nezradil?",
+    "alt": "neopustil",
+    "a": "Eve som zostal verný.",
+    "b": "Pri Júlii som zostal.",
+    "strategy": "Source-based question with a fixed narrative context",
+    "alternative_answers": [
+      "Eve som zostal verný.",
+      "Pri Júlii som zostal."
+    ],
+    "feedback": "Disclosure and physical abandonment cross for the two women. Both negated perfective predicates retain a masculine first-person speaker and an accusative object.",
+    "internal_critique": "Disclosure and physical abandonment cross for the two women. Both negated perfective predicates retain a masculine first-person speaker and an accusative object.",
+    "contextual_assumptions": "Disclosure and physical abandonment cross for the two women. Both negated perfective predicates retain a masculine first-person speaker and an accusative object.",
+    "change": "initial proposal",
+    "contrasted": {
+      "s": "Júliu som vydal polícii a zostal pri nej, kým Evu som nechal samu, ale jej úkryt som udržal v tajnosti.",
+      "q": "Koho som neopustil?",
+      "a": "Pri Júlii som zostal."
+    },
+    "decision": "stop at internal pass",
+    "facts": [
+      "The speaker informed on Júlia.",
+      "He stayed with Júlia.",
+      "He left Eva alone.",
+      "He kept Eva’s hiding place secret."
+    ],
+    "positions": [
+      4,
+      2
+    ],
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 12,
+    "placement": "S",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Question asks necessity. Looking inside permits the observer to remain outside.",
+    "internal": "pass",
+    "locator": "mojaprvalaska:laa100:laska100-p9s1",
+    "s": "Vošla som do tichého bytu.",
+    "q": "Musela rozprávačka podľa svojich slov prekročiť prah?",
+    "alt": "Nazrela",
+    "a": "Áno, dostala sa dnu.",
+    "b": "Nie, stačil pohľad cez dvere.",
+    "strategy": "Literal substitution in the source statement",
+    "alternative_answers": [
+      "Áno, dostala sa dnu.",
+      "Nie, stačil pohľad cez dvere."
+    ],
+    "feedback": "Question asks necessity. Looking inside permits the observer to remain outside.",
+    "internal_critique": "Question asks necessity. Looking inside permits the observer to remain outside.",
+    "contextual_assumptions": "Question asks necessity. Looking inside permits the observer to remain outside.",
+    "change": "initial proposal",
+    "contrasted": {
+      "s": "Nazrela som do tichého bytu.",
+      "q": "Musela rozprávačka podľa svojich slov prekročiť prah?",
+      "a": "Nie, stačil pohľad cez dvere."
+    },
+    "facts": [
+      "Áno, dostala sa dnu."
+    ],
+    "contrasted_facts": [
+      "Nie, stačil pohľad cez dvere."
+    ],
+    "positions": [
+      1,
+      1
+    ],
+    "position_scope": "Key proposition within each respective statement.",
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 12,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Crossing the threshold does not exclude looking in. The negative key lacks support.",
+    "internal": "fail",
+    "locator": "mojaprvalaska:laa100:laska100-p9s1",
+    "s": "Prekročila som prah tichého bytu a zavrela som za sebou dvere.",
+    "q": "Vošla som do tichého bytu?",
+    "alt": "Nazrela",
+    "a": "Áno, ocitla si sa vnútri.",
+    "b": "Nie, ocitla si sa vnútri.",
+    "strategy": "Source-based question with a fixed narrative context",
+    "alternative_answers": [
+      "Áno, ocitla si sa vnútri.",
+      "Nie, ocitla si sa vnútri."
+    ],
+    "feedback": "Crossing the threshold does not exclude looking in. The negative key lacks support.",
+    "internal_critique": "Crossing the threshold does not exclude looking in. The negative key lacks support.",
+    "contextual_assumptions": "Crossing the threshold does not exclude looking in. The negative key lacks support.",
+    "change": "initial proposal",
+    "contrasted": {
+      "s": "Prekročila som prah tichého bytu a zavrela som za sebou dvere.",
+      "q": "Nazrela som do tichého bytu?",
+      "a": "Nie, ocitla si sa vnútri."
+    },
+    "decision": "request independent proposal with same anchor",
+    "facts": [
+      "The speaker crossed the threshold.",
+      "She closed the door behind her."
+    ],
+    "positions": [
+      1,
+      null
+    ],
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 12,
+    "placement": "Q",
+    "attempt": 2,
+    "status": "candidate",
+    "reason": "The statement assigns different company to the glance and the subsequent entry.",
+    "internal": "pass",
+    "locator": "mojaprvalaska:laa100:laska100-p9s1",
+    "s": "Cez otvorené dvere tichého bytu som najprv sama nakukla dnu, ale prah sme potom so sestrou prekročili spolu.",
+    "q": "Vošla som do tichého bytu sama?",
+    "alt": "Nazrela",
+    "a": "Nie, pri prekročení prahu bola s tebou sestra.",
+    "b": "Áno, pri dverách si bola ešte sama.",
+    "strategy": "Source-based question with a fixed narrative context",
+    "alternative_answers": [
+      "Nie, pri prekročení prahu bola s tebou sestra.",
+      "Áno, pri dverách si bola ešte sama."
+    ],
+    "feedback": "The statement assigns different company to the glance and the subsequent entry.",
+    "internal_critique": "The statement assigns different company to the glance and the subsequent entry.",
+    "contextual_assumptions": "The statement assigns different company to the glance and the subsequent entry.",
+    "change": "independent replacement",
+    "contrasted": {
+      "s": "Cez otvorené dvere tichého bytu som najprv sama nakukla dnu, ale prah sme potom so sestrou prekročili spolu.",
+      "q": "Nazrela som do tichého bytu sama?",
+      "a": "Áno, pri dverách si bola ešte sama."
+    },
+    "decision": "stop at internal pass",
+    "previous_attempt": 1,
+    "facts": [
+      "The speaker looked in alone.",
+      "The sisters crossed the threshold together."
+    ],
+    "positions": [
+      2,
+      1
+    ],
+    "context_note": "Same source situation and anchor, with a newly specified narrative context.",
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 13,
+    "placement": "S",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Publication and creation can coincide in time but are different events.",
+    "internal": "pass",
+    "locator": "wikipedia2:wiki-nove-008:wiki_nove_008-p21s4",
+    "s": "Posledná revízia vyšla v roku 1984.",
+    "q": "Akú udalosť datuje uvedený letopočet?",
+    "alt": "vznikla",
+    "a": "Datuje sprístupnenie textu čitateľom.",
+    "b": "Datuje vytvorenie textu.",
+    "strategy": "Literal substitution in the source statement",
+    "alternative_answers": [
+      "Datuje sprístupnenie textu čitateľom.",
+      "Datuje vytvorenie textu."
+    ],
+    "feedback": "Publication and creation can coincide in time but are different events.",
+    "internal_critique": "Publication and creation can coincide in time but are different events.",
+    "contextual_assumptions": "Publication and creation can coincide in time but are different events.",
+    "change": "initial proposal",
+    "contrasted": {
+      "s": "Posledná revízia vznikla v roku 1984.",
+      "q": "Akú udalosť datuje uvedený letopočet?",
+      "a": "Datuje vytvorenie textu."
+    },
+    "facts": [
+      "Datuje sprístupnenie textu čitateľom."
+    ],
+    "contrasted_facts": [
+      "Datuje vytvorenie textu."
+    ],
+    "positions": [
+      1,
+      1
+    ],
+    "position_scope": "Key proposition within each respective statement.",
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 13,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Completion and publication have independently recoverable dates. The year in the publication key requires adding three.",
+    "internal": "pass",
+    "locator": "wikipedia2:wiki-nove-008:wiki_nove_008-p21s4",
+    "s": "Konečnú podobu text dostal v roku 1981 a k čitateľom sa prvýkrát dostal o tri roky neskôr.",
+    "q": "V ktorom roku vyšla posledná revízia?",
+    "alt": "vznikla",
+    "a": "Vydali ju v roku 1984.",
+    "b": "Hotová bola v roku 1981.",
+    "strategy": "Source-based question with a fixed narrative context",
+    "alternative_answers": [
+      "Vydali ju v roku 1984.",
+      "Hotová bola v roku 1981."
+    ],
+    "feedback": "Completion and publication have independently recoverable dates. The year in the publication key requires adding three.",
+    "internal_critique": "Completion and publication have independently recoverable dates. The year in the publication key requires adding three.",
+    "contextual_assumptions": "Completion and publication have independently recoverable dates. The year in the publication key requires adding three.",
+    "change": "initial proposal",
+    "contrasted": {
+      "s": "Konečnú podobu text dostal v roku 1981 a k čitateľom sa prvýkrát dostal o tri roky neskôr.",
+      "q": "V ktorom roku vznikla posledná revízia?",
+      "a": "Hotová bola v roku 1981."
+    },
+    "decision": "stop at internal pass",
+    "facts": [
+      "The text was complete in 1981.",
+      "It reached readers three years later."
+    ],
+    "positions": [
+      2,
+      1
+    ],
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 14,
+    "placement": "S",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Treat the bee city as a personified community capable of trading.",
+    "internal": "pass",
+    "locator": "rozpravky:maja02:maja02-p2s1",
+    "s": "V meste včiel pri starej striebornej jedli panoval čulý ruch.",
+    "q": "Opisuje veta všeobecnú aktivitu alebo výmenu tovaru?",
+    "alt": "obchod",
+    "a": "Opisuje živú aktivitu v meste.",
+    "b": "Opisuje výmenu tovaru.",
+    "strategy": "Literal substitution in the source statement",
+    "alternative_answers": [
+      "Opisuje živú aktivitu v meste.",
+      "Opisuje výmenu tovaru."
+    ],
+    "feedback": "Treat the bee city as a personified community capable of trading.",
+    "internal_critique": "Treat the bee city as a personified community capable of trading.",
+    "contextual_assumptions": "Treat the bee city as a personified community capable of trading.",
+    "change": "initial proposal",
+    "contrasted": {
+      "s": "V meste včiel pri starej striebornej jedli panoval čulý obchod.",
+      "q": "Opisuje veta všeobecnú aktivitu alebo výmenu tovaru?",
+      "a": "Opisuje výmenu tovaru."
+    },
+    "facts": [
+      "Opisuje živú aktivitu v meste."
+    ],
+    "contrasted_facts": [
+      "Opisuje výmenu tovaru."
+    ],
+    "positions": [
+      1,
+      1
+    ],
+    "position_scope": "Key proposition within each respective statement.",
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 14,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Repair activity suffices for bustle and trade is explicitly excluded at the fir.",
+    "internal": "pass",
+    "locator": "rozpravky:maja02:maja02-p2s1",
+    "s": "Pri jedli včely usilovne opravovali úle bez kupovania a predávania, kým pri potoku celý deň predávali med.",
+    "q": "Panoval v meste včiel pri starej striebornej jedli čulý ruch?",
+    "alt": "obchod",
+    "a": "Áno, včely tam usilovne pracovali.",
+    "b": "Nie, med sa predával pri potoku.",
+    "strategy": "Source-based question with a fixed narrative context",
+    "alternative_answers": [
+      "Áno, včely tam usilovne pracovali.",
+      "Nie, med sa predával pri potoku."
+    ],
+    "feedback": "Repair activity suffices for bustle and trade is explicitly excluded at the fir.",
+    "internal_critique": "Repair activity suffices for bustle and trade is explicitly excluded at the fir.",
+    "contextual_assumptions": "Repair activity suffices for bustle and trade is explicitly excluded at the fir.",
+    "change": "initial proposal",
+    "contrasted": {
+      "s": "Pri jedli včely usilovne opravovali úle bez kupovania a predávania, kým pri potoku celý deň predávali med.",
+      "q": "Panoval v meste včiel pri starej striebornej jedli čulý obchod?",
+      "a": "Nie, med sa predával pri potoku."
+    },
+    "facts": [
+      "The bees worked at the fir without trading.",
+      "They sold honey at the stream."
+    ],
+    "positions": [
+      1,
+      1
+    ],
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 15,
+    "placement": "S",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Read čistota krvi as a historical ideological claim about ancestry.",
+    "internal": "pass",
+    "locator": "wikipedia2:wiki-nove-059:wiki_nove_059-p6s3",
+    "s": "Vo svojich snahách o zachovanie čistoty viery sa opieral väčšinou o inkvizíciu.",
+    "q": "Čo sa muž podľa vety usiloval uchrániť pred narušením?",
+    "alt": "krvi",
+    "a": "Usiloval sa uchrániť náboženské presvedčenie.",
+    "b": "Usiloval sa uchrániť rodový pôvod pred miešaním.",
+    "strategy": "Literal substitution in the source statement",
+    "alternative_answers": [
+      "Usiloval sa uchrániť náboženské presvedčenie.",
+      "Usiloval sa uchrániť rodový pôvod pred miešaním."
+    ],
+    "feedback": "Read čistota krvi as a historical ideological claim about ancestry.",
+    "internal_critique": "Read čistota krvi as a historical ideological claim about ancestry.",
+    "contextual_assumptions": "Read čistota krvi as a historical ideological claim about ancestry.",
+    "change": "initial proposal",
+    "contrasted": {
+      "s": "Vo svojich snahách o zachovanie čistoty krvi sa opieral väčšinou o inkvizíciu.",
+      "q": "Čo sa muž podľa vety usiloval uchrániť pred narušením?",
+      "a": "Usiloval sa uchrániť rodový pôvod pred miešaním."
+    },
+    "facts": [
+      "Usiloval sa uchrániť náboženské presvedčenie."
+    ],
+    "contrasted_facts": [
+      "Usiloval sa uchrániť rodový pôvod pred miešaním."
+    ],
+    "positions": [
+      1,
+      1
+    ],
+    "position_scope": "Key proposition within each respective statement.",
+    "run_elapsed_seconds": 85
+  },
+  {
+    "id": 15,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Read purity of blood as ancestry and doctrinal deviation as the issue of belief. The two instruments are distinct.",
+    "internal": "pass",
+    "locator": "wikipedia2:wiki-nove-059:wiki_nove_059-p6s3",
+    "s": "Proti odklonu od učenia využíval cirkevný súd, kým pôvod rodín preveroval pomocou matrík.",
+    "q": "O čo sa opieral vo svojich snahách o zachovanie čistoty viery?",
+    "alt": "krvi",
+    "a": "Opieral sa o cirkevný súd.",
+    "b": "Opieral sa o matriky.",
+    "strategy": "Source-based question with a fixed narrative context",
+    "alternative_answers": [
+      "Opieral sa o cirkevný súd.",
+      "Opieral sa o matriky."
+    ],
+    "feedback": "Read purity of blood as ancestry and doctrinal deviation as the issue of belief. The two instruments are distinct.",
+    "internal_critique": "Read purity of blood as ancestry and doctrinal deviation as the issue of belief. The two instruments are distinct.",
+    "contextual_assumptions": "Read purity of blood as ancestry and doctrinal deviation as the issue of belief. The two instruments are distinct.",
+    "change": "initial proposal",
+    "contrasted": {
+      "s": "Proti odklonu od učenia využíval cirkevný súd, kým pôvod rodín preveroval pomocou matrík.",
+      "q": "O čo sa opieral vo svojich snahách o zachovanie čistoty krvi?",
+      "a": "Opieral sa o matriky."
+    },
+    "facts": [
+      "A church court addressed doctrinal deviations.",
+      "Registers supplied ancestry information."
+    ],
+    "positions": [
+      1,
+      2
+    ],
+    "run_elapsed_seconds": 85
+  }
+]

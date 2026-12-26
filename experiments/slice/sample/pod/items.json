@@ -1,0 +1,198 @@
+{
+  "wikipedia:cernobyl009:cernobyl009-p6s1/published": {
+    "statement": "Pod sarkofágom zostalo po havárii asi 5 ‐ 10 % paliva reaktora, čo predstavuje rádioaktivitu asi 18 miliónov Ci.",
+    "question": "Čo je vyššie, sarkofág alebo palivo?",
+    "answer": "sarkofág.",
+    "origin": "published",
+    "placement": "S",
+    "competence": "relative height",
+    "reason": "Inverting the relation exchanges the upper and lower objects.",
+    "locator": "wikipedia:cernobyl009:cernobyl009-p6s1",
+    "token": "1",
+    "flags": [
+      "binary choice",
+      "real-world plausibility",
+      "technical register"
+    ],
+    "acceptable_alternatives": [],
+    "status": "awaiting review",
+    "production_eligible": false,
+    "observed_placement": {
+      "exact_form": "[Statement]",
+      "possible_lemma": "[Statement]"
+    },
+    "audio_use": "listening experiment pending independent text and audio review",
+    "audio": {
+      "path": "review-01.mp3",
+      "seconds": 14.261678004535147,
+      "bytes": 114772,
+      "render_seconds": 20.37087351991795,
+      "pause_seconds": 3.0,
+      "listening_review": "pending",
+      "identity": "c37bdb429d6ad7d2b09f921a6b36d7952141a4665819b5bb136f1888cfe667f3",
+      "sha256": "cb9859604b789cd265637d63c8650ed89cf2f6a6176eadbbcf3a9c1cc0df633c"
+    }
+  },
+  "wikipedia:cernobyl009:cernobyl009-p6s1/derived": {
+    "statement": "Nad sarkofágom zostalo po havárii asi 5 ‐ 10 % paliva reaktora, čo predstavuje rádioaktivitu asi 18 miliónov Ci.",
+    "question": "Čo je vyššie, sarkofág alebo palivo?",
+    "answer": "palivo.",
+    "origin": "derived",
+    "placement": "none",
+    "competence": "relative height",
+    "reason": "Inverting the relation exchanges the upper and lower objects.",
+    "locator": "wikipedia:cernobyl009:cernobyl009-p6s1",
+    "token": "1",
+    "flags": [
+      "binary choice",
+      "real-world plausibility",
+      "technical register"
+    ],
+    "acceptable_alternatives": [],
+    "status": "awaiting review",
+    "production_eligible": false,
+    "observed_placement": {
+      "exact_form": "[]",
+      "possible_lemma": "[]"
+    },
+    "audio_use": "listening experiment pending independent text and audio review",
+    "audio": {
+      "path": "review-02.mp3",
+      "seconds": 14.13437641723356,
+      "bytes": 113936,
+      "render_seconds": 20.201713597169146,
+      "pause_seconds": 3.0,
+      "listening_review": "pending",
+      "identity": "df3d0c766ad8c02af8ddbb5dc61f16280129906c7ad36a60f36948ec0a45f6d3",
+      "sha256": "4d2eb1fd1ab0c2e6076ea957736d94e8ed16305c7721b8f38c55f2cb5cce15ba"
+    }
+  },
+  "wikipedia:cernobyl009:cernobyl009-p6s3/published": {
+    "statement": "Podľa triezvych odhadov sa pod železobetónovým obalom nachádzajú najmenej 4 tony rádioaktívneho prachu.",
+    "question": "Čo je vyššie, obal alebo prach?",
+    "answer": "obal.",
+    "origin": "published",
+    "placement": "S",
+    "competence": "relative height",
+    "reason": "Inverting the relation exchanges the upper and lower objects.",
+    "locator": "wikipedia:cernobyl009:cernobyl009-p6s3",
+    "token": "5",
+    "flags": [
+      "binary choice",
+      "real-world plausibility",
+      "technical register"
+    ],
+    "acceptable_alternatives": [],
+    "status": "awaiting review",
+    "production_eligible": false,
+    "observed_placement": {
+      "exact_form": "[Statement]",
+      "possible_lemma": "[Statement]"
+    },
+    "audio_use": "listening experiment pending independent text and audio review",
+    "audio": {
+      "path": "review-03.mp3",
+      "seconds": 11.846802721088435,
+      "bytes": 95546,
+      "render_seconds": 18.107823316939175,
+      "pause_seconds": 3.0,
+      "listening_review": "pending",
+      "identity": "b61f31c5085f9d35883104a5bf81377c7e2489cbe23f94b6c8ccf625ab4b1213",
+      "sha256": "39b4017989990ea1f34f665db06d3fd983f2ed97559a4c307e24aa705edd7e3e"
+    }
+  },
+  "wikipedia:cernobyl009:cernobyl009-p6s3/derived": {
+    "statement": "Podľa triezvych odhadov sa nad železobetónovým obalom nachádzajú najmenej 4 tony rádioaktívneho prachu.",
+    "question": "Čo je vyššie, obal alebo prach?",
+    "answer": "prach.",
+    "origin": "derived",
+    "placement": "none",
+    "competence": "relative height",
+    "reason": "Inverting the relation exchanges the upper and lower objects.",
+    "locator": "wikipedia:cernobyl009:cernobyl009-p6s3",
+    "token": "5",
+    "flags": [
+      "binary choice",
+      "real-world plausibility",
+      "technical register"
+    ],
+    "acceptable_alternatives": [],
+    "status": "awaiting review",
+    "production_eligible": false,
+    "observed_placement": {
+      "exact_form": "[]",
+      "possible_lemma": "[]"
+    },
+    "audio_use": "listening experiment pending independent text and audio review",
+    "audio": {
+      "path": "review-04.mp3",
+      "seconds": 12.09061224489796,
+      "bytes": 97427,
+      "render_seconds": 18.1801160487812,
+      "pause_seconds": 3.0,
+      "listening_review": "pending",
+      "identity": "b7f5b02788075662e1545471721acbf3f6a5f1520b6eb9b4fa41b8903204b57a",
+      "sha256": "62ecb0a6b33ec7a6ad74ac5ce1f85b395a6283c6de7a7573fd79291719d5e025"
+    }
+  },
+  "desk/Q": {
+    "statement": "Na stole leží zošit, na ňom kniha a navrchu pero.",
+    "question": "Čo je pod knihou?",
+    "answer": "Zošit.",
+    "origin": "synthetic",
+    "placement": "Q",
+    "competence": "identify requested spatial relation",
+    "flags": [
+      "order cue"
+    ],
+    "reason": "Hold the statement fixed while the question selects a different object.",
+    "acceptable_alternatives": [],
+    "status": "synthetic review only",
+    "production_eligible": false,
+    "observed_placement": {
+      "exact_form": "[Question]",
+      "possible_lemma": "[Question]"
+    },
+    "audio_use": "listening experiment pending independent text and audio review",
+    "audio": {
+      "path": "review-05.mp3",
+      "seconds": 8.514739229024944,
+      "bytes": 68797,
+      "render_seconds": 15.288568389834836,
+      "pause_seconds": 3.0,
+      "listening_review": "pending",
+      "identity": "8760d634e221b8808f3e0d4055daa8254b62829d79efa78f00622206e840c6ac",
+      "sha256": "7bf8f1febe00771350c2758c38138523f728b7f916b17ab50e03caff0860c476"
+    }
+  },
+  "desk/none": {
+    "statement": "Na stole leží zošit, na ňom kniha a navrchu pero.",
+    "question": "Čo je nad knihou?",
+    "answer": "Pero.",
+    "origin": "synthetic",
+    "placement": "none",
+    "competence": "identify requested spatial relation",
+    "flags": [
+      "order cue"
+    ],
+    "reason": "Hold the statement fixed while the question selects a different object.",
+    "acceptable_alternatives": [],
+    "status": "synthetic review only",
+    "production_eligible": false,
+    "observed_placement": {
+      "exact_form": "[]",
+      "possible_lemma": "[]"
+    },
+    "audio_use": "listening experiment pending independent text and audio review",
+    "audio": {
+      "path": "review-06.mp3",
+      "seconds": 8.410249433106577,
+      "bytes": 67961,
+      "render_seconds": 14.596152978949249,
+      "pause_seconds": 3.0,
+      "listening_review": "pending",
+      "identity": "1ed24e4d4c82067772f74e44c06a31f3d431dc36b820379c6d5701b92c0084c1",
+      "sha256": "8d94836f2eb7903830a1aeb0a8d0e34a2afc3edbab24f005364d7d2e472b8d40"
+    }
+  }
+}

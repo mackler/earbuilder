@@ -1,0 +1,134 @@
+{
+  "dám": {
+    "lemma": "dať",
+    "hits": 2
+  },
+  "dáš": {
+    "lemma": "dať",
+    "hits": 0
+  },
+  "daj": {
+    "lemma": "dať",
+    "hits": 0
+  },
+  "dajte": {
+    "lemma": "dať",
+    "hits": 0
+  },
+  "idem": {
+    "lemma": "ísť",
+    "hits": 1
+  },
+  "ideš": {
+    "lemma": "ísť",
+    "hits": 0
+  },
+  "choď": {
+    "lemma": "ísť",
+    "hits": 0
+  },
+  "choďte": {
+    "lemma": "ísť",
+    "hits": 0
+  },
+  "čakám": {
+    "lemma": "čakať",
+    "hits": 0
+  },
+  "čakáš": {
+    "lemma": "čakať",
+    "hits": 1
+  },
+  "čakaj": {
+    "lemma": "čakať",
+    "hits": 0
+  },
+  "ruka": {
+    "lemma": "ruka",
+    "hits": 0
+  },
+  "ruky": {
+    "lemma": "ruka",
+    "hits": 2
+  },
+  "ruke": {
+    "lemma": "ruka",
+    "hits": 0
+  },
+  "ruku": {
+    "lemma": "ruka",
+    "hits": 3
+  },
+  "rukou": {
+    "lemma": "ruka",
+    "hits": 0
+  },
+  "rúk": {
+    "lemma": "ruka",
+    "hits": 0
+  },
+  "rukám": {
+    "lemma": "ruka",
+    "hits": 0
+  },
+  "rukách": {
+    "lemma": "ruka",
+    "hits": 0
+  },
+  "rukami": {
+    "lemma": "ruka",
+    "hits": 0
+  },
+  "dom": {
+    "lemma": "dom",
+    "hits": 0
+  },
+  "domu": {
+    "lemma": "dom",
+    "hits": 0
+  },
+  "dome": {
+    "lemma": "dom",
+    "hits": 0
+  },
+  "domov": {
+    "lemma": "dom",
+    "hits": 1
+  },
+  "dobrý": {
+    "lemma": "dobrý",
+    "hits": 1
+  },
+  "dobrá": {
+    "lemma": "dobrý",
+    "hits": 1
+  },
+  "dobré": {
+    "lemma": "dobrý",
+    "hits": 2
+  },
+  "sám": {
+    "lemma": "sám",
+    "hits": 1
+  },
+  "sama": {
+    "lemma": "sám",
+    "hits": 1
+  },
+  "sami": {
+    "lemma": "sám",
+    "hits": 0
+  },
+  "už": {
+    "lemma": "už",
+    "hits": 15
+  },
+  "ešte": {
+    "lemma": "ešte",
+    "hits": 7
+  },
+  "pod": {
+    "lemma": "pod",
+    "hits": 1
+  }
+}

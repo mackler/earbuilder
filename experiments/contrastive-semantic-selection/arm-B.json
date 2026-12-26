@@ -1,0 +1,510 @@
+[
+  {
+    "id": 0,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "The indefinite also covers the hedgehog, so the first question licenses both locations.",
+    "internal": "fail",
+    "locator": "mojaprvalaska:laa107:laska107-p5s1",
+    "s": "Keď v kroví zaškrípali iba konáre, stála som pri bráne, a keď sa neskôr v lístí ozval aj jež, už som sedela na lavičke.",
+    "q": "Kde som stála alebo sedela, keď som začula, ako čosi v kríkoch zašumelo?",
+    "alt": "Kde som stála alebo sedela, keď som začula, ako zviera v kríkoch zašumelo?",
+    "a": "Bola som pri bráne.",
+    "b": "Sedela som na lavičke.",
+    "strategy": "Select a stated fact by the meaning of the substituted word.",
+    "facts": [
+      "Only branches sounded by the gate.",
+      "A hedgehog sounded while the speaker sat on the bench."
+    ],
+    "positions": [
+      1,
+      2
+    ],
+    "alternative_answers": [
+      "Bola som pri bráne.",
+      "Sedela som na lavičke."
+    ],
+    "contextual_assumptions": "Interpret the question within the situations described in the statement.",
+    "internal_critique": "The indefinite also covers the hedgehog, so the first question licenses both locations.",
+    "feedback_decision": "stop at single-attempt limit",
+    "proposal_type": "initial",
+    "previous_attempt": null,
+    "run_timing": {
+      "start_unix": 1798283881,
+      "end_unix": 1798283953,
+      "elapsed_seconds": 72,
+      "scope": "local orientation through generation and internal review"
+    }
+  },
+  {
+    "id": 1,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "The statement supplies no personal agent powering the stars. Following an orbit does not make the green team such an agent.",
+    "internal": "fail",
+    "locator": "wikipedia:wiki704:wiki704-p1s6",
+    "s": "Modrý tím skúma zdroj energie hviezd, zelený sleduje ich dráhy a biely meria ich teplotu.",
+    "q": "Ktorý tím sa zameriava na pochopenie toho, čo ich poháňa?",
+    "alt": "Ktorý tím sa zameriava na pochopenie toho, kto ich poháňa?",
+    "a": "Je to modrý tím.",
+    "b": "Je to zelený tím.",
+    "strategy": "Select a stated fact by the meaning of the substituted word.",
+    "facts": [
+      "Blue studies stellar power.",
+      "Green tracks stellar paths.",
+      "White measures stellar temperatures."
+    ],
+    "positions": [
+      1,
+      2
+    ],
+    "alternative_answers": [
+      "Je to modrý tím.",
+      "Je to zelený tím."
+    ],
+    "contextual_assumptions": "Interpret the question within the situations described in the statement.",
+    "internal_critique": "The statement supplies no personal agent powering the stars. Following an orbit does not make the green team such an agent.",
+    "feedback_decision": "stop at single-attempt limit",
+    "proposal_type": "initial",
+    "previous_attempt": null
+  },
+  {
+    "id": 2,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "No packet anchor supplies an attested form and construction.",
+    "internal": "fail",
+    "feedback_decision": "terminal no-source abstention"
+  },
+  {
+    "id": 3,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "The closed orbit and the radial path distinguish the two moving planets. The guide is understood to describe the depicted paths.",
+    "internal": "pass",
+    "locator": "wikipedia:wiki704:wiki704-p1s31",
+    "s": "V modeli krúži červená planéta po uzavretej dráhe so žltým slnkom v strede, modrá letí priamo od neho a zelená stojí.",
+    "q": "Akú farbu má v modeli planéta, ktorej pohyb okolo slnka opisuje sprievodca?",
+    "alt": "Akú farbu má v modeli planéta, ktorej pohyb od slnka opisuje sprievodca?",
+    "a": "Má červenú farbu.",
+    "b": "Má modrú farbu.",
+    "strategy": "Select a stated fact by the meaning of the substituted word.",
+    "facts": [
+      "Red orbits the model star.",
+      "Blue recedes radially.",
+      "Green is stationary."
+    ],
+    "positions": [
+      1,
+      2
+    ],
+    "alternative_answers": [
+      "Má červenú farbu.",
+      "Má modrú farbu."
+    ],
+    "contextual_assumptions": "Interpret the question within the situations described in the statement.",
+    "internal_critique": "The closed orbit and the radial path distinguish the two moving planets. The guide is understood to describe the depicted paths.",
+    "feedback_decision": "stop at pass",
+    "proposal_type": "initial",
+    "previous_attempt": null
+  },
+  {
+    "id": 4,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Each setting contains one salient source of beauty. The speaker's appreciation is inferred from the question.",
+    "internal": "pass",
+    "locator": "mojaprvalaska:laa059:laska059-p4s1",
+    "s": "Na dvore kvitnú čerešne a v izbe svietia farebné lampy.",
+    "q": "Prečo je podľa rozprávačky vonku tak krásne?",
+    "alt": "Prečo je podľa rozprávačky vnútri tak krásne?",
+    "a": "Páčia sa jej rozkvitnuté čerešne.",
+    "b": "Páčia sa jej farebné lampy.",
+    "strategy": "Select a stated fact by the meaning of the substituted word.",
+    "facts": [
+      "Blossoms decorate the yard.",
+      "Coloured lights decorate the room."
+    ],
+    "positions": [
+      1,
+      2
+    ],
+    "alternative_answers": [
+      "Páčia sa jej rozkvitnuté čerešne.",
+      "Páčia sa jej farebné lampy."
+    ],
+    "contextual_assumptions": "Interpret the question within the situations described in the statement.",
+    "internal_critique": "Each setting contains one salient source of beauty. The speaker's appreciation is inferred from the question.",
+    "feedback_decision": "stop at pass",
+    "proposal_type": "initial",
+    "previous_attempt": null
+  },
+  {
+    "id": 5,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "The packet requires capitalized Stále. The question also omits the medallion that identifies the source image.",
+    "internal": "fail",
+    "locator": "psiakoza:Psia-koza-021:Psia_koza_021-p4s13",
+    "s": "Tvár ženy s vrkočom mi ani na chvíľu nezmizla spred očí, podobizeň ženy s klobúkom sa mi vybavila iba raz a portrét ženy so šatkou som si vôbec nevedel vybaviť.",
+    "q": "Obraz ktorej ženy som mal stále pred sebou?",
+    "alt": "Obraz ktorej ženy som mal raz pred sebou?",
+    "a": "Bola to žena s vrkočom.",
+    "b": "Bola to žena s klobúkom.",
+    "strategy": "Select a stated fact by the meaning of the substituted word.",
+    "facts": [
+      "The braided woman's likeness persisted.",
+      "The hatted woman's likeness appeared once.",
+      "The scarf-wearing woman's likeness never appeared."
+    ],
+    "positions": [
+      1,
+      2
+    ],
+    "alternative_answers": [
+      "Bola to žena s vrkočom.",
+      "Bola to žena s klobúkom."
+    ],
+    "contextual_assumptions": "Interpret the question within the situations described in the statement.",
+    "internal_critique": "The packet requires capitalized Stále. The question also omits the medallion that identifies the source image.",
+    "feedback_decision": "independent replacement in same context",
+    "proposal_type": "initial",
+    "previous_attempt": null
+  },
+  {
+    "id": 5,
+    "placement": "Q",
+    "attempt": 2,
+    "status": "candidate",
+    "reason": "The initial capital and medallion are present. Raz is interpreted as a single occurrence in the three-way frequency contrast. The question has marked focus on ktorej ženy.",
+    "internal": "pass",
+    "locator": "psiakoza:Psia-koza-021:Psia_koza_021-p4s13",
+    "s": "V medailóne boli tri tváre: žena s vrkočom mi neschádzala z mysle, ženu s klobúkom som si vybavil iba raz a ženu so šatkou som si nevedel vybaviť vôbec.",
+    "q": "Stále som mal pred sebou obraz ktorej ženy z medailónu?",
+    "alt": "Raz som mal pred sebou obraz ktorej ženy z medailónu?",
+    "a": "Bola to žena s vrkočom.",
+    "b": "Bola to žena s klobúkom.",
+    "strategy": "Select a stated fact by the meaning of the substituted word.",
+    "facts": [
+      "The braided face remained present throughout.",
+      "The hatted face appeared only once.",
+      "The scarf-wearing face never came to mind."
+    ],
+    "positions": [
+      1,
+      2
+    ],
+    "alternative_answers": [
+      "Bola to žena s vrkočom.",
+      "Bola to žena s klobúkom."
+    ],
+    "contextual_assumptions": "Interpret the question within the situations described in the statement.",
+    "internal_critique": "The initial capital and medallion are present. Raz is interpreted as a single occurrence in the three-way frequency contrast. The question has marked focus on ktorej ženy.",
+    "feedback_decision": "stop at pass",
+    "proposal_type": "independent replacement",
+    "previous_attempt": 1
+  },
+  {
+    "id": 6,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "No packet anchor supplies an attested form and construction.",
+    "internal": "fail",
+    "feedback_decision": "terminal no-source abstention"
+  },
+  {
+    "id": 7,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "No packet anchor supplies an attested form and construction.",
+    "internal": "fail",
+    "feedback_decision": "terminal no-source abstention"
+  },
+  {
+    "id": 8,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "No packet anchor supplies an attested form and construction.",
+    "internal": "fail",
+    "feedback_decision": "terminal no-source abstention"
+  },
+  {
+    "id": 9,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "No packet anchor supplies an attested form and construction.",
+    "internal": "fail",
+    "feedback_decision": "terminal no-source abstention"
+  },
+  {
+    "id": 10,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Making Peter a different person and merely watching Ján select different patients in the same first-person plural frame.",
+    "internal": "pass",
+    "locator": "orwell1984:b2103aa2:.o.",
+    "s": "Z Petra postupne robíme celkom iného človeka, kým Jána len pozorne sledujeme.",
+    "q": "Ktorého z nich pretvárame?",
+    "alt": "Ktorého z nich pozorujeme?",
+    "a": "Je to Peter.",
+    "b": "Je to Ján.",
+    "strategy": "Select a stated fact by the meaning of the substituted word.",
+    "facts": [
+      "Peter undergoes deliberate personal transformation.",
+      "Ján is merely watched."
+    ],
+    "positions": [
+      1,
+      2
+    ],
+    "alternative_answers": [
+      "Je to Peter.",
+      "Je to Ján."
+    ],
+    "contextual_assumptions": "Interpret the question within the situations described in the statement.",
+    "internal_critique": "Making Peter a different person and merely watching Ján select different patients in the same first-person plural frame.",
+    "feedback_decision": "stop at pass",
+    "proposal_type": "initial",
+    "previous_attempt": null
+  },
+  {
+    "id": 11,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Keeping a confidence explains the intended answer, but failing to betray someone can also describe the other two occasions.",
+    "internal": "fail",
+    "locator": "orwell1984:b2113aa2:.ak.",
+    "s": "Júliino tajomstvo som si pri výsluchu nechal pre seba, po jej odkaze som jej márne skúšal zavolať a pri nehode som jej priniesol lieky.",
+    "q": "Pri ktorej udalosti som Júliu nezradil?",
+    "alt": "Pri ktorej udalosti som Júliu nezastihol?",
+    "a": "Bolo to pri výsluchu.",
+    "b": "Bolo to po jej odkaze.",
+    "strategy": "Select a stated fact by the meaning of the substituted word.",
+    "facts": [
+      "The speaker kept Júlia's confidence under questioning.",
+      "His return call failed to reach her.",
+      "He brought her medicine after an accident."
+    ],
+    "positions": [
+      1,
+      2
+    ],
+    "alternative_answers": [
+      "Bolo to pri výsluchu.",
+      "Bolo to po jej odkaze."
+    ],
+    "contextual_assumptions": "Interpret the question within the situations described in the statement.",
+    "internal_critique": "Keeping a confidence explains the intended answer, but failing to betray someone can also describe the other two occasions.",
+    "feedback_decision": "independent replacement in same context",
+    "proposal_type": "initial",
+    "previous_attempt": null
+  },
+  {
+    "id": 11,
+    "placement": "Q",
+    "attempt": 2,
+    "status": "candidate",
+    "reason": "The question now selects an explicit reaction to a particular act. Gratitude follows fidelity and reproach follows the missed call.",
+    "internal": "pass",
+    "locator": "orwell1984:b2113aa2:.ak.",
+    "s": "Po výsluchu mi Júlia poďakovala, že som udržal jej tajomstvo, po neúspešnom telefonáte mi vyčítala, že som sa jej nedovolal, a po nehode mi vrátila peniaze za lieky.",
+    "q": "Ako Júlia reagovala na to, že som ju nezradil?",
+    "alt": "Ako Júlia reagovala na to, že som ju nezastihol?",
+    "a": "Poďakovala mi.",
+    "b": "Vyčítala mi neúspešný telefonát.",
+    "strategy": "Select a stated fact by the meaning of the substituted word.",
+    "facts": [
+      "Júlia thanked him for keeping her confidence.",
+      "She reproached him for missing her by phone.",
+      "She repaid him for medicine."
+    ],
+    "positions": [
+      1,
+      2
+    ],
+    "alternative_answers": [
+      "Poďakovala mi.",
+      "Vyčítala mi neúspešný telefonát."
+    ],
+    "contextual_assumptions": "Interpret the question within the situations described in the statement.",
+    "internal_critique": "The question now selects an explicit reaction to a particular act. Gratitude follows fidelity and reproach follows the missed call.",
+    "feedback_decision": "stop at pass",
+    "proposal_type": "independent replacement",
+    "previous_attempt": 1
+  },
+  {
+    "id": 12,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "The morning look stops at the threshold. Crossing it in the evening establishes entry. The question asks about the explicitly described acts.",
+    "internal": "pass",
+    "locator": "mojaprvalaska:laa100:laska100-p9s1",
+    "s": "Ráno som sa do tichého bytu iba pozrela cez prah a až večer som ho prekročila.",
+    "q": "Vošla som do tichého bytu ráno alebo večer?",
+    "alt": "Nazrela som do tichého bytu ráno alebo večer?",
+    "a": "Bolo to večer.",
+    "b": "Bolo to ráno.",
+    "strategy": "Select a stated fact by the meaning of the substituted word.",
+    "facts": [
+      "She looked in from the threshold in the morning.",
+      "She crossed into the flat in the evening."
+    ],
+    "positions": [
+      2,
+      1
+    ],
+    "alternative_answers": [
+      "Bolo to večer.",
+      "Bolo to ráno."
+    ],
+    "contextual_assumptions": "Interpret the question within the situations described in the statement.",
+    "internal_critique": "The morning look stops at the threshold. Crossing it in the evening establishes entry. The question asks about the explicitly described acts.",
+    "feedback_decision": "stop at pass",
+    "proposal_type": "initial",
+    "previous_attempt": null
+  },
+  {
+    "id": 13,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "The creation date could refer to drafting or completion. Only publication has a sufficiently determinate year.",
+    "internal": "fail",
+    "locator": "wikipedia2:wiki-nove-008:wiki_nove_008-p21s4",
+    "s": "Redaktori poslednú revíziu začali písať v roku 1980, hotová bola v roku 1982 a čitatelia ju dostali prvý raz do rúk v roku 1984.",
+    "q": "V ktorom roku vyšla posledná revízia?",
+    "alt": "V ktorom roku vznikla posledná revízia?",
+    "a": "Bolo to v roku 1984.",
+    "b": "Bolo to v roku 1982.",
+    "strategy": "Select a stated fact by the meaning of the substituted word.",
+    "facts": [
+      "Writing began in 1980.",
+      "The revision was complete in 1982.",
+      "Its first public release came in 1984."
+    ],
+    "positions": [
+      3,
+      2
+    ],
+    "alternative_answers": [
+      "Bolo to v roku 1984.",
+      "Bolo to v roku 1982."
+    ],
+    "contextual_assumptions": "Interpret the question within the situations described in the statement.",
+    "internal_critique": "The creation date could refer to drafting or completion. Only publication has a sufficiently determinate year.",
+    "feedback_decision": "independent replacement in same context",
+    "proposal_type": "initial",
+    "previous_attempt": null
+  },
+  {
+    "id": 13,
+    "placement": "Q",
+    "attempt": 2,
+    "status": "candidate",
+    "reason": "Reaching shops identifies publication. In the commission context prešla denotes gaining approval, although that reading depends on context.",
+    "internal": "pass",
+    "locator": "wikipedia2:wiki-nove-008:wiki_nove_008-p21s4",
+    "s": "O poslednej revízii sa začalo rokovať v roku 1980, komisia ju schválila v roku 1982 a v tlačenej podobe sa prvýkrát dostala na pulty v roku 1984.",
+    "q": "V ktorom roku posledná revízia vyšla?",
+    "alt": "V ktorom roku posledná revízia prešla?",
+    "a": "Bolo to v roku 1984.",
+    "b": "Bolo to v roku 1982.",
+    "strategy": "Select a stated fact by the meaning of the substituted word.",
+    "facts": [
+      "Discussion began in 1980.",
+      "The commission approved the revision in 1982.",
+      "Its first print release reached shops in 1984."
+    ],
+    "positions": [
+      3,
+      2
+    ],
+    "alternative_answers": [
+      "Bolo to v roku 1984.",
+      "Bolo to v roku 1982."
+    ],
+    "contextual_assumptions": "Interpret the question within the situations described in the statement.",
+    "internal_critique": "Reaching shops identifies publication. In the commission context prešla denotes gaining approval, although that reading depends on context.",
+    "feedback_decision": "stop at pass",
+    "proposal_type": "independent replacement",
+    "previous_attempt": 1
+  },
+  {
+    "id": 14,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Activity between trains and stillness in the enclosed room select distinct local settings. The station answer is qualified to exclude the waiting room.",
+    "internal": "pass",
+    "locator": "mojaprvalaska:laa006:laska006-p9s2",
+    "s": "Na stanici sa ľudia ponáhľali od vlaku k vlaku, kým v čakárni za zatvorenými dverami sedeli všetci bez pohybu a mlčali.",
+    "q": "Kde vládol ruch?",
+    "alt": "Kde vládol pokoj?",
+    "a": "Bolo to na stanici pri vlakoch.",
+    "b": "Bolo to v čakárni.",
+    "strategy": "Select a stated fact by the meaning of the substituted word.",
+    "facts": [
+      "Passengers bustle between trains.",
+      "The closed waiting room is still and silent."
+    ],
+    "positions": [
+      1,
+      2
+    ],
+    "alternative_answers": [
+      "Bolo to na stanici pri vlakoch.",
+      "Bolo to v čakárni."
+    ],
+    "contextual_assumptions": "Interpret the question within the situations described in the statement.",
+    "internal_critique": "Activity between trains and stillness in the enclosed room select distinct local settings. The station answer is qualified to exclude the waiting room.",
+    "feedback_decision": "stop at pass",
+    "proposal_type": "initial",
+    "previous_attempt": null
+  },
+  {
+    "id": 15,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "The two senses of purity select different advisers. Protection of drinking sources is understood to concern water quality.",
+    "internal": "pass",
+    "locator": "wikipedia2:wiki-nove-059:wiki_nove_059-p6s3",
+    "s": "Keď chcel panovník chrániť neporušenosť náboženského učenia, pomáhali mu kňazi, pri ochrane pitných zdrojov mu radili lekári a pri ochrane mincí pred falšovaním zlatníci.",
+    "q": "O koho sa panovník opieral v snahách o zachovanie čistoty viery?",
+    "alt": "O koho sa panovník opieral v snahách o zachovanie čistoty vody?",
+    "a": "Pomáhali mu kňazi.",
+    "b": "Radili mu lekári.",
+    "strategy": "Select a stated fact by the meaning of the substituted word.",
+    "facts": [
+      "Priests helped safeguard religious doctrine.",
+      "Doctors advised on drinking water.",
+      "Goldsmiths advised on coin integrity."
+    ],
+    "positions": [
+      1,
+      2
+    ],
+    "alternative_answers": [
+      "Pomáhali mu kňazi.",
+      "Radili mu lekári."
+    ],
+    "contextual_assumptions": "Interpret the question within the situations described in the statement.",
+    "internal_critique": "The two senses of purity select different advisers. Protection of drinking sources is understood to concern water quality.",
+    "feedback_decision": "stop at pass",
+    "proposal_type": "initial",
+    "previous_attempt": null
+  }
+]

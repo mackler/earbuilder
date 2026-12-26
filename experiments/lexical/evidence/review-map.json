@@ -1,0 +1,470 @@
+{
+  "59f79f69587f83e4": [
+    {
+      "family": "milosferko2:ferko07:ferko07-p10s1/9/koreň",
+      "variant": 0,
+      "answer": "O zvierati.",
+      "competence": "lexical"
+    }
+  ],
+  "368ed4c23c5d824f": [
+    {
+      "family": "milosferko2:ferko07:ferko07-p10s1/9/koreň",
+      "variant": 1,
+      "answer": "O rastline.",
+      "competence": "lexical"
+    }
+  ],
+  "62424d357392735a": [
+    {
+      "family": "milosferko2:ferko18:ferko18-p1s5/9/koreň",
+      "variant": 0,
+      "answer": "O zvierati.",
+      "competence": "lexical"
+    }
+  ],
+  "9301c610976cdb5a": [
+    {
+      "family": "milosferko2:ferko18:ferko18-p1s5/9/koreň",
+      "variant": 1,
+      "answer": "O rastline.",
+      "competence": "lexical"
+    }
+  ],
+  "45c8ea4baa53bda3": [
+    {
+      "family": "orwell1984:b2125aa2:.t./3/dolu",
+      "variant": 0,
+      "answer": "Smerom nahor.",
+      "competence": "lexical"
+    }
+  ],
+  "39738593212e5ebd": [
+    {
+      "family": "orwell1984:b2125aa2:.t./3/dolu",
+      "variant": 1,
+      "answer": "Smerom nadol.",
+      "competence": "lexical"
+    }
+  ],
+  "27ad590c9cb9c9d1": [
+    {
+      "family": "psiakoza:Psia-koza-029:Psia_koza_029-p4s5/6/dolu",
+      "variant": 0,
+      "answer": "Smerom nahor.",
+      "competence": "lexical"
+    }
+  ],
+  "b2a2bbeb6821d780": [
+    {
+      "family": "psiakoza:Psia-koza-029:Psia_koza_029-p4s5/6/dolu",
+      "variant": 1,
+      "answer": "Smerom nadol.",
+      "competence": "lexical"
+    }
+  ],
+  "2ca892ca815bf0cc": [
+    {
+      "family": "wikipedia:wiki-23:wiki_23-p5s6/3/skôr",
+      "variant": 0,
+      "answer": "Po nej.",
+      "competence": "lexical"
+    }
+  ],
+  "af26341bcae20284": [
+    {
+      "family": "wikipedia:wiki-23:wiki_23-p5s6/3/skôr",
+      "variant": 1,
+      "answer": "Pred ňou.",
+      "competence": "lexical"
+    }
+  ],
+  "f7245b8baf5c30d2": [
+    {
+      "family": "wikipedia:wiki-27:wiki_27-p5s2/16/skôr",
+      "variant": 0,
+      "answer": "Po nej.",
+      "competence": "lexical"
+    }
+  ],
+  "d03387250bc0eb59": [
+    {
+      "family": "wikipedia:wiki-27:wiki_27-p5s2/16/skôr",
+      "variant": 1,
+      "answer": "Pred ňou.",
+      "competence": "lexical"
+    }
+  ],
+  "cb03fb0aa8e30d94": [
+    {
+      "family": "wikipedia2:wiki-nove-019:wiki_nove_019-p5s9/1/skôr",
+      "variant": 0,
+      "answer": "Po nej.",
+      "competence": "lexical"
+    }
+  ],
+  "329b9332ae8ff4fd": [
+    {
+      "family": "wikipedia2:wiki-nove-019:wiki_nove_019-p5s9/1/skôr",
+      "variant": 1,
+      "answer": "Pred ňou.",
+      "competence": "lexical"
+    }
+  ],
+  "49b9a31d823e74d4": [
+    {
+      "family": "orwell1984:bsnk360:.c./1/skôr",
+      "variant": 0,
+      "answer": "Po nej.",
+      "competence": "lexical"
+    }
+  ],
+  "95a0d503fd684fcb": [
+    {
+      "family": "orwell1984:bsnk360:.c./1/skôr",
+      "variant": 1,
+      "answer": "Pred ňou.",
+      "competence": "lexical"
+    }
+  ],
+  "a36745d26676f966": [
+    {
+      "family": "orwell1984:bsnk275:.h./16/predať",
+      "variant": 0,
+      "answer": "Konajúca osoba ho získava.",
+      "competence": "lexical"
+    },
+    {
+      "family": "orwell1984:bsnk275:.h./16/oddať",
+      "variant": 0,
+      "answer": "Konajúca osoba ho získava.",
+      "competence": "lexical"
+    }
+  ],
+  "a94b43e098f4dc0e": [
+    {
+      "family": "orwell1984:bsnk275:.h./16/predať",
+      "variant": 1,
+      "answer": "Konajúca osoba sa ho vzdáva.",
+      "competence": "lexical"
+    }
+  ],
+  "3ac673ffb758d63f": [
+    {
+      "family": "orwell1984:bsnk275:.h./16/oddať",
+      "variant": 1,
+      "answer": "Konajúca osoba sa ho vzdáva.",
+      "competence": "lexical"
+    }
+  ],
+  "be8572fafecbe1c4": [
+    {
+      "family": "psiakoza:Psia-koza-137:Psia_koza_137-p1s4/1/predať",
+      "variant": 0,
+      "answer": "Konajúca osoba ho získava.",
+      "competence": "lexical"
+    },
+    {
+      "family": "psiakoza:Psia-koza-137:Psia_koza_137-p1s4/1/oddať",
+      "variant": 0,
+      "answer": "Konajúca osoba ho získava.",
+      "competence": "lexical"
+    }
+  ],
+  "93957ba1335a773e": [
+    {
+      "family": "psiakoza:Psia-koza-137:Psia_koza_137-p1s4/1/predať",
+      "variant": 1,
+      "answer": "Konajúca osoba sa ho vzdáva.",
+      "competence": "lexical"
+    }
+  ],
+  "27325ddbd4942f8b": [
+    {
+      "family": "psiakoza:Psia-koza-137:Psia_koza_137-p1s4/1/oddať",
+      "variant": 1,
+      "answer": "Konajúca osoba sa ho vzdáva.",
+      "competence": "lexical"
+    }
+  ],
+  "894860df542d1ecf": [
+    {
+      "family": "wikipedia:wiki2367:wiki2367-p1s115/10/predať",
+      "variant": 0,
+      "answer": "Konajúca osoba ho získava.",
+      "competence": "lexical"
+    },
+    {
+      "family": "wikipedia:wiki2367:wiki2367-p1s115/10/oddať",
+      "variant": 0,
+      "answer": "Konajúca osoba ho získava.",
+      "competence": "lexical"
+    }
+  ],
+  "40ae20a716008e4f": [
+    {
+      "family": "wikipedia:wiki2367:wiki2367-p1s115/10/predať",
+      "variant": 1,
+      "answer": "Konajúca osoba sa ho vzdáva.",
+      "competence": "lexical"
+    }
+  ],
+  "4969d99a82c744f5": [
+    {
+      "family": "wikipedia:wiki2367:wiki2367-p1s115/10/oddať",
+      "variant": 1,
+      "answer": "Konajúca osoba sa ho vzdáva.",
+      "competence": "lexical"
+    }
+  ],
+  "341ef20ab84768a1": [
+    {
+      "family": "wikipedia:wiki2371:wiki2371-p1s55/4/predať",
+      "variant": 0,
+      "answer": "Konajúca osoba ho získava.",
+      "competence": "lexical"
+    },
+    {
+      "family": "wikipedia:wiki2371:wiki2371-p1s55/4/oddať",
+      "variant": 0,
+      "answer": "Konajúca osoba ho získava.",
+      "competence": "lexical"
+    }
+  ],
+  "b70c82a7556e89b1": [
+    {
+      "family": "wikipedia:wiki2371:wiki2371-p1s55/4/predať",
+      "variant": 1,
+      "answer": "Konajúca osoba sa ho vzdáva.",
+      "competence": "lexical"
+    }
+  ],
+  "bddcb6f553c76fb5": [
+    {
+      "family": "wikipedia:wiki2371:wiki2371-p1s55/4/oddať",
+      "variant": 1,
+      "answer": "Konajúca osoba sa ho vzdáva.",
+      "competence": "lexical"
+    }
+  ],
+  "375f55290a0e55b6": [
+    {
+      "family": "psiakoza:Psia-koza-134:Psia_koza_134-p3s6/1/predať",
+      "variant": 0,
+      "answer": "Konajúca osoba ho získava.",
+      "competence": "lexical"
+    },
+    {
+      "family": "psiakoza:Psia-koza-134:Psia_koza_134-p3s6/1/oddať",
+      "variant": 0,
+      "answer": "Konajúca osoba ho získava.",
+      "competence": "lexical"
+    }
+  ],
+  "69beb678ae77991a": [
+    {
+      "family": "psiakoza:Psia-koza-134:Psia_koza_134-p3s6/1/predať",
+      "variant": 1,
+      "answer": "Konajúca osoba sa ho vzdáva.",
+      "competence": "lexical"
+    }
+  ],
+  "fad2d896d0a10be7": [
+    {
+      "family": "psiakoza:Psia-koza-134:Psia_koza_134-p3s6/1/oddať",
+      "variant": 1,
+      "answer": "Konajúca osoba sa ho vzdáva.",
+      "competence": "lexical"
+    }
+  ],
+  "5ba2bb1f55dd254b": [
+    {
+      "family": "rozpravky:039-ariel:039.ariel-p10s4/1/predať",
+      "variant": 0,
+      "answer": "Konajúca osoba ho získava.",
+      "competence": "lexical"
+    },
+    {
+      "family": "rozpravky:039-ariel:039.ariel-p10s4/1/oddať",
+      "variant": 0,
+      "answer": "Konajúca osoba ho získava.",
+      "competence": "lexical"
+    }
+  ],
+  "f61341dd9f358d19": [
+    {
+      "family": "rozpravky:039-ariel:039.ariel-p10s4/1/predať",
+      "variant": 1,
+      "answer": "Konajúca osoba sa ho vzdáva.",
+      "competence": "lexical"
+    }
+  ],
+  "f1167c58317fd360": [
+    {
+      "family": "rozpravky:039-ariel:039.ariel-p10s4/1/oddať",
+      "variant": 1,
+      "answer": "Konajúca osoba sa ho vzdáva.",
+      "competence": "lexical"
+    }
+  ],
+  "836b538a070bb33d": [
+    {
+      "family": "synthetic-square-0",
+      "variant": 0,
+      "answer": {
+        "person": "Hovoriaci.",
+        "lexical": "Konajúca osoba ho získava."
+      },
+      "competence": "combined"
+    },
+    {
+      "family": "synthetic-square-1",
+      "variant": 0,
+      "answer": {
+        "person": "Hovoriaci.",
+        "lexical": "Konajúca osoba ho získava."
+      },
+      "competence": "combined"
+    }
+  ],
+  "59220e74d65935bf": [
+    {
+      "family": "synthetic-square-0",
+      "variant": 1,
+      "answer": {
+        "person": "Oslovený.",
+        "lexical": "Konajúca osoba ho získava."
+      },
+      "competence": "combined"
+    },
+    {
+      "family": "synthetic-square-1",
+      "variant": 1,
+      "answer": {
+        "person": "Oslovený.",
+        "lexical": "Konajúca osoba ho získava."
+      },
+      "competence": "combined"
+    }
+  ],
+  "71a8a515e8586d38": [
+    {
+      "family": "synthetic-square-0",
+      "variant": 2,
+      "answer": {
+        "person": "Hovoriaci.",
+        "lexical": "Konajúca osoba sa ho vzdáva."
+      },
+      "competence": "combined"
+    },
+    {
+      "family": "synthetic-square-2",
+      "variant": 2,
+      "answer": {
+        "person": "Hovoriaci.",
+        "lexical": "Konajúca osoba sa ho vzdáva."
+      },
+      "competence": "combined"
+    }
+  ],
+  "00d215bfe6426c73": [
+    {
+      "family": "synthetic-square-0",
+      "variant": 3,
+      "answer": {
+        "person": "Oslovený.",
+        "lexical": "Konajúca osoba sa ho vzdáva."
+      },
+      "competence": "combined"
+    },
+    {
+      "family": "synthetic-square-2",
+      "variant": 3,
+      "answer": {
+        "person": "Oslovený.",
+        "lexical": "Konajúca osoba sa ho vzdáva."
+      },
+      "competence": "combined"
+    }
+  ],
+  "92629608a77537be": [
+    {
+      "family": "synthetic-square-1",
+      "variant": 2,
+      "answer": {
+        "person": "Hovoriaci.",
+        "lexical": "Konajúca osoba sa ho vzdáva."
+      },
+      "competence": "combined"
+    },
+    {
+      "family": "synthetic-square-3",
+      "variant": 2,
+      "answer": {
+        "person": "Hovoriaci.",
+        "lexical": "Konajúca osoba sa ho vzdáva."
+      },
+      "competence": "combined"
+    }
+  ],
+  "e53a32e415c62e68": [
+    {
+      "family": "synthetic-square-1",
+      "variant": 3,
+      "answer": {
+        "person": "Oslovený.",
+        "lexical": "Konajúca osoba sa ho vzdáva."
+      },
+      "competence": "combined"
+    },
+    {
+      "family": "synthetic-square-3",
+      "variant": 3,
+      "answer": {
+        "person": "Oslovený.",
+        "lexical": "Konajúca osoba sa ho vzdáva."
+      },
+      "competence": "combined"
+    }
+  ],
+  "bf77c608a0544055": [
+    {
+      "family": "synthetic-square-2",
+      "variant": 0,
+      "answer": {
+        "person": "Hovoriaci.",
+        "lexical": "Konajúca osoba ho získava."
+      },
+      "competence": "combined"
+    },
+    {
+      "family": "synthetic-square-3",
+      "variant": 0,
+      "answer": {
+        "person": "Hovoriaci.",
+        "lexical": "Konajúca osoba ho získava."
+      },
+      "competence": "combined"
+    }
+  ],
+  "e67ec84050b8b49a": [
+    {
+      "family": "synthetic-square-2",
+      "variant": 1,
+      "answer": {
+        "person": "Oslovený.",
+        "lexical": "Konajúca osoba ho získava."
+      },
+      "competence": "combined"
+    },
+    {
+      "family": "synthetic-square-3",
+      "variant": 1,
+      "answer": {
+        "person": "Oslovený.",
+        "lexical": "Konajúca osoba ho získava."
+      },
+      "competence": "combined"
+    }
+  ]
+}

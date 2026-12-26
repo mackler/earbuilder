@@ -1,0 +1,16 @@
+{
+  "seba": {
+    "sentence-shaped": 2
+  },
+  "ruka": {
+    "fragment": 9,
+    "sentence-shaped": 4
+  },
+  "ísť": {
+    "sentence-shaped": 18,
+    "fragment": 15
+  },
+  "bezo": {
+    "sentence-shaped": 1
+  }
+}

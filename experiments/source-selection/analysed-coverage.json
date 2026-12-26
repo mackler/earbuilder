@@ -1,0 +1,243 @@
+[
+  {
+    "pop": "primary",
+    "lemma": "maštaľ",
+    "form": "maštaľ",
+    "pos": "noun",
+    "raw": 0,
+    "confirmed": 0,
+    "single_sentence": 0,
+    "feature_bundles": []
+  },
+  {
+    "pop": "primary",
+    "lemma": "fanatik",
+    "form": "fanatik",
+    "pos": "noun",
+    "raw": 0,
+    "confirmed": 0,
+    "single_sentence": 0,
+    "feature_bundles": []
+  },
+  {
+    "pop": "primary",
+    "lemma": "algoritmizovať",
+    "form": "algoritmizovať",
+    "pos": "verb",
+    "raw": 0,
+    "confirmed": 0,
+    "single_sentence": 0,
+    "feature_bundles": []
+  },
+  {
+    "pop": "primary",
+    "lemma": "vakovať",
+    "form": "vakovať",
+    "pos": "verb",
+    "raw": 0,
+    "confirmed": 0,
+    "single_sentence": 0,
+    "feature_bundles": []
+  },
+  {
+    "pop": "primary",
+    "lemma": "široký",
+    "form": "široký",
+    "pos": "adj",
+    "raw": 2,
+    "confirmed": 2,
+    "single_sentence": 2,
+    "feature_bundles": [
+      "Animacy=Anim|Case=Nom|Degree=Pos|Gender=Masc|Number=Sing",
+      "Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing"
+    ]
+  },
+  {
+    "pop": "primary",
+    "lemma": "lascívny",
+    "form": "lascívny",
+    "pos": "adj",
+    "raw": 0,
+    "confirmed": 0,
+    "single_sentence": 0,
+    "feature_bundles": []
+  },
+  {
+    "pop": "primary",
+    "lemma": "bezchybne",
+    "form": "bezchybne",
+    "pos": "adv",
+    "raw": 1,
+    "confirmed": 1,
+    "single_sentence": 1,
+    "feature_bundles": [
+      "Degree=Pos"
+    ]
+  },
+  {
+    "pop": "primary",
+    "lemma": "oveľa",
+    "form": "oveľa",
+    "pos": "adv",
+    "raw": 24,
+    "confirmed": 24,
+    "single_sentence": 24,
+    "feature_bundles": [
+      "Degree=Pos"
+    ]
+  },
+  {
+    "pop": "primary",
+    "lemma": "odo",
+    "form": "odo",
+    "pos": "prep",
+    "raw": 11,
+    "confirmed": 0,
+    "single_sentence": 0,
+    "feature_bundles": []
+  },
+  {
+    "pop": "primary",
+    "lemma": "bezo",
+    "form": "bezo",
+    "pos": "prep",
+    "raw": 2,
+    "confirmed": 0,
+    "single_sentence": 0,
+    "feature_bundles": []
+  },
+  {
+    "pop": "primary",
+    "lemma": "seba",
+    "form": "seba",
+    "pos": "pron",
+    "raw": 59,
+    "confirmed": 54,
+    "single_sentence": 49,
+    "feature_bundles": [
+      "Case=Acc|Number=Sing|PronType=Prs|Reflex=Yes",
+      "Case=Gen|Number=Sing|PronType=Prs|Reflex=Yes"
+    ]
+  },
+  {
+    "pop": "primary",
+    "lemma": "každý",
+    "form": "každý",
+    "pos": "pron",
+    "raw": 66,
+    "confirmed": 66,
+    "single_sentence": 62,
+    "feature_bundles": [
+      "Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing|PronType=Tot",
+      "Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing|PronType=Tot"
+    ]
+  },
+  {
+    "pop": "diagnostic",
+    "lemma": "ruka",
+    "form": "ruku",
+    "pos": "noun",
+    "raw": 23,
+    "confirmed": 23,
+    "single_sentence": 23,
+    "feature_bundles": [
+      "Case=Acc|Gender=Fem|Number=Sing"
+    ]
+  },
+  {
+    "pop": "diagnostic",
+    "lemma": "mať",
+    "form": "mám",
+    "pos": "verb",
+    "raw": 116,
+    "confirmed": 116,
+    "single_sentence": 106,
+    "feature_bundles": [
+      "Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Polarity=Pos|Tense=Pres|VerbForm=Fin"
+    ]
+  },
+  {
+    "pop": "diagnostic",
+    "lemma": "ísť",
+    "form": "ide",
+    "pos": "verb",
+    "raw": 38,
+    "confirmed": 38,
+    "single_sentence": 38,
+    "feature_bundles": [
+      "Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Polarity=Pos|Tense=Pres|VerbForm=Fin"
+    ]
+  },
+  {
+    "pop": "diagnostic",
+    "lemma": "čakať",
+    "form": "čaká",
+    "pos": "verb",
+    "raw": 21,
+    "confirmed": 21,
+    "single_sentence": 19,
+    "feature_bundles": [
+      "Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Polarity=Pos|Tense=Pres|VerbForm=Fin"
+    ]
+  },
+  {
+    "pop": "diagnostic",
+    "lemma": "pod",
+    "form": "pod",
+    "pos": "prep",
+    "raw": 49,
+    "confirmed": 48,
+    "single_sentence": 44,
+    "feature_bundles": [
+      "AdpType=Prep|Case=Acc",
+      "AdpType=Prep|Case=Ins"
+    ]
+  },
+  {
+    "pop": "diagnostic",
+    "lemma": "dobrý",
+    "form": "dobrý",
+    "pos": "adj",
+    "raw": 111,
+    "confirmed": 111,
+    "single_sentence": 105,
+    "feature_bundles": [
+      "Animacy=Anim|Case=Nom|Degree=Pos|Gender=Masc|Number=Sing",
+      "Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing",
+      "Animacy=Inan|Case=Nom|Degree=Pos|Gender=Masc|Number=Sing"
+    ]
+  },
+  {
+    "pop": "diagnostic",
+    "lemma": "už",
+    "form": "už",
+    "pos": "adv",
+    "raw": 206,
+    "confirmed": 205,
+    "single_sentence": 198,
+    "feature_bundles": [
+      "Degree=Pos",
+      "_"
+    ]
+  },
+  {
+    "pop": "diagnostic",
+    "lemma": "čpavkový",
+    "form": "čpavkový",
+    "pos": "adj",
+    "raw": 0,
+    "confirmed": 0,
+    "single_sentence": 0,
+    "feature_bundles": []
+  },
+  {
+    "pop": "diagnostic",
+    "lemma": "nado",
+    "form": "nado",
+    "pos": "prep",
+    "raw": 0,
+    "confirmed": 0,
+    "single_sentence": 0,
+    "feature_bundles": []
+  }
+]

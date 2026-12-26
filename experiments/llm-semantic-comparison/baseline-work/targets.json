@@ -1,0 +1,427 @@
+[
+  {
+    "population": "primary",
+    "pos": "pron",
+    "word": "tvoj",
+    "arm": "source-first",
+    "senses": [
+      "en-tvoj-sk-pron-lOwr9h6J",
+      "en-tvoj-sk-pron-PJ5Symhg"
+    ],
+    "relations": [],
+    "discovered_alternatives": 0,
+    "retrieved": 23,
+    "retrieved_sentences": [
+      "mojaprvalaska:laa066:laska066-p4s3",
+      "mojaprvalaska:laa090:laska090-p8s2",
+      "orwell1984:b2111aa2:.an.",
+      "orwell1984:b2113aa2:.y.",
+      "patmos:patmos-005:patmos_005-p5s4",
+      "patmos:patmos-019:patmos_019-p6s1",
+      "patmos:patmos2-11:patmos2_11-p10s10",
+      "patmos:patmos2-11:patmos2_11-p10s3",
+      "psiakoza:Psia-koza-034:Psia_koza_034-p4s7",
+      "psiakoza:Psia-koza-047:Psia_koza_047-p3s9",
+      "psiakoza:Psia-koza-067:Psia_koza_067-p2s7",
+      "psiakoza:Psia-koza-082:Psia_koza_082-p2s3",
+      "psiakoza:Psia-koza-085:Psia_koza_085-p2s12",
+      "psiakoza:Psia-koza-096:Psia_koza_096-p4s9",
+      "psiakoza:Psia-koza-102:Psia_koza_102-p2s3",
+      "rozpravky:Polly-a-Toby:Polly_a_Toby-p27s2",
+      "rozpravky:aladin12:aladin12-p7s3",
+      "rozpravky:aladin38:aladin38-p3s2",
+      "rozpravky:aladin42:aladin42-p6s5",
+      "rozpravky:herkules000:herkules000-p11s4",
+      "rozpravky:herkules004:herkules004-p12s2",
+      "rozpravky:kd08:kd08-p9s1",
+      "rozpravky:maja35:maja35-p2s4"
+    ],
+    "selected": [
+      "mojaprvalaska:laa066:laska066-p4s3",
+      "mojaprvalaska:laa090:laska090-p8s2"
+    ]
+  },
+  {
+    "population": "primary",
+    "pos": "pron",
+    "word": "takýto",
+    "arm": "contrast-first",
+    "senses": [
+      "en-takýto-sk-pron-pck10ULp",
+      "en-takýto-sk-pron-odmJCITB"
+    ],
+    "relations": [],
+    "discovered_alternatives": 0,
+    "retrieved": 26,
+    "retrieved_sentences": [
+      "inzine:inzine1821-01:.s.",
+      "inzine:inzine9017:inzine9017-p2s6",
+      "milosferko2:ferko05:ferko05-p2s1",
+      "milosferko2:ferko10:ferko10-p7s1",
+      "milosferko2:ferko11:ferko11-p6s5",
+      "milosferko2:ferko25:ferko25-p9s4",
+      "milosferko2:ferko27:ferko27-p2s3",
+      "milosferko2:ferko27:ferko27-p3s1",
+      "milosferko2:ferko27:ferko27-p3s5",
+      "milosferko2:ferko28:ferko28-p9s5",
+      "mucska:muca032:mucska032-p2s5",
+      "mucska:muca085:mucska085-p4s1",
+      "mucska:muca101:mucska101-p1s3",
+      "orwell1984:b2102aa2:.ap.",
+      "orwell1984:b2110aa2:.ai.",
+      "orwell1984:b224aa2:.r.",
+      "orwell1984:bsnk32:.j.",
+      "psiakoza:Psia-koza-017:Psia_koza_017-p3s12",
+      "psiakoza:Psia-koza-022:Psia_koza_022-p1s11",
+      "psiakoza:Psia-koza-022:Psia_koza_022-p1s7",
+      "psiakoza:Psia-koza-036:Psia_koza_036-p4s1",
+      "psiakoza:Psia-koza-039:Psia_koza_039-p2s4",
+      "psiakoza:Psia-koza-049:Psia_koza_049-p3s7",
+      "psiakoza:Psia-koza-064:Psia_koza_064-p1s7",
+      "psiakoza:Psia-koza-082:Psia_koza_082-p2s9",
+      "psiakoza:Psia-koza-140:Psia_koza_140-p1s10"
+    ],
+    "selected": []
+  },
+  {
+    "population": "primary",
+    "pos": "prep",
+    "word": "vo",
+    "arm": "source-first",
+    "senses": [
+      "en-vo-sk-prep-UMqdHv31"
+    ],
+    "relations": [],
+    "discovered_alternatives": 0,
+    "retrieved": 0,
+    "retrieved_sentences": [],
+    "selected": []
+  },
+  {
+    "population": "primary",
+    "pos": "prep",
+    "word": "skrz",
+    "arm": "contrast-first",
+    "senses": [
+      "en-skrz-sk-prep-nGcl3Caa"
+    ],
+    "relations": [],
+    "discovered_alternatives": 0,
+    "retrieved": 0,
+    "retrieved_sentences": [],
+    "selected": []
+  },
+  {
+    "population": "primary",
+    "pos": "adv",
+    "word": "aj",
+    "arm": "source-first",
+    "senses": [
+      "en-aj-sk-adv-u4yGBcVd",
+      "en-aj-sk-adv-i-SzURBR"
+    ],
+    "relations": [],
+    "discovered_alternatives": 0,
+    "retrieved": 0,
+    "retrieved_sentences": [],
+    "selected": []
+  },
+  {
+    "population": "primary",
+    "pos": "adv",
+    "word": "teraz",
+    "arm": "contrast-first",
+    "senses": [
+      "en-teraz-sk-adv-7V65o34t"
+    ],
+    "relations": [],
+    "discovered_alternatives": 0,
+    "retrieved": 45,
+    "retrieved_sentences": [
+      "durovic:durovic10:durovic10-p5s3",
+      "milosferko2:ferko18:ferko18-p10s3",
+      "milosferko2:ferko27:ferko27-p3s1",
+      "milosferko2:ferko27:ferko27-p6s1",
+      "mojaprvalaska:laa006:laska006-p9s3",
+      "mojaprvalaska:laa026:laska026-p10s2",
+      "mojaprvalaska:laa045:laska045-p8s2",
+      "mojaprvalaska:laa048:laska048-p8s4",
+      "mojaprvalaska:laa063:laska063-p10s3",
+      "mojaprvalaska:laa069:laska069-p7s4",
+      "orwell1984:b2110aa2:.i.",
+      "orwell1984:b2121aa2:.w.",
+      "orwell1984:b2124aa2:.ad.",
+      "orwell1984:b224aa2:.ak.",
+      "orwell1984:b235aa2:.q.",
+      "orwell1984:b243aa2:.s.",
+      "orwell1984:b284aa2:.c.",
+      "orwell1984:b295aa2:.c.",
+      "orwell1984:bsnk79:.j.",
+      "orwell1984:bsnk80:.d.",
+      "psiakoza:Psia-koza-008:Psia_koza_008-p4s10",
+      "psiakoza:Psia-koza-040:Psia_koza_040-p3s6",
+      "psiakoza:Psia-koza-054:Psia_koza_054-p1s3",
+      "psiakoza:Psia-koza-060:Psia_koza_060-p4s9",
+      "psiakoza:Psia-koza-062:Psia_koza_062-p2s2",
+      "psiakoza:Psia-koza-067:Psia_koza_067-p3s12",
+      "psiakoza:Psia-koza-088:Psia_koza_088-p3s5",
+      "psiakoza:Psia-koza-090:Psia_koza_090-p2s4",
+      "psiakoza:Psia-koza-128:Psia_koza_128-p1s5",
+      "rozpravky:aladin32:aladin32-p13s5",
+      "rozpravky:ferdo006:ferdo006-p18s2",
+      "rozpravky:ferdo012:ferdo012-p11s4",
+      "rozpravky:ferdo012:ferdo012-p9s1",
+      "rozpravky:ferdo013:ferdo013-p3s1",
+      "rozpravky:herkules003:herkules003-p8s4",
+      "rozpravky:herkules004:herkules004-p5s4",
+      "rozpravky:herkules005:herkules005-p9s1",
+      "rozpravky:kd03:kd03-p3s2",
+      "rozpravky:maja06:maja06-p12s1",
+      "rozpravky:maja29:maja29-p7s1",
+      "rozpravky:maja39:maja39-p9s1",
+      "rozpravky:maja48:maja48-p10s2",
+      "sme:101:.w.",
+      "sme:1355:.m.",
+      "wikipedia:wiki-31:wiki_31-p8s3"
+    ],
+    "selected": []
+  },
+  {
+    "population": "primary",
+    "pos": "adj",
+    "word": "obsiahly",
+    "arm": "source-first",
+    "senses": [
+      "en-obsiahly-sk-adj-~FSq7kjO"
+    ],
+    "relations": [],
+    "discovered_alternatives": 0,
+    "retrieved": 2,
+    "retrieved_sentences": [
+      "durovic:durovic013:durovic013-p4s1",
+      "wikipedia2:wiki-nove-045:wiki_nove_045-p12s1"
+    ],
+    "selected": [
+      "wikipedia2:wiki-nove-045:wiki_nove_045-p12s1",
+      "durovic:durovic013:durovic013-p4s1"
+    ]
+  },
+  {
+    "population": "primary",
+    "pos": "adj",
+    "word": "vydrí",
+    "arm": "contrast-first",
+    "senses": [
+      "en-vydrí-sk-adj-kUy2Shv6"
+    ],
+    "relations": [],
+    "discovered_alternatives": 0,
+    "retrieved": 0,
+    "retrieved_sentences": [],
+    "selected": []
+  },
+  {
+    "population": "primary",
+    "pos": "noun",
+    "word": "revolúcia",
+    "arm": "source-first",
+    "senses": [
+      "en-revolúcia-sk-noun-iUr~piQA",
+      "en-revolúcia-sk-noun-suiUf6fY"
+    ],
+    "relations": [],
+    "discovered_alternatives": 0,
+    "retrieved": 5,
+    "retrieved_sentences": [
+      "orwell1984:b252aa2:.au.",
+      "orwell1984:bsnk162:.g.",
+      "orwell1984:bsnk87:.j.",
+      "wikipedia2:wiki-nove-036:wiki_nove_036-p4s4",
+      "wikipedia2:wiki-nove-084:wiki_nove_084-p2s3"
+    ],
+    "selected": [
+      "wikipedia2:wiki-nove-036:wiki_nove_036-p4s4",
+      "wikipedia2:wiki-nove-084:wiki_nove_084-p2s3"
+    ]
+  },
+  {
+    "population": "primary",
+    "pos": "noun",
+    "word": "škridla",
+    "arm": "contrast-first",
+    "senses": [
+      "en-škridla-sk-noun-Nxy868lB"
+    ],
+    "relations": [],
+    "discovered_alternatives": 0,
+    "retrieved": 1,
+    "retrieved_sentences": [
+      "mojaprvalaska:laa043:laska043-p8s1"
+    ],
+    "selected": []
+  },
+  {
+    "population": "primary",
+    "pos": "verb",
+    "word": "odstať",
+    "arm": "source-first",
+    "senses": [
+      "en-odstať-sk-verb-Fl3fkaSi",
+      "en-odstať-sk-verb-Qho3GENZ",
+      "en-odstať-sk-verb-smey42Ia",
+      "en-odstať-sk-verb-bZS1ymUf"
+    ],
+    "relations": [],
+    "discovered_alternatives": 0,
+    "retrieved": 0,
+    "retrieved_sentences": [],
+    "selected": []
+  },
+  {
+    "population": "primary",
+    "pos": "verb",
+    "word": "obliecť",
+    "arm": "contrast-first",
+    "senses": [
+      "en-obliecť-sk-verb-a-J0btgo"
+    ],
+    "relations": [],
+    "discovered_alternatives": 0,
+    "retrieved": 1,
+    "retrieved_sentences": [
+      "rozpravky:aladin46:aladin46-p12s2"
+    ],
+    "selected": []
+  },
+  {
+    "population": "enriched",
+    "pos": "noun",
+    "word": "kožuch",
+    "arm": "source-first",
+    "senses": [
+      "en-kožuch-sk-noun-Sq2X9cmN"
+    ],
+    "relations": [
+      [
+        "Kind",
+        "First",
+        "skwn:01898731"
+      ]
+    ],
+    "discovered_alternatives": 284,
+    "retrieved": 2,
+    "retrieved_sentences": [
+      "rozpravky:015-dalmatini:015.dalmatini-p1s1",
+      "rozpravky:kd12:kd12-p5s3"
+    ],
+    "selected": [
+      "rozpravky:kd12:kd12-p5s3",
+      "rozpravky:015-dalmatini:015.dalmatini-p1s1"
+    ]
+  },
+  {
+    "population": "enriched",
+    "pos": "noun",
+    "word": "mláďa",
+    "arm": "contrast-first",
+    "senses": [
+      "en-mláďa-sk-noun-EOydXudB"
+    ],
+    "relations": [
+      [
+        "Kind",
+        "First",
+        "skwn:01322685"
+      ],
+      [
+        "Kind",
+        "First",
+        "skwn:01321579"
+      ]
+    ],
+    "discovered_alternatives": 284,
+    "retrieved": 6,
+    "retrieved_sentences": [
+      "rozpravky:kd02:kd02-p9s1",
+      "rozpravky:kd03:kd03-p1s2",
+      "rozpravky:kd03:kd03-p5s1",
+      "rozpravky:kd17:kd17-p1s2",
+      "rozpravky:kd26:kd26-p15s2",
+      "rozpravky:tarzan01-002:tarzan01-002-p9s1"
+    ],
+    "selected": [
+      "rozpravky:kd17:kd17-p1s2",
+      "rozpravky:kd03:kd03-p5s1"
+    ]
+  },
+  {
+    "population": "enriched",
+    "pos": "noun",
+    "word": "kráľovná",
+    "arm": "source-first",
+    "senses": [
+      "en-kráľovná-sk-noun-qcPB92dF",
+      "en-kráľovná-sk-noun-qcPB92dF1",
+      "en-kráľovná-sk-noun-qcPB92dF1"
+    ],
+    "relations": [
+      [
+        "Kind",
+        "First",
+        "en-kráľovná-sk-noun-qcPB92dF1"
+      ],
+      [
+        "Kind",
+        "First",
+        "skwn:02313008"
+      ]
+    ],
+    "discovered_alternatives": 284,
+    "retrieved": 10,
+    "retrieved_sentences": [
+      "rozpravky:001-snehulienka:001.snehulienka-p7s1",
+      "rozpravky:001-snehulienka:001.snehulienka-p7s3",
+      "rozpravky:001-snehulienka:001.snehulienka-p8s1",
+      "rozpravky:003-snehulienka:003.snehulienka-p4s6",
+      "rozpravky:ferdo012:ferdo012-p6s1",
+      "rozpravky:maja30:maja30-p14s2",
+      "rozpravky:maja47:maja47-p4s11",
+      "rozpravky:maja47:maja47-p4s2",
+      "wikipedia2:wiki-nove-009:wiki_nove_009-p2s2",
+      "wikipedia:wiki605:wiki605-p1s8"
+    ],
+    "selected": [
+      "wikipedia:wiki605:wiki605-p1s8",
+      "wikipedia2:wiki-nove-009:wiki_nove_009-p2s2"
+    ]
+  },
+  {
+    "population": "enriched",
+    "pos": "noun",
+    "word": "kukurica",
+    "arm": "contrast-first",
+    "senses": [
+      "en-kukurica-sk-noun-vzRBO-yw"
+    ],
+    "relations": [
+      [
+        "Kind",
+        "Second",
+        "skwn:12144313"
+      ],
+      [
+        "Kind",
+        "Second",
+        "skwn:12143676"
+      ]
+    ],
+    "discovered_alternatives": 406,
+    "retrieved": 1,
+    "retrieved_sentences": [
+      "rozpravky:maja44:maja44-p8s2"
+    ],
+    "selected": [
+      "rozpravky:maja44:maja44-p8s2"
+    ]
+  }
+]

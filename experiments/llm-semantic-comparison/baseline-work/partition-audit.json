@@ -1,0 +1,205 @@
+{
+  "dev": {
+    "total": {
+      "sentences": 1060,
+      "finite lexical root": 212,
+      "single finite": 142,
+      "prior exclusions": 133,
+      "indicative": 128,
+      "singular": 89,
+      "person 1/2": 2
+    },
+    "source_prefix": {
+      "sme": {
+        "sentences": 81,
+        "finite lexical root": 33,
+        "single finite": 24,
+        "prior exclusions": 22,
+        "indicative": 19,
+        "singular": 15,
+        "person 1/2": 1
+      },
+      "wikipedia": {
+        "sentences": 979,
+        "finite lexical root": 179,
+        "single finite": 118,
+        "prior exclusions": 111,
+        "indicative": 109,
+        "singular": 74,
+        "person 1/2": 1
+      }
+    }
+  },
+  "test": {
+    "total": {
+      "sentences": 1061,
+      "finite lexical root": 155,
+      "single finite": 121,
+      "prior exclusions": 117,
+      "indicative": 115,
+      "singular": 80,
+      "person 1/2": 0,
+      "retained sentences": 1037
+    },
+    "source_prefix": {
+      "wikipedia": {
+        "sentences": 325,
+        "finite lexical root": 78,
+        "single finite": 63,
+        "prior exclusions": 62,
+        "indicative": 60,
+        "singular": 38,
+        "person 1/2": 0
+      },
+      "wikipedia2": {
+        "sentences": 736,
+        "finite lexical root": 77,
+        "single finite": 58,
+        "prior exclusions": 55,
+        "indicative": 55,
+        "singular": 42,
+        "person 1/2": 0
+      }
+    }
+  },
+  "train": {
+    "total": {
+      "sentences": 8483,
+      "finite lexical root": 1547,
+      "single finite": 1127,
+      "prior exclusions": 1044,
+      "indicative": 957,
+      "singular": 729,
+      "person 1/2": 265,
+      "retained sentences": 6181
+    },
+    "source_prefix": {
+      "blogsme": {
+        "sentences": 20,
+        "finite lexical root": 6,
+        "single finite": 6,
+        "prior exclusions": 6,
+        "indicative": 6,
+        "singular": 5,
+        "person 1/2": 2
+      },
+      "durovic": {
+        "sentences": 89,
+        "finite lexical root": 17,
+        "single finite": 11,
+        "prior exclusions": 9,
+        "indicative": 9,
+        "singular": 9,
+        "person 1/2": 3
+      },
+      "inzine": {
+        "sentences": 403,
+        "finite lexical root": 145,
+        "single finite": 103,
+        "prior exclusions": 92,
+        "indicative": 85,
+        "singular": 56,
+        "person 1/2": 13
+      },
+      "milosferko": {
+        "sentences": 20,
+        "finite lexical root": 3,
+        "single finite": 2,
+        "prior exclusions": 2,
+        "indicative": 2,
+        "singular": 2,
+        "person 1/2": 0
+      },
+      "milosferko2": {
+        "sentences": 308,
+        "finite lexical root": 103,
+        "single finite": 77,
+        "prior exclusions": 75,
+        "indicative": 74,
+        "singular": 52,
+        "person 1/2": 1
+      },
+      "mojaprvalaska": {
+        "sentences": 1021,
+        "finite lexical root": 120,
+        "single finite": 87,
+        "prior exclusions": 80,
+        "indicative": 76,
+        "singular": 70,
+        "person 1/2": 51
+      },
+      "mucska": {
+        "sentences": 190,
+        "finite lexical root": 79,
+        "single finite": 61,
+        "prior exclusions": 57,
+        "indicative": 57,
+        "singular": 28,
+        "person 1/2": 1
+      },
+      "orwell1984": {
+        "sentences": 1342,
+        "finite lexical root": 260,
+        "single finite": 205,
+        "prior exclusions": 190,
+        "indicative": 167,
+        "singular": 118,
+        "person 1/2": 51
+      },
+      "patmos": {
+        "sentences": 202,
+        "finite lexical root": 89,
+        "single finite": 54,
+        "prior exclusions": 48,
+        "indicative": 43,
+        "singular": 26,
+        "person 1/2": 7
+      },
+      "programvyhlasenie": {
+        "sentences": 274,
+        "finite lexical root": 123,
+        "single finite": 90,
+        "prior exclusions": 86,
+        "indicative": 86,
+        "singular": 79,
+        "person 1/2": 0
+      },
+      "psiakoza": {
+        "sentences": 1789,
+        "finite lexical root": 159,
+        "single finite": 105,
+        "prior exclusions": 98,
+        "indicative": 96,
+        "singular": 86,
+        "person 1/2": 45
+      },
+      "raczovaoslov": {
+        "sentences": 24,
+        "finite lexical root": 13,
+        "single finite": 10,
+        "prior exclusions": 10,
+        "indicative": 10,
+        "singular": 8,
+        "person 1/2": 0
+      },
+      "rozpravky": {
+        "sentences": 2715,
+        "finite lexical root": 409,
+        "single finite": 298,
+        "prior exclusions": 276,
+        "indicative": 232,
+        "singular": 181,
+        "person 1/2": 90
+      },
+      "sme": {
+        "sentences": 86,
+        "finite lexical root": 21,
+        "single finite": 18,
+        "prior exclusions": 15,
+        "indicative": 14,
+        "singular": 9,
+        "person 1/2": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "V-M01",
+    "target_lemma": "vziať",
+    "target_form": "vezmem",
+    "expected": "candidate_pass",
+    "gates": [
+      "AC-08",
+      "AC-09"
+    ],
+    "competency": "receptive grammatical person (not an isolated test of lexical meaning)",
+    "reason": "The subject is not expressed separately, so person marking supplies who will act.",
+    "variants": [
+      {
+        "statement": "Keď bude všetko pripravené, vezmem dokumenty do kancelárie.",
+        "question": "Kto odnesie dokumenty, hovoriaci alebo poslucháč?",
+        "answer": "Hovoriaci.",
+        "target_placement": "S"
+      },
+      {
+        "statement": "Keď bude všetko pripravené, vezmeš dokumenty do kancelárie.",
+        "question": "Kto odnesie dokumenty, hovoriaci alebo poslucháč?",
+        "answer": "Poslucháč.",
+        "target_placement": "none_of_exact_form"
+      }
+    ],
+    "caveat": "The second item is a same-lemma grammatical contrast, NOT a lemma-free distractor. Binary alternatives allow chance success; broaden contexts and provide separate lemma-free controls.",
+    "source_kind": "synthetic",
+    "published_source": null,
+    "review_status": "pending",
+    "production_eligible": false
+  },
+  {
+    "id": "V-P01",
+    "target_lemma": "odmietnuť",
+    "target_form": "odmietol",
+    "expected": "candidate_pass",
+    "gates": [
+      "AC-13"
+    ],
+    "reason": "The learner can retrieve the word without having heard it. A correct paraphrase evidences understanding but not retrieval of odmietol.",
+    "variants": [
+      {
+        "statement": "Keď Petrovi ponúkli nové pracovné miesto, oznámil, že ponuku neprijíma.",
+        "question": "Čo urobil Peter s ponukou?",
+        "answer": "Odmietol ju.",
+        "target_placement": "A"
+      },
+      {
+        "statement": "Keď Petrovi ponúkli nové pracovné miesto, oznámil, že s ponukou súhlasí.",
+        "question": "Čo urobil Peter s ponukou?",
+        "answer": "Prijal ju.",
+        "target_placement": "none"
+      }
+    ],
+    "acceptable_alternative_answers": [
+      {
+        "answer": "Neprijal ju.",
+        "semantic_correct": true,
+        "target_retrieval_demonstrated": false
+      }
+    ],
+    "source_kind": "synthetic",
+    "published_source": null,
+    "review_status": "pending",
+    "production_eligible": false
+  }
+]

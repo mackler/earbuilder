@@ -1,0 +1,596 @@
+[
+  {
+    "arm": "A",
+    "id": 15,
+    "placement": "S",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [],
+    "original_fact_first": null
+  },
+  {
+    "arm": "A",
+    "id": 15,
+    "placement": "Q",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [
+      null,
+      null
+    ],
+    "original_fact_first": null
+  },
+  {
+    "arm": "B",
+    "id": 0,
+    "placement": "S",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [],
+    "original_fact_first": null
+  },
+  {
+    "arm": "B",
+    "id": 0,
+    "placement": "Q",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [
+      5,
+      12
+    ],
+    "original_fact_first": true
+  },
+  {
+    "arm": "B",
+    "id": 1,
+    "placement": "S",
+    "dev_counts": [
+      2,
+      5
+    ],
+    "more_frequent_original": false,
+    "first_answer_word_positions": [],
+    "original_fact_first": null
+  },
+  {
+    "arm": "B",
+    "id": 1,
+    "placement": "Q",
+    "dev_counts": [
+      2,
+      5
+    ],
+    "more_frequent_original": false,
+    "first_answer_word_positions": [
+      9,
+      14
+    ],
+    "original_fact_first": true
+  },
+  {
+    "arm": "B",
+    "id": 5,
+    "placement": "S",
+    "dev_counts": [
+      4,
+      3
+    ],
+    "more_frequent_original": true,
+    "first_answer_word_positions": [],
+    "original_fact_first": null
+  },
+  {
+    "arm": "B",
+    "id": 5,
+    "placement": "Q",
+    "dev_counts": [
+      4,
+      2
+    ],
+    "more_frequent_original": true,
+    "first_answer_word_positions": [
+      13,
+      6
+    ],
+    "original_fact_first": false
+  },
+  {
+    "arm": "B",
+    "id": 6,
+    "placement": "S",
+    "dev_counts": [
+      0,
+      1
+    ],
+    "more_frequent_original": false,
+    "first_answer_word_positions": [],
+    "original_fact_first": null
+  },
+  {
+    "arm": "B",
+    "id": 6,
+    "placement": "Q",
+    "dev_counts": [
+      0,
+      1
+    ],
+    "more_frequent_original": false,
+    "first_answer_word_positions": [
+      10,
+      5
+    ],
+    "original_fact_first": false
+  },
+  {
+    "arm": "B",
+    "id": 8,
+    "placement": "S",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [],
+    "original_fact_first": null
+  },
+  {
+    "arm": "B",
+    "id": 8,
+    "placement": "Q",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [
+      6,
+      14
+    ],
+    "original_fact_first": true
+  },
+  {
+    "arm": "B",
+    "id": 9,
+    "placement": "S",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [],
+    "original_fact_first": null
+  },
+  {
+    "arm": "B",
+    "id": 9,
+    "placement": "Q",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [
+      4,
+      10
+    ],
+    "original_fact_first": true
+  },
+  {
+    "arm": "B",
+    "id": 11,
+    "placement": "S",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [],
+    "original_fact_first": null
+  },
+  {
+    "arm": "B",
+    "id": 11,
+    "placement": "Q",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [
+      12,
+      3
+    ],
+    "original_fact_first": false
+  },
+  {
+    "arm": "B",
+    "id": 12,
+    "placement": "S",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [],
+    "original_fact_first": null
+  },
+  {
+    "arm": "B",
+    "id": 12,
+    "placement": "Q",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [
+      2,
+      6
+    ],
+    "original_fact_first": true
+  },
+  {
+    "arm": "B",
+    "id": 14,
+    "placement": "S",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [],
+    "original_fact_first": null
+  },
+  {
+    "arm": "B",
+    "id": 14,
+    "placement": "Q",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [
+      11,
+      15
+    ],
+    "original_fact_first": true
+  },
+  {
+    "arm": "B",
+    "id": 15,
+    "placement": "S",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [],
+    "original_fact_first": null
+  },
+  {
+    "arm": "B",
+    "id": 15,
+    "placement": "Q",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [
+      1,
+      8
+    ],
+    "original_fact_first": true
+  },
+  {
+    "arm": "C",
+    "id": 0,
+    "placement": "S",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [],
+    "original_fact_first": null
+  },
+  {
+    "arm": "C",
+    "id": 0,
+    "placement": "Q",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [
+      null,
+      null
+    ],
+    "original_fact_first": null
+  },
+  {
+    "arm": "C",
+    "id": 1,
+    "placement": "S",
+    "dev_counts": [
+      2,
+      5
+    ],
+    "more_frequent_original": false,
+    "first_answer_word_positions": [],
+    "original_fact_first": null
+  },
+  {
+    "arm": "C",
+    "id": 1,
+    "placement": "Q",
+    "dev_counts": [
+      2,
+      5
+    ],
+    "more_frequent_original": false,
+    "first_answer_word_positions": [
+      6,
+      15
+    ],
+    "original_fact_first": true
+  },
+  {
+    "arm": "C",
+    "id": 5,
+    "placement": "S",
+    "dev_counts": [
+      4,
+      2
+    ],
+    "more_frequent_original": true,
+    "first_answer_word_positions": [],
+    "original_fact_first": null
+  },
+  {
+    "arm": "C",
+    "id": 5,
+    "placement": "Q",
+    "dev_counts": [
+      4,
+      13
+    ],
+    "more_frequent_original": false,
+    "first_answer_word_positions": [
+      4,
+      8
+    ],
+    "original_fact_first": true
+  },
+  {
+    "arm": "C",
+    "id": 6,
+    "placement": "S",
+    "dev_counts": [
+      0,
+      1
+    ],
+    "more_frequent_original": false,
+    "first_answer_word_positions": [],
+    "original_fact_first": null
+  },
+  {
+    "arm": "C",
+    "id": 6,
+    "placement": "Q",
+    "dev_counts": [
+      0,
+      1
+    ],
+    "more_frequent_original": false,
+    "first_answer_word_positions": [
+      0,
+      7
+    ],
+    "original_fact_first": true
+  },
+  {
+    "arm": "C",
+    "id": 8,
+    "placement": "S",
+    "dev_counts": [
+      0,
+      1
+    ],
+    "more_frequent_original": false,
+    "first_answer_word_positions": [],
+    "original_fact_first": null
+  },
+  {
+    "arm": "C",
+    "id": 8,
+    "placement": "Q",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [
+      3,
+      10
+    ],
+    "original_fact_first": true
+  },
+  {
+    "arm": "C",
+    "id": 9,
+    "placement": "S",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [],
+    "original_fact_first": null
+  },
+  {
+    "arm": "C",
+    "id": 9,
+    "placement": "Q",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [
+      0,
+      7
+    ],
+    "original_fact_first": true
+  },
+  {
+    "arm": "C",
+    "id": 11,
+    "placement": "S",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [],
+    "original_fact_first": null
+  },
+  {
+    "arm": "C",
+    "id": 11,
+    "placement": "Q",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [
+      9,
+      5
+    ],
+    "original_fact_first": false
+  },
+  {
+    "arm": "C",
+    "id": 12,
+    "placement": "S",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [],
+    "original_fact_first": null
+  },
+  {
+    "arm": "C",
+    "id": 12,
+    "placement": "Q",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [
+      3,
+      6
+    ],
+    "original_fact_first": true
+  },
+  {
+    "arm": "C",
+    "id": 13,
+    "placement": "S",
+    "dev_counts": [
+      1,
+      0
+    ],
+    "more_frequent_original": true,
+    "first_answer_word_positions": [],
+    "original_fact_first": null
+  },
+  {
+    "arm": "C",
+    "id": 13,
+    "placement": "Q",
+    "dev_counts": [
+      1,
+      0
+    ],
+    "more_frequent_original": true,
+    "first_answer_word_positions": [
+      9,
+      12
+    ],
+    "original_fact_first": true
+  },
+  {
+    "arm": "C",
+    "id": 14,
+    "placement": "S",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [],
+    "original_fact_first": null
+  },
+  {
+    "arm": "C",
+    "id": 14,
+    "placement": "Q",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [
+      4,
+      4
+    ],
+    "original_fact_first": null
+  },
+  {
+    "arm": "C",
+    "id": 15,
+    "placement": "S",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [],
+    "original_fact_first": null
+  },
+  {
+    "arm": "C",
+    "id": 15,
+    "placement": "Q",
+    "dev_counts": [
+      0,
+      0
+    ],
+    "more_frequent_original": "tie",
+    "first_answer_word_positions": [
+      null,
+      null
+    ],
+    "original_fact_first": null
+  }
+]

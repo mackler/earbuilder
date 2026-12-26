@@ -1,0 +1,169 @@
+{
+  "I-01": {
+    "signals": [
+      "binary answer pattern",
+      "inflected target echoed as lemma"
+    ],
+    "replay": {
+      "decision": "inconclusive",
+      "reasons": [
+        "no recorded judgment"
+      ],
+      "provider": "manually-constructed-replay-v1",
+      "simulated": true,
+      "prompt": "adversarial-v1"
+    }
+  },
+  "I-02": {
+    "signals": [],
+    "replay": {
+      "decision": "fail",
+      "reasons": [
+        "Trnava clause alone supplies the destination"
+      ],
+      "provider": "manually-constructed-replay-v1",
+      "simulated": true,
+      "prompt": "adversarial-v1"
+    }
+  },
+  "I-03": {
+    "signals": [
+      "invariant model answer"
+    ],
+    "replay": {
+      "decision": "inconclusive",
+      "reasons": [
+        "no recorded judgment"
+      ],
+      "provider": "manually-constructed-replay-v1",
+      "simulated": true,
+      "prompt": "adversarial-v1"
+    }
+  },
+  "I-04": {
+    "signals": [],
+    "replay": {
+      "decision": "inconclusive",
+      "reasons": [
+        "no recorded judgment"
+      ],
+      "provider": "manually-constructed-replay-v1",
+      "simulated": true,
+      "prompt": "adversarial-v1"
+    }
+  },
+  "I-05": {
+    "signals": [
+      "binary answer pattern"
+    ],
+    "replay": {
+      "decision": "fail",
+      "reasons": [
+        "Rejecting an offer does not entail having another job"
+      ],
+      "provider": "manually-constructed-replay-v1",
+      "simulated": true,
+      "prompt": "adversarial-v1"
+    }
+  },
+  "I-06": {
+    "signals": [],
+    "replay": {
+      "decision": "inconclusive",
+      "reasons": [
+        "no recorded judgment"
+      ],
+      "provider": "manually-constructed-replay-v1",
+      "simulated": true,
+      "prompt": "adversarial-v1"
+    }
+  },
+  "I-07": {
+    "signals": [],
+    "replay": {
+      "decision": "inconclusive",
+      "reasons": [
+        "no recorded judgment"
+      ],
+      "provider": "manually-constructed-replay-v1",
+      "simulated": true,
+      "prompt": "adversarial-v1"
+    }
+  },
+  "I-08": {
+    "signals": [
+      "binary answer pattern"
+    ],
+    "replay": {
+      "decision": "inconclusive",
+      "reasons": [
+        "no recorded judgment"
+      ],
+      "provider": "manually-constructed-replay-v1",
+      "simulated": true,
+      "prompt": "adversarial-v1"
+    }
+  },
+  "I-09": {
+    "signals": [
+      "binary answer pattern"
+    ],
+    "replay": {
+      "decision": "inconclusive",
+      "reasons": [
+        "no recorded judgment"
+      ],
+      "provider": "manually-constructed-replay-v1",
+      "simulated": true,
+      "prompt": "adversarial-v1"
+    }
+  },
+  "V-L01": {
+    "signals": [],
+    "replay": {
+      "decision": "inconclusive",
+      "reasons": [
+        "no recorded judgment"
+      ],
+      "provider": "manually-constructed-replay-v1",
+      "simulated": true,
+      "prompt": "adversarial-v1"
+    }
+  },
+  "V-L03": {
+    "signals": [],
+    "replay": {
+      "decision": "inconclusive",
+      "reasons": [
+        "no recorded judgment"
+      ],
+      "provider": "manually-constructed-replay-v1",
+      "simulated": true,
+      "prompt": "adversarial-v1"
+    }
+  },
+  "V-M01": {
+    "signals": [],
+    "replay": {
+      "decision": "inconclusive",
+      "reasons": [
+        "no recorded judgment"
+      ],
+      "provider": "manually-constructed-replay-v1",
+      "simulated": true,
+      "prompt": "adversarial-v1"
+    }
+  },
+  "V-P01": {
+    "signals": [],
+    "replay": {
+      "decision": "inconclusive",
+      "reasons": [
+        "no recorded judgment"
+      ],
+      "provider": "manually-constructed-replay-v1",
+      "simulated": true,
+      "prompt": "adversarial-v1"
+    }
+  }
+}

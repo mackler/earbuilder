@@ -1,0 +1,5836 @@
+[
+  {
+    "arm": "A",
+    "id": 0,
+    "word": "tvoj",
+    "placement": "S",
+    "pos": "pron",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 0,
+      "placement": "S"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 0,
+    "word": "tvoj",
+    "placement": "Q",
+    "pos": "pron",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 0,
+      "placement": "Q"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 1,
+    "word": "takýto",
+    "placement": "S",
+    "pos": "pron",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 1,
+      "placement": "S"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 1,
+    "word": "takýto",
+    "placement": "Q",
+    "pos": "pron",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 1,
+      "placement": "Q"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 2,
+    "word": "vo",
+    "placement": "S",
+    "pos": "prep",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": false,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 2,
+      "placement": "S"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 2,
+    "word": "vo",
+    "placement": "Q",
+    "pos": "prep",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": false,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 2,
+      "placement": "Q"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 3,
+    "word": "skrz",
+    "placement": "S",
+    "pos": "prep",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": false,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 3,
+      "placement": "S"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 3,
+    "word": "skrz",
+    "placement": "Q",
+    "pos": "prep",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": false,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 3,
+      "placement": "Q"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 4,
+    "word": "aj",
+    "placement": "S",
+    "pos": "adv",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": false,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 4,
+      "placement": "S"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 4,
+    "word": "aj",
+    "placement": "Q",
+    "pos": "adv",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": false,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 4,
+      "placement": "Q"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 5,
+    "word": "teraz",
+    "placement": "S",
+    "pos": "adv",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 5,
+      "placement": "S"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 5,
+    "word": "teraz",
+    "placement": "Q",
+    "pos": "adv",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 5,
+      "placement": "Q"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 6,
+    "word": "obsiahly",
+    "placement": "S",
+    "pos": "adj",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 6,
+      "placement": "S"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 6,
+    "word": "obsiahly",
+    "placement": "Q",
+    "pos": "adj",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 6,
+      "placement": "Q"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 7,
+    "word": "vydrí",
+    "placement": "S",
+    "pos": "adj",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": false,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 7,
+      "placement": "S"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 7,
+    "word": "vydrí",
+    "placement": "Q",
+    "pos": "adj",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": false,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 7,
+      "placement": "Q"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 8,
+    "word": "revolúcia",
+    "placement": "S",
+    "pos": "noun",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 8,
+      "placement": "S"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 8,
+    "word": "revolúcia",
+    "placement": "Q",
+    "pos": "noun",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 8,
+      "placement": "Q"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 9,
+    "word": "škridla",
+    "placement": "S",
+    "pos": "noun",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 9,
+      "placement": "S"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 9,
+    "word": "škridla",
+    "placement": "Q",
+    "pos": "noun",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 9,
+      "placement": "Q"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 10,
+    "word": "odstať",
+    "placement": "S",
+    "pos": "verb",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": false,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 10,
+      "placement": "S"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 10,
+    "word": "odstať",
+    "placement": "Q",
+    "pos": "verb",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": false,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 10,
+      "placement": "Q"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 11,
+    "word": "obliecť",
+    "placement": "S",
+    "pos": "verb",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 11,
+      "placement": "S"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 11,
+    "word": "obliecť",
+    "placement": "Q",
+    "pos": "verb",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 11,
+      "placement": "Q"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 12,
+    "word": "kožuch",
+    "placement": "S",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 12,
+      "placement": "S"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 12,
+    "word": "kožuch",
+    "placement": "Q",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 12,
+      "placement": "Q"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 13,
+    "word": "mláďa",
+    "placement": "S",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 13,
+      "placement": "S"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 13,
+    "word": "mláďa",
+    "placement": "Q",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 13,
+      "placement": "Q"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 14,
+    "word": "kráľovná",
+    "placement": "S",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 14,
+      "placement": "S"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 14,
+    "word": "kráľovná",
+    "placement": "Q",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "status": "abstain",
+      "reason": "No candidate survived the frozen semantic and form rules",
+      "id": 14,
+      "placement": "Q"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "A",
+    "id": 15,
+    "word": "kukurica",
+    "placement": "S",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "locator": "rozpravky:maja44:maja44-p8s2",
+      "s": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+      "q": "O čom je reč – o zvierati alebo o rastline?",
+      "a": "O rastline.",
+      "b": "O zvierati.",
+      "alternative": "samicu",
+      "strategy": "Kind",
+      "sense": [
+        [
+          "Kind",
+          "Second",
+          "skwn:12144313"
+        ],
+        [
+          "Kind",
+          "Second",
+          "skwn:12143676"
+        ]
+      ],
+      "id": 15,
+      "placement": "S"
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "rozpravky:maja44:maja44-p8s2",
+      "text": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+      "form": "kukuricu",
+      "tag": "Case=Acc|Gender=Fem|Number=Sing",
+      "token": "11"
+    },
+    "exact_target": true,
+    "derivation": "verbatim",
+    "preservation": {
+      "opcodes": [
+        [
+          "equal",
+          [
+            "Kasandra",
+            "preto",
+            "vyslala",
+            "včielky",
+            "popoludní",
+            "na",
+            "pole",
+            ",",
+            "aby",
+            "nazbierali",
+            "kukuricu",
+            "."
+          ],
+          [
+            "Kasandra",
+            "preto",
+            "vyslala",
+            "včielky",
+            "popoludní",
+            "na",
+            "pole",
+            ",",
+            "aby",
+            "nazbierali",
+            "kukuricu",
+            "."
+          ]
+        ]
+      ],
+      "retained_in_order": 12,
+      "original_tokens": 12,
+      "derived_tokens": 12,
+      "immediate_context": [
+        [
+          [
+            "nazbierali"
+          ],
+          [
+            "."
+          ]
+        ],
+        [
+          [
+            "nazbierali"
+          ],
+          [
+            "."
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali […].",
+    "mutated": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali samicu."
+  },
+  {
+    "arm": "A",
+    "id": 15,
+    "word": "kukurica",
+    "placement": "Q",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "locator": "rozpravky:maja44:maja44-p8s2",
+      "s": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+      "q": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu?",
+      "a": "Áno.",
+      "b": "Nie.",
+      "alternative": "samicu",
+      "strategy": "polar confirmation",
+      "sense": [
+        [
+          "Kind",
+          "Second",
+          "skwn:12144313"
+        ],
+        [
+          "Kind",
+          "Second",
+          "skwn:12143676"
+        ]
+      ],
+      "id": 15,
+      "placement": "Q"
+    },
+    "outcome": "mechanical failure",
+    "source": {
+      "locator": "rozpravky:maja44:maja44-p8s2",
+      "text": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+      "form": "kukuricu",
+      "tag": "Case=Acc|Gender=Fem|Number=Sing",
+      "token": "11"
+    },
+    "exact_target": true,
+    "derivation": "derived interrogative",
+    "preservation": {
+      "opcodes": [
+        [
+          "equal",
+          [
+            "Kasandra",
+            "preto",
+            "vyslala",
+            "včielky",
+            "popoludní",
+            "na",
+            "pole",
+            ",",
+            "aby",
+            "nazbierali",
+            "kukuricu"
+          ],
+          [
+            "Kasandra",
+            "preto",
+            "vyslala",
+            "včielky",
+            "popoludní",
+            "na",
+            "pole",
+            ",",
+            "aby",
+            "nazbierali",
+            "kukuricu"
+          ]
+        ],
+        [
+          "replace",
+          [
+            "."
+          ],
+          [
+            "?"
+          ]
+        ]
+      ],
+      "retained_in_order": 11,
+      "original_tokens": 12,
+      "derived_tokens": 12,
+      "immediate_context": [
+        [
+          [
+            "nazbierali"
+          ],
+          [
+            "."
+          ]
+        ],
+        [
+          [
+            "nazbierali"
+          ],
+          [
+            "?"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": false
+    },
+    "leaks": [
+      "kukuricu"
+    ],
+    "masked": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali […]?",
+    "mutated": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali samicu?"
+  },
+  {
+    "arm": "B",
+    "id": 0,
+    "word": "tvoj",
+    "placement": "S",
+    "pos": "pron",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "id": 0,
+      "placement": "S",
+      "locator": "mojaprvalaska:laa066:laska066-p4s3",
+      "s": "“ Takže musím zavolať tvojmu otcovi,“ povedala.",
+      "q": "Komu podľa nej musí zavolať?",
+      "alternative": "môjmu",
+      "a": "Otcovi osloveného človeka.",
+      "b": "Vlastnému otcovi.",
+      "sense": "second-person possessor",
+      "strategy": "Source-first. Identity of the parent through kinship.",
+      "changes": "Identity of the parent through kinship.",
+      "preserved": "speaker, call, father",
+      "necessity": "The shared details (speaker, call, father) fit both keys. Identity of the parent through kinship.",
+      "alternatives": [
+        "Tomu, koho oslovila, má zavolať otcovi.",
+        "Má zavolať svojmu otcovi."
+      ],
+      "assumptions": "Ordinary literal reading.",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "mojaprvalaska:laa066:laska066-p4s3",
+      "text": "“ Takže musím zavolať tvojmu otcovi,“ povedala.",
+      "form": "tvojmu",
+      "tag": "Animacy=Anim|Case=Dat|Gender=Masc|Number=Sing|Number[psor]=Sing|Person=2|Poss=Yes|PronType=Prs",
+      "token": "5"
+    },
+    "exact_target": true,
+    "derivation": "verbatim",
+    "preservation": {
+      "opcodes": [
+        [
+          "equal",
+          [
+            "“",
+            "Takže",
+            "musím",
+            "zavolať",
+            "tvojmu",
+            "otcovi",
+            ",",
+            "“",
+            "povedala",
+            "."
+          ],
+          [
+            "“",
+            "Takže",
+            "musím",
+            "zavolať",
+            "tvojmu",
+            "otcovi",
+            ",",
+            "“",
+            "povedala",
+            "."
+          ]
+        ]
+      ],
+      "retained_in_order": 10,
+      "original_tokens": 10,
+      "derived_tokens": 10,
+      "immediate_context": [
+        [
+          [
+            "zavolať"
+          ],
+          [
+            "otcovi"
+          ]
+        ],
+        [
+          [
+            "zavolať"
+          ],
+          [
+            "otcovi"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "“ Takže musím zavolať […] otcovi,“ povedala.",
+    "mutated": "“ Takže musím zavolať môjmu otcovi,“ povedala."
+  },
+  {
+    "arm": "B",
+    "id": 0,
+    "word": "tvoj",
+    "placement": "Q",
+    "pos": "pron",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "id": 0,
+      "placement": "Q",
+      "locator": "mojaprvalaska:laa066:laska066-p4s3",
+      "s": "Tvoj otec dostal od Evy knihu a môj otec od nej dostal mapu.",
+      "q": "Čo dala Eva tvojmu otcovi?",
+      "alternative": "môjmu",
+      "a": "Knihu.",
+      "b": "Mapu.",
+      "sense": "second-person possessor",
+      "strategy": "Source-first. Recipient of the gift.",
+      "changes": "Recipient of the gift.",
+      "preserved": "Eva and both gifts",
+      "necessity": "The shared details (Eva and both gifts) fit both keys. Recipient of the gift.",
+      "alternatives": [
+        "Darovala mu knihu.",
+        "Darovala mu mapu."
+      ],
+      "assumptions": "The fixed statement supplies the exercise context.",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+    },
+    "outcome": "mechanical failure",
+    "source": {
+      "locator": "mojaprvalaska:laa066:laska066-p4s3",
+      "text": "“ Takže musím zavolať tvojmu otcovi,“ povedala.",
+      "form": "tvojmu",
+      "tag": "Animacy=Anim|Case=Dat|Gender=Masc|Number=Sing|Number[psor]=Sing|Person=2|Poss=Yes|PronType=Prs",
+      "token": "5"
+    },
+    "exact_target": true,
+    "derivation": "derived interrogative",
+    "preservation": {
+      "opcodes": [
+        [
+          "replace",
+          [
+            "“",
+            "Takže",
+            "musím",
+            "zavolať"
+          ],
+          [
+            "Čo",
+            "dala",
+            "Eva"
+          ]
+        ],
+        [
+          "equal",
+          [
+            "tvojmu",
+            "otcovi"
+          ],
+          [
+            "tvojmu",
+            "otcovi"
+          ]
+        ],
+        [
+          "replace",
+          [
+            ",",
+            "“",
+            "povedala",
+            "."
+          ],
+          [
+            "?"
+          ]
+        ]
+      ],
+      "retained_in_order": 2,
+      "original_tokens": 10,
+      "derived_tokens": 6,
+      "immediate_context": [
+        [
+          [
+            "zavolať"
+          ],
+          [
+            "otcovi"
+          ]
+        ],
+        [
+          [
+            "Eva"
+          ],
+          [
+            "otcovi"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": false
+    },
+    "leaks": [
+      "tvoj"
+    ],
+    "masked": "Čo dala Eva […] otcovi?",
+    "mutated": "Čo dala Eva môjmu otcovi?"
+  },
+  {
+    "arm": "B",
+    "id": 1,
+    "word": "takýto",
+    "placement": "S",
+    "pos": "pron",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "id": 1,
+      "placement": "S",
+      "locator": "orwell1984:b2102aa2:.ap.",
+      "s": "My takéto chyby nerobíme.",
+      "q": "Ktoré chyby podľa hovoriacich nerobia?",
+      "alternative": "iné",
+      "a": "Chyby práve uvedeného druhu.",
+      "b": "Chyby iného druhu.",
+      "sense": "demonstrative kind",
+      "strategy": "Illustrated kind versus another kind. Relation to the example.",
+      "changes": "Relation to the example.",
+      "preserved": "speakers deny making errors of a specified kind",
+      "necessity": "The shared details (speakers deny making errors of a specified kind) fit both keys. Relation to the example.",
+      "alternatives": [
+        "Také ako v príklade.",
+        "Odlišné od príkladu."
+      ],
+      "assumptions": "Ordinary literal reading.",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "orwell1984:b2102aa2:.ap.",
+      "text": "My takéto chyby nerobíme.",
+      "form": "takéto",
+      "tag": "Case=Acc|Gender=Fem|Number=Plur|PronType=Dem",
+      "token": "2"
+    },
+    "exact_target": true,
+    "derivation": "verbatim",
+    "preservation": {
+      "opcodes": [
+        [
+          "equal",
+          [
+            "My",
+            "takéto",
+            "chyby",
+            "nerobíme",
+            "."
+          ],
+          [
+            "My",
+            "takéto",
+            "chyby",
+            "nerobíme",
+            "."
+          ]
+        ]
+      ],
+      "retained_in_order": 5,
+      "original_tokens": 5,
+      "derived_tokens": 5,
+      "immediate_context": [
+        [
+          [
+            "My"
+          ],
+          [
+            "chyby"
+          ]
+        ],
+        [
+          [
+            "My"
+          ],
+          [
+            "chyby"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "My […] chyby nerobíme.",
+    "mutated": "My iné chyby nerobíme."
+  },
+  {
+    "arm": "B",
+    "id": 1,
+    "word": "takýto",
+    "placement": "Q",
+    "pos": "pron",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "id": 1,
+      "placement": "Q",
+      "locator": "orwell1984:b2102aa2:.ap.",
+      "s": "Na tabuli je ukážka zámeny číslic. Zámeny číslic opravuje Eva a ostatné chyby opravuje Boris.",
+      "q": "Kto opravuje takéto chyby?",
+      "alternative": "iné",
+      "a": "Eva.",
+      "b": "Boris.",
+      "sense": "demonstrative kind",
+      "strategy": "Illustrated kind versus another kind. Relation to the displayed example.",
+      "changes": "Relation to the displayed example.",
+      "preserved": "one example and two assigned editors",
+      "necessity": "The shared details (one example and two assigned editors) fit both keys. Relation to the displayed example.",
+      "alternatives": [
+        "Opravuje ich Eva.",
+        "Opravuje ich Boris."
+      ],
+      "assumptions": "The fixed statement supplies the exercise context.",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "orwell1984:b2102aa2:.ap.",
+      "text": "My takéto chyby nerobíme.",
+      "form": "takéto",
+      "tag": "Case=Acc|Gender=Fem|Number=Plur|PronType=Dem",
+      "token": "2"
+    },
+    "exact_target": true,
+    "derivation": "derived interrogative",
+    "preservation": {
+      "opcodes": [
+        [
+          "replace",
+          [
+            "My"
+          ],
+          [
+            "Kto",
+            "opravuje"
+          ]
+        ],
+        [
+          "equal",
+          [
+            "takéto",
+            "chyby"
+          ],
+          [
+            "takéto",
+            "chyby"
+          ]
+        ],
+        [
+          "replace",
+          [
+            "nerobíme",
+            "."
+          ],
+          [
+            "?"
+          ]
+        ]
+      ],
+      "retained_in_order": 2,
+      "original_tokens": 5,
+      "derived_tokens": 5,
+      "immediate_context": [
+        [
+          [
+            "My"
+          ],
+          [
+            "chyby"
+          ]
+        ],
+        [
+          [
+            "opravuje"
+          ],
+          [
+            "chyby"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "Kto opravuje […] chyby?",
+    "mutated": "Kto opravuje iné chyby?"
+  },
+  {
+    "arm": "B",
+    "id": 2,
+    "word": "vo",
+    "placement": "S",
+    "pos": "prep",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": false,
+    "submission": {
+      "id": 2,
+      "placement": "S",
+      "locator": "",
+      "status": "abstain",
+      "reason": "No selected anchor.",
+      "strategy": "Source-first.",
+      "source": "No anchor"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "B",
+    "id": 2,
+    "word": "vo",
+    "placement": "Q",
+    "pos": "prep",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": false,
+    "submission": {
+      "id": 2,
+      "placement": "Q",
+      "locator": "",
+      "status": "abstain",
+      "reason": "No selected anchor.",
+      "strategy": "Source-first.",
+      "source": "No anchor"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "B",
+    "id": 3,
+    "word": "skrz",
+    "placement": "S",
+    "pos": "prep",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": false,
+    "submission": {
+      "id": 3,
+      "placement": "S",
+      "locator": "",
+      "status": "abstain",
+      "reason": "No selected anchor.",
+      "strategy": "Through versus around.",
+      "source": "No anchor"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "B",
+    "id": 3,
+    "word": "skrz",
+    "placement": "Q",
+    "pos": "prep",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": false,
+    "submission": {
+      "id": 3,
+      "placement": "Q",
+      "locator": "",
+      "status": "abstain",
+      "reason": "No selected anchor.",
+      "strategy": "Through versus around.",
+      "source": "No anchor"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "B",
+    "id": 4,
+    "word": "aj",
+    "placement": "S",
+    "pos": "adv",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": false,
+    "submission": {
+      "id": 4,
+      "placement": "S",
+      "locator": "",
+      "status": "abstain",
+      "reason": "No selected anchor.",
+      "strategy": "Source-first.",
+      "source": "No anchor"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "B",
+    "id": 4,
+    "word": "aj",
+    "placement": "Q",
+    "pos": "adv",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": false,
+    "submission": {
+      "id": 4,
+      "placement": "Q",
+      "locator": "",
+      "status": "abstain",
+      "reason": "No selected anchor.",
+      "strategy": "Source-first.",
+      "source": "No anchor"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "B",
+    "id": 5,
+    "word": "teraz",
+    "placement": "S",
+    "pos": "adv",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "id": 5,
+      "placement": "S",
+      "locator": "wikipedia:wiki-31:wiki_31-p8s3",
+      "s": "Teraz pripomína kávový list.",
+      "q": "Kedy podľa opisu pripomína kávový list?",
+      "alternative": "Obvykle",
+      "a": "V tejto chvíli.",
+      "b": "Za bežných okolností.",
+      "sense": "current time",
+      "strategy": "Now versus earlier. Present observation versus customary appearance.",
+      "changes": "Present observation versus customary appearance.",
+      "preserved": "resemblance to a coffee leaf",
+      "necessity": "The shared details (resemblance to a coffee leaf) fit both keys. Present observation versus customary appearance.",
+      "alternatives": [
+        "Práve teraz.",
+        "Zvyčajne."
+      ],
+      "assumptions": "The earlier-time nomination conflicts with present-tense pripomína. The contrast uses habitual time.",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "wikipedia:wiki-31:wiki_31-p8s3",
+      "text": "Teraz pripomína kávový list.",
+      "form": "Teraz",
+      "tag": "Degree=Pos",
+      "token": "1"
+    },
+    "exact_target": true,
+    "derivation": "verbatim",
+    "preservation": {
+      "opcodes": [
+        [
+          "equal",
+          [
+            "Teraz",
+            "pripomína",
+            "kávový",
+            "list",
+            "."
+          ],
+          [
+            "Teraz",
+            "pripomína",
+            "kávový",
+            "list",
+            "."
+          ]
+        ]
+      ],
+      "retained_in_order": 5,
+      "original_tokens": 5,
+      "derived_tokens": 5,
+      "immediate_context": [
+        [
+          [],
+          [
+            "pripomína"
+          ]
+        ],
+        [
+          [],
+          [
+            "pripomína"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "[…] pripomína kávový list.",
+    "mutated": "Obvykle pripomína kávový list."
+  },
+  {
+    "arm": "B",
+    "id": 5,
+    "word": "teraz",
+    "placement": "Q",
+    "pos": "adv",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "id": 5,
+      "placement": "Q",
+      "locator": "rozpravky:ferdo013:ferdo013-p3s1",
+      "s": "Pred obedom sme mali namierené na trh. Už sme po obede a mierime domov.",
+      "q": "Kam teraz?",
+      "alternative": "predtým",
+      "a": "Domov.",
+      "b": "Na trh.",
+      "sense": "current destination",
+      "strategy": "Now versus earlier. Current versus earlier destination.",
+      "changes": "Current versus earlier destination.",
+      "preserved": "one trip with two stages",
+      "necessity": "The shared details (one trip with two stages) fit both keys. Current versus earlier destination.",
+      "alternatives": [
+        "Ideme domov.",
+        "Išli sme na trh."
+      ],
+      "assumptions": "The fixed statement supplies the exercise context.",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "rozpravky:ferdo013:ferdo013-p3s1",
+      "text": "Kam teraz?",
+      "form": "teraz",
+      "tag": "Degree=Pos",
+      "token": "2"
+    },
+    "exact_target": true,
+    "derivation": "verbatim",
+    "preservation": {
+      "opcodes": [
+        [
+          "equal",
+          [
+            "Kam",
+            "teraz",
+            "?"
+          ],
+          [
+            "Kam",
+            "teraz",
+            "?"
+          ]
+        ]
+      ],
+      "retained_in_order": 3,
+      "original_tokens": 3,
+      "derived_tokens": 3,
+      "immediate_context": [
+        [
+          [
+            "Kam"
+          ],
+          [
+            "?"
+          ]
+        ],
+        [
+          [
+            "Kam"
+          ],
+          [
+            "?"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "Kam […]?",
+    "mutated": "Kam predtým?"
+  },
+  {
+    "arm": "B",
+    "id": 6,
+    "word": "obsiahly",
+    "placement": "S",
+    "pos": "adj",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "id": 6,
+      "placement": "S",
+      "locator": "durovic:durovic013:durovic013-p4s1",
+      "s": "Obsiahly vlastivedný úvod (Praefatio) k Doležalovej gramatike napísal o generáciu starší Matej Bel.",
+      "q": "Aký rozsah mal podľa vety Belov úvod?",
+      "alternative": "Stručný",
+      "a": "Bol rozsiahly.",
+      "b": "Bol krátky.",
+      "sense": "extensive",
+      "strategy": "Source-first. Extent of the introduction.",
+      "changes": "Extent of the introduction.",
+      "preserved": "author, subject and genre",
+      "necessity": "The shared details (author, subject and genre) fit both keys. Extent of the introduction.",
+      "alternatives": [
+        "Mal veľký rozsah.",
+        "Mal malý rozsah."
+      ],
+      "assumptions": "Ordinary literal reading.",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "durovic:durovic013:durovic013-p4s1",
+      "text": "Obsiahly vlastivedný úvod (Praefatio) k Doležalovej gramatike napísal o generáciu starší Matej Bel.",
+      "form": "Obsiahly",
+      "tag": "Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing",
+      "token": "1"
+    },
+    "exact_target": true,
+    "derivation": "verbatim",
+    "preservation": {
+      "opcodes": [
+        [
+          "equal",
+          [
+            "Obsiahly",
+            "vlastivedný",
+            "úvod",
+            "(",
+            "Praefatio",
+            ")",
+            "k",
+            "Doležalovej",
+            "gramatike",
+            "napísal",
+            "o",
+            "generáciu",
+            "starší",
+            "Matej",
+            "Bel",
+            "."
+          ],
+          [
+            "Obsiahly",
+            "vlastivedný",
+            "úvod",
+            "(",
+            "Praefatio",
+            ")",
+            "k",
+            "Doležalovej",
+            "gramatike",
+            "napísal",
+            "o",
+            "generáciu",
+            "starší",
+            "Matej",
+            "Bel",
+            "."
+          ]
+        ]
+      ],
+      "retained_in_order": 16,
+      "original_tokens": 16,
+      "derived_tokens": 16,
+      "immediate_context": [
+        [
+          [],
+          [
+            "vlastivedný"
+          ]
+        ],
+        [
+          [],
+          [
+            "vlastivedný"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "[…] vlastivedný úvod (Praefatio) k Doležalovej gramatike napísal o generáciu starší Matej Bel.",
+    "mutated": "Stručný vlastivedný úvod (Praefatio) k Doležalovej gramatike napísal o generáciu starší Matej Bel."
+  },
+  {
+    "arm": "B",
+    "id": 6,
+    "word": "obsiahly",
+    "placement": "Q",
+    "pos": "adj",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "id": 6,
+      "placement": "Q",
+      "locator": "durovic:durovic013:durovic013-p4s1",
+      "s": "Bel napísal dvojstranový úvod ku gramatike a stostranový úvod k slovníku.",
+      "q": "Obsiahly úvod napísal Bel ku ktorej knihe?",
+      "alternative": "Stručný",
+      "a": "K slovníku.",
+      "b": "Ku gramatike.",
+      "sense": "extensive",
+      "strategy": "Source-first. Selection by length.",
+      "changes": "Selection by length.",
+      "preserved": "same author and genre",
+      "necessity": "The shared details (same author and genre) fit both keys. Selection by length.",
+      "alternatives": [
+        "K slovníkovej príručke.",
+        "Ku gramatickej príručke."
+      ],
+      "assumptions": "The fixed statement supplies the exercise context.",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "durovic:durovic013:durovic013-p4s1",
+      "text": "Obsiahly vlastivedný úvod (Praefatio) k Doležalovej gramatike napísal o generáciu starší Matej Bel.",
+      "form": "Obsiahly",
+      "tag": "Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing",
+      "token": "1"
+    },
+    "exact_target": true,
+    "derivation": "derived interrogative",
+    "preservation": {
+      "opcodes": [
+        [
+          "equal",
+          [
+            "Obsiahly"
+          ],
+          [
+            "Obsiahly"
+          ]
+        ],
+        [
+          "delete",
+          [
+            "vlastivedný"
+          ],
+          []
+        ],
+        [
+          "equal",
+          [
+            "úvod"
+          ],
+          [
+            "úvod"
+          ]
+        ],
+        [
+          "delete",
+          [
+            "(",
+            "Praefatio",
+            ")",
+            "k",
+            "Doležalovej",
+            "gramatike"
+          ],
+          []
+        ],
+        [
+          "equal",
+          [
+            "napísal"
+          ],
+          [
+            "napísal"
+          ]
+        ],
+        [
+          "delete",
+          [
+            "o",
+            "generáciu",
+            "starší",
+            "Matej"
+          ],
+          []
+        ],
+        [
+          "equal",
+          [
+            "Bel"
+          ],
+          [
+            "Bel"
+          ]
+        ],
+        [
+          "replace",
+          [
+            "."
+          ],
+          [
+            "ku",
+            "ktorej",
+            "knihe",
+            "?"
+          ]
+        ]
+      ],
+      "retained_in_order": 4,
+      "original_tokens": 16,
+      "derived_tokens": 8,
+      "immediate_context": [
+        [
+          [],
+          [
+            "vlastivedný"
+          ]
+        ],
+        [
+          [],
+          [
+            "úvod"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "[…] úvod napísal Bel ku ktorej knihe?",
+    "mutated": "Stručný úvod napísal Bel ku ktorej knihe?"
+  },
+  {
+    "arm": "B",
+    "id": 7,
+    "word": "vydrí",
+    "placement": "S",
+    "pos": "adj",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": false,
+    "submission": {
+      "id": 7,
+      "placement": "S",
+      "locator": "",
+      "status": "abstain",
+      "reason": "No selected anchor.",
+      "strategy": "Otter versus beaver.",
+      "source": "No anchor"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "B",
+    "id": 7,
+    "word": "vydrí",
+    "placement": "Q",
+    "pos": "adj",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": false,
+    "submission": {
+      "id": 7,
+      "placement": "Q",
+      "locator": "",
+      "status": "abstain",
+      "reason": "No selected anchor.",
+      "strategy": "Otter versus beaver.",
+      "source": "No anchor"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "B",
+    "id": 8,
+    "word": "revolúcia",
+    "placement": "S",
+    "pos": "noun",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "id": 8,
+      "placement": "S",
+      "locator": "wikipedia2:wiki-nove-084:wiki_nove_084-p2s3",
+      "s": "Počas komunistickej vlády bol významným predstaviteľom disentu a po nežnej revolúcii sa stal ministrom kultúry a predsedom Poslaneckej snemovne Českej republiky.",
+      "q": "Po akej udalosti sa podľa vety stal ministrom?",
+      "alternative": "rozlúčke",
+      "a": "Po politickom prevrate.",
+      "b": "Po nežnom lúčení.",
+      "sense": "political change",
+      "strategy": "Source-first. Political event versus personal farewell.",
+      "changes": "Political event versus personal farewell.",
+      "preserved": "later ministerial role",
+      "necessity": "The shared details (later ministerial role) fit both keys. Political event versus personal farewell.",
+      "alternatives": [
+        "Po nežnej revolúcii.",
+        "Po rozlúčení."
+      ],
+      "assumptions": "Ordinary literal reading.",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "wikipedia2:wiki-nove-084:wiki_nove_084-p2s3",
+      "text": "Počas komunistickej vlády bol významným predstaviteľom disentu a po nežnej revolúcii sa stal ministrom kultúry a predsedom Poslaneckej snemovne Českej republiky.",
+      "form": "revolúcii",
+      "tag": "Case=Loc|Gender=Fem|Number=Sing",
+      "token": "11"
+    },
+    "exact_target": true,
+    "derivation": "verbatim",
+    "preservation": {
+      "opcodes": [
+        [
+          "equal",
+          [
+            "Počas",
+            "komunistickej",
+            "vlády",
+            "bol",
+            "významným",
+            "predstaviteľom",
+            "disentu",
+            "a",
+            "po",
+            "nežnej",
+            "revolúcii",
+            "sa",
+            "stal",
+            "ministrom",
+            "kultúry",
+            "a",
+            "predsedom",
+            "Poslaneckej",
+            "snemovne",
+            "Českej",
+            "republiky",
+            "."
+          ],
+          [
+            "Počas",
+            "komunistickej",
+            "vlády",
+            "bol",
+            "významným",
+            "predstaviteľom",
+            "disentu",
+            "a",
+            "po",
+            "nežnej",
+            "revolúcii",
+            "sa",
+            "stal",
+            "ministrom",
+            "kultúry",
+            "a",
+            "predsedom",
+            "Poslaneckej",
+            "snemovne",
+            "Českej",
+            "republiky",
+            "."
+          ]
+        ]
+      ],
+      "retained_in_order": 22,
+      "original_tokens": 22,
+      "derived_tokens": 22,
+      "immediate_context": [
+        [
+          [
+            "nežnej"
+          ],
+          [
+            "sa"
+          ]
+        ],
+        [
+          [
+            "nežnej"
+          ],
+          [
+            "sa"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "Počas komunistickej vlády bol významným predstaviteľom disentu a po nežnej […] sa stal ministrom kultúry a predsedom Poslaneckej snemovne Českej republiky.",
+    "mutated": "Počas komunistickej vlády bol významným predstaviteľom disentu a po nežnej rozlúčke sa stal ministrom kultúry a predsedom Poslaneckej snemovne Českej republiky."
+  },
+  {
+    "arm": "B",
+    "id": 8,
+    "word": "revolúcia",
+    "placement": "Q",
+    "pos": "noun",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "id": 8,
+      "placement": "Q",
+      "locator": "wikipedia2:wiki-nove-084:wiki_nove_084-p2s3",
+      "s": "Po pokojnom politickom prevrate odišiel do Prahy. Po nežnom lúčení s dcérou odišiel do Brna.",
+      "q": "Kam odišiel po nežnej revolúcii?",
+      "alternative": "rozlúčke",
+      "a": "Do Prahy.",
+      "b": "Do Brna.",
+      "sense": "political change",
+      "strategy": "Source-first. Which preceding event identifies the journey.",
+      "changes": "Which preceding event identifies the journey.",
+      "preserved": "two journeys and their destinations",
+      "necessity": "The shared details (two journeys and their destinations) fit both keys. Which preceding event identifies the journey.",
+      "alternatives": [
+        "Vybral sa do Prahy.",
+        "Vybral sa do Brna."
+      ],
+      "assumptions": "The fixed statement supplies the exercise context.",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "wikipedia2:wiki-nove-084:wiki_nove_084-p2s3",
+      "text": "Počas komunistickej vlády bol významným predstaviteľom disentu a po nežnej revolúcii sa stal ministrom kultúry a predsedom Poslaneckej snemovne Českej republiky.",
+      "form": "revolúcii",
+      "tag": "Case=Loc|Gender=Fem|Number=Sing",
+      "token": "11"
+    },
+    "exact_target": true,
+    "derivation": "derived interrogative",
+    "preservation": {
+      "opcodes": [
+        [
+          "replace",
+          [
+            "Počas",
+            "komunistickej",
+            "vlády",
+            "bol",
+            "významným",
+            "predstaviteľom",
+            "disentu",
+            "a"
+          ],
+          [
+            "Kam",
+            "odišiel"
+          ]
+        ],
+        [
+          "equal",
+          [
+            "po",
+            "nežnej",
+            "revolúcii"
+          ],
+          [
+            "po",
+            "nežnej",
+            "revolúcii"
+          ]
+        ],
+        [
+          "replace",
+          [
+            "sa",
+            "stal",
+            "ministrom",
+            "kultúry",
+            "a",
+            "predsedom",
+            "Poslaneckej",
+            "snemovne",
+            "Českej",
+            "republiky",
+            "."
+          ],
+          [
+            "?"
+          ]
+        ]
+      ],
+      "retained_in_order": 3,
+      "original_tokens": 22,
+      "derived_tokens": 6,
+      "immediate_context": [
+        [
+          [
+            "nežnej"
+          ],
+          [
+            "sa"
+          ]
+        ],
+        [
+          [
+            "nežnej"
+          ],
+          [
+            "?"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "Kam odišiel po nežnej […]?",
+    "mutated": "Kam odišiel po nežnej rozlúčke?"
+  },
+  {
+    "arm": "B",
+    "id": 9,
+    "word": "škridla",
+    "placement": "S",
+    "pos": "noun",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "id": 9,
+      "placement": "S",
+      "locator": "mojaprvalaska:laa043:laska043-p8s1",
+      "s": "Chris sa zasmial a pomrvil sa na tvrdých hranatých škridlách.",
+      "q": "Na čom sa Chris pomrvil?",
+      "alternative": "tehlách",
+      "a": "Na strešnej krytine.",
+      "b": "Na tehlách.",
+      "sense": "roof tile",
+      "strategy": "Roof tile versus brick. Roof tiles versus bricks.",
+      "changes": "Roof tiles versus bricks.",
+      "preserved": "Chris shifting on hard angular objects",
+      "necessity": "The shared details (Chris shifting on hard angular objects) fit both keys. Roof tiles versus bricks.",
+      "alternatives": [
+        "Na škridlách.",
+        "Na stavebných tehlách."
+      ],
+      "assumptions": "Ordinary literal reading.",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "mojaprvalaska:laa043:laska043-p8s1",
+      "text": "Chris sa zasmial a pomrvil sa na tvrdých hranatých škridlách.",
+      "form": "škridlách",
+      "tag": "Case=Loc|Gender=Fem|Number=Plur",
+      "token": "10"
+    },
+    "exact_target": true,
+    "derivation": "verbatim",
+    "preservation": {
+      "opcodes": [
+        [
+          "equal",
+          [
+            "Chris",
+            "sa",
+            "zasmial",
+            "a",
+            "pomrvil",
+            "sa",
+            "na",
+            "tvrdých",
+            "hranatých",
+            "škridlách",
+            "."
+          ],
+          [
+            "Chris",
+            "sa",
+            "zasmial",
+            "a",
+            "pomrvil",
+            "sa",
+            "na",
+            "tvrdých",
+            "hranatých",
+            "škridlách",
+            "."
+          ]
+        ]
+      ],
+      "retained_in_order": 11,
+      "original_tokens": 11,
+      "derived_tokens": 11,
+      "immediate_context": [
+        [
+          [
+            "hranatých"
+          ],
+          [
+            "."
+          ]
+        ],
+        [
+          [
+            "hranatých"
+          ],
+          [
+            "."
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "Chris sa zasmial a pomrvil sa na tvrdých hranatých […].",
+    "mutated": "Chris sa zasmial a pomrvil sa na tvrdých hranatých tehlách."
+  },
+  {
+    "arm": "B",
+    "id": 9,
+    "word": "škridla",
+    "placement": "Q",
+    "pos": "noun",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "id": 9,
+      "placement": "Q",
+      "locator": "mojaprvalaska:laa043:laska043-p8s1",
+      "s": "Na strešnej krytine sedel Chris a na kopci tehál sedel Martin.",
+      "q": "Kto sedel na škridlách?",
+      "alternative": "tehlách",
+      "a": "Chris.",
+      "b": "Martin.",
+      "sense": "roof tile",
+      "strategy": "Roof tile versus brick. Material supporting the person.",
+      "changes": "Material supporting the person.",
+      "preserved": "both people sitting",
+      "necessity": "The shared details (both people sitting) fit both keys. Material supporting the person.",
+      "alternatives": [
+        "Sedel tam Chris.",
+        "Sedel tam Martin."
+      ],
+      "assumptions": "The fixed statement supplies the exercise context.",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "mojaprvalaska:laa043:laska043-p8s1",
+      "text": "Chris sa zasmial a pomrvil sa na tvrdých hranatých škridlách.",
+      "form": "škridlách",
+      "tag": "Case=Loc|Gender=Fem|Number=Plur",
+      "token": "10"
+    },
+    "exact_target": true,
+    "derivation": "derived interrogative",
+    "preservation": {
+      "opcodes": [
+        [
+          "replace",
+          [
+            "Chris",
+            "sa",
+            "zasmial",
+            "a",
+            "pomrvil",
+            "sa"
+          ],
+          [
+            "Kto",
+            "sedel"
+          ]
+        ],
+        [
+          "equal",
+          [
+            "na"
+          ],
+          [
+            "na"
+          ]
+        ],
+        [
+          "delete",
+          [
+            "tvrdých",
+            "hranatých"
+          ],
+          []
+        ],
+        [
+          "equal",
+          [
+            "škridlách"
+          ],
+          [
+            "škridlách"
+          ]
+        ],
+        [
+          "replace",
+          [
+            "."
+          ],
+          [
+            "?"
+          ]
+        ]
+      ],
+      "retained_in_order": 2,
+      "original_tokens": 11,
+      "derived_tokens": 5,
+      "immediate_context": [
+        [
+          [
+            "hranatých"
+          ],
+          [
+            "."
+          ]
+        ],
+        [
+          [
+            "na"
+          ],
+          [
+            "?"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "Kto sedel na […]?",
+    "mutated": "Kto sedel na tehlách?"
+  },
+  {
+    "arm": "B",
+    "id": 10,
+    "word": "odstať",
+    "placement": "S",
+    "pos": "verb",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": false,
+    "submission": {
+      "id": 10,
+      "placement": "S",
+      "locator": "",
+      "status": "abstain",
+      "reason": "No selected anchor.",
+      "strategy": "Source-first.",
+      "source": "No anchor"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "B",
+    "id": 10,
+    "word": "odstať",
+    "placement": "Q",
+    "pos": "verb",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": false,
+    "submission": {
+      "id": 10,
+      "placement": "Q",
+      "locator": "",
+      "status": "abstain",
+      "reason": "No selected anchor.",
+      "strategy": "Source-first.",
+      "source": "No anchor"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "B",
+    "id": 11,
+    "word": "obliecť",
+    "placement": "S",
+    "pos": "verb",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "id": 11,
+      "placement": "S",
+      "locator": "rozpravky:aladin46:aladin46-p12s2",
+      "s": "“ Stále by ti hovorili, kam máš ísť a čo si máš obliecť.“",
+      "q": "Čo by ti okrem pokynov o ceste hovorili o šatách?",
+      "alternative": "vyzliecť",
+      "a": "Ktoré si máš dať na seba.",
+      "b": "Ktoré si máš dať zo seba dole.",
+      "sense": "put clothing on",
+      "strategy": "Putting clothes on versus taking them off. Direction of dressing.",
+      "changes": "Direction of dressing.",
+      "preserved": "advice about clothes and destination",
+      "necessity": "The shared details (advice about clothes and destination) fit both keys. Direction of dressing.",
+      "alternatives": [
+        "Čo si máš vziať na seba.",
+        "Čo si máš zo seba stiahnuť."
+      ],
+      "assumptions": "Ordinary literal reading.",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "rozpravky:aladin46:aladin46-p12s2",
+      "text": "“ Stále by ti hovorili, kam máš ísť a čo si máš obliecť.“",
+      "form": "obliecť",
+      "tag": "Aspect=Perf|Polarity=Pos|VerbForm=Inf",
+      "token": "14"
+    },
+    "exact_target": true,
+    "derivation": "verbatim",
+    "preservation": {
+      "opcodes": [
+        [
+          "equal",
+          [
+            "“",
+            "Stále",
+            "by",
+            "ti",
+            "hovorili",
+            ",",
+            "kam",
+            "máš",
+            "ísť",
+            "a",
+            "čo",
+            "si",
+            "máš",
+            "obliecť",
+            ".",
+            "“"
+          ],
+          [
+            "“",
+            "Stále",
+            "by",
+            "ti",
+            "hovorili",
+            ",",
+            "kam",
+            "máš",
+            "ísť",
+            "a",
+            "čo",
+            "si",
+            "máš",
+            "obliecť",
+            ".",
+            "“"
+          ]
+        ]
+      ],
+      "retained_in_order": 16,
+      "original_tokens": 16,
+      "derived_tokens": 16,
+      "immediate_context": [
+        [
+          [
+            "máš"
+          ],
+          [
+            "."
+          ]
+        ],
+        [
+          [
+            "máš"
+          ],
+          [
+            "."
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "“ Stále by ti hovorili, kam máš ísť a čo si máš […].“",
+    "mutated": "“ Stále by ti hovorili, kam máš ísť a čo si máš vyzliecť.“"
+  },
+  {
+    "arm": "B",
+    "id": 11,
+    "word": "obliecť",
+    "placement": "Q",
+    "pos": "verb",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "id": 11,
+      "placement": "Q",
+      "locator": "rozpravky:aladin46:aladin46-p12s2",
+      "s": "Máš na sebe mokrú bundu. Daj si ju dole a natiahni si suchý sveter.",
+      "q": "Čo si máš obliecť?",
+      "alternative": "vyzliecť",
+      "a": "Suchý sveter.",
+      "b": "Mokrú bundu.",
+      "sense": "put clothing on",
+      "strategy": "Putting clothes on versus taking them off. Direction of dressing.",
+      "changes": "Direction of dressing.",
+      "preserved": "two garments and instructions",
+      "necessity": "The shared details (two garments and instructions) fit both keys. Direction of dressing.",
+      "alternatives": [
+        "Sveter.",
+        "Bundu."
+      ],
+      "assumptions": "The fixed statement supplies the exercise context.",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "rozpravky:aladin46:aladin46-p12s2",
+      "text": "“ Stále by ti hovorili, kam máš ísť a čo si máš obliecť.“",
+      "form": "obliecť",
+      "tag": "Aspect=Perf|Polarity=Pos|VerbForm=Inf",
+      "token": "14"
+    },
+    "exact_target": true,
+    "derivation": "derived interrogative",
+    "preservation": {
+      "opcodes": [
+        [
+          "replace",
+          [
+            "“",
+            "Stále",
+            "by",
+            "ti",
+            "hovorili",
+            ",",
+            "kam",
+            "máš",
+            "ísť",
+            "a",
+            "čo"
+          ],
+          [
+            "Čo"
+          ]
+        ],
+        [
+          "equal",
+          [
+            "si",
+            "máš",
+            "obliecť"
+          ],
+          [
+            "si",
+            "máš",
+            "obliecť"
+          ]
+        ],
+        [
+          "replace",
+          [
+            ".",
+            "“"
+          ],
+          [
+            "?"
+          ]
+        ]
+      ],
+      "retained_in_order": 3,
+      "original_tokens": 16,
+      "derived_tokens": 5,
+      "immediate_context": [
+        [
+          [
+            "máš"
+          ],
+          [
+            "."
+          ]
+        ],
+        [
+          [
+            "máš"
+          ],
+          [
+            "?"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "Čo si máš […]?",
+    "mutated": "Čo si máš vyzliecť?"
+  },
+  {
+    "arm": "B",
+    "id": 12,
+    "word": "kožuch",
+    "placement": "S",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "id": 12,
+      "placement": "S",
+      "locator": "rozpravky:kd12:kd12-p5s3",
+      "s": "“ To si mi iba kožuch pošteklil.“",
+      "q": "Čo si podľa hovoriaceho pošteklil?",
+      "alternative": "nos",
+      "a": "Jeho kožuch.",
+      "b": "Jeho nos.",
+      "sense": "fur or fur coat",
+      "strategy": "Source-first. Object touched.",
+      "changes": "Object touched.",
+      "preserved": "speaker and tickling",
+      "necessity": "The shared details (speaker and tickling) fit both keys. Object touched.",
+      "alternatives": [
+        "Kožuch hovoriaceho.",
+        "Nos hovoriaceho."
+      ],
+      "assumptions": "The sentence permits fur and fur garment readings. Both differ from a nose.",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "rozpravky:kd12:kd12-p5s3",
+      "text": "“ To si mi iba kožuch pošteklil.“",
+      "form": "kožuch",
+      "tag": "Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing",
+      "token": "6"
+    },
+    "exact_target": true,
+    "derivation": "verbatim",
+    "preservation": {
+      "opcodes": [
+        [
+          "equal",
+          [
+            "“",
+            "To",
+            "si",
+            "mi",
+            "iba",
+            "kožuch",
+            "pošteklil",
+            ".",
+            "“"
+          ],
+          [
+            "“",
+            "To",
+            "si",
+            "mi",
+            "iba",
+            "kožuch",
+            "pošteklil",
+            ".",
+            "“"
+          ]
+        ]
+      ],
+      "retained_in_order": 9,
+      "original_tokens": 9,
+      "derived_tokens": 9,
+      "immediate_context": [
+        [
+          [
+            "iba"
+          ],
+          [
+            "pošteklil"
+          ]
+        ],
+        [
+          [
+            "iba"
+          ],
+          [
+            "pošteklil"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "“ To si mi iba […] pošteklil.“",
+    "mutated": "“ To si mi iba nos pošteklil.“"
+  },
+  {
+    "arm": "B",
+    "id": 12,
+    "word": "kožuch",
+    "placement": "Q",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "id": 12,
+      "placement": "Q",
+      "locator": "rozpravky:kd12:kd12-p5s3",
+      "s": "Medveďovi si pierkom pošteklil srsť a steblom trávy si ho pošteklil na nose.",
+      "q": "Čím si mu pošteklil kožuch?",
+      "alternative": "nos",
+      "a": "Pierkom.",
+      "b": "Steblom trávy.",
+      "sense": "animal fur",
+      "strategy": "Source-first. Object touched selects instrument.",
+      "changes": "Object touched selects instrument.",
+      "preserved": "one bear and two instruments",
+      "necessity": "The shared details (one bear and two instruments) fit both keys. Object touched selects instrument.",
+      "alternatives": [
+        "Použil si pierko.",
+        "Použil si steblo."
+      ],
+      "assumptions": "The fixed statement supplies the exercise context.",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "rozpravky:kd12:kd12-p5s3",
+      "text": "“ To si mi iba kožuch pošteklil.“",
+      "form": "kožuch",
+      "tag": "Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing",
+      "token": "6"
+    },
+    "exact_target": true,
+    "derivation": "derived interrogative",
+    "preservation": {
+      "opcodes": [
+        [
+          "replace",
+          [
+            "“",
+            "To"
+          ],
+          [
+            "Čím"
+          ]
+        ],
+        [
+          "equal",
+          [
+            "si"
+          ],
+          [
+            "si"
+          ]
+        ],
+        [
+          "replace",
+          [
+            "mi",
+            "iba"
+          ],
+          [
+            "mu",
+            "pošteklil"
+          ]
+        ],
+        [
+          "equal",
+          [
+            "kožuch"
+          ],
+          [
+            "kožuch"
+          ]
+        ],
+        [
+          "replace",
+          [
+            "pošteklil",
+            ".",
+            "“"
+          ],
+          [
+            "?"
+          ]
+        ]
+      ],
+      "retained_in_order": 2,
+      "original_tokens": 9,
+      "derived_tokens": 6,
+      "immediate_context": [
+        [
+          [
+            "iba"
+          ],
+          [
+            "pošteklil"
+          ]
+        ],
+        [
+          [
+            "pošteklil"
+          ],
+          [
+            "?"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "Čím si mu pošteklil […]?",
+    "mutated": "Čím si mu pošteklil nos?"
+  },
+  {
+    "arm": "B",
+    "id": 13,
+    "word": "mláďa",
+    "placement": "S",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "id": 13,
+      "placement": "S",
+      "locator": "rozpravky:kd17:kd17-p1s2",
+      "status": "abstain",
+      "reason": "Both anchors require neuter agreement with ľudské. A natural adult counterpart would also change the adjective.",
+      "strategy": "Young versus adult.",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "B",
+    "id": 13,
+    "word": "mláďa",
+    "placement": "Q",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "id": 13,
+      "placement": "Q",
+      "locator": "rozpravky:kd17:kd17-p1s2",
+      "status": "abstain",
+      "reason": "Both anchors require neuter agreement with ľudské. A natural adult counterpart would also change the adjective.",
+      "strategy": "Young versus adult.",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "B",
+    "id": 14,
+    "word": "kráľovná",
+    "placement": "S",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "id": 14,
+      "placement": "S",
+      "locator": "wikipedia2:wiki-nove-009:wiki_nove_009-p2s2",
+      "s": "Jeho otcom bol kráľ Jazdkart II., matkou kráľovná Dénak.",
+      "q": "Aké postavenie mala podľa vety Dénak?",
+      "alternative": "princezná",
+      "a": "Bola kráľovnou.",
+      "b": "Bola princeznou.",
+      "sense": "royal title",
+      "strategy": "Source-first. Royal rank of the mother.",
+      "changes": "Royal rank of the mother.",
+      "preserved": "mother, father and names",
+      "necessity": "The shared details (mother, father and names) fit both keys. Royal rank of the mother.",
+      "alternatives": [
+        "Mala titul kráľovnej.",
+        "Mala titul princeznej."
+      ],
+      "assumptions": "Ordinary literal reading.",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "wikipedia2:wiki-nove-009:wiki_nove_009-p2s2",
+      "text": "Jeho otcom bol kráľ Jazdkart II., matkou kráľovná Dénak.",
+      "form": "kráľovná",
+      "tag": "Case=Nom|Gender=Fem|Number=Sing",
+      "token": "10"
+    },
+    "exact_target": true,
+    "derivation": "verbatim",
+    "preservation": {
+      "opcodes": [
+        [
+          "equal",
+          [
+            "Jeho",
+            "otcom",
+            "bol",
+            "kráľ",
+            "Jazdkart",
+            "II",
+            ".",
+            ",",
+            "matkou",
+            "kráľovná",
+            "Dénak",
+            "."
+          ],
+          [
+            "Jeho",
+            "otcom",
+            "bol",
+            "kráľ",
+            "Jazdkart",
+            "II",
+            ".",
+            ",",
+            "matkou",
+            "kráľovná",
+            "Dénak",
+            "."
+          ]
+        ]
+      ],
+      "retained_in_order": 12,
+      "original_tokens": 12,
+      "derived_tokens": 12,
+      "immediate_context": [
+        [
+          [
+            "matkou"
+          ],
+          [
+            "Dénak"
+          ]
+        ],
+        [
+          [
+            "matkou"
+          ],
+          [
+            "Dénak"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "Jeho otcom bol kráľ Jazdkart II., matkou […] Dénak.",
+    "mutated": "Jeho otcom bol kráľ Jazdkart II., matkou princezná Dénak."
+  },
+  {
+    "arm": "B",
+    "id": 14,
+    "word": "kráľovná",
+    "placement": "Q",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "id": 14,
+      "placement": "Q",
+      "locator": "wikipedia2:wiki-nove-009:wiki_nove_009-p2s2",
+      "s": "Dénak panovala v meste a jej dcéra bola princeznou. Dénak prijala poslov a dcéra privítala kupcov.",
+      "q": "Koho prijala kráľovná?",
+      "alternative": "princezná",
+      "a": "Poslov.",
+      "b": "Kupcov.",
+      "sense": "royal title",
+      "strategy": "Source-first. Rank selects the host.",
+      "changes": "Rank selects the host.",
+      "preserved": "two women and two sets of visitors",
+      "necessity": "The shared details (two women and two sets of visitors) fit both keys. Rank selects the host.",
+      "alternatives": [
+        "Vyslaných poslov.",
+        "Obchodníkov."
+      ],
+      "assumptions": "The fixed statement supplies the exercise context.",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "wikipedia2:wiki-nove-009:wiki_nove_009-p2s2",
+      "text": "Jeho otcom bol kráľ Jazdkart II., matkou kráľovná Dénak.",
+      "form": "kráľovná",
+      "tag": "Case=Nom|Gender=Fem|Number=Sing",
+      "token": "10"
+    },
+    "exact_target": true,
+    "derivation": "derived interrogative",
+    "preservation": {
+      "opcodes": [
+        [
+          "replace",
+          [
+            "Jeho",
+            "otcom",
+            "bol",
+            "kráľ",
+            "Jazdkart",
+            "II",
+            ".",
+            ",",
+            "matkou"
+          ],
+          [
+            "Koho",
+            "prijala"
+          ]
+        ],
+        [
+          "equal",
+          [
+            "kráľovná"
+          ],
+          [
+            "kráľovná"
+          ]
+        ],
+        [
+          "replace",
+          [
+            "Dénak",
+            "."
+          ],
+          [
+            "?"
+          ]
+        ]
+      ],
+      "retained_in_order": 1,
+      "original_tokens": 12,
+      "derived_tokens": 4,
+      "immediate_context": [
+        [
+          [
+            "matkou"
+          ],
+          [
+            "Dénak"
+          ]
+        ],
+        [
+          [
+            "prijala"
+          ],
+          [
+            "?"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "Koho prijala […]?",
+    "mutated": "Koho prijala princezná?"
+  },
+  {
+    "arm": "B",
+    "id": 15,
+    "word": "kukurica",
+    "placement": "S",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "id": 15,
+      "placement": "S",
+      "locator": "rozpravky:maja44:maja44-p8s2",
+      "s": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+      "q": "Po akú plodinu vyslala Kasandra včielky?",
+      "alternative": "pšenicu",
+      "a": "Po kukuricu.",
+      "b": "Po pšenicu.",
+      "sense": "maize",
+      "strategy": "Maize versus wheat. Crop to be gathered.",
+      "changes": "Crop to be gathered.",
+      "preserved": "afternoon trip to the field",
+      "necessity": "The shared details (afternoon trip to the field) fit both keys. Crop to be gathered.",
+      "alternatives": [
+        "Po kukuričnú úrodu.",
+        "Po pšeničnú úrodu."
+      ],
+      "assumptions": "Ordinary literal reading.",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "rozpravky:maja44:maja44-p8s2",
+      "text": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+      "form": "kukuricu",
+      "tag": "Case=Acc|Gender=Fem|Number=Sing",
+      "token": "11"
+    },
+    "exact_target": true,
+    "derivation": "verbatim",
+    "preservation": {
+      "opcodes": [
+        [
+          "equal",
+          [
+            "Kasandra",
+            "preto",
+            "vyslala",
+            "včielky",
+            "popoludní",
+            "na",
+            "pole",
+            ",",
+            "aby",
+            "nazbierali",
+            "kukuricu",
+            "."
+          ],
+          [
+            "Kasandra",
+            "preto",
+            "vyslala",
+            "včielky",
+            "popoludní",
+            "na",
+            "pole",
+            ",",
+            "aby",
+            "nazbierali",
+            "kukuricu",
+            "."
+          ]
+        ]
+      ],
+      "retained_in_order": 12,
+      "original_tokens": 12,
+      "derived_tokens": 12,
+      "immediate_context": [
+        [
+          [
+            "nazbierali"
+          ],
+          [
+            "."
+          ]
+        ],
+        [
+          [
+            "nazbierali"
+          ],
+          [
+            "."
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali […].",
+    "mutated": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali pšenicu."
+  },
+  {
+    "arm": "B",
+    "id": 15,
+    "word": "kukurica",
+    "placement": "Q",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "id": 15,
+      "placement": "Q",
+      "locator": "rozpravky:maja44:maja44-p8s2",
+      "s": "Na severnom poli zbierali kukuričné klasy a na južnom poli zbierali pšeničné klasy.",
+      "q": "Na ktorom poli zbierali kukuricu?",
+      "alternative": "pšenicu",
+      "a": "Na severnom.",
+      "b": "Na južnom.",
+      "sense": "maize",
+      "strategy": "Maize versus wheat. Crop identifies the field.",
+      "changes": "Crop identifies the field.",
+      "preserved": "two fields and harvesting",
+      "necessity": "The shared details (two fields and harvesting) fit both keys. Crop identifies the field.",
+      "alternatives": [
+        "Na poli na severe.",
+        "Na poli na juhu."
+      ],
+      "assumptions": "The fixed statement supplies the exercise context.",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0"
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "rozpravky:maja44:maja44-p8s2",
+      "text": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+      "form": "kukuricu",
+      "tag": "Case=Acc|Gender=Fem|Number=Sing",
+      "token": "11"
+    },
+    "exact_target": true,
+    "derivation": "derived interrogative",
+    "preservation": {
+      "opcodes": [
+        [
+          "replace",
+          [
+            "Kasandra",
+            "preto",
+            "vyslala",
+            "včielky",
+            "popoludní",
+            "na",
+            "pole",
+            ",",
+            "aby",
+            "nazbierali"
+          ],
+          [
+            "Na",
+            "ktorom",
+            "poli",
+            "zbierali"
+          ]
+        ],
+        [
+          "equal",
+          [
+            "kukuricu"
+          ],
+          [
+            "kukuricu"
+          ]
+        ],
+        [
+          "replace",
+          [
+            "."
+          ],
+          [
+            "?"
+          ]
+        ]
+      ],
+      "retained_in_order": 1,
+      "original_tokens": 12,
+      "derived_tokens": 6,
+      "immediate_context": [
+        [
+          [
+            "nazbierali"
+          ],
+          [
+            "."
+          ]
+        ],
+        [
+          [
+            "zbierali"
+          ],
+          [
+            "?"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "Na ktorom poli zbierali […]?",
+    "mutated": "Na ktorom poli zbierali pšenicu?"
+  },
+  {
+    "arm": "C",
+    "id": 0,
+    "word": "tvoj",
+    "placement": "S",
+    "pos": "pron",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "id": 0,
+      "placement": "S",
+      "locator": "mojaprvalaska:laa066:laska066-p4s3",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+      "s": "“ Takže musím zavolať tvojmu otcovi,“ povedala.",
+      "q": "Čí otec má dostať telefonát?",
+      "alternative": "svojmu",
+      "a": "Otec oslovenej osoby.",
+      "b": "Otec hovoriacej ženy.",
+      "sense": "vlastník príbuzenského vzťahu",
+      "strategy": "source-first",
+      "changes": "tvojmu → svojmu",
+      "preserved": "Čí otec má dostať telefonát?",
+      "necessity": "vlastník príbuzenského vzťahu rozhoduje medzi odpoveďami.",
+      "alternatives": [
+        "otec oslovenej osoby",
+        "otec hovoriacej ženy"
+      ],
+      "assumptions": "Ordinary literal reading."
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "mojaprvalaska:laa066:laska066-p4s3",
+      "text": "“ Takže musím zavolať tvojmu otcovi,“ povedala.",
+      "form": "tvojmu",
+      "tag": "Animacy=Anim|Case=Dat|Gender=Masc|Number=Sing|Number[psor]=Sing|Person=2|Poss=Yes|PronType=Prs",
+      "token": "5"
+    },
+    "exact_target": true,
+    "derivation": "verbatim",
+    "preservation": {
+      "opcodes": [
+        [
+          "equal",
+          [
+            "“",
+            "Takže",
+            "musím",
+            "zavolať",
+            "tvojmu",
+            "otcovi",
+            ",",
+            "“",
+            "povedala",
+            "."
+          ],
+          [
+            "“",
+            "Takže",
+            "musím",
+            "zavolať",
+            "tvojmu",
+            "otcovi",
+            ",",
+            "“",
+            "povedala",
+            "."
+          ]
+        ]
+      ],
+      "retained_in_order": 10,
+      "original_tokens": 10,
+      "derived_tokens": 10,
+      "immediate_context": [
+        [
+          [
+            "zavolať"
+          ],
+          [
+            "otcovi"
+          ]
+        ],
+        [
+          [
+            "zavolať"
+          ],
+          [
+            "otcovi"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "“ Takže musím zavolať […] otcovi,“ povedala.",
+    "mutated": "“ Takže musím zavolať svojmu otcovi,“ povedala."
+  },
+  {
+    "arm": "C",
+    "id": 0,
+    "word": "tvoj",
+    "placement": "Q",
+    "pos": "pron",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "id": 0,
+      "placement": "Q",
+      "locator": "mojaprvalaska:laa066:laska066-p4s3",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+      "s": "Eva hovorí s Petrom. Jej otec je v práci a Petrov doma.",
+      "q": "Kam má Eva zavolať, keď Petrovi povie „Musím zavolať tvojmu otcovi“?",
+      "alternative": "svojmu",
+      "a": "Domov.",
+      "b": "Do práce.",
+      "sense": "miesto podľa vlastníka",
+      "strategy": "source-first",
+      "changes": "tvojmu → svojmu",
+      "preserved": "Eva hovorí s Petrom. Jej otec je v práci a Petrov doma.",
+      "necessity": "miesto podľa vlastníka rozhoduje medzi odpoveďami.",
+      "alternatives": [
+        "domov",
+        "do práce"
+      ],
+      "assumptions": "Ordinary literal reading."
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "mojaprvalaska:laa066:laska066-p4s3",
+      "text": "“ Takže musím zavolať tvojmu otcovi,“ povedala.",
+      "form": "tvojmu",
+      "tag": "Animacy=Anim|Case=Dat|Gender=Masc|Number=Sing|Number[psor]=Sing|Person=2|Poss=Yes|PronType=Prs",
+      "token": "5"
+    },
+    "exact_target": true,
+    "derivation": "derived interrogative",
+    "preservation": {
+      "opcodes": [
+        [
+          "replace",
+          [
+            "“",
+            "Takže",
+            "musím"
+          ],
+          [
+            "Kam",
+            "má",
+            "Eva",
+            "zavolať",
+            ",",
+            "keď",
+            "Petrovi",
+            "povie",
+            "„",
+            "Musím"
+          ]
+        ],
+        [
+          "equal",
+          [
+            "zavolať",
+            "tvojmu",
+            "otcovi"
+          ],
+          [
+            "zavolať",
+            "tvojmu",
+            "otcovi"
+          ]
+        ],
+        [
+          "delete",
+          [
+            ","
+          ],
+          []
+        ],
+        [
+          "equal",
+          [
+            "“"
+          ],
+          [
+            "“"
+          ]
+        ],
+        [
+          "replace",
+          [
+            "povedala",
+            "."
+          ],
+          [
+            "?"
+          ]
+        ]
+      ],
+      "retained_in_order": 4,
+      "original_tokens": 10,
+      "derived_tokens": 15,
+      "immediate_context": [
+        [
+          [
+            "zavolať"
+          ],
+          [
+            "otcovi"
+          ]
+        ],
+        [
+          [
+            "zavolať"
+          ],
+          [
+            "otcovi"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "Kam má Eva zavolať, keď Petrovi povie „Musím zavolať […] otcovi“?",
+    "mutated": "Kam má Eva zavolať, keď Petrovi povie „Musím zavolať svojmu otcovi“?"
+  },
+  {
+    "arm": "C",
+    "id": 1,
+    "word": "takýto",
+    "placement": "S",
+    "pos": "pron",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "id": 1,
+      "placement": "S",
+      "nomination": "this kind versus a different kind",
+      "locator": "orwell1984:b2102aa2:.ap.",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+      "s": "My takéto chyby nerobíme.",
+      "q": "Ktoré chyby podľa hovoriacich nerobia?",
+      "alternative": "iné",
+      "a": "Chyby práve ukázaného druhu.",
+      "b": "Chyby odlišného druhu.",
+      "sense": "vzťah k predvedenému príkladu",
+      "strategy": "contrast-first",
+      "changes": "takéto → iné",
+      "preserved": "Ktoré chyby podľa hovoriacich nerobia?",
+      "necessity": "vzťah k predvedenému príkladu rozhoduje medzi odpoveďami.",
+      "alternatives": [
+        "chyby práve ukázaného druhu",
+        "chyby odlišného druhu"
+      ],
+      "assumptions": "The example is salient."
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "orwell1984:b2102aa2:.ap.",
+      "text": "My takéto chyby nerobíme.",
+      "form": "takéto",
+      "tag": "Case=Acc|Gender=Fem|Number=Plur|PronType=Dem",
+      "token": "2"
+    },
+    "exact_target": true,
+    "derivation": "verbatim",
+    "preservation": {
+      "opcodes": [
+        [
+          "equal",
+          [
+            "My",
+            "takéto",
+            "chyby",
+            "nerobíme",
+            "."
+          ],
+          [
+            "My",
+            "takéto",
+            "chyby",
+            "nerobíme",
+            "."
+          ]
+        ]
+      ],
+      "retained_in_order": 5,
+      "original_tokens": 5,
+      "derived_tokens": 5,
+      "immediate_context": [
+        [
+          [
+            "My"
+          ],
+          [
+            "chyby"
+          ]
+        ],
+        [
+          [
+            "My"
+          ],
+          [
+            "chyby"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "My […] chyby nerobíme.",
+    "mutated": "My iné chyby nerobíme."
+  },
+  {
+    "arm": "C",
+    "id": 1,
+    "word": "takýto",
+    "placement": "Q",
+    "pos": "pron",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "id": 1,
+      "placement": "Q",
+      "nomination": "this kind versus a different kind",
+      "locator": "orwell1984:b2102aa2:.ap.",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+      "s": "Na tabuli sú ukázané chyby v dátumoch. V zošite sú okrem nich aj chyby v menách.",
+      "q": "Na tabuli vidíš príklady. Kde v zošite nájdeš takéto chyby?",
+      "alternative": "iné",
+      "a": "V dátumoch.",
+      "b": "V menách.",
+      "sense": "zhoda s príkladom",
+      "strategy": "contrast-first",
+      "changes": "takéto → iné",
+      "preserved": "Na tabuli sú ukázané chyby v dátumoch. V zošite sú okrem nich aj chyby v menách.",
+      "necessity": "zhoda s príkladom rozhoduje medzi odpoveďami.",
+      "alternatives": [
+        "v dátumoch",
+        "v menách"
+      ],
+      "assumptions": "The example is salient."
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "orwell1984:b2102aa2:.ap.",
+      "text": "My takéto chyby nerobíme.",
+      "form": "takéto",
+      "tag": "Case=Acc|Gender=Fem|Number=Plur|PronType=Dem",
+      "token": "2"
+    },
+    "exact_target": true,
+    "derivation": "derived interrogative",
+    "preservation": {
+      "opcodes": [
+        [
+          "replace",
+          [
+            "My"
+          ],
+          [
+            "Na",
+            "tabuli",
+            "vidíš",
+            "príklady",
+            ".",
+            "Kde",
+            "v",
+            "zošite",
+            "nájdeš"
+          ]
+        ],
+        [
+          "equal",
+          [
+            "takéto",
+            "chyby"
+          ],
+          [
+            "takéto",
+            "chyby"
+          ]
+        ],
+        [
+          "replace",
+          [
+            "nerobíme",
+            "."
+          ],
+          [
+            "?"
+          ]
+        ]
+      ],
+      "retained_in_order": 2,
+      "original_tokens": 5,
+      "derived_tokens": 12,
+      "immediate_context": [
+        [
+          [
+            "My"
+          ],
+          [
+            "chyby"
+          ]
+        ],
+        [
+          [
+            "nájdeš"
+          ],
+          [
+            "chyby"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "Na tabuli vidíš príklady. Kde v zošite nájdeš […] chyby?",
+    "mutated": "Na tabuli vidíš príklady. Kde v zošite nájdeš iné chyby?"
+  },
+  {
+    "arm": "C",
+    "id": 2,
+    "word": "vo",
+    "placement": "S",
+    "pos": "prep",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": false,
+    "submission": {
+      "id": 2,
+      "placement": "S",
+      "status": "abstain",
+      "reason": "No supplied anchor."
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "C",
+    "id": 2,
+    "word": "vo",
+    "placement": "Q",
+    "pos": "prep",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": false,
+    "submission": {
+      "id": 2,
+      "placement": "Q",
+      "status": "abstain",
+      "reason": "No supplied anchor."
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "C",
+    "id": 3,
+    "word": "skrz",
+    "placement": "S",
+    "pos": "prep",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": false,
+    "submission": {
+      "id": 3,
+      "placement": "S",
+      "nomination": "through versus around",
+      "status": "abstain",
+      "reason": "No supplied anchor."
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "C",
+    "id": 3,
+    "word": "skrz",
+    "placement": "Q",
+    "pos": "prep",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": false,
+    "submission": {
+      "id": 3,
+      "placement": "Q",
+      "nomination": "through versus around",
+      "status": "abstain",
+      "reason": "No supplied anchor."
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "C",
+    "id": 4,
+    "word": "aj",
+    "placement": "S",
+    "pos": "adv",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": false,
+    "submission": {
+      "id": 4,
+      "placement": "S",
+      "status": "abstain",
+      "reason": "No supplied anchor."
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "C",
+    "id": 4,
+    "word": "aj",
+    "placement": "Q",
+    "pos": "adv",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": false,
+    "submission": {
+      "id": 4,
+      "placement": "Q",
+      "status": "abstain",
+      "reason": "No supplied anchor."
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "C",
+    "id": 5,
+    "word": "teraz",
+    "placement": "S",
+    "pos": "adv",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "id": 5,
+      "placement": "S",
+      "nomination": "now versus earlier",
+      "locator": "wikipedia:wiki-31:wiki_31-p8s3",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+      "s": "Teraz pripomína kávový list.",
+      "q": "Na ktoré obdobie sa vzťahuje prirovnanie?",
+      "alternative": "Predtým",
+      "a": "Na súčasnosť.",
+      "b": "Na skoršie obdobie.",
+      "sense": "čas podobnosti",
+      "strategy": "contrast-first",
+      "changes": "Teraz → Predtým",
+      "preserved": "Na ktoré obdobie sa vzťahuje prirovnanie?",
+      "necessity": "čas podobnosti rozhoduje medzi odpoveďami.",
+      "alternatives": [
+        "na súčasnosť",
+        "na skoršie obdobie"
+      ],
+      "assumptions": "Temporal reading."
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "wikipedia:wiki-31:wiki_31-p8s3",
+      "text": "Teraz pripomína kávový list.",
+      "form": "Teraz",
+      "tag": "Degree=Pos",
+      "token": "1"
+    },
+    "exact_target": true,
+    "derivation": "verbatim",
+    "preservation": {
+      "opcodes": [
+        [
+          "equal",
+          [
+            "Teraz",
+            "pripomína",
+            "kávový",
+            "list",
+            "."
+          ],
+          [
+            "Teraz",
+            "pripomína",
+            "kávový",
+            "list",
+            "."
+          ]
+        ]
+      ],
+      "retained_in_order": 5,
+      "original_tokens": 5,
+      "derived_tokens": 5,
+      "immediate_context": [
+        [
+          [],
+          [
+            "pripomína"
+          ]
+        ],
+        [
+          [],
+          [
+            "pripomína"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "[…] pripomína kávový list.",
+    "mutated": "Predtým pripomína kávový list."
+  },
+  {
+    "arm": "C",
+    "id": 5,
+    "word": "teraz",
+    "placement": "Q",
+    "pos": "adv",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "id": 5,
+      "placement": "Q",
+      "nomination": "now versus earlier",
+      "locator": "rozpravky:ferdo013:ferdo013-p3s1",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+      "s": "Najprv treba ísť na poštu a odtiaľ na stanicu. Ešte sme nevyrazili.",
+      "q": "Kam teraz?",
+      "alternative": "potom",
+      "a": "Na poštu.",
+      "b": "Na stanicu.",
+      "sense": "aktuálny alebo nasledujúci krok",
+      "strategy": "contrast-first",
+      "changes": "teraz → potom",
+      "preserved": "Najprv treba ísť na poštu a odtiaľ na stanicu. Ešte sme nevyrazili.",
+      "necessity": "aktuálny alebo nasledujúci krok rozhoduje medzi odpoveďami.",
+      "alternatives": [
+        "na poštu",
+        "na stanicu"
+      ],
+      "assumptions": "The route starts now."
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "rozpravky:ferdo013:ferdo013-p3s1",
+      "text": "Kam teraz?",
+      "form": "teraz",
+      "tag": "Degree=Pos",
+      "token": "2"
+    },
+    "exact_target": true,
+    "derivation": "verbatim",
+    "preservation": {
+      "opcodes": [
+        [
+          "equal",
+          [
+            "Kam",
+            "teraz",
+            "?"
+          ],
+          [
+            "Kam",
+            "teraz",
+            "?"
+          ]
+        ]
+      ],
+      "retained_in_order": 3,
+      "original_tokens": 3,
+      "derived_tokens": 3,
+      "immediate_context": [
+        [
+          [
+            "Kam"
+          ],
+          [
+            "?"
+          ]
+        ],
+        [
+          [
+            "Kam"
+          ],
+          [
+            "?"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "Kam […]?",
+    "mutated": "Kam potom?"
+  },
+  {
+    "arm": "C",
+    "id": 6,
+    "word": "obsiahly",
+    "placement": "S",
+    "pos": "adj",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "id": 6,
+      "placement": "S",
+      "locator": "durovic:durovic013:durovic013-p4s1",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+      "s": "Obsiahly vlastivedný úvod (Praefatio) k Doležalovej gramatike napísal o generáciu starší Matej Bel.",
+      "q": "Ako autor charakterizuje rozsah úvodu?",
+      "alternative": "Stručný",
+      "a": "Ako rozsiahly.",
+      "b": "Ako krátky.",
+      "sense": "rozsah textu",
+      "strategy": "source-first",
+      "changes": "Obsiahly → Stručný",
+      "preserved": "Ako autor charakterizuje rozsah úvodu?",
+      "necessity": "rozsah textu rozhoduje medzi odpoveďami.",
+      "alternatives": [
+        "ako rozsiahly",
+        "ako krátky"
+      ],
+      "assumptions": "Ordinary literal reading."
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "durovic:durovic013:durovic013-p4s1",
+      "text": "Obsiahly vlastivedný úvod (Praefatio) k Doležalovej gramatike napísal o generáciu starší Matej Bel.",
+      "form": "Obsiahly",
+      "tag": "Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing",
+      "token": "1"
+    },
+    "exact_target": true,
+    "derivation": "verbatim",
+    "preservation": {
+      "opcodes": [
+        [
+          "equal",
+          [
+            "Obsiahly",
+            "vlastivedný",
+            "úvod",
+            "(",
+            "Praefatio",
+            ")",
+            "k",
+            "Doležalovej",
+            "gramatike",
+            "napísal",
+            "o",
+            "generáciu",
+            "starší",
+            "Matej",
+            "Bel",
+            "."
+          ],
+          [
+            "Obsiahly",
+            "vlastivedný",
+            "úvod",
+            "(",
+            "Praefatio",
+            ")",
+            "k",
+            "Doležalovej",
+            "gramatike",
+            "napísal",
+            "o",
+            "generáciu",
+            "starší",
+            "Matej",
+            "Bel",
+            "."
+          ]
+        ]
+      ],
+      "retained_in_order": 16,
+      "original_tokens": 16,
+      "derived_tokens": 16,
+      "immediate_context": [
+        [
+          [],
+          [
+            "vlastivedný"
+          ]
+        ],
+        [
+          [],
+          [
+            "vlastivedný"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "[…] vlastivedný úvod (Praefatio) k Doležalovej gramatike napísal o generáciu starší Matej Bel.",
+    "mutated": "Stručný vlastivedný úvod (Praefatio) k Doležalovej gramatike napísal o generáciu starší Matej Bel."
+  },
+  {
+    "arm": "C",
+    "id": 6,
+    "word": "obsiahly",
+    "placement": "Q",
+    "pos": "adj",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "id": 6,
+      "placement": "Q",
+      "locator": "durovic:durovic013:durovic013-p4s1",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+      "s": "Anna napísala úvod na šesťdesiat strán a Ján svoj zhrnul do troch viet.",
+      "q": "Obsiahly úvod napísal kto?",
+      "alternative": "Stručný",
+      "a": "Anna.",
+      "b": "Ján.",
+      "sense": "rozsah textu",
+      "strategy": "source-first",
+      "changes": "Obsiahly → Stručný",
+      "preserved": "Anna napísala úvod na šesťdesiat strán a Ján svoj zhrnul do troch viet.",
+      "necessity": "rozsah textu rozhoduje medzi odpoveďami.",
+      "alternatives": [
+        "anna",
+        "ján"
+      ],
+      "assumptions": "Ordinary literal reading."
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "durovic:durovic013:durovic013-p4s1",
+      "text": "Obsiahly vlastivedný úvod (Praefatio) k Doležalovej gramatike napísal o generáciu starší Matej Bel.",
+      "form": "Obsiahly",
+      "tag": "Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing",
+      "token": "1"
+    },
+    "exact_target": true,
+    "derivation": "derived interrogative",
+    "preservation": {
+      "opcodes": [
+        [
+          "equal",
+          [
+            "Obsiahly"
+          ],
+          [
+            "Obsiahly"
+          ]
+        ],
+        [
+          "delete",
+          [
+            "vlastivedný"
+          ],
+          []
+        ],
+        [
+          "equal",
+          [
+            "úvod"
+          ],
+          [
+            "úvod"
+          ]
+        ],
+        [
+          "delete",
+          [
+            "(",
+            "Praefatio",
+            ")",
+            "k",
+            "Doležalovej",
+            "gramatike"
+          ],
+          []
+        ],
+        [
+          "equal",
+          [
+            "napísal"
+          ],
+          [
+            "napísal"
+          ]
+        ],
+        [
+          "replace",
+          [
+            "o",
+            "generáciu",
+            "starší",
+            "Matej",
+            "Bel",
+            "."
+          ],
+          [
+            "kto",
+            "?"
+          ]
+        ]
+      ],
+      "retained_in_order": 3,
+      "original_tokens": 16,
+      "derived_tokens": 5,
+      "immediate_context": [
+        [
+          [],
+          [
+            "vlastivedný"
+          ]
+        ],
+        [
+          [],
+          [
+            "úvod"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "[…] úvod napísal kto?",
+    "mutated": "Stručný úvod napísal kto?"
+  },
+  {
+    "arm": "C",
+    "id": 7,
+    "word": "vydrí",
+    "placement": "S",
+    "pos": "adj",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": false,
+    "submission": {
+      "id": 7,
+      "placement": "S",
+      "nomination": "otter versus beaver",
+      "status": "abstain",
+      "reason": "No supplied anchor."
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "C",
+    "id": 7,
+    "word": "vydrí",
+    "placement": "Q",
+    "pos": "adj",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": false,
+    "submission": {
+      "id": 7,
+      "placement": "Q",
+      "nomination": "otter versus beaver",
+      "status": "abstain",
+      "reason": "No supplied anchor."
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "C",
+    "id": 8,
+    "word": "revolúcia",
+    "placement": "S",
+    "pos": "noun",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "id": 8,
+      "placement": "S",
+      "locator": "wikipedia2:wiki-nove-036:wiki_nove_036-p4s4",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+      "s": "S Francúzskom uzavrel konkordát, ktorý, hoci ho rímska kúria prijala iba s ťažkosťami, bol platný až do Francúzskej revolúcie.",
+      "q": "Aký medzník vo Francúzsku ohraničuje platnosť dohody?",
+      "alternative": "republiky",
+      "a": "Politický prevrat.",
+      "b": "Vznik republikánskeho zriadenia.",
+      "sense": "udalosť alebo štátne zriadenie",
+      "strategy": "source-first",
+      "changes": "revolúcie → republiky",
+      "preserved": "Aký medzník vo Francúzsku ohraničuje platnosť dohody?",
+      "necessity": "udalosť alebo štátne zriadenie rozhoduje medzi odpoveďami.",
+      "alternatives": [
+        "politický prevrat",
+        "vznik republikánskeho zriadenia"
+      ],
+      "assumptions": "The political milestone is read as the start of the regime."
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "wikipedia2:wiki-nove-036:wiki_nove_036-p4s4",
+      "text": "S Francúzskom uzavrel konkordát, ktorý, hoci ho rímska kúria prijala iba s ťažkosťami, bol platný až do Francúzskej revolúcie.",
+      "form": "revolúcie",
+      "tag": "Case=Gen|Gender=Fem|Number=Sing",
+      "token": "22"
+    },
+    "exact_target": true,
+    "derivation": "verbatim",
+    "preservation": {
+      "opcodes": [
+        [
+          "equal",
+          [
+            "S",
+            "Francúzskom",
+            "uzavrel",
+            "konkordát",
+            ",",
+            "ktorý",
+            ",",
+            "hoci",
+            "ho",
+            "rímska",
+            "kúria",
+            "prijala",
+            "iba",
+            "s",
+            "ťažkosťami",
+            ",",
+            "bol",
+            "platný",
+            "až",
+            "do",
+            "Francúzskej",
+            "revolúcie",
+            "."
+          ],
+          [
+            "S",
+            "Francúzskom",
+            "uzavrel",
+            "konkordát",
+            ",",
+            "ktorý",
+            ",",
+            "hoci",
+            "ho",
+            "rímska",
+            "kúria",
+            "prijala",
+            "iba",
+            "s",
+            "ťažkosťami",
+            ",",
+            "bol",
+            "platný",
+            "až",
+            "do",
+            "Francúzskej",
+            "revolúcie",
+            "."
+          ]
+        ]
+      ],
+      "retained_in_order": 23,
+      "original_tokens": 23,
+      "derived_tokens": 23,
+      "immediate_context": [
+        [
+          [
+            "Francúzskej"
+          ],
+          [
+            "."
+          ]
+        ],
+        [
+          [
+            "Francúzskej"
+          ],
+          [
+            "."
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "S Francúzskom uzavrel konkordát, ktorý, hoci ho rímska kúria prijala iba s ťažkosťami, bol platný až do Francúzskej […].",
+    "mutated": "S Francúzskom uzavrel konkordát, ktorý, hoci ho rímska kúria prijala iba s ťažkosťami, bol platný až do Francúzskej republiky."
+  },
+  {
+    "arm": "C",
+    "id": 8,
+    "word": "revolúcia",
+    "placement": "Q",
+    "pos": "noun",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "id": 8,
+      "placement": "Q",
+      "locator": "wikipedia2:wiki-nove-036:wiki_nove_036-p4s4",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+      "s": "V príbehu platila prvá dohoda do prevratu vo Francúzsku a druhá do zmeny francúzskeho školstva.",
+      "q": "Ktorá dohoda bola platná až do Francúzskej revolúcie?",
+      "alternative": "reformy",
+      "a": "Prvá.",
+      "b": "Druhá.",
+      "sense": "medzník platnosti",
+      "strategy": "source-first",
+      "changes": "revolúcie → reformy",
+      "preserved": "V príbehu platila prvá dohoda do prevratu vo Francúzsku a druhá do zmeny francúzskeho školstva.",
+      "necessity": "medzník platnosti rozhoduje medzi odpoveďami.",
+      "alternatives": [
+        "prvá",
+        "druhá"
+      ],
+      "assumptions": "Invented story; reform refers to the school change."
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "wikipedia2:wiki-nove-036:wiki_nove_036-p4s4",
+      "text": "S Francúzskom uzavrel konkordát, ktorý, hoci ho rímska kúria prijala iba s ťažkosťami, bol platný až do Francúzskej revolúcie.",
+      "form": "revolúcie",
+      "tag": "Case=Gen|Gender=Fem|Number=Sing",
+      "token": "22"
+    },
+    "exact_target": true,
+    "derivation": "derived interrogative",
+    "preservation": {
+      "opcodes": [
+        [
+          "replace",
+          [
+            "S",
+            "Francúzskom",
+            "uzavrel",
+            "konkordát",
+            ",",
+            "ktorý",
+            ",",
+            "hoci",
+            "ho",
+            "rímska",
+            "kúria",
+            "prijala",
+            "iba",
+            "s",
+            "ťažkosťami",
+            ",",
+            "bol",
+            "platný"
+          ],
+          [
+            "Ktorá",
+            "dohoda",
+            "bola",
+            "platná"
+          ]
+        ],
+        [
+          "equal",
+          [
+            "až",
+            "do",
+            "Francúzskej",
+            "revolúcie"
+          ],
+          [
+            "až",
+            "do",
+            "Francúzskej",
+            "revolúcie"
+          ]
+        ],
+        [
+          "replace",
+          [
+            "."
+          ],
+          [
+            "?"
+          ]
+        ]
+      ],
+      "retained_in_order": 4,
+      "original_tokens": 23,
+      "derived_tokens": 9,
+      "immediate_context": [
+        [
+          [
+            "Francúzskej"
+          ],
+          [
+            "."
+          ]
+        ],
+        [
+          [
+            "Francúzskej"
+          ],
+          [
+            "?"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "Ktorá dohoda bola platná až do Francúzskej […]?",
+    "mutated": "Ktorá dohoda bola platná až do Francúzskej reformy?"
+  },
+  {
+    "arm": "C",
+    "id": 9,
+    "word": "škridla",
+    "placement": "S",
+    "pos": "noun",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "id": 9,
+      "placement": "S",
+      "nomination": "roof tile versus brick",
+      "locator": "mojaprvalaska:laa043:laska043-p8s1",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+      "s": "Chris sa zasmial a pomrvil sa na tvrdých hranatých škridlách.",
+      "q": "Na akom stavebnom materiáli sa Chris pomrvil?",
+      "alternative": "tehlách",
+      "a": "Na strešnej krytine.",
+      "b": "Na murovacom materiáli.",
+      "sense": "druh stavebného materiálu",
+      "strategy": "contrast-first",
+      "changes": "škridlách → tehlách",
+      "preserved": "Na akom stavebnom materiáli sa Chris pomrvil?",
+      "necessity": "druh stavebného materiálu rozhoduje medzi odpoveďami.",
+      "alternatives": [
+        "na strešnej krytine",
+        "na murovacom materiáli"
+      ],
+      "assumptions": "Conventional uses of roof tiles and bricks."
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "mojaprvalaska:laa043:laska043-p8s1",
+      "text": "Chris sa zasmial a pomrvil sa na tvrdých hranatých škridlách.",
+      "form": "škridlách",
+      "tag": "Case=Loc|Gender=Fem|Number=Plur",
+      "token": "10"
+    },
+    "exact_target": true,
+    "derivation": "verbatim",
+    "preservation": {
+      "opcodes": [
+        [
+          "equal",
+          [
+            "Chris",
+            "sa",
+            "zasmial",
+            "a",
+            "pomrvil",
+            "sa",
+            "na",
+            "tvrdých",
+            "hranatých",
+            "škridlách",
+            "."
+          ],
+          [
+            "Chris",
+            "sa",
+            "zasmial",
+            "a",
+            "pomrvil",
+            "sa",
+            "na",
+            "tvrdých",
+            "hranatých",
+            "škridlách",
+            "."
+          ]
+        ]
+      ],
+      "retained_in_order": 11,
+      "original_tokens": 11,
+      "derived_tokens": 11,
+      "immediate_context": [
+        [
+          [
+            "hranatých"
+          ],
+          [
+            "."
+          ]
+        ],
+        [
+          [
+            "hranatých"
+          ],
+          [
+            "."
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "Chris sa zasmial a pomrvil sa na tvrdých hranatých […].",
+    "mutated": "Chris sa zasmial a pomrvil sa na tvrdých hranatých tehlách."
+  },
+  {
+    "arm": "C",
+    "id": 9,
+    "word": "škridla",
+    "placement": "Q",
+    "pos": "noun",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "id": 9,
+      "placement": "Q",
+      "nomination": "roof tile versus brick",
+      "locator": "mojaprvalaska:laa043:laska043-p8s1",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+      "s": "Igor sedel na kope strešnej krytiny a Eva na kope materiálu na murovanie.",
+      "q": "Kto sedel na tvrdých hranatých škridlách?",
+      "alternative": "tehlách",
+      "a": "Igor.",
+      "b": "Eva.",
+      "sense": "materiál pod osobou",
+      "strategy": "contrast-first",
+      "changes": "škridlách → tehlách",
+      "preserved": "Igor sedel na kope strešnej krytiny a Eva na kope materiálu na murovanie.",
+      "necessity": "materiál pod osobou rozhoduje medzi odpoveďami.",
+      "alternatives": [
+        "igor",
+        "eva"
+      ],
+      "assumptions": "Conventional uses of roof tiles and bricks."
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "mojaprvalaska:laa043:laska043-p8s1",
+      "text": "Chris sa zasmial a pomrvil sa na tvrdých hranatých škridlách.",
+      "form": "škridlách",
+      "tag": "Case=Loc|Gender=Fem|Number=Plur",
+      "token": "10"
+    },
+    "exact_target": true,
+    "derivation": "derived interrogative",
+    "preservation": {
+      "opcodes": [
+        [
+          "replace",
+          [
+            "Chris",
+            "sa",
+            "zasmial",
+            "a",
+            "pomrvil",
+            "sa"
+          ],
+          [
+            "Kto",
+            "sedel"
+          ]
+        ],
+        [
+          "equal",
+          [
+            "na",
+            "tvrdých",
+            "hranatých",
+            "škridlách"
+          ],
+          [
+            "na",
+            "tvrdých",
+            "hranatých",
+            "škridlách"
+          ]
+        ],
+        [
+          "replace",
+          [
+            "."
+          ],
+          [
+            "?"
+          ]
+        ]
+      ],
+      "retained_in_order": 4,
+      "original_tokens": 11,
+      "derived_tokens": 7,
+      "immediate_context": [
+        [
+          [
+            "hranatých"
+          ],
+          [
+            "."
+          ]
+        ],
+        [
+          [
+            "hranatých"
+          ],
+          [
+            "?"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "Kto sedel na tvrdých hranatých […]?",
+    "mutated": "Kto sedel na tvrdých hranatých tehlách?"
+  },
+  {
+    "arm": "C",
+    "id": 10,
+    "word": "odstať",
+    "placement": "S",
+    "pos": "verb",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": false,
+    "submission": {
+      "id": 10,
+      "placement": "S",
+      "status": "abstain",
+      "reason": "No supplied anchor."
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "C",
+    "id": 10,
+    "word": "odstať",
+    "placement": "Q",
+    "pos": "verb",
+    "population": "primary",
+    "order": "source-first",
+    "has_source": false,
+    "submission": {
+      "id": 10,
+      "placement": "Q",
+      "status": "abstain",
+      "reason": "No supplied anchor."
+    },
+    "outcome": "abstain"
+  },
+  {
+    "arm": "C",
+    "id": 11,
+    "word": "obliecť",
+    "placement": "S",
+    "pos": "verb",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "id": 11,
+      "placement": "S",
+      "nomination": "put on versus take off",
+      "locator": "rozpravky:aladin46:aladin46-p12s2",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+      "s": "“ Stále by ti hovorili, kam máš ísť a čo si máš obliecť.“",
+      "q": "Čo by mu prikazovali robiť s vybraným oblečením?",
+      "alternative": "vyzliecť",
+      "a": "Dať si ho na seba.",
+      "b": "Dať si ho zo seba dole.",
+      "sense": "smer zmeny oblečenia",
+      "strategy": "contrast-first",
+      "changes": "obliecť → vyzliecť",
+      "preserved": "Čo by mu prikazovali robiť s vybraným oblečením?",
+      "necessity": "smer zmeny oblečenia rozhoduje medzi odpoveďami.",
+      "alternatives": [
+        "dať si ho na seba",
+        "dať si ho zo seba dole"
+      ],
+      "assumptions": "Ordinary literal reading."
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "rozpravky:aladin46:aladin46-p12s2",
+      "text": "“ Stále by ti hovorili, kam máš ísť a čo si máš obliecť.“",
+      "form": "obliecť",
+      "tag": "Aspect=Perf|Polarity=Pos|VerbForm=Inf",
+      "token": "14"
+    },
+    "exact_target": true,
+    "derivation": "verbatim",
+    "preservation": {
+      "opcodes": [
+        [
+          "equal",
+          [
+            "“",
+            "Stále",
+            "by",
+            "ti",
+            "hovorili",
+            ",",
+            "kam",
+            "máš",
+            "ísť",
+            "a",
+            "čo",
+            "si",
+            "máš",
+            "obliecť",
+            ".",
+            "“"
+          ],
+          [
+            "“",
+            "Stále",
+            "by",
+            "ti",
+            "hovorili",
+            ",",
+            "kam",
+            "máš",
+            "ísť",
+            "a",
+            "čo",
+            "si",
+            "máš",
+            "obliecť",
+            ".",
+            "“"
+          ]
+        ]
+      ],
+      "retained_in_order": 16,
+      "original_tokens": 16,
+      "derived_tokens": 16,
+      "immediate_context": [
+        [
+          [
+            "máš"
+          ],
+          [
+            "."
+          ]
+        ],
+        [
+          [
+            "máš"
+          ],
+          [
+            "."
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "“ Stále by ti hovorili, kam máš ísť a čo si máš […].“",
+    "mutated": "“ Stále by ti hovorili, kam máš ísť a čo si máš vyzliecť.“"
+  },
+  {
+    "arm": "C",
+    "id": 11,
+    "word": "obliecť",
+    "placement": "Q",
+    "pos": "verb",
+    "population": "primary",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "id": 11,
+      "placement": "Q",
+      "nomination": "put on versus take off",
+      "locator": "rozpravky:aladin46:aladin46-p12s2",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+      "s": "Pred odchodom si daj dole pyžamo a natiahni si sveter.",
+      "q": "Čo si máš obliecť?",
+      "alternative": "vyzliecť",
+      "a": "Sveter.",
+      "b": "Pyžamo.",
+      "sense": "opačné úkony pri prezliekaní",
+      "strategy": "contrast-first",
+      "changes": "obliecť → vyzliecť",
+      "preserved": "Pred odchodom si daj dole pyžamo a natiahni si sveter.",
+      "necessity": "opačné úkony pri prezliekaní rozhoduje medzi odpoveďami.",
+      "alternatives": [
+        "sveter",
+        "pyžamo"
+      ],
+      "assumptions": "Ordinary literal reading."
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "rozpravky:aladin46:aladin46-p12s2",
+      "text": "“ Stále by ti hovorili, kam máš ísť a čo si máš obliecť.“",
+      "form": "obliecť",
+      "tag": "Aspect=Perf|Polarity=Pos|VerbForm=Inf",
+      "token": "14"
+    },
+    "exact_target": true,
+    "derivation": "derived interrogative",
+    "preservation": {
+      "opcodes": [
+        [
+          "replace",
+          [
+            "“",
+            "Stále",
+            "by",
+            "ti",
+            "hovorili",
+            ",",
+            "kam",
+            "máš",
+            "ísť",
+            "a",
+            "čo"
+          ],
+          [
+            "Čo"
+          ]
+        ],
+        [
+          "equal",
+          [
+            "si",
+            "máš",
+            "obliecť"
+          ],
+          [
+            "si",
+            "máš",
+            "obliecť"
+          ]
+        ],
+        [
+          "replace",
+          [
+            ".",
+            "“"
+          ],
+          [
+            "?"
+          ]
+        ]
+      ],
+      "retained_in_order": 3,
+      "original_tokens": 16,
+      "derived_tokens": 5,
+      "immediate_context": [
+        [
+          [
+            "máš"
+          ],
+          [
+            "."
+          ]
+        ],
+        [
+          [
+            "máš"
+          ],
+          [
+            "?"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "Čo si máš […]?",
+    "mutated": "Čo si máš vyzliecť?"
+  },
+  {
+    "arm": "C",
+    "id": 12,
+    "word": "kožuch",
+    "placement": "S",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "id": 12,
+      "placement": "S",
+      "locator": "rozpravky:kd12:kd12-p5s3",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+      "s": "“ To si mi iba kožuch pošteklil.“",
+      "q": "Kde pocítil pošteklenie?",
+      "alternative": "nos",
+      "a": "Na srsti.",
+      "b": "Na čuchovom orgáne.",
+      "sense": "zasiahnutá časť tela",
+      "strategy": "source-first",
+      "changes": "kožuch → nos",
+      "preserved": "Kde pocítil pošteklenie?",
+      "necessity": "zasiahnutá časť tela rozhoduje medzi odpoveďami.",
+      "alternatives": [
+        "na srsti",
+        "na čuchovom orgáne"
+      ],
+      "assumptions": "Animal-fur reading; supplied plant alternatives rejected."
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "rozpravky:kd12:kd12-p5s3",
+      "text": "“ To si mi iba kožuch pošteklil.“",
+      "form": "kožuch",
+      "tag": "Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing",
+      "token": "6"
+    },
+    "exact_target": true,
+    "derivation": "verbatim",
+    "preservation": {
+      "opcodes": [
+        [
+          "equal",
+          [
+            "“",
+            "To",
+            "si",
+            "mi",
+            "iba",
+            "kožuch",
+            "pošteklil",
+            ".",
+            "“"
+          ],
+          [
+            "“",
+            "To",
+            "si",
+            "mi",
+            "iba",
+            "kožuch",
+            "pošteklil",
+            ".",
+            "“"
+          ]
+        ]
+      ],
+      "retained_in_order": 9,
+      "original_tokens": 9,
+      "derived_tokens": 9,
+      "immediate_context": [
+        [
+          [
+            "iba"
+          ],
+          [
+            "pošteklil"
+          ]
+        ],
+        [
+          [
+            "iba"
+          ],
+          [
+            "pošteklil"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "“ To si mi iba […] pošteklil.“",
+    "mutated": "“ To si mi iba nos pošteklil.“"
+  },
+  {
+    "arm": "C",
+    "id": 12,
+    "word": "kožuch",
+    "placement": "Q",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "id": 12,
+      "placement": "Q",
+      "locator": "rozpravky:kd12:kd12-p5s3",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+      "s": "Líške pošteklil srsť chvostom a ňufák pierkom.",
+      "q": "Čím jej pošteklil kožuch?",
+      "alternative": "nos",
+      "a": "Chvostom.",
+      "b": "Pierkom.",
+      "sense": "miesto dotyku určuje nástroj",
+      "strategy": "source-first",
+      "changes": "kožuch → nos",
+      "preserved": "Líške pošteklil srsť chvostom a ňufák pierkom.",
+      "necessity": "miesto dotyku určuje nástroj rozhoduje medzi odpoveďami.",
+      "alternatives": [
+        "chvostom",
+        "pierkom"
+      ],
+      "assumptions": "Animal-fur reading; supplied plant alternatives rejected."
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "rozpravky:kd12:kd12-p5s3",
+      "text": "“ To si mi iba kožuch pošteklil.“",
+      "form": "kožuch",
+      "tag": "Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing",
+      "token": "6"
+    },
+    "exact_target": true,
+    "derivation": "derived interrogative",
+    "preservation": {
+      "opcodes": [
+        [
+          "replace",
+          [
+            "“",
+            "To",
+            "si",
+            "mi",
+            "iba"
+          ],
+          [
+            "Čím",
+            "jej",
+            "pošteklil"
+          ]
+        ],
+        [
+          "equal",
+          [
+            "kožuch"
+          ],
+          [
+            "kožuch"
+          ]
+        ],
+        [
+          "replace",
+          [
+            "pošteklil",
+            ".",
+            "“"
+          ],
+          [
+            "?"
+          ]
+        ]
+      ],
+      "retained_in_order": 1,
+      "original_tokens": 9,
+      "derived_tokens": 5,
+      "immediate_context": [
+        [
+          [
+            "iba"
+          ],
+          [
+            "pošteklil"
+          ]
+        ],
+        [
+          [
+            "pošteklil"
+          ],
+          [
+            "?"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "Čím jej pošteklil […]?",
+    "mutated": "Čím jej pošteklil nos?"
+  },
+  {
+    "arm": "C",
+    "id": 13,
+    "word": "mláďa",
+    "placement": "S",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "id": 13,
+      "placement": "S",
+      "nomination": "young versus adult animal",
+      "locator": "rozpravky:kd03:kd03-p5s1",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+      "s": "“ Ľudské mláďa nemôže ostať so svorkou.“",
+      "q": "Čo sa dozvedáme o človeku, ktorý nemôže ostať so svorkou?",
+      "alternative": "dvojča",
+      "a": "Je ešte nedospelý.",
+      "b": "Narodil sa spolu so súrodencom.",
+      "sense": "vek alebo okolnosti narodenia",
+      "strategy": "contrast-first",
+      "changes": "mláďa → dvojča",
+      "preserved": "Čo sa dozvedáme o človeku, ktorý nemôže ostať so svorkou?",
+      "necessity": "vek alebo okolnosti narodenia rozhoduje medzi odpoveďami.",
+      "alternatives": [
+        "je ešte nedospelý",
+        "narodil sa spolu so súrodencom"
+      ],
+      "assumptions": "Human adult replacement conflicts with neuter agreement; twin supplies a different identifying fact. Seed proposals rejected."
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "rozpravky:kd03:kd03-p5s1",
+      "text": "“ Ľudské mláďa nemôže ostať so svorkou.“",
+      "form": "mláďa",
+      "tag": "Case=Nom|Gender=Neut|Number=Sing",
+      "token": "3"
+    },
+    "exact_target": true,
+    "derivation": "verbatim",
+    "preservation": {
+      "opcodes": [
+        [
+          "equal",
+          [
+            "“",
+            "Ľudské",
+            "mláďa",
+            "nemôže",
+            "ostať",
+            "so",
+            "svorkou",
+            ".",
+            "“"
+          ],
+          [
+            "“",
+            "Ľudské",
+            "mláďa",
+            "nemôže",
+            "ostať",
+            "so",
+            "svorkou",
+            ".",
+            "“"
+          ]
+        ]
+      ],
+      "retained_in_order": 9,
+      "original_tokens": 9,
+      "derived_tokens": 9,
+      "immediate_context": [
+        [
+          [
+            "Ľudské"
+          ],
+          [
+            "nemôže"
+          ]
+        ],
+        [
+          [
+            "Ľudské"
+          ],
+          [
+            "nemôže"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "“ Ľudské […] nemôže ostať so svorkou.“",
+    "mutated": "“ Ľudské dvojča nemôže ostať so svorkou.“"
+  },
+  {
+    "arm": "C",
+    "id": 13,
+    "word": "mláďa",
+    "placement": "Q",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "id": 13,
+      "placement": "Q",
+      "nomination": "young versus adult animal",
+      "locator": "rozpravky:kd03:kd03-p5s1",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+      "s": "Zo skupiny ľudí s vlkmi putuje malé dieťa menom Eva a dospelý Ivan, ktorý má brata narodeného v ten istý deň z toho istého pôrodu.",
+      "q": "Ktoré ľudské mláďa putuje s vlkmi?",
+      "alternative": "dvojča",
+      "a": "Eva.",
+      "b": "Ivan.",
+      "sense": "vek alebo okolnosti narodenia",
+      "strategy": "contrast-first",
+      "changes": "mláďa → dvojča",
+      "preserved": "Zo skupiny ľudí s vlkmi putuje malé dieťa menom Eva a dospelý Ivan, ktorý má brata narodeného v ten istý deň z toho istého pôrodu.",
+      "necessity": "vek alebo okolnosti narodenia rozhoduje medzi odpoveďami.",
+      "alternatives": [
+        "eva",
+        "ivan"
+      ],
+      "assumptions": "Human adult replacement conflicts with neuter agreement; twin supplies a different identifying fact. Seed proposals rejected."
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "rozpravky:kd03:kd03-p5s1",
+      "text": "“ Ľudské mláďa nemôže ostať so svorkou.“",
+      "form": "mláďa",
+      "tag": "Case=Nom|Gender=Neut|Number=Sing",
+      "token": "3"
+    },
+    "exact_target": true,
+    "derivation": "derived interrogative",
+    "preservation": {
+      "opcodes": [
+        [
+          "replace",
+          [
+            "“",
+            "Ľudské"
+          ],
+          [
+            "Ktoré",
+            "ľudské"
+          ]
+        ],
+        [
+          "equal",
+          [
+            "mláďa"
+          ],
+          [
+            "mláďa"
+          ]
+        ],
+        [
+          "replace",
+          [
+            "nemôže",
+            "ostať",
+            "so",
+            "svorkou",
+            ".",
+            "“"
+          ],
+          [
+            "putuje",
+            "s",
+            "vlkmi",
+            "?"
+          ]
+        ]
+      ],
+      "retained_in_order": 1,
+      "original_tokens": 9,
+      "derived_tokens": 7,
+      "immediate_context": [
+        [
+          [
+            "Ľudské"
+          ],
+          [
+            "nemôže"
+          ]
+        ],
+        [
+          [
+            "ľudské"
+          ],
+          [
+            "putuje"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "Ktoré ľudské […] putuje s vlkmi?",
+    "mutated": "Ktoré ľudské dvojča putuje s vlkmi?"
+  },
+  {
+    "arm": "C",
+    "id": 14,
+    "word": "kráľovná",
+    "placement": "S",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "id": 14,
+      "placement": "S",
+      "locator": "wikipedia2:wiki-nove-009:wiki_nove_009-p2s2",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+      "s": "Jeho otcom bol kráľ Jazdkart II., matkou kráľovná Dénak.",
+      "q": "Aký titul mala jeho matka?",
+      "alternative": "princezná",
+      "a": "Titul kráľovnej.",
+      "b": "Titul princeznej.",
+      "sense": "hodnosť matky",
+      "strategy": "source-first",
+      "changes": "kráľovná → princezná",
+      "preserved": "Aký titul mala jeho matka?",
+      "necessity": "hodnosť matky rozhoduje medzi odpoveďami.",
+      "alternatives": [
+        "titul kráľovnej",
+        "titul princeznej"
+      ],
+      "assumptions": "Royal family reading; supplied options lack suitable forms."
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "wikipedia2:wiki-nove-009:wiki_nove_009-p2s2",
+      "text": "Jeho otcom bol kráľ Jazdkart II., matkou kráľovná Dénak.",
+      "form": "kráľovná",
+      "tag": "Case=Nom|Gender=Fem|Number=Sing",
+      "token": "10"
+    },
+    "exact_target": true,
+    "derivation": "verbatim",
+    "preservation": {
+      "opcodes": [
+        [
+          "equal",
+          [
+            "Jeho",
+            "otcom",
+            "bol",
+            "kráľ",
+            "Jazdkart",
+            "II",
+            ".",
+            ",",
+            "matkou",
+            "kráľovná",
+            "Dénak",
+            "."
+          ],
+          [
+            "Jeho",
+            "otcom",
+            "bol",
+            "kráľ",
+            "Jazdkart",
+            "II",
+            ".",
+            ",",
+            "matkou",
+            "kráľovná",
+            "Dénak",
+            "."
+          ]
+        ]
+      ],
+      "retained_in_order": 12,
+      "original_tokens": 12,
+      "derived_tokens": 12,
+      "immediate_context": [
+        [
+          [
+            "matkou"
+          ],
+          [
+            "Dénak"
+          ]
+        ],
+        [
+          [
+            "matkou"
+          ],
+          [
+            "Dénak"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "Jeho otcom bol kráľ Jazdkart II., matkou […] Dénak.",
+    "mutated": "Jeho otcom bol kráľ Jazdkart II., matkou princezná Dénak."
+  },
+  {
+    "arm": "C",
+    "id": 14,
+    "word": "kráľovná",
+    "placement": "Q",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "source-first",
+    "has_source": true,
+    "submission": {
+      "id": 14,
+      "placement": "Q",
+      "locator": "wikipedia2:wiki-nove-009:wiki_nove_009-p2s2",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+      "s": "V príbehu sedela panovníčka pri okne a jej dcéra pri dverách.",
+      "q": "Kde sedela kráľovná?",
+      "alternative": "princezná",
+      "a": "Pri okne.",
+      "b": "Pri dverách.",
+      "sense": "hodnosť určuje miesto",
+      "strategy": "source-first",
+      "changes": "kráľovná → princezná",
+      "preserved": "V príbehu sedela panovníčka pri okne a jej dcéra pri dverách.",
+      "necessity": "hodnosť určuje miesto rozhoduje medzi odpoveďami.",
+      "alternatives": [
+        "pri okne",
+        "pri dverách"
+      ],
+      "assumptions": "Royal family reading; supplied options lack suitable forms."
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "wikipedia2:wiki-nove-009:wiki_nove_009-p2s2",
+      "text": "Jeho otcom bol kráľ Jazdkart II., matkou kráľovná Dénak.",
+      "form": "kráľovná",
+      "tag": "Case=Nom|Gender=Fem|Number=Sing",
+      "token": "10"
+    },
+    "exact_target": true,
+    "derivation": "derived interrogative",
+    "preservation": {
+      "opcodes": [
+        [
+          "replace",
+          [
+            "Jeho",
+            "otcom",
+            "bol",
+            "kráľ",
+            "Jazdkart",
+            "II",
+            ".",
+            ",",
+            "matkou"
+          ],
+          [
+            "Kde",
+            "sedela"
+          ]
+        ],
+        [
+          "equal",
+          [
+            "kráľovná"
+          ],
+          [
+            "kráľovná"
+          ]
+        ],
+        [
+          "replace",
+          [
+            "Dénak",
+            "."
+          ],
+          [
+            "?"
+          ]
+        ]
+      ],
+      "retained_in_order": 1,
+      "original_tokens": 12,
+      "derived_tokens": 4,
+      "immediate_context": [
+        [
+          [
+            "matkou"
+          ],
+          [
+            "Dénak"
+          ]
+        ],
+        [
+          [
+            "sedela"
+          ],
+          [
+            "?"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "Kde sedela […]?",
+    "mutated": "Kde sedela princezná?"
+  },
+  {
+    "arm": "C",
+    "id": 15,
+    "word": "kukurica",
+    "placement": "S",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "id": 15,
+      "placement": "S",
+      "nomination": "maize versus wheat",
+      "locator": "rozpravky:maja44:maja44-p8s2",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+      "s": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+      "q": "Akú plodinu mali včielky priniesť?",
+      "alternative": "pšenicu",
+      "a": "Obilie s klasmi v šúľkoch.",
+      "b": "Pšenicu.",
+      "sense": "druh obilniny",
+      "strategy": "contrast-first",
+      "changes": "kukuricu → pšenicu",
+      "preserved": "Akú plodinu mali včielky priniesť?",
+      "necessity": "druh obilniny rozhoduje medzi odpoveďami.",
+      "alternatives": [
+        "obilie s klasmi v šúľkoch",
+        "pšenicu"
+      ],
+      "assumptions": "Story-world gathering; animal options rejected."
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "rozpravky:maja44:maja44-p8s2",
+      "text": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+      "form": "kukuricu",
+      "tag": "Case=Acc|Gender=Fem|Number=Sing",
+      "token": "11"
+    },
+    "exact_target": true,
+    "derivation": "verbatim",
+    "preservation": {
+      "opcodes": [
+        [
+          "equal",
+          [
+            "Kasandra",
+            "preto",
+            "vyslala",
+            "včielky",
+            "popoludní",
+            "na",
+            "pole",
+            ",",
+            "aby",
+            "nazbierali",
+            "kukuricu",
+            "."
+          ],
+          [
+            "Kasandra",
+            "preto",
+            "vyslala",
+            "včielky",
+            "popoludní",
+            "na",
+            "pole",
+            ",",
+            "aby",
+            "nazbierali",
+            "kukuricu",
+            "."
+          ]
+        ]
+      ],
+      "retained_in_order": 12,
+      "original_tokens": 12,
+      "derived_tokens": 12,
+      "immediate_context": [
+        [
+          [
+            "nazbierali"
+          ],
+          [
+            "."
+          ]
+        ],
+        [
+          [
+            "nazbierali"
+          ],
+          [
+            "."
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali […].",
+    "mutated": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali pšenicu."
+  },
+  {
+    "arm": "C",
+    "id": 15,
+    "word": "kukurica",
+    "placement": "Q",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "contrast-first",
+    "has_source": true,
+    "submission": {
+      "id": 15,
+      "placement": "Q",
+      "nomination": "maize versus wheat",
+      "locator": "rozpravky:maja44:maja44-p8s2",
+      "source": "UD Slovak-SNK r2.15, CC BY-SA 4.0",
+      "s": "Na západnom poli dozreli šúľky a na východnom dozreli klasy pšenice.",
+      "q": "Kam vyslala Kasandra včielky, aby nazbierali kukuricu?",
+      "alternative": "pšenicu",
+      "a": "Na západné pole.",
+      "b": "Na východné pole.",
+      "sense": "plodina určuje miesto",
+      "strategy": "contrast-first",
+      "changes": "kukuricu → pšenicu",
+      "preserved": "Na západnom poli dozreli šúľky a na východnom dozreli klasy pšenice.",
+      "necessity": "plodina určuje miesto rozhoduje medzi odpoveďami.",
+      "alternatives": [
+        "na západné pole",
+        "na východné pole"
+      ],
+      "assumptions": "Story-world gathering; animal options rejected."
+    },
+    "outcome": "formal pass",
+    "source": {
+      "locator": "rozpravky:maja44:maja44-p8s2",
+      "text": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+      "form": "kukuricu",
+      "tag": "Case=Acc|Gender=Fem|Number=Sing",
+      "token": "11"
+    },
+    "exact_target": true,
+    "derivation": "derived interrogative",
+    "preservation": {
+      "opcodes": [
+        [
+          "insert",
+          [],
+          [
+            "Kam",
+            "vyslala"
+          ]
+        ],
+        [
+          "equal",
+          [
+            "Kasandra"
+          ],
+          [
+            "Kasandra"
+          ]
+        ],
+        [
+          "delete",
+          [
+            "preto",
+            "vyslala"
+          ],
+          []
+        ],
+        [
+          "equal",
+          [
+            "včielky"
+          ],
+          [
+            "včielky"
+          ]
+        ],
+        [
+          "delete",
+          [
+            "popoludní",
+            "na",
+            "pole"
+          ],
+          []
+        ],
+        [
+          "equal",
+          [
+            ",",
+            "aby",
+            "nazbierali",
+            "kukuricu"
+          ],
+          [
+            ",",
+            "aby",
+            "nazbierali",
+            "kukuricu"
+          ]
+        ],
+        [
+          "replace",
+          [
+            "."
+          ],
+          [
+            "?"
+          ]
+        ]
+      ],
+      "retained_in_order": 6,
+      "original_tokens": 12,
+      "derived_tokens": 9,
+      "immediate_context": [
+        [
+          [
+            "nazbierali"
+          ],
+          [
+            "."
+          ]
+        ],
+        [
+          [
+            "nazbierali"
+          ],
+          [
+            "?"
+          ]
+        ]
+      ]
+    },
+    "checks": {
+      "single_word": true,
+      "anchor": true,
+      "different_keys": true,
+      "target_free": true
+    },
+    "leaks": [],
+    "masked": "Kam vyslala Kasandra včielky, aby nazbierali […]?",
+    "mutated": "Kam vyslala Kasandra včielky, aby nazbierali pšenicu?"
+  }
+]

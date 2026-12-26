@@ -1,0 +1,1845 @@
+{
+  "arm/placement/population/budget": {
+    "A/S/primary/1": {
+      "opportunities": 12,
+      "sourced": 7,
+      "selected candidate": 6,
+      "structural pass": 6,
+      "fail": 2,
+      "abstain": 6,
+      "inconclusive": 1,
+      "pass": 3
+    },
+    "A/Q/primary/1": {
+      "opportunities": 12,
+      "sourced": 7,
+      "selected candidate": 6,
+      "structural pass": 6,
+      "fail": 5,
+      "abstain": 6,
+      "pass": 1
+    },
+    "A/Q/primary/3": {
+      "opportunities": 6,
+      "sourced": 3,
+      "selected candidate": 3,
+      "structural pass": 3,
+      "inconclusive": 1,
+      "abstain": 3,
+      "fail": 2
+    },
+    "A/Q/primary/5": {
+      "opportunities": 6,
+      "sourced": 3,
+      "selected candidate": 3,
+      "structural pass": 3,
+      "inconclusive": 1,
+      "abstain": 3,
+      "fail": 2
+    },
+    "A/S/diagnostic/1": {
+      "opportunities": 4,
+      "sourced": 4,
+      "selected candidate": 4,
+      "structural pass": 4,
+      "pass": 4
+    },
+    "A/Q/diagnostic/1": {
+      "opportunities": 4,
+      "sourced": 4,
+      "selected candidate": 4,
+      "structural pass": 4,
+      "fail": 2,
+      "pass": 2
+    },
+    "A/Q/diagnostic/3": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "pass": 2
+    },
+    "A/Q/diagnostic/5": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "pass": 2
+    },
+    "B/Q/primary/1": {
+      "opportunities": 12,
+      "sourced": 7,
+      "selected candidate": 7,
+      "structural pass": 6,
+      "fail": 6,
+      "abstain": 5,
+      "structural rejection": 1
+    },
+    "B/Q/primary/3": {
+      "opportunities": 6,
+      "sourced": 3,
+      "selected candidate": 3,
+      "structural pass": 3,
+      "fail": 3,
+      "abstain": 3
+    },
+    "B/Q/primary/5": {
+      "opportunities": 6,
+      "sourced": 3,
+      "selected candidate": 3,
+      "structural pass": 3,
+      "fail": 3,
+      "abstain": 3
+    },
+    "B/Q/diagnostic/1": {
+      "opportunities": 4,
+      "sourced": 4,
+      "selected candidate": 4,
+      "structural pass": 4,
+      "pass": 1,
+      "fail": 3
+    },
+    "B/Q/diagnostic/3": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "pass": 2
+    },
+    "B/Q/diagnostic/5": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "pass": 2
+    },
+    "C/Q/primary/1": {
+      "opportunities": 12,
+      "sourced": 7,
+      "selected candidate": 5,
+      "structural pass": 4,
+      "abstain": 7,
+      "structural rejection": 1,
+      "fail": 4
+    },
+    "C/Q/primary/3": {
+      "opportunities": 6,
+      "sourced": 3,
+      "selected candidate": 3,
+      "structural pass": 2,
+      "fail": 2,
+      "abstain": 3,
+      "structural rejection": 1
+    },
+    "C/Q/primary/5": {
+      "opportunities": 6,
+      "sourced": 3,
+      "selected candidate": 3,
+      "structural pass": 2,
+      "fail": 2,
+      "abstain": 3,
+      "structural rejection": 1
+    },
+    "C/Q/diagnostic/1": {
+      "opportunities": 4,
+      "sourced": 4,
+      "selected candidate": 4,
+      "structural pass": 4,
+      "pass": 3,
+      "fail": 1
+    },
+    "C/Q/diagnostic/3": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "pass": 2
+    },
+    "C/Q/diagnostic/5": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "pass": 2
+    },
+    "D/Q/primary/1": {
+      "opportunities": 12,
+      "sourced": 7,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "abstain": 10,
+      "fail": 2
+    },
+    "D/Q/diagnostic/1": {
+      "opportunities": 4,
+      "sourced": 4,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "inconclusive": 1,
+      "abstain": 2,
+      "fail": 1
+    },
+    "E/Q/primary/1": {
+      "opportunities": 12,
+      "sourced": 7,
+      "selected candidate": 3,
+      "structural pass": 3,
+      "abstain": 9,
+      "fail": 3
+    },
+    "E/Q/diagnostic/1": {
+      "opportunities": 4,
+      "sourced": 4,
+      "selected candidate": 3,
+      "structural pass": 3,
+      "pass": 1,
+      "inconclusive": 1,
+      "fail": 1,
+      "abstain": 1
+    }
+  },
+  "arm/placement/pos/budget": {
+    "A/S/pron/1": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1,
+      "abstain": 1
+    },
+    "A/Q/pron/1": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1,
+      "abstain": 1
+    },
+    "A/S/prep/1": {
+      "opportunities": 2,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "abstain": 1,
+      "fail": 1
+    },
+    "A/Q/prep/1": {
+      "opportunities": 2,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "abstain": 1,
+      "fail": 1
+    },
+    "A/S/adv/1": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "inconclusive": 1,
+      "pass": 1
+    },
+    "A/Q/adv/1": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "fail": 1,
+      "pass": 1
+    },
+    "A/Q/adv/3": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "inconclusive": 1
+    },
+    "A/Q/adv/5": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "inconclusive": 1
+    },
+    "A/S/adj/1": {
+      "opportunities": 2,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 2
+    },
+    "A/Q/adj/1": {
+      "opportunities": 2,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 2
+    },
+    "A/Q/adj/3": {
+      "opportunities": 2,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 2
+    },
+    "A/Q/adj/5": {
+      "opportunities": 2,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 2
+    },
+    "A/S/noun/1": {
+      "opportunities": 4,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "abstain": 2,
+      "pass": 2
+    },
+    "A/Q/noun/1": {
+      "opportunities": 4,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "abstain": 2,
+      "pass": 1,
+      "fail": 1
+    },
+    "A/Q/noun/3": {
+      "opportunities": 1,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 1
+    },
+    "A/Q/noun/5": {
+      "opportunities": 1,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 1
+    },
+    "A/S/verb/1": {
+      "opportunities": 4,
+      "sourced": 4,
+      "selected candidate": 4,
+      "structural pass": 4,
+      "pass": 4
+    },
+    "A/Q/verb/1": {
+      "opportunities": 4,
+      "sourced": 4,
+      "selected candidate": 4,
+      "structural pass": 4,
+      "fail": 3,
+      "pass": 1
+    },
+    "A/Q/verb/3": {
+      "opportunities": 4,
+      "sourced": 4,
+      "selected candidate": 4,
+      "structural pass": 4,
+      "fail": 2,
+      "pass": 2
+    },
+    "A/Q/verb/5": {
+      "opportunities": 4,
+      "sourced": 4,
+      "selected candidate": 4,
+      "structural pass": 4,
+      "fail": 2,
+      "pass": 2
+    },
+    "B/Q/pron/1": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "fail": 2
+    },
+    "B/Q/prep/1": {
+      "opportunities": 2,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "abstain": 1,
+      "fail": 1
+    },
+    "B/Q/adv/1": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 1,
+      "fail": 1,
+      "structural rejection": 1
+    },
+    "B/Q/adv/3": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "B/Q/adv/5": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "B/Q/adj/1": {
+      "opportunities": 2,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 2
+    },
+    "B/Q/adj/3": {
+      "opportunities": 2,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 2
+    },
+    "B/Q/adj/5": {
+      "opportunities": 2,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 2
+    },
+    "B/Q/noun/1": {
+      "opportunities": 4,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "abstain": 2,
+      "fail": 2
+    },
+    "B/Q/noun/3": {
+      "opportunities": 1,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 1
+    },
+    "B/Q/noun/5": {
+      "opportunities": 1,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 1
+    },
+    "B/Q/verb/1": {
+      "opportunities": 4,
+      "sourced": 4,
+      "selected candidate": 4,
+      "structural pass": 4,
+      "fail": 3,
+      "pass": 1
+    },
+    "B/Q/verb/3": {
+      "opportunities": 4,
+      "sourced": 4,
+      "selected candidate": 4,
+      "structural pass": 4,
+      "fail": 2,
+      "pass": 2
+    },
+    "B/Q/verb/5": {
+      "opportunities": 4,
+      "sourced": 4,
+      "selected candidate": 4,
+      "structural pass": 4,
+      "fail": 2,
+      "pass": 2
+    },
+    "C/Q/pron/1": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 2
+    },
+    "C/Q/prep/1": {
+      "opportunities": 2,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 0,
+      "abstain": 1,
+      "structural rejection": 1
+    },
+    "C/Q/adv/1": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "fail": 2
+    },
+    "C/Q/adv/3": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "C/Q/adv/5": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "C/Q/adj/1": {
+      "opportunities": 2,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 2
+    },
+    "C/Q/adj/3": {
+      "opportunities": 2,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 2
+    },
+    "C/Q/adj/5": {
+      "opportunities": 2,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 2
+    },
+    "C/Q/noun/1": {
+      "opportunities": 4,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "abstain": 2,
+      "pass": 1,
+      "fail": 1
+    },
+    "C/Q/noun/3": {
+      "opportunities": 1,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 1
+    },
+    "C/Q/noun/5": {
+      "opportunities": 1,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 1
+    },
+    "C/Q/verb/1": {
+      "opportunities": 4,
+      "sourced": 4,
+      "selected candidate": 4,
+      "structural pass": 4,
+      "fail": 2,
+      "pass": 2
+    },
+    "C/Q/verb/3": {
+      "opportunities": 4,
+      "sourced": 4,
+      "selected candidate": 4,
+      "structural pass": 3,
+      "fail": 1,
+      "structural rejection": 1,
+      "pass": 2
+    },
+    "C/Q/verb/5": {
+      "opportunities": 4,
+      "sourced": 4,
+      "selected candidate": 4,
+      "structural pass": 3,
+      "fail": 1,
+      "structural rejection": 1,
+      "pass": 2
+    },
+    "D/Q/pron/1": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 2
+    },
+    "D/Q/prep/1": {
+      "opportunities": 2,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "abstain": 1,
+      "fail": 1
+    },
+    "D/Q/adv/1": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1,
+      "abstain": 1
+    },
+    "D/Q/adj/1": {
+      "opportunities": 2,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 2
+    },
+    "D/Q/noun/1": {
+      "opportunities": 4,
+      "sourced": 2,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "abstain": 3,
+      "fail": 1
+    },
+    "D/Q/verb/1": {
+      "opportunities": 4,
+      "sourced": 4,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "abstain": 3,
+      "inconclusive": 1
+    },
+    "E/Q/pron/1": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 2
+    },
+    "E/Q/prep/1": {
+      "opportunities": 2,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "abstain": 1,
+      "fail": 1
+    },
+    "E/Q/adv/1": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1,
+      "abstain": 1
+    },
+    "E/Q/adj/1": {
+      "opportunities": 2,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 2
+    },
+    "E/Q/noun/1": {
+      "opportunities": 4,
+      "sourced": 2,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "abstain": 3,
+      "fail": 1
+    },
+    "E/Q/verb/1": {
+      "opportunities": 4,
+      "sourced": 4,
+      "selected candidate": 3,
+      "structural pass": 3,
+      "abstain": 1,
+      "fail": 1,
+      "pass": 1,
+      "inconclusive": 1
+    }
+  },
+  "arm/strategy/budget": {
+    "A/Literal substitution in the source statement/1": {
+      "opportunities": 10,
+      "sourced": 10,
+      "selected candidate": 10,
+      "structural pass": 10,
+      "fail": 2,
+      "inconclusive": 1,
+      "pass": 7
+    },
+    "A/Source-based question with a fixed narrative context/1": {
+      "opportunities": 10,
+      "sourced": 10,
+      "selected candidate": 10,
+      "structural pass": 10,
+      "fail": 7,
+      "pass": 3
+    },
+    "A/unsupported/1": {
+      "opportunities": 12,
+      "sourced": 2,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 12
+    },
+    "A/Source-based question with a fixed narrative context/3": {
+      "opportunities": 5,
+      "sourced": 5,
+      "selected candidate": 5,
+      "structural pass": 5,
+      "inconclusive": 1,
+      "fail": 2,
+      "pass": 2
+    },
+    "A/Source-based question with a fixed narrative context/5": {
+      "opportunities": 5,
+      "sourced": 5,
+      "selected candidate": 5,
+      "structural pass": 5,
+      "inconclusive": 1,
+      "fail": 2,
+      "pass": 2
+    },
+    "A/unsupported/3": {
+      "opportunities": 3,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 3
+    },
+    "A/unsupported/5": {
+      "opportunities": 3,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 3
+    },
+    "B/Select a stated fact by the meaning of the substituted word./1": {
+      "opportunities": 11,
+      "sourced": 11,
+      "selected candidate": 11,
+      "structural pass": 10,
+      "fail": 9,
+      "structural rejection": 1,
+      "pass": 1
+    },
+    "B/unsupported/1": {
+      "opportunities": 5,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 5
+    },
+    "B/Select a stated fact by the meaning of the substituted word./3": {
+      "opportunities": 5,
+      "sourced": 5,
+      "selected candidate": 5,
+      "structural pass": 5,
+      "fail": 3,
+      "pass": 2
+    },
+    "B/Select a stated fact by the meaning of the substituted word./5": {
+      "opportunities": 5,
+      "sourced": 5,
+      "selected candidate": 5,
+      "structural pass": 5,
+      "fail": 3,
+      "pass": 2
+    },
+    "B/unsupported/3": {
+      "opportunities": 3,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 3
+    },
+    "B/unsupported/5": {
+      "opportunities": 3,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 3
+    },
+    "C/unsupported/1": {
+      "opportunities": 7,
+      "sourced": 2,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 7
+    },
+    "C/Select the referent or circumstance satisfying the queried predicate./1": {
+      "opportunities": 9,
+      "sourced": 9,
+      "selected candidate": 9,
+      "structural pass": 8,
+      "structural rejection": 1,
+      "fail": 5,
+      "pass": 3
+    },
+    "C/Select the referent or circumstance satisfying the queried predicate./3": {
+      "opportunities": 5,
+      "sourced": 5,
+      "selected candidate": 5,
+      "structural pass": 4,
+      "fail": 2,
+      "structural rejection": 1,
+      "pass": 2
+    },
+    "C/Select the referent or circumstance satisfying the queried predicate./5": {
+      "opportunities": 5,
+      "sourced": 5,
+      "selected candidate": 5,
+      "structural pass": 4,
+      "fail": 2,
+      "structural rejection": 1,
+      "pass": 2
+    },
+    "C/unsupported/3": {
+      "opportunities": 3,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 3
+    },
+    "C/unsupported/5": {
+      "opportunities": 3,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 3
+    },
+    "D/unsupported/1": {
+      "opportunities": 12,
+      "sourced": 7,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 12
+    },
+    "D/Use the question to select a depicted relation and report its associated colour./1": {
+      "opportunities": 4,
+      "sourced": 4,
+      "selected candidate": 4,
+      "structural pass": 4,
+      "fail": 3,
+      "inconclusive": 1
+    },
+    "E/unsupported/1": {
+      "opportunities": 10,
+      "sourced": 5,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 10
+    },
+    "E/Resolve the spoken event to an emblem, then report its pictured bag color./1": {
+      "opportunities": 6,
+      "sourced": 6,
+      "selected candidate": 6,
+      "structural pass": 6,
+      "fail": 4,
+      "pass": 1,
+      "inconclusive": 1
+    }
+  },
+  "arm/form/budget": {
+    "A/čosi/1": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "fail": 2
+    },
+    "A/čo/1": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 2
+    },
+    "A/None/1": {
+      "opportunities": 10,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 10
+    },
+    "A/okolo/1": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "fail": 2
+    },
+    "A/vonku/1": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "inconclusive": 1,
+      "fail": 1
+    },
+    "A/Stále/1": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "pass": 2
+    },
+    "A/Stále/3": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "inconclusive": 1
+    },
+    "A/Stále/5": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "inconclusive": 1
+    },
+    "A/None/3": {
+      "opportunities": 3,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 3
+    },
+    "A/None/5": {
+      "opportunities": 3,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 3
+    },
+    "A/pretvárame/1": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "pass": 1,
+      "fail": 1
+    },
+    "A/pretvárame/3": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "A/pretvárame/5": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "A/nezradil/1": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "pass": 1,
+      "fail": 1
+    },
+    "A/nezradil/3": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "A/nezradil/5": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "A/Vošla/1": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "pass": 1,
+      "fail": 1
+    },
+    "A/Vošla/3": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "A/Vošla/5": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "A/vyšla/1": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "pass": 2
+    },
+    "A/vyšla/3": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "A/vyšla/5": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "A/ruch/1": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "pass": 2
+    },
+    "A/viery/1": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "pass": 1,
+      "fail": 1
+    },
+    "B/čosi/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "B/čo/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "B/None/1": {
+      "opportunities": 5,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 5
+    },
+    "B/okolo/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "B/vonku/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "B/Stále/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 0,
+      "structural rejection": 1
+    },
+    "B/Stále/3": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "B/Stále/5": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "B/None/3": {
+      "opportunities": 3,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 3
+    },
+    "B/None/5": {
+      "opportunities": 3,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 3
+    },
+    "B/pretvárame/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "B/pretvárame/3": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "B/pretvárame/5": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "B/nezradil/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "B/nezradil/3": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "B/nezradil/5": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "B/Vošla/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "B/Vošla/3": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "B/Vošla/5": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "B/vyšla/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "B/vyšla/3": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "B/vyšla/5": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "B/ruch/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "B/viery/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "C/čosi/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 1
+    },
+    "C/čo/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 1
+    },
+    "C/None/1": {
+      "opportunities": 5,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 5
+    },
+    "C/okolo/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 0,
+      "structural rejection": 1
+    },
+    "C/vonku/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "C/Stále/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "C/Stále/3": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "C/Stále/5": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "C/None/3": {
+      "opportunities": 3,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 3
+    },
+    "C/None/5": {
+      "opportunities": 3,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 3
+    },
+    "C/pretvárame/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "C/pretvárame/3": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "C/pretvárame/5": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "C/nezradil/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "C/nezradil/3": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 0,
+      "structural rejection": 1
+    },
+    "C/nezradil/5": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 0,
+      "structural rejection": 1
+    },
+    "C/Vošla/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "C/Vošla/3": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "C/Vošla/5": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "C/vyšla/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "C/vyšla/3": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "C/vyšla/5": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "C/ruch/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "C/viery/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "D/čosi/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 1
+    },
+    "D/čo/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 1
+    },
+    "D/None/1": {
+      "opportunities": 5,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 5
+    },
+    "D/okolo/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "D/vonku/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "D/Stále/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 1
+    },
+    "D/pretvárame/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 1
+    },
+    "D/nezradil/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 1
+    },
+    "D/Vošla/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "inconclusive": 1
+    },
+    "D/vyšla/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 1
+    },
+    "D/ruch/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "D/viery/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 1
+    },
+    "E/čosi/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 1
+    },
+    "E/čo/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 1
+    },
+    "E/None/1": {
+      "opportunities": 5,
+      "sourced": 0,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 5
+    },
+    "E/okolo/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "E/vonku/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "E/Stále/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 1
+    },
+    "E/pretvárame/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 1
+    },
+    "E/nezradil/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "E/Vošla/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "E/vyšla/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "inconclusive": 1
+    },
+    "E/ruch/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "E/viery/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 1
+    }
+  },
+  "arm/diagnostic/budget": {
+    "A/primary/1": {
+      "opportunities": 24,
+      "sourced": 14,
+      "selected candidate": 12,
+      "structural pass": 12,
+      "fail": 7,
+      "abstain": 12,
+      "inconclusive": 1,
+      "pass": 4
+    },
+    "A/primary/3": {
+      "opportunities": 6,
+      "sourced": 3,
+      "selected candidate": 3,
+      "structural pass": 3,
+      "inconclusive": 1,
+      "abstain": 3,
+      "fail": 2
+    },
+    "A/primary/5": {
+      "opportunities": 6,
+      "sourced": 3,
+      "selected candidate": 3,
+      "structural pass": 3,
+      "inconclusive": 1,
+      "abstain": 3,
+      "fail": 2
+    },
+    "A/space/1": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "pass": 1,
+      "fail": 1
+    },
+    "A/space/3": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "A/space/5": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "A/event/1": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "pass": 2
+    },
+    "A/event/3": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "A/event/5": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "A/quantity/1": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "pass": 2
+    },
+    "A/abstract/1": {
+      "opportunities": 2,
+      "sourced": 2,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "pass": 1,
+      "fail": 1
+    },
+    "B/primary/1": {
+      "opportunities": 12,
+      "sourced": 7,
+      "selected candidate": 7,
+      "structural pass": 6,
+      "fail": 6,
+      "abstain": 5,
+      "structural rejection": 1
+    },
+    "B/primary/3": {
+      "opportunities": 6,
+      "sourced": 3,
+      "selected candidate": 3,
+      "structural pass": 3,
+      "fail": 3,
+      "abstain": 3
+    },
+    "B/primary/5": {
+      "opportunities": 6,
+      "sourced": 3,
+      "selected candidate": 3,
+      "structural pass": 3,
+      "fail": 3,
+      "abstain": 3
+    },
+    "B/space/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "B/space/3": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "B/space/5": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "B/event/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "B/event/3": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "B/event/5": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "B/quantity/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "B/abstract/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "C/primary/1": {
+      "opportunities": 12,
+      "sourced": 7,
+      "selected candidate": 5,
+      "structural pass": 4,
+      "abstain": 7,
+      "structural rejection": 1,
+      "fail": 4
+    },
+    "C/primary/3": {
+      "opportunities": 6,
+      "sourced": 3,
+      "selected candidate": 3,
+      "structural pass": 2,
+      "fail": 2,
+      "abstain": 3,
+      "structural rejection": 1
+    },
+    "C/primary/5": {
+      "opportunities": 6,
+      "sourced": 3,
+      "selected candidate": 3,
+      "structural pass": 2,
+      "fail": 2,
+      "abstain": 3,
+      "structural rejection": 1
+    },
+    "C/space/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "C/space/3": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "C/space/5": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "C/event/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "C/event/3": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "C/event/5": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "C/quantity/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "C/abstract/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "D/primary/1": {
+      "opportunities": 12,
+      "sourced": 7,
+      "selected candidate": 2,
+      "structural pass": 2,
+      "abstain": 10,
+      "fail": 2
+    },
+    "D/space/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "inconclusive": 1
+    },
+    "D/event/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 1
+    },
+    "D/quantity/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "D/abstract/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 1
+    },
+    "E/primary/1": {
+      "opportunities": 12,
+      "sourced": 7,
+      "selected candidate": 3,
+      "structural pass": 3,
+      "abstain": 9,
+      "fail": 3
+    },
+    "E/space/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "pass": 1
+    },
+    "E/event/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "inconclusive": 1
+    },
+    "E/quantity/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 1,
+      "structural pass": 1,
+      "fail": 1
+    },
+    "E/abstract/1": {
+      "opportunities": 1,
+      "sourced": 1,
+      "selected candidate": 0,
+      "structural pass": 0,
+      "abstain": 1
+    }
+  }
+}

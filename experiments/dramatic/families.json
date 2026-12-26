@@ -1,0 +1,245 @@
+[
+  {
+    "id": 0,
+    "anchor": 21,
+    "placement": "Q",
+    "competency": "lexical purpose versus physical limitation",
+    "s": "Týmito šnúrkami upevníš stan aj pri silnom vetre, no okolo zväzku dreva ich neobtočíš, lebo nedočiahnu.",
+    "q": "Na čo sú dobré?",
+    "alt": "prikrátke",
+    "a": "Na upevnenie stanu.",
+    "b": "Na obviazanie dreva.",
+    "mutated": "Na čo sú prikrátke?",
+    "control": [
+      "Z výletu sme priniesli dve mokré bundy.",
+      "Kam ste ich zavesili, ak visia na vešiaku v chodbe?",
+      "Na vešiak v chodbe."
+    ],
+    "reason": "Kept the published elliptical question and supplied a plural referent, following the shoelace scene. Length limits one job; both jobs involve tying.",
+    "considered": [
+      20,
+      21,
+      7
+    ],
+    "image": null,
+    "swap": [
+      "Týmito šnúrkami obviažeš drevo, no ku kolíkom stanu nedočiahnu.",
+      "Na obviazanie dreva.",
+      "Na upevnenie stanu."
+    ]
+  },
+  {
+    "id": 1,
+    "anchor": 10,
+    "placement": "S",
+    "competency": "morphological number",
+    "s": "Haňka moja, idem sa rozlúčiť.",
+    "q": "Oznamuje jej hovoriaci svoj vlastný plán iba za seba alebo aj za iných?",
+    "alt": "ideme",
+    "a": "Iba za seba.",
+    "b": "Aj za iných.",
+    "mutated": "Haňka moja, ideme sa rozlúčiť.",
+    "control": [
+      "Po rozlúčke zostala v izbe len Haňka.",
+      "Koľko ľudí zostalo v izbe?",
+      "Jeden človek."
+    ],
+    "reason": "Subject is implicit; change only first-person number with same infinitive and addressee. This is a grammar claim.",
+    "considered": [
+      10,
+      12
+    ],
+    "image": null,
+    "swap": null
+  },
+  {
+    "id": 2,
+    "anchor": 10,
+    "placement": "S",
+    "competency": "lexical commitment",
+    "s": "Haňka moja, idem sa rozlúčiť.",
+    "q": "Je hovoriaci ochotný povedať zbohom?",
+    "alt": "odmietam",
+    "a": "Áno.",
+    "b": "Nie.",
+    "mutated": "Haňka moja, odmietam sa rozlúčiť.",
+    "control": [
+      "Hosť nechal lístok na stole pri dverách.",
+      "Kde sa dá nájsť jeho odkaz?",
+      "Na stole pri dverách."
+    ],
+    "reason": "Contrast imminent action and explicit refusal with identical reflexive infinitive. Polarity is a diagnostic limitation.",
+    "considered": [
+      10,
+      12
+    ],
+    "image": null,
+    "swap": null
+  },
+  {
+    "id": 3,
+    "anchor": 30,
+    "placement": "Q",
+    "competency": "lexical body part",
+    "s": "Obaja hostia ma uistili o úplnej spokojnosti: starší mi pritom zovrel dlaň a mladší ma pevne chytil za vrchnú časť ramena pri krku.",
+    "q": "Ktorý hosť mi ruku stískal a uisťoval ma, že je so mnou úplne spokojný?",
+    "alt": "plece",
+    "a": "Starší hosť.",
+    "b": "Mladší hosť.",
+    "mutated": "Ktorý hosť mi plece stískal a uisťoval ma, že je so mnou úplne spokojný?",
+    "control": [
+      "Po návšteve zostali na stole dva poháre a jedna šálka.",
+      "Z čoho mohli dvaja hostia piť vodu naraz?",
+      "Z dvoch pohárov."
+    ],
+    "reason": "Preserve dative experiencer, imperfective squeeze and complement of assurance. The alternative anatomical term selects a different act. Abandoned octopus anatomy: background knowledge.",
+    "considered": [
+      8,
+      9,
+      22,
+      27,
+      30
+    ],
+    "image": null,
+    "swap": [
+      "Obaja hostia ma uistili o úplnej spokojnosti: mladší mi pritom zovrel dlaň a starší ma pevne chytil za vrchnú časť ramena pri krku.",
+      "Mladší hosť.",
+      "Starší hosť."
+    ]
+  },
+  {
+    "id": 4,
+    "anchor": 26,
+    "placement": "Q",
+    "competency": "lexical destination",
+    "s": "Obaja mi napísali, že sa tento týždeň vrátia: Ivan k rodine do svojho bytu v Košiciach a Oto z krátkej dovolenky opäť k nám do hotela na služobnú cestu.",
+    "q": "Kto mi píše, že sa v týchto dňoch konečne domov navráti?",
+    "alt": "sem",
+    "a": "Ivan.",
+    "b": "Oto.",
+    "mutated": "Kto mi píše, že sa v týchto dňoch konečne sem navráti?",
+    "control": [
+      "Dva kufre už čakajú pri výťahu.",
+      "Pri čom stojí batožina?",
+      "Pri výťahu."
+    ],
+    "reason": "Keep the embedded motion clause from the letter. Home and speaker location must be distinct. Domov here is a directional adverb and does not establish the nominal genitive plural of dom.",
+    "considered": [
+      26,
+      27,
+      28
+    ],
+    "image": null,
+    "swap": [
+      "Obaja mi napísali, že sa tento týždeň vrátia: Oto k rodine do svojho bytu v Košiciach a Ivan z krátkej dovolenky opäť k nám do hotela na služobnú cestu.",
+      "Oto.",
+      "Ivan."
+    ]
+  },
+  {
+    "id": 5,
+    "anchor": 24,
+    "placement": "Q",
+    "competency": "lexical solitude versus barefoot",
+    "s": "Moja dcéra má červené šaty.",
+    "q": "Ha, moja dcéra sama tuná?",
+    "alt": "bosá",
+    "a": "Áno.",
+    "b": "Nie.",
+    "mutated": "Ha, moja dcéra bosá tuná?",
+    "control": [
+      "Pozri sa na postavu v červenom oblečení.",
+      "Má na sebe kabát?",
+      "Nie."
+    ],
+    "reason": "Father enters quietly in the play. Keep his exact question. Occupancy and footwear are unrelated visible properties. Change both between scenes. Historical tuná is a listening caveat.",
+    "considered": [
+      18,
+      24
+    ],
+    "image": "scenes/room0.png",
+    "swap": [
+      "scenes/room1.png",
+      "Nie.",
+      "Áno."
+    ]
+  },
+  {
+    "id": 6,
+    "anchor": 1,
+    "placement": "S",
+    "competency": "morphological number",
+    "s": "Ak dobrú radu dáte, dám aj vlastné gate.",
+    "q": "Koľko ľudí podľa použitého slovesa hovorí o sebe ako o darcovi?",
+    "alt": "dáme",
+    "a": "Jeden.",
+    "b": "Viacerí.",
+    "mutated": "Ak dobrú radu dáte, dáme aj vlastné gate.",
+    "control": [
+      "Hosť ponúkol susede košík jabĺk.",
+      "Aké ovocie jej ponúkol?",
+      "Jablká."
+    ],
+    "reason": "Conditional offer with hearer and giver separately marked. Singular referent of vlastné does not force either key.",
+    "considered": [
+      1,
+      2,
+      10
+    ],
+    "image": null,
+    "swap": null
+  },
+  {
+    "id": 7,
+    "anchor": 15,
+    "placement": "S",
+    "competency": "lexical time of arrival versus continued presence",
+    "s": "Už som tu!",
+    "q": "Oznamuje človek skôr svoj príchod alebo to, že zatiaľ neodišiel?",
+    "alt": "Ešte",
+    "a": "Svoj príchod.",
+    "b": "To, že zatiaľ neodišiel.",
+    "mutated": "Ešte som tu!",
+    "control": [
+      "Pred divadlom sa stretli dvaja susedia.",
+      "Stretli sa v budove?",
+      "Nie, pred budovou."
+    ],
+    "reason": "Try courtroom entrance versus remaining. Verdict should consider that aspectual adverbs can require prior discourse.",
+    "considered": [
+      0,
+      3,
+      15,
+      33,
+      36,
+      38
+    ],
+    "image": null,
+    "swap": null
+  },
+  {
+    "id": 8,
+    "anchor": 36,
+    "placement": "S",
+    "competency": "lexical temporal boundary",
+    "s": "Jaj, už osem hodín, a ešte nejde.",
+    "q": "Je už pri nej ten, na koho čaká?",
+    "alt": "teraz",
+    "a": "Nie.",
+    "b": "Nie.",
+    "mutated": "Jaj, už osem hodín, a teraz nejde.",
+    "control": [
+      "V kuchyni odbilo osem hodín.",
+      "Koľkokrát udreli hodiny?",
+      "Osemkrát."
+    ],
+    "reason": "Deliberate failed search: time adverb mutation leaves the absent visitor absent; keep failure in denominator.",
+    "considered": [
+      36,
+      37,
+      38
+    ],
+    "image": null,
+    "swap": null
+  }
+]

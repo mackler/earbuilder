@@ -1,0 +1,301 @@
+[
+  {
+    "arm": "A",
+    "id": 15,
+    "placement": "S",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "A",
+    "id": 15,
+    "placement": "Q",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "B",
+    "id": 0,
+    "placement": "S",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "B",
+    "id": 0,
+    "placement": "Q",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "B",
+    "id": 1,
+    "placement": "S",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "B",
+    "id": 1,
+    "placement": "Q",
+    "possible_extra_sentences": {
+      "s": [
+        ". Z"
+      ]
+    }
+  },
+  {
+    "arm": "B",
+    "id": 5,
+    "placement": "S",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "B",
+    "id": 5,
+    "placement": "Q",
+    "possible_extra_sentences": {
+      "s": [
+        ". U"
+      ]
+    }
+  },
+  {
+    "arm": "B",
+    "id": 6,
+    "placement": "S",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "B",
+    "id": 6,
+    "placement": "Q",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "B",
+    "id": 8,
+    "placement": "S",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "B",
+    "id": 8,
+    "placement": "Q",
+    "possible_extra_sentences": {
+      "s": [
+        ". P"
+      ]
+    }
+  },
+  {
+    "arm": "B",
+    "id": 9,
+    "placement": "S",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "B",
+    "id": 9,
+    "placement": "Q",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "B",
+    "id": 11,
+    "placement": "S",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "B",
+    "id": 11,
+    "placement": "Q",
+    "possible_extra_sentences": {
+      "s": [
+        ". D"
+      ]
+    }
+  },
+  {
+    "arm": "B",
+    "id": 12,
+    "placement": "S",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "B",
+    "id": 12,
+    "placement": "Q",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "B",
+    "id": 14,
+    "placement": "S",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "B",
+    "id": 14,
+    "placement": "Q",
+    "possible_extra_sentences": {
+      "s": [
+        ". D"
+      ]
+    }
+  },
+  {
+    "arm": "B",
+    "id": 15,
+    "placement": "S",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "B",
+    "id": 15,
+    "placement": "Q",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "C",
+    "id": 0,
+    "placement": "S",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "C",
+    "id": 0,
+    "placement": "Q",
+    "possible_extra_sentences": {
+      "s": [
+        ". J"
+      ]
+    }
+  },
+  {
+    "arm": "C",
+    "id": 1,
+    "placement": "S",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "C",
+    "id": 1,
+    "placement": "Q",
+    "possible_extra_sentences": {
+      "s": [
+        ". V"
+      ],
+      "q": [
+        ". K"
+      ]
+    }
+  },
+  {
+    "arm": "C",
+    "id": 5,
+    "placement": "S",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "C",
+    "id": 5,
+    "placement": "Q",
+    "possible_extra_sentences": {
+      "s": [
+        ". E"
+      ]
+    }
+  },
+  {
+    "arm": "C",
+    "id": 6,
+    "placement": "S",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "C",
+    "id": 6,
+    "placement": "Q",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "C",
+    "id": 8,
+    "placement": "S",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "C",
+    "id": 8,
+    "placement": "Q",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "C",
+    "id": 9,
+    "placement": "S",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "C",
+    "id": 9,
+    "placement": "Q",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "C",
+    "id": 11,
+    "placement": "S",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "C",
+    "id": 11,
+    "placement": "Q",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "C",
+    "id": 12,
+    "placement": "S",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "C",
+    "id": 12,
+    "placement": "Q",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "C",
+    "id": 13,
+    "placement": "S",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "C",
+    "id": 13,
+    "placement": "Q",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "C",
+    "id": 14,
+    "placement": "S",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "C",
+    "id": 14,
+    "placement": "Q",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "C",
+    "id": 15,
+    "placement": "S",
+    "possible_extra_sentences": {}
+  },
+  {
+    "arm": "C",
+    "id": 15,
+    "placement": "Q",
+    "possible_extra_sentences": {}
+  }
+]

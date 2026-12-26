@@ -1,0 +1,110 @@
+{
+  "wikipedia:cernobyl009:cernobyl009-p6s1/published": {
+    "structure": "pass",
+    "exact_placement": {
+      "exact_form": "[Statement]",
+      "possible_lemma": "[Statement]"
+    },
+    "automated": "inconclusive",
+    "linguistic": {
+      "decision": "inconclusive",
+      "reasons": [
+        "no recorded judgment"
+      ],
+      "provider": "manually-constructed-replay-v1",
+      "simulated": true,
+      "prompt": "adversarial-v1"
+    },
+    "independent": null
+  },
+  "wikipedia:cernobyl009:cernobyl009-p6s1/derived": {
+    "structure": "pass",
+    "exact_placement": {
+      "exact_form": "[]",
+      "possible_lemma": "[]"
+    },
+    "automated": "inconclusive",
+    "linguistic": {
+      "decision": "inconclusive",
+      "reasons": [
+        "no recorded judgment"
+      ],
+      "provider": "manually-constructed-replay-v1",
+      "simulated": true,
+      "prompt": "adversarial-v1"
+    },
+    "independent": null
+  },
+  "wikipedia:cernobyl009:cernobyl009-p6s3/published": {
+    "structure": "pass",
+    "exact_placement": {
+      "exact_form": "[Statement]",
+      "possible_lemma": "[Statement]"
+    },
+    "automated": "inconclusive",
+    "linguistic": {
+      "decision": "inconclusive",
+      "reasons": [
+        "no recorded judgment"
+      ],
+      "provider": "manually-constructed-replay-v1",
+      "simulated": true,
+      "prompt": "adversarial-v1"
+    },
+    "independent": null
+  },
+  "wikipedia:cernobyl009:cernobyl009-p6s3/derived": {
+    "structure": "pass",
+    "exact_placement": {
+      "exact_form": "[]",
+      "possible_lemma": "[]"
+    },
+    "automated": "inconclusive",
+    "linguistic": {
+      "decision": "inconclusive",
+      "reasons": [
+        "no recorded judgment"
+      ],
+      "provider": "manually-constructed-replay-v1",
+      "simulated": true,
+      "prompt": "adversarial-v1"
+    },
+    "independent": null
+  },
+  "desk/Q": {
+    "structure": "pass",
+    "exact_placement": {
+      "exact_form": "[Question]",
+      "possible_lemma": "[Question]"
+    },
+    "automated": "inconclusive",
+    "linguistic": {
+      "decision": "inconclusive",
+      "reasons": [
+        "no recorded judgment"
+      ],
+      "provider": "manually-constructed-replay-v1",
+      "simulated": true,
+      "prompt": "adversarial-v1"
+    },
+    "independent": null
+  },
+  "desk/none": {
+    "structure": "pass",
+    "exact_placement": {
+      "exact_form": "[]",
+      "possible_lemma": "[]"
+    },
+    "automated": "inconclusive",
+    "linguistic": {
+      "decision": "inconclusive",
+      "reasons": [
+        "no recorded judgment"
+      ],
+      "provider": "manually-constructed-replay-v1",
+      "simulated": true,
+      "prompt": "adversarial-v1"
+    },
+    "independent": null
+  }
+}

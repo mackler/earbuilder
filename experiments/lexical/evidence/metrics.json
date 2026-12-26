@@ -1,0 +1,58 @@
+{
+  "primary source-first": {
+    "targets": 36,
+    "attested": 15,
+    "token_hits": 277,
+    "unique_sentences": 271,
+    "selected_anchors": 25,
+    "attempts": 0,
+    "tag_and_span": 0,
+    "formal_families": 0,
+    "producing_anchors": 0,
+    "producing_targets": 0,
+    "dictionary_sense_ids": 46,
+    "relation_ids": 0
+  },
+  "primary contrast-first": {
+    "targets": 36,
+    "attested": 15,
+    "token_hits": 277,
+    "unique_sentences": 271,
+    "selected_anchors": 0,
+    "attempts": 0,
+    "tag_and_span": 0,
+    "formal_families": 0,
+    "producing_anchors": 0,
+    "producing_targets": 0,
+    "dictionary_sense_ids": 46,
+    "relation_ids": 0
+  },
+  "enriched source-first": {
+    "targets": 6,
+    "attested": 6,
+    "token_hits": 100,
+    "unique_sentences": 96,
+    "selected_anchors": 11,
+    "attempts": 18,
+    "tag_and_span": 13,
+    "formal_families": 11,
+    "producing_anchors": 8,
+    "producing_targets": 5,
+    "dictionary_sense_ids": 24,
+    "relation_ids": 8
+  },
+  "enriched contrast-first": {
+    "targets": 6,
+    "attested": 6,
+    "token_hits": 100,
+    "unique_sentences": 96,
+    "selected_anchors": 11,
+    "attempts": 18,
+    "tag_and_span": 14,
+    "formal_families": 12,
+    "producing_anchors": 9,
+    "producing_targets": 5,
+    "dictionary_sense_ids": 24,
+    "relation_ids": 8
+  }
+}

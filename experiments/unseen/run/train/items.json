@@ -1,0 +1,162 @@
+{
+  "blogsme:2005-9-21-d-313:2005-9-21-d-313-p2s1/published": {
+    "statement": "A vyhrávam.",
+    "question": "Kto vykonáva dej – hovoriaci alebo oslovený?",
+    "answer": "Hovoriaci.",
+    "origin": "published",
+    "competence": "grammatical person of the finite verb",
+    "lemma": "vyhrávať",
+    "source_token": "2",
+    "production_eligible": false
+  },
+  "blogsme:2005-9-21-d-313:2005-9-21-d-313-p2s1/derived": {
+    "statement": "A vyhrávaš.",
+    "question": "Kto vykonáva dej – hovoriaci alebo oslovený?",
+    "answer": "Oslovený.",
+    "origin": "derived",
+    "competence": "grammatical person of the finite verb",
+    "lemma": "vyhrávať",
+    "source_token": "2",
+    "production_eligible": false
+  },
+  "durovic:durovic05:durovic05-p10s2/published": {
+    "statement": "Intenzívne sa pamätám na prístavbu javiska k cirkevnej sieni na evanjelickej fare.",
+    "question": "Kto vykonáva dej – hovoriaci alebo oslovený?",
+    "answer": "Hovoriaci.",
+    "origin": "published",
+    "competence": "grammatical person of the finite verb",
+    "lemma": "pamätať",
+    "source_token": "3",
+    "production_eligible": false
+  },
+  "durovic:durovic05:durovic05-p10s2/derived": {
+    "statement": "Intenzívne sa pamätáš na prístavbu javiska k cirkevnej sieni na evanjelickej fare.",
+    "question": "Kto vykonáva dej – hovoriaci alebo oslovený?",
+    "answer": "Oslovený.",
+    "origin": "derived",
+    "competence": "grammatical person of the finite verb",
+    "lemma": "pamätať",
+    "source_token": "3",
+    "production_eligible": false
+  },
+  "inzine:inzine6367-01:.aq./published": {
+    "statement": "Ostanem opäť pri ponuke Trek sportu.",
+    "question": "Kto vykonáva dej – hovoriaci alebo oslovený?",
+    "answer": "Hovoriaci.",
+    "origin": "published",
+    "competence": "grammatical person of the finite verb",
+    "lemma": "ostať",
+    "source_token": "1",
+    "production_eligible": false
+  },
+  "inzine:inzine6367-01:.aq./derived": {
+    "statement": "Ostaneš opäť pri ponuke Trek sportu.",
+    "question": "Kto vykonáva dej – hovoriaci alebo oslovený?",
+    "answer": "Oslovený.",
+    "origin": "derived",
+    "competence": "grammatical person of the finite verb",
+    "lemma": "ostať",
+    "source_token": "1",
+    "production_eligible": false
+  },
+  "inzine:inzine7181-01:.s./published": {
+    "statement": "Začínam byť vážne neznesiteľný snob.",
+    "question": "Kto vykonáva dej – hovoriaci alebo oslovený?",
+    "answer": "Hovoriaci.",
+    "origin": "published",
+    "competence": "grammatical person of the finite verb",
+    "lemma": "začínať",
+    "source_token": "1",
+    "production_eligible": false
+  },
+  "inzine:inzine7181-01:.s./derived": {
+    "statement": "Začínaš byť vážne neznesiteľný snob.",
+    "question": "Kto vykonáva dej – hovoriaci alebo oslovený?",
+    "answer": "Oslovený.",
+    "origin": "derived",
+    "competence": "grammatical person of the finite verb",
+    "lemma": "začínať",
+    "source_token": "1",
+    "production_eligible": false
+  },
+  "inzine:inzine7331-01:.ag./published": {
+    "statement": "Ručím za výsledok.",
+    "question": "Kto vykonáva dej – hovoriaci alebo oslovený?",
+    "answer": "Hovoriaci.",
+    "origin": "published",
+    "competence": "grammatical person of the finite verb",
+    "lemma": "ručiť",
+    "source_token": "1",
+    "production_eligible": false
+  },
+  "inzine:inzine7331-01:.ag./derived": {
+    "statement": "Ručíš za výsledok.",
+    "question": "Kto vykonáva dej – hovoriaci alebo oslovený?",
+    "answer": "Oslovený.",
+    "origin": "derived",
+    "competence": "grammatical person of the finite verb",
+    "lemma": "ručiť",
+    "source_token": "1",
+    "production_eligible": false
+  },
+  "inzine:inzine7860:inzine7860-p2s1/published": {
+    "statement": "Priznám to rovno.",
+    "question": "Kto vykonáva dej – hovoriaci alebo oslovený?",
+    "answer": "Hovoriaci.",
+    "origin": "published",
+    "competence": "grammatical person of the finite verb",
+    "lemma": "priznať",
+    "source_token": "1",
+    "production_eligible": false
+  },
+  "inzine:inzine7860:inzine7860-p2s1/derived": {
+    "statement": "Priznáš to rovno.",
+    "question": "Kto vykonáva dej – hovoriaci alebo oslovený?",
+    "answer": "Oslovený.",
+    "origin": "derived",
+    "competence": "grammatical person of the finite verb",
+    "lemma": "priznať",
+    "source_token": "1",
+    "production_eligible": false
+  },
+  "inzine:inzine8419:inzine8419-p5s1/published": {
+    "statement": "Želám príjemný víkend.",
+    "question": "Kto vykonáva dej – hovoriaci alebo oslovený?",
+    "answer": "Hovoriaci.",
+    "origin": "published",
+    "competence": "grammatical person of the finite verb",
+    "lemma": "želať",
+    "source_token": "1",
+    "production_eligible": false
+  },
+  "inzine:inzine8419:inzine8419-p5s1/derived": {
+    "statement": "Želáš príjemný víkend.",
+    "question": "Kto vykonáva dej – hovoriaci alebo oslovený?",
+    "answer": "Oslovený.",
+    "origin": "derived",
+    "competence": "grammatical person of the finite verb",
+    "lemma": "želať",
+    "source_token": "1",
+    "production_eligible": false
+  },
+  "milosferko2:ferko01:ferko01-p8s1/published": {
+    "statement": "V tejto časti práce podávam prehľad zmienok o prvkoch pohanstva v skúmanej oblasti.",
+    "question": "Kto vykonáva dej – hovoriaci alebo oslovený?",
+    "answer": "Hovoriaci.",
+    "origin": "published",
+    "competence": "grammatical person of the finite verb",
+    "lemma": "podávať",
+    "source_token": "5",
+    "production_eligible": false
+  },
+  "milosferko2:ferko01:ferko01-p8s1/derived": {
+    "statement": "V tejto časti práce podávaš prehľad zmienok o prvkoch pohanstva v skúmanej oblasti.",
+    "question": "Kto vykonáva dej – hovoriaci alebo oslovený?",
+    "answer": "Oslovený.",
+    "origin": "derived",
+    "competence": "grammatical person of the finite verb",
+    "lemma": "podávať",
+    "source_token": "5",
+    "production_eligible": false
+  }
+}

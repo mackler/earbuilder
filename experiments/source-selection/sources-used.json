@@ -1,0 +1,162 @@
+{
+  "UD/durovic:durovic06-002:durovic06-002-p2s2": {
+    "form": "pod",
+    "source": "UD",
+    "id": "durovic:durovic06-002:durovic06-002-p2s2",
+    "text": "Keď sa začal semester, pustil som sa pod vedením profesora SommerfelTa do čítania textov.",
+    "credit": "Gajdošová, Šimková, Zeman; UD Slovak-SNK r2.15 CC BY-SA 4.0",
+    "genre": "durovic",
+    "features": "AdpType=Prep|Case=Ins",
+    "finite": true
+  },
+  "UD/mojaprvalaska:laa005:laska005-p8s3": {
+    "form": "ruku",
+    "source": "UD",
+    "id": "mojaprvalaska:laa005:laska005-p8s3",
+    "text": "Chytil ma za ruku, aby som sa spamätala.",
+    "credit": "Gajdošová, Šimková, Zeman; UD Slovak-SNK r2.15 CC BY-SA 4.0",
+    "genre": "mojaprvalaska",
+    "features": "Case=Acc|Gender=Fem|Number=Sing",
+    "finite": true
+  },
+  "UD/mojaprvalaska:laa070:laska070-p6s1": {
+    "form": "ruku",
+    "source": "UD",
+    "id": "mojaprvalaska:laa070:laska070-p6s1",
+    "text": "Chytil ma za ruku a bežali sme dolu kopcom až k svetlám.",
+    "credit": "Gajdošová, Šimková, Zeman; UD Slovak-SNK r2.15 CC BY-SA 4.0",
+    "genre": "mojaprvalaska",
+    "features": "Case=Acc|Gender=Fem|Number=Sing",
+    "finite": true
+  },
+  "UD/mojaprvalaska:laa109:laska109-p1s1": {
+    "form": "ruku",
+    "source": "UD",
+    "id": "mojaprvalaska:laa109:laska109-p1s1",
+    "text": "Chris mi stisol ruku.",
+    "credit": "Gajdošová, Šimková, Zeman; UD Slovak-SNK r2.15 CC BY-SA 4.0",
+    "genre": "mojaprvalaska",
+    "features": "Case=Acc|Gender=Fem|Number=Sing",
+    "finite": false
+  },
+  "UD/orwell1984:bsnk131:.k.": {
+    "form": "pod",
+    "source": "UD",
+    "id": "orwell1984:bsnk131:.k.",
+    "text": "Rutherford mal mohutnú postavu, hrivu mastných, sivých vlasov, zjazvenú tvár s vačkami pod očami a hrubé negroidné pery.",
+    "credit": "Gajdošová, Šimková, Zeman; UD Slovak-SNK r2.15 CC BY-SA 4.0",
+    "genre": "orwell1984",
+    "features": "AdpType=Prep|Case=Ins",
+    "finite": false
+  },
+  "UD/psiakoza:Psia-koza-132:Psia_koza_132-p1s12": {
+    "form": "mám",
+    "source": "UD",
+    "id": "psiakoza:Psia-koza-132:Psia_koza_132-p1s12",
+    "text": "Prvý raz mám príležitosť byť so spisovateľom a filmovým scenáristom, povedala.",
+    "credit": "Gajdošová, Šimková, Zeman; UD Slovak-SNK r2.15 CC BY-SA 4.0",
+    "genre": "psiakoza",
+    "features": "Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Polarity=Pos|Tense=Pres|VerbForm=Fin",
+    "finite": true
+  },
+  "Tatoeba/6366540": {
+    "form": "pod",
+    "source": "Tatoeba",
+    "id": "6366540",
+    "text": "Celé mesto bolo pod vodou.",
+    "credit": "felvideki via Tatoeba CC BY 2.0 FR",
+    "genre": "contributed example",
+    "features": null,
+    "finite": null
+  },
+  "Tatoeba/12668839": {
+    "form": "mám",
+    "source": "Tatoeba",
+    "id": "12668839",
+    "text": "Nie som živá, ale mám päť prstov. Kto som?",
+    "credit": "Adelpa via Tatoeba CC BY 2.0 FR",
+    "genre": "contributed example",
+    "features": null,
+    "finite": null
+  },
+  "Tatoeba/12690800": {
+    "form": "ruku",
+    "source": "Tatoeba",
+    "id": "12690800",
+    "text": "Všetky deti priložili ruku k dielu.",
+    "credit": "Dominika7 via Tatoeba CC BY 2.0 FR",
+    "genre": "contributed example",
+    "features": null,
+    "finite": null
+  },
+  "Tatoeba/13085848": {
+    "form": "pod",
+    "source": "Tatoeba",
+    "id": "13085848",
+    "text": "Maté chuť na niečo dobré pod zub?",
+    "credit": "Adelpa via Tatoeba CC BY 2.0 FR",
+    "genre": "contributed example",
+    "features": null,
+    "finite": null
+  },
+  "Tatoeba/13085869": {
+    "form": "pod",
+    "source": "Tatoeba",
+    "id": "13085869",
+    "text": "Nevieš, čo si pripraviť pod zub?",
+    "credit": "Adelpa via Tatoeba CC BY 2.0 FR",
+    "genre": "contributed example",
+    "features": null,
+    "finite": null
+  },
+  "Tatoeba/13659607": {
+    "form": "mám",
+    "source": "Tatoeba",
+    "id": "13659607",
+    "text": "Čo mám robiť ak som COVID 19 pozitívny?",
+    "credit": "Adelpa via Tatoeba CC BY 2.0 FR",
+    "genre": "contributed example",
+    "features": null,
+    "finite": null
+  },
+  "Tatoeba/13911484": {
+    "form": "ruku",
+    "source": "Tatoeba",
+    "id": "13911484",
+    "text": "Skutočný priateľ ti dokáže podať pomocnú ruku aj v prípade, keď ju sám potrebuje.",
+    "credit": "Adelpa via Tatoeba CC BY 2.0 FR",
+    "genre": "contributed example",
+    "features": null,
+    "finite": null
+  },
+  "Tatoeba/9038292": {
+    "form": "ruku",
+    "source": "Tatoeba",
+    "id": "9038292",
+    "text": "Môžem ťa držať za ruku?",
+    "credit": "Dominika7 via Tatoeba CC BY 2.0 FR",
+    "genre": "contributed example",
+    "features": null,
+    "finite": null
+  },
+  "Tatoeba/4739592": {
+    "form": "mám",
+    "source": "Tatoeba",
+    "id": "4739592",
+    "text": "Kam to mám položiť?",
+    "credit": "aldar via Tatoeba CC BY 2.0 FR",
+    "genre": "contributed example",
+    "features": null,
+    "finite": null
+  },
+  "Tatoeba/1044707": {
+    "form": "pod",
+    "source": "Tatoeba",
+    "id": "1044707",
+    "text": "Utečenci sa skryli pod mostom.",
+    "credit": "Soninka via Tatoeba CC BY 2.0 FR",
+    "genre": "contributed example",
+    "features": null,
+    "finite": null
+  }
+}

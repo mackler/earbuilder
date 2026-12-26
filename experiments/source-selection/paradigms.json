@@ -1,0 +1,303 @@
+{
+  "mať": {
+    "mať": {
+      "tags": [
+        "SSfs1",
+        "SSfs4",
+        "SSfs5",
+        "VIe+"
+      ],
+      "UD": [
+        "VIe+"
+      ],
+      "Tatoeba_spelling": true
+    },
+    "matere": {
+      "tags": [
+        "SSfp1",
+        "SSfp4",
+        "SSfp5",
+        "SSfs2"
+      ],
+      "UD": [],
+      "Tatoeba_spelling": false
+    },
+    "materi": {
+      "tags": [
+        "SSfs3",
+        "SSfs6"
+      ],
+      "UD": [],
+      "Tatoeba_spelling": false
+    },
+    "materou": {
+      "tags": [
+        "SSfs7"
+      ],
+      "UD": [],
+      "Tatoeba_spelling": false
+    },
+    "materí": {
+      "tags": [
+        "SSfp2"
+      ],
+      "UD": [],
+      "Tatoeba_spelling": false
+    },
+    "materiam": {
+      "tags": [
+        "SSfp3"
+      ],
+      "UD": [],
+      "Tatoeba_spelling": false
+    },
+    "materiach": {
+      "tags": [
+        "SSfp6"
+      ],
+      "UD": [],
+      "Tatoeba_spelling": false
+    },
+    "materami": {
+      "tags": [
+        "SSfp7"
+      ],
+      "UD": [],
+      "Tatoeba_spelling": false
+    },
+    "mám": {
+      "tags": [
+        "VKesa+"
+      ],
+      "UD": [
+        "VKesa+"
+      ],
+      "Tatoeba_spelling": true
+    },
+    "máš": {
+      "tags": [
+        "VKesb+"
+      ],
+      "UD": [
+        "VKesb+"
+      ],
+      "Tatoeba_spelling": true
+    },
+    "má": {
+      "tags": [
+        "VKesc+"
+      ],
+      "UD": [
+        "VKesc+"
+      ],
+      "Tatoeba_spelling": true
+    },
+    "máme": {
+      "tags": [
+        "VKepa+"
+      ],
+      "UD": [
+        "VKepa+"
+      ],
+      "Tatoeba_spelling": true
+    },
+    "máte": {
+      "tags": [
+        "VKepb+"
+      ],
+      "UD": [
+        "VKepb+"
+      ],
+      "Tatoeba_spelling": true
+    },
+    "majú": {
+      "tags": [
+        "VKepc+"
+      ],
+      "UD": [
+        "VKepc+"
+      ],
+      "Tatoeba_spelling": true
+    },
+    "maj": {
+      "tags": [
+        "VMesb+"
+      ],
+      "UD": [
+        "VMesb+"
+      ],
+      "Tatoeba_spelling": true
+    },
+    "majme": {
+      "tags": [
+        "VMepa+"
+      ],
+      "UD": [],
+      "Tatoeba_spelling": false
+    },
+    "majte": {
+      "tags": [
+        "VMepb+"
+      ],
+      "UD": [],
+      "Tatoeba_spelling": true
+    },
+    "majúc": {
+      "tags": [
+        "VHe+"
+      ],
+      "UD": [],
+      "Tatoeba_spelling": false
+    },
+    "mal": {
+      "tags": [
+        "VLesai+",
+        "VLesam+",
+        "VLesbi+",
+        "VLesbm+",
+        "VLesci+",
+        "VLescm+"
+      ],
+      "UD": [
+        "VLesam+",
+        "VLesbm+",
+        "VLesci+",
+        "VLescm+"
+      ],
+      "Tatoeba_spelling": true
+    },
+    "mala": {
+      "tags": [
+        "VLesaf+",
+        "VLesbf+",
+        "VLescf+"
+      ],
+      "UD": [
+        "VLesaf+",
+        "VLescf+"
+      ],
+      "Tatoeba_spelling": true
+    },
+    "malo": {
+      "tags": [
+        "VLesan+",
+        "VLesbn+",
+        "VLescn+"
+      ],
+      "UD": [
+        "VLescn+"
+      ],
+      "Tatoeba_spelling": true
+    },
+    "mali": {
+      "tags": [
+        "VLepah+",
+        "VLepbh+",
+        "VLepcf+",
+        "VLepci+",
+        "VLepcm+",
+        "VLepcn+",
+        "VLepco+"
+      ],
+      "UD": [
+        "VLepah+",
+        "VLepam+",
+        "VLepbh+",
+        "VLepcf+",
+        "VLepci+",
+        "VLepcm+",
+        "VLepcn+",
+        "VLepco+"
+      ],
+      "Tatoeba_spelling": true
+    }
+  },
+  "ruka": {
+    "ruka": {
+      "tags": [
+        "SSfs1",
+        "SSfs5"
+      ],
+      "UD": [
+        "SSfs1"
+      ],
+      "Tatoeba_spelling": true
+    },
+    "ruky": {
+      "tags": [
+        "SSfp1",
+        "SSfp4",
+        "SSfp5",
+        "SSfs2"
+      ],
+      "UD": [
+        "SSfp1",
+        "SSfp4",
+        "SSfs2"
+      ],
+      "Tatoeba_spelling": true
+    },
+    "ruke": {
+      "tags": [
+        "SSfs3",
+        "SSfs6"
+      ],
+      "UD": [
+        "SSfs6"
+      ],
+      "Tatoeba_spelling": true
+    },
+    "ruku": {
+      "tags": [
+        "SSfs4"
+      ],
+      "UD": [
+        "SSfs4"
+      ],
+      "Tatoeba_spelling": true
+    },
+    "rukou": {
+      "tags": [
+        "SSfs7"
+      ],
+      "UD": [
+        "SSfs7"
+      ],
+      "Tatoeba_spelling": true
+    },
+    "rúk": {
+      "tags": [
+        "SSfp2"
+      ],
+      "UD": [
+        "SSfp2"
+      ],
+      "Tatoeba_spelling": true
+    },
+    "rukám": {
+      "tags": [
+        "SSfp3"
+      ],
+      "UD": [],
+      "Tatoeba_spelling": false
+    },
+    "rukách": {
+      "tags": [
+        "SSfp6"
+      ],
+      "UD": [
+        "SSfp6"
+      ],
+      "Tatoeba_spelling": true
+    },
+    "rukami": {
+      "tags": [
+        "SSfp7"
+      ],
+      "UD": [
+        "SSfp7"
+      ],
+      "Tatoeba_spelling": true
+    }
+  }
+}

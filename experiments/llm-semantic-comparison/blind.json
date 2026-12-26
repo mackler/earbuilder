@@ -1,0 +1,432 @@
+[
+  {
+    "id": "5d08c73713bc3fb9",
+    "statement": "Predtým pripomína kávový list.",
+    "question": "Na ktoré obdobie sa vzťahuje prirovnanie?"
+  },
+  {
+    "id": "7b1bd01cac308522",
+    "statement": "“ Stále by ti hovorili, kam máš ísť a čo si máš vyzliecť.“",
+    "question": "Čo by ti okrem pokynov o ceste hovorili o šatách?"
+  },
+  {
+    "id": "2ec79d286e08a45b",
+    "statement": "Eva hovorí s Petrom. Jej otec je v práci a Petrov doma.",
+    "question": "Kam má Eva zavolať, keď Petrovi povie „Musím zavolať tvojmu otcovi“?"
+  },
+  {
+    "id": "fbee1c81847e6d97",
+    "statement": "V príbehu sedela panovníčka pri okne a jej dcéra pri dverách.",
+    "question": "Kde sedela kráľovná?"
+  },
+  {
+    "id": "6d449aed3005d346",
+    "statement": "“ Takže musím zavolať svojmu otcovi,“ povedala.",
+    "question": "Čí otec má dostať telefonát?"
+  },
+  {
+    "id": "dfc6269c90fa90fe",
+    "statement": "Máš na sebe mokrú bundu. Daj si ju dole a natiahni si suchý sveter.",
+    "question": "Čo si máš vyzliecť?"
+  },
+  {
+    "id": "6ca1a7ddd031b79b",
+    "statement": "Na tabuli sú ukázané chyby v dátumoch. V zošite sú okrem nich aj chyby v menách.",
+    "question": "Na tabuli vidíš príklady. Kde v zošite nájdeš takéto chyby?"
+  },
+  {
+    "id": "7627954dc3fb060f",
+    "statement": "S Francúzskom uzavrel konkordát, ktorý, hoci ho rímska kúria prijala iba s ťažkosťami, bol platný až do Francúzskej revolúcie.",
+    "question": "Aký medzník vo Francúzsku ohraničuje platnosť dohody?"
+  },
+  {
+    "id": "a981f23430278481",
+    "statement": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+    "question": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu?"
+  },
+  {
+    "id": "c606b81be01123f5",
+    "statement": "Po pokojnom politickom prevrate odišiel do Prahy. Po nežnom lúčení s dcérou odišiel do Brna.",
+    "question": "Kam odišiel po nežnej rozlúčke?"
+  },
+  {
+    "id": "7599f9d1930216d4",
+    "statement": "Chris sa zasmial a pomrvil sa na tvrdých hranatých škridlách.",
+    "question": "Na akom stavebnom materiáli sa Chris pomrvil?"
+  },
+  {
+    "id": "84a632ee5b544c25",
+    "statement": "“ Stále by ti hovorili, kam máš ísť a čo si máš obliecť.“",
+    "question": "Čo by ti okrem pokynov o ceste hovorili o šatách?"
+  },
+  {
+    "id": "1d0b94f12a4a286f",
+    "statement": "Na strešnej krytine sedel Chris a na kopci tehál sedel Martin.",
+    "question": "Kto sedel na tehlách?"
+  },
+  {
+    "id": "dcf51625dd72e9bd",
+    "statement": "Jeho otcom bol kráľ Jazdkart II., matkou princezná Dénak.",
+    "question": "Aké postavenie mala podľa vety Dénak?"
+  },
+  {
+    "id": "859a00a8f1b7f729",
+    "statement": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali pšenicu.",
+    "question": "Akú plodinu mali včielky priniesť?"
+  },
+  {
+    "id": "2f24c6e9f4470a5b",
+    "statement": "Anna napísala úvod na šesťdesiat strán a Ján svoj zhrnul do troch viet.",
+    "question": "Stručný úvod napísal kto?"
+  },
+  {
+    "id": "b29212d93f86fab8",
+    "statement": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+    "question": "Akú plodinu mali včielky priniesť?"
+  },
+  {
+    "id": "b39c79617bf0d8dc",
+    "statement": "Zo skupiny ľudí s vlkmi putuje malé dieťa menom Eva a dospelý Ivan, ktorý má brata narodeného v ten istý deň z toho istého pôrodu.",
+    "question": "Ktoré ľudské mláďa putuje s vlkmi?"
+  },
+  {
+    "id": "3ac4cf54aa4d158e",
+    "statement": "Anna napísala úvod na šesťdesiat strán a Ján svoj zhrnul do troch viet.",
+    "question": "Obsiahly úvod napísal kto?"
+  },
+  {
+    "id": "610ab348065d0e78",
+    "statement": "Tvoj otec dostal od Evy knihu a môj otec od nej dostal mapu.",
+    "question": "Čo dala Eva môjmu otcovi?"
+  },
+  {
+    "id": "2ad8da7685cd5be2",
+    "statement": "Chris sa zasmial a pomrvil sa na tvrdých hranatých tehlách.",
+    "question": "Na akom stavebnom materiáli sa Chris pomrvil?"
+  },
+  {
+    "id": "aa738c315fe688d4",
+    "statement": "Obsiahly vlastivedný úvod (Praefatio) k Doležalovej gramatike napísal o generáciu starší Matej Bel.",
+    "question": "Aký rozsah mal podľa vety Belov úvod?"
+  },
+  {
+    "id": "3955e1ed60338869",
+    "statement": "“ Ľudské mláďa nemôže ostať so svorkou.“",
+    "question": "Čo sa dozvedáme o človeku, ktorý nemôže ostať so svorkou?"
+  },
+  {
+    "id": "e53de59227688068",
+    "statement": "“ Stále by ti hovorili, kam máš ísť a čo si máš obliecť.“",
+    "question": "Čo by mu prikazovali robiť s vybraným oblečením?"
+  },
+  {
+    "id": "79b03f59355f1eaf",
+    "statement": "Dénak panovala v meste a jej dcéra bola princeznou. Dénak prijala poslov a dcéra privítala kupcov.",
+    "question": "Koho prijala kráľovná?"
+  },
+  {
+    "id": "ae6cd9cc6683db51",
+    "statement": "“ To si mi iba nos pošteklil.“",
+    "question": "Čo si podľa hovoriaceho pošteklil?"
+  },
+  {
+    "id": "5103d5ae78a5cdde",
+    "statement": "Na severnom poli zbierali kukuričné klasy a na južnom poli zbierali pšeničné klasy.",
+    "question": "Na ktorom poli zbierali kukuricu?"
+  },
+  {
+    "id": "15afec0de133e60c",
+    "statement": "Dénak panovala v meste a jej dcéra bola princeznou. Dénak prijala poslov a dcéra privítala kupcov.",
+    "question": "Koho prijala princezná?"
+  },
+  {
+    "id": "eac69129e59a305a",
+    "statement": "“ To si mi iba kožuch pošteklil.“",
+    "question": "Čo si podľa hovoriaceho pošteklil?"
+  },
+  {
+    "id": "8399bc82d41c6a7f",
+    "statement": "Stručný vlastivedný úvod (Praefatio) k Doležalovej gramatike napísal o generáciu starší Matej Bel.",
+    "question": "Ako autor charakterizuje rozsah úvodu?"
+  },
+  {
+    "id": "3d27b3d8c9d660ff",
+    "statement": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+    "question": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali samicu?"
+  },
+  {
+    "id": "314f4c219e8ce59d",
+    "statement": "Na tabuli je ukážka zámeny číslic. Zámeny číslic opravuje Eva a ostatné chyby opravuje Boris.",
+    "question": "Kto opravuje iné chyby?"
+  },
+  {
+    "id": "7aef81a882ecaf57",
+    "statement": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali samicu.",
+    "question": "O čom je reč – o zvierati alebo o rastline?"
+  },
+  {
+    "id": "d5369e1a53001a43",
+    "statement": "Pred odchodom si daj dole pyžamo a natiahni si sveter.",
+    "question": "Čo si máš obliecť?"
+  },
+  {
+    "id": "38cce7aba4311ddd",
+    "statement": "Zo skupiny ľudí s vlkmi putuje malé dieťa menom Eva a dospelý Ivan, ktorý má brata narodeného v ten istý deň z toho istého pôrodu.",
+    "question": "Ktoré ľudské dvojča putuje s vlkmi?"
+  },
+  {
+    "id": "fbf94adaac5e903b",
+    "statement": "“ Takže musím zavolať môjmu otcovi,“ povedala.",
+    "question": "Komu podľa nej musí zavolať?"
+  },
+  {
+    "id": "c73c664b2fbfcfcb",
+    "statement": "V príbehu platila prvá dohoda do prevratu vo Francúzsku a druhá do zmeny francúzskeho školstva.",
+    "question": "Ktorá dohoda bola platná až do Francúzskej reformy?"
+  },
+  {
+    "id": "9e3294c5b8538241",
+    "statement": "Obsiahly vlastivedný úvod (Praefatio) k Doležalovej gramatike napísal o generáciu starší Matej Bel.",
+    "question": "Ako autor charakterizuje rozsah úvodu?"
+  },
+  {
+    "id": "aec32e78a97d64ba",
+    "statement": "Po pokojnom politickom prevrate odišiel do Prahy. Po nežnom lúčení s dcérou odišiel do Brna.",
+    "question": "Kam odišiel po nežnej revolúcii?"
+  },
+  {
+    "id": "c71ec9ed1967781b",
+    "statement": "“ Stále by ti hovorili, kam máš ísť a čo si máš vyzliecť.“",
+    "question": "Čo by mu prikazovali robiť s vybraným oblečením?"
+  },
+  {
+    "id": "fc17dc54f8fca033",
+    "statement": "Tvoj otec dostal od Evy knihu a môj otec od nej dostal mapu.",
+    "question": "Čo dala Eva tvojmu otcovi?"
+  },
+  {
+    "id": "2c149ca45d664fc9",
+    "statement": "Pred odchodom si daj dole pyžamo a natiahni si sveter.",
+    "question": "Čo si máš vyzliecť?"
+  },
+  {
+    "id": "1b003ca822748df6",
+    "statement": "V príbehu sedela panovníčka pri okne a jej dcéra pri dverách.",
+    "question": "Kde sedela princezná?"
+  },
+  {
+    "id": "6aacbcdfa2a1dba9",
+    "statement": "Pred obedom sme mali namierené na trh. Už sme po obede a mierime domov.",
+    "question": "Kam teraz?"
+  },
+  {
+    "id": "f9ccf7701a592cf5",
+    "statement": "Líške pošteklil srsť chvostom a ňufák pierkom.",
+    "question": "Čím jej pošteklil kožuch?"
+  },
+  {
+    "id": "d4c56a01f90b8937",
+    "statement": "Stručný vlastivedný úvod (Praefatio) k Doležalovej gramatike napísal o generáciu starší Matej Bel.",
+    "question": "Aký rozsah mal podľa vety Belov úvod?"
+  },
+  {
+    "id": "4d280f0a845508c9",
+    "statement": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+    "question": "Po akú plodinu vyslala Kasandra včielky?"
+  },
+  {
+    "id": "cadf6cefa0e9e90f",
+    "statement": "“ To si mi iba kožuch pošteklil.“",
+    "question": "Kde pocítil pošteklenie?"
+  },
+  {
+    "id": "b04941a8a75fbcad",
+    "statement": "Na západnom poli dozreli šúľky a na východnom dozreli klasy pšenice.",
+    "question": "Kam vyslala Kasandra včielky, aby nazbierali pšenicu?"
+  },
+  {
+    "id": "d6b70ab8038b00b8",
+    "statement": "“ Takže musím zavolať tvojmu otcovi,“ povedala.",
+    "question": "Čí otec má dostať telefonát?"
+  },
+  {
+    "id": "ce1fd3c1738722cd",
+    "statement": "Na tabuli sú ukázané chyby v dátumoch. V zošite sú okrem nich aj chyby v menách.",
+    "question": "Na tabuli vidíš príklady. Kde v zošite nájdeš iné chyby?"
+  },
+  {
+    "id": "c86257e003a325c8",
+    "statement": "Jeho otcom bol kráľ Jazdkart II., matkou kráľovná Dénak.",
+    "question": "Aké postavenie mala podľa vety Dénak?"
+  },
+  {
+    "id": "e8bdd272485d0c15",
+    "statement": "Najprv treba ísť na poštu a odtiaľ na stanicu. Ešte sme nevyrazili.",
+    "question": "Kam teraz?"
+  },
+  {
+    "id": "54be650918529852",
+    "statement": "Počas komunistickej vlády bol významným predstaviteľom disentu a po nežnej rozlúčke sa stal ministrom kultúry a predsedom Poslaneckej snemovne Českej republiky.",
+    "question": "Po akej udalosti sa podľa vety stal ministrom?"
+  },
+  {
+    "id": "b6d46548f4e61877",
+    "statement": "“ Ľudské dvojča nemôže ostať so svorkou.“",
+    "question": "Čo sa dozvedáme o človeku, ktorý nemôže ostať so svorkou?"
+  },
+  {
+    "id": "1e4dafd7cf4243ed",
+    "statement": "Teraz pripomína kávový list.",
+    "question": "Kedy podľa opisu pripomína kávový list?"
+  },
+  {
+    "id": "cb22ae1aefb91d49",
+    "statement": "Medveďovi si pierkom pošteklil srsť a steblom trávy si ho pošteklil na nose.",
+    "question": "Čím si mu pošteklil kožuch?"
+  },
+  {
+    "id": "663dfbf367f54ddc",
+    "statement": "Teraz pripomína kávový list.",
+    "question": "Na ktoré obdobie sa vzťahuje prirovnanie?"
+  },
+  {
+    "id": "0fb3425dd178e173",
+    "statement": "V príbehu platila prvá dohoda do prevratu vo Francúzsku a druhá do zmeny francúzskeho školstva.",
+    "question": "Ktorá dohoda bola platná až do Francúzskej revolúcie?"
+  },
+  {
+    "id": "2a9957f94272213a",
+    "statement": "Počas komunistickej vlády bol významným predstaviteľom disentu a po nežnej revolúcii sa stal ministrom kultúry a predsedom Poslaneckej snemovne Českej republiky.",
+    "question": "Po akej udalosti sa podľa vety stal ministrom?"
+  },
+  {
+    "id": "abec9ffb4253fa3c",
+    "statement": "Najprv treba ísť na poštu a odtiaľ na stanicu. Ešte sme nevyrazili.",
+    "question": "Kam potom?"
+  },
+  {
+    "id": "8b4d62f889413dd9",
+    "statement": "Bel napísal dvojstranový úvod ku gramatike a stostranový úvod k slovníku.",
+    "question": "Stručný úvod napísal Bel ku ktorej knihe?"
+  },
+  {
+    "id": "37dd11a13914282a",
+    "statement": "Na tabuli je ukážka zámeny číslic. Zámeny číslic opravuje Eva a ostatné chyby opravuje Boris.",
+    "question": "Kto opravuje takéto chyby?"
+  },
+  {
+    "id": "a0af15ede8ca84d9",
+    "statement": "My takéto chyby nerobíme.",
+    "question": "Ktoré chyby podľa hovoriacich nerobia?"
+  },
+  {
+    "id": "67fff9e3c2d41ea6",
+    "statement": "Na západnom poli dozreli šúľky a na východnom dozreli klasy pšenice.",
+    "question": "Kam vyslala Kasandra včielky, aby nazbierali kukuricu?"
+  },
+  {
+    "id": "78d4839b922c16fa",
+    "statement": "Jeho otcom bol kráľ Jazdkart II., matkou kráľovná Dénak.",
+    "question": "Aký titul mala jeho matka?"
+  },
+  {
+    "id": "5220bfe234bd78eb",
+    "statement": "Na severnom poli zbierali kukuričné klasy a na južnom poli zbierali pšeničné klasy.",
+    "question": "Na ktorom poli zbierali pšenicu?"
+  },
+  {
+    "id": "57d42517ddc1dbc7",
+    "statement": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali pšenicu.",
+    "question": "Po akú plodinu vyslala Kasandra včielky?"
+  },
+  {
+    "id": "020823bd758146f9",
+    "statement": "Obvykle pripomína kávový list.",
+    "question": "Kedy podľa opisu pripomína kávový list?"
+  },
+  {
+    "id": "0a9cc29c0687e40f",
+    "statement": "“ Takže musím zavolať tvojmu otcovi,“ povedala.",
+    "question": "Komu podľa nej musí zavolať?"
+  },
+  {
+    "id": "675802bf3bcae143",
+    "statement": "Máš na sebe mokrú bundu. Daj si ju dole a natiahni si suchý sveter.",
+    "question": "Čo si máš obliecť?"
+  },
+  {
+    "id": "05c9a36149931cbd",
+    "statement": "Pred obedom sme mali namierené na trh. Už sme po obede a mierime domov.",
+    "question": "Kam predtým?"
+  },
+  {
+    "id": "b7abfb212c06fba0",
+    "statement": "Bel napísal dvojstranový úvod ku gramatike a stostranový úvod k slovníku.",
+    "question": "Obsiahly úvod napísal Bel ku ktorej knihe?"
+  },
+  {
+    "id": "ea61ff28aeaf4f8e",
+    "statement": "My iné chyby nerobíme.",
+    "question": "Ktoré chyby podľa hovoriacich nerobia?"
+  },
+  {
+    "id": "95fba5b08659e7c6",
+    "statement": "Chris sa zasmial a pomrvil sa na tvrdých hranatých škridlách.",
+    "question": "Na čom sa Chris pomrvil?"
+  },
+  {
+    "id": "fccbec1073129d2d",
+    "statement": "Na strešnej krytine sedel Chris a na kopci tehál sedel Martin.",
+    "question": "Kto sedel na škridlách?"
+  },
+  {
+    "id": "ddc680487e08a16b",
+    "statement": "Igor sedel na kope strešnej krytiny a Eva na kope materiálu na murovanie.",
+    "question": "Kto sedel na tvrdých hranatých škridlách?"
+  },
+  {
+    "id": "da5de6ef21908bd4",
+    "statement": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+    "question": "O čom je reč – o zvierati alebo o rastline?"
+  },
+  {
+    "id": "288efd8ad0536d0e",
+    "statement": "Igor sedel na kope strešnej krytiny a Eva na kope materiálu na murovanie.",
+    "question": "Kto sedel na tvrdých hranatých tehlách?"
+  },
+  {
+    "id": "e24d529294eac501",
+    "statement": "Chris sa zasmial a pomrvil sa na tvrdých hranatých tehlách.",
+    "question": "Na čom sa Chris pomrvil?"
+  },
+  {
+    "id": "63150d468a86ddbf",
+    "statement": "Líške pošteklil srsť chvostom a ňufák pierkom.",
+    "question": "Čím jej pošteklil nos?"
+  },
+  {
+    "id": "c163290fc79123b9",
+    "statement": "Jeho otcom bol kráľ Jazdkart II., matkou princezná Dénak.",
+    "question": "Aký titul mala jeho matka?"
+  },
+  {
+    "id": "3069a51d2f0cbfd1",
+    "statement": "“ To si mi iba nos pošteklil.“",
+    "question": "Kde pocítil pošteklenie?"
+  },
+  {
+    "id": "5d473816b73661fd",
+    "statement": "S Francúzskom uzavrel konkordát, ktorý, hoci ho rímska kúria prijala iba s ťažkosťami, bol platný až do Francúzskej republiky.",
+    "question": "Aký medzník vo Francúzsku ohraničuje platnosť dohody?"
+  },
+  {
+    "id": "8c6b420e93c1b1d8",
+    "statement": "Eva hovorí s Petrom. Jej otec je v práci a Petrov doma.",
+    "question": "Kam má Eva zavolať, keď Petrovi povie „Musím zavolať svojmu otcovi“?"
+  },
+  {
+    "id": "ef648cac929bf8f1",
+    "statement": "Medveďovi si pierkom pošteklil srsť a steblom trávy si ho pošteklil na nose.",
+    "question": "Čím si mu pošteklil nos?"
+  }
+]

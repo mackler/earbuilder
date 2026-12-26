@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Serialize writes to a run directory. A stopped process releases the Linux lock.
+set -eu
+if [[ $# -ne 6 ]]; then
+  echo "Usage from experiments/slice: ./run LEMMA UD_FILE MORPH_XZ RUN_DIR PIPER_BIN VOICE_ONNX" >&2
+  exit 2
+fi
+mkdir -p -- "$4"
+exec flock --nonblock "$4/.run.lock" runghc Main.hs "$@"

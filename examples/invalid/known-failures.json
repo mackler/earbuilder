@@ -1,0 +1,227 @@
+[
+  {
+    "id": "I-01",
+    "target_lemma": "prijať",
+    "target_form": "prijal",
+    "expected": "fail",
+    "gates": [
+      "AC-10",
+      "AC-09"
+    ],
+    "reason": "The user identified this defect. Match prijal/prijať to answer yes when the root is shared and no when it is not, without understanding either contrasted verb.",
+    "variants": [
+      {
+        "statement": "Peter prijal ponuku na nové pracovné miesto.",
+        "question": "Rozhodol sa Peter prijať nové pracovné miesto?",
+        "answer": "Áno.",
+        "target_placement": "S"
+      },
+      {
+        "statement": "Peter odmietol ponuku na nové pracovné miesto.",
+        "question": "Rozhodol sa Peter prijať nové pracovné miesto?",
+        "answer": "Nie.",
+        "target_placement": "none_of_exact_form"
+      }
+    ],
+    "caveat": "Both variants contain the target lemma in Q; the second also fails a lemma-wide control policy.",
+    "source_kind": "synthetic",
+    "published_source": null,
+    "review_status": "pending",
+    "production_eligible": false
+  },
+  {
+    "id": "I-02",
+    "target_lemma": "odmietnuť",
+    "target_form": "odmietol",
+    "expected": "fail",
+    "gates": [
+      "AC-11",
+      "AC-09"
+    ],
+    "reason": "Understanding súhlasil and the Trnava offer is sufficient to answer without understanding odmietol.",
+    "variants": [
+      {
+        "statement": "Peter dostal ponuky na pracovné miesta v Bratislave a v Trnave, ponuku z Bratislavy odmietol a s ponukou z Trnavy súhlasil.",
+        "question": "V ktorom meste sa Peter rozhodol pracovať?",
+        "answer": "V Trnave.",
+        "target_placement": "S"
+      }
+    ],
+    "source_kind": "synthetic",
+    "published_source": null,
+    "review_status": "pending",
+    "production_eligible": false
+  },
+  {
+    "id": "I-03",
+    "target_lemma": "pod",
+    "target_form": "pod",
+    "expected": "fail",
+    "gates": [
+      "AC-08",
+      "AC-09"
+    ],
+    "reason": "The counterfactual changes the relation, but the colors and correct answer are unchanged.",
+    "variants": [
+      {
+        "statement": "Modré kľúče sú pod červenou knihou.",
+        "question": "Akej farby sú kľúče?",
+        "answer": "Modré.",
+        "target_placement": "S"
+      },
+      {
+        "statement": "Modré kľúče sú nad červenou knihou.",
+        "question": "Akej farby sú kľúče?",
+        "answer": "Modré.",
+        "target_placement": "none"
+      }
+    ],
+    "source_kind": "synthetic",
+    "published_source": null,
+    "review_status": "pending",
+    "production_eligible": false
+  },
+  {
+    "id": "I-04",
+    "target_lemma": "pod",
+    "target_form": "pod",
+    "expected": "fail",
+    "gates": [
+      "AC-02",
+      "AC-07"
+    ],
+    "reason": "Replacing pod with na while preserving the instrumental knihou produces ungrammatical Slovak for the intended spatial relation.",
+    "variants": [
+      {
+        "statement": "Kľúče sú pod knihou.",
+        "question": "Kde sú kľúče?",
+        "answer": "Pod knihou.",
+        "target_placement": "SA"
+      },
+      {
+        "statement": "Kľúče sú na knihou.",
+        "question": "Kde sú kľúče?",
+        "answer": "Na knihe.",
+        "target_placement": "none"
+      }
+    ],
+    "source_kind": "synthetic",
+    "published_source": null,
+    "review_status": "pending",
+    "production_eligible": false
+  },
+  {
+    "id": "I-05",
+    "target_lemma": "odmietnuť",
+    "target_form": "odmietol",
+    "expected": "fail",
+    "gates": [
+      "AC-03"
+    ],
+    "reason": "Rejecting a job offer does not establish that the person currently has another job.",
+    "variants": [
+      {
+        "statement": "Peter odmietol ponuku na nové pracovné miesto.",
+        "question": "Má Peter teraz inú prácu?",
+        "answer": "Áno.",
+        "target_placement": "S"
+      }
+    ],
+    "source_kind": "synthetic",
+    "published_source": null,
+    "review_status": "pending",
+    "production_eligible": false
+  },
+  {
+    "id": "I-06",
+    "target_lemma": "odmietnuť",
+    "target_form": "odmietol",
+    "expected": "fail",
+    "gates": [
+      "AC-13"
+    ],
+    "reason": "The exercise purports to test unprimed production but the target is heard in the statement.",
+    "claimed_competency": "unprimed production",
+    "variants": [
+      {
+        "statement": "Peter odmietol ponuku.",
+        "question": "Čo urobil Peter s ponukou?",
+        "answer": "Odmietol ju.",
+        "target_placement": "SA"
+      }
+    ],
+    "source_kind": "synthetic",
+    "published_source": null,
+    "review_status": "pending",
+    "production_eligible": false
+  },
+  {
+    "id": "I-07",
+    "target_lemma": "odmietnuť",
+    "target_form": "odmietol",
+    "expected": "fail",
+    "gates": [
+      "AC-13"
+    ],
+    "reason": "The exercise could be useful as production practice, but declaring a semantically valid paraphrase incorrect conflates target recall with comprehension.",
+    "variants": [
+      {
+        "statement": "Peter dostal ponuku a oznámil, že ju neprijíma.",
+        "question": "Čo urobil Peter s ponukou?",
+        "answer": "Odmietol ju.",
+        "target_placement": "A"
+      }
+    ],
+    "faulty_grading_rule": "Reject every response that does not contain odmietol.",
+    "counterexample_answer": "Neprijal ju.",
+    "source_kind": "synthetic",
+    "published_source": null,
+    "review_status": "pending",
+    "production_eligible": false
+  },
+  {
+    "id": "I-08",
+    "target_lemma": "prijať",
+    "target_form": "prijal",
+    "expected": "fail",
+    "gates": [
+      "AC-05"
+    ],
+    "reason": "A claimed distractor lacks the target surface form but includes the target lemma in the question.",
+    "variants": [
+      {
+        "statement": "Peter odmietol ponuku.",
+        "question": "Chcel Peter prijať ponuku?",
+        "answer": "Nie.",
+        "target_placement": "none_of_exact_form"
+      }
+    ],
+    "claimed_control_policy": "lemma_absent",
+    "source_kind": "synthetic",
+    "published_source": null,
+    "review_status": "pending",
+    "production_eligible": false
+  },
+  {
+    "id": "I-09",
+    "target_lemma": "pod",
+    "target_form": "pod",
+    "expected": "fail",
+    "gates": [
+      "AC-03"
+    ],
+    "reason": "The spatial relation does not identify where the table or book is relative to the door.",
+    "variants": [
+      {
+        "statement": "Kľúče sú pod knihou.",
+        "question": "Sú kľúče pri dverách?",
+        "answer": "Áno.",
+        "target_placement": "S"
+      }
+    ],
+    "source_kind": "synthetic",
+    "published_source": null,
+    "review_status": "pending",
+    "production_eligible": false
+  }
+]

@@ -1,0 +1,710 @@
+[
+  {
+    "lemma": "ruka",
+    "target": "ruku",
+    "pattern": "pravá ruka",
+    "sense": "en-ruka-sk-noun-qp8WcG07",
+    "source": "English Wiktionary via cached Kaikki Slovak JSONL",
+    "edges": [
+      [
+        "pravý",
+        "amod",
+        "ruka"
+      ]
+    ],
+    "hits": [],
+    "counts": {}
+  },
+  {
+    "lemma": "ruka",
+    "target": "ruku",
+    "pattern": "podať pomocnú ruku",
+    "sense": "en-ruka-sk-noun-qp8WcG07",
+    "source": "English Wiktionary via cached Kaikki Slovak JSONL",
+    "edges": [
+      [
+        "pomocný",
+        "amod",
+        "ruka"
+      ],
+      [
+        "ruka",
+        "obj",
+        "podať"
+      ]
+    ],
+    "hits": [
+      {
+        "id": "UD/mojaprvalaska:laa065:laska065-p8s4",
+        "matches": [
+          "partial frame"
+        ]
+      },
+      {
+        "id": "UD/mojaprvalaska:laa105:laska105-p5s5",
+        "matches": [
+          "partial frame"
+        ]
+      },
+      {
+        "id": "UD/patmos:patmos2-00:patmos2_00-p10s2",
+        "matches": [
+          "partial frame"
+        ]
+      },
+      {
+        "id": "UD/psiakoza:Psia-koza-049:Psia_koza_049-p4s4",
+        "matches": [
+          "lemma sequence",
+          "bounded unordered",
+          "dependency frame",
+          "partial frame"
+        ]
+      },
+      {
+        "id": "Tatoeba/13911484",
+        "matches": [
+          "exact",
+          "lemma sequence",
+          "bounded unordered",
+          "dependency frame",
+          "partial frame"
+        ]
+      }
+    ],
+    "counts": {
+      "partial frame": 5,
+      "lemma sequence": 2,
+      "bounded unordered": 2,
+      "dependency frame": 2,
+      "exact": 1
+    }
+  },
+  {
+    "lemma": "ruka",
+    "target": "ruku",
+    "pattern": "dať za niekoho ruku do ohňa",
+    "sense": "en-ruka-sk-noun-qp8WcG07",
+    "source": "English Wiktionary via cached Kaikki Slovak JSONL",
+    "edges": [
+      [
+        "do",
+        "case",
+        "oheň"
+      ],
+      [
+        "nieken",
+        "det",
+        "ruka"
+      ],
+      [
+        "oheň",
+        "obl",
+        "dať"
+      ],
+      [
+        "ruka",
+        "obl",
+        "dať"
+      ],
+      [
+        "za",
+        "case",
+        "ruka"
+      ]
+    ],
+    "hits": [],
+    "counts": {}
+  },
+  {
+    "lemma": "ruka",
+    "target": "ruku",
+    "pattern": "mať voľnú ruku",
+    "sense": "en-ruka-sk-noun-qp8WcG07",
+    "source": "English Wiktionary via cached Kaikki Slovak JSONL",
+    "edges": [
+      [
+        "ruka",
+        "obj",
+        "mať"
+      ],
+      [
+        "voľný",
+        "amod",
+        "ruka"
+      ]
+    ],
+    "hits": [
+      {
+        "id": "UD/orwell1984:b2100aa2:.ad.",
+        "matches": [
+          "partial frame"
+        ]
+      }
+    ],
+    "counts": {
+      "partial frame": 1
+    }
+  },
+  {
+    "lemma": "ruka",
+    "target": "ruku",
+    "pattern": "žiť z ruky do úst",
+    "sense": "en-ruka-sk-noun-qp8WcG07",
+    "source": "English Wiktionary via cached Kaikki Slovak JSONL",
+    "edges": [
+      [
+        "do",
+        "case",
+        "ústa"
+      ],
+      [
+        "ruka",
+        "obl",
+        "žiť"
+      ],
+      [
+        "z",
+        "case",
+        "ruka"
+      ],
+      [
+        "ústa",
+        "obl",
+        "žiť"
+      ]
+    ],
+    "hits": [],
+    "counts": {}
+  },
+  {
+    "lemma": "ruka",
+    "target": "ruku",
+    "pattern": "kúpiť niečo pod rukou",
+    "sense": "en-ruka-sk-noun-qp8WcG07",
+    "source": "English Wiktionary via cached Kaikki Slovak JSONL",
+    "edges": [
+      [
+        "niečo",
+        "obj",
+        "kúpiť"
+      ],
+      [
+        "pod",
+        "case",
+        "ruka"
+      ],
+      [
+        "ruka",
+        "obl",
+        "kúpiť"
+      ]
+    ],
+    "hits": [],
+    "counts": {}
+  },
+  {
+    "lemma": "ruka",
+    "target": "ruku",
+    "pattern": "ruka ruku umýva",
+    "sense": "en-ruka-sk-noun-qp8WcG07",
+    "source": "English Wiktionary via cached Kaikki Slovak JSONL",
+    "edges": [
+      [
+        "ruka",
+        "nsubj",
+        "umývať"
+      ],
+      [
+        "ruka",
+        "obj",
+        "ruka"
+      ]
+    ],
+    "hits": [],
+    "counts": {}
+  },
+  {
+    "lemma": "ruka",
+    "target": "ruku",
+    "pattern": "mať plné ruky práce",
+    "sense": "en-ruka-sk-noun-qp8WcG07",
+    "source": "English Wiktionary via cached Kaikki Slovak JSONL",
+    "edges": [
+      [
+        "plný",
+        "amod",
+        "ruka"
+      ],
+      [
+        "práca",
+        "nmod",
+        "ruka"
+      ],
+      [
+        "ruka",
+        "obj",
+        "mať"
+      ]
+    ],
+    "hits": [
+      {
+        "id": "UD/orwell1984:b2100aa2:.ad.",
+        "matches": [
+          "partial frame"
+        ]
+      }
+    ],
+    "counts": {
+      "partial frame": 1
+    }
+  },
+  {
+    "lemma": "ruka",
+    "target": "ruku",
+    "pattern": "je to na dosah ruky",
+    "sense": "en-ruka-sk-noun-qp8WcG07",
+    "source": "English Wiktionary via cached Kaikki Slovak JSONL",
+    "edges": [
+      [
+        "byť",
+        "cop",
+        "dosah"
+      ],
+      [
+        "na",
+        "case",
+        "dosah"
+      ],
+      [
+        "ruka",
+        "nmod",
+        "dosah"
+      ],
+      [
+        "to",
+        "nsubj",
+        "dosah"
+      ]
+    ],
+    "hits": [],
+    "counts": {}
+  },
+  {
+    "lemma": "ísť",
+    "target": "ide",
+    "pattern": "ísť s kožou na trh",
+    "sense": "en-ísť-sk-verb-bWOiz1JH",
+    "source": "English Wiktionary via cached Kaikki Slovak JSONL",
+    "edges": [
+      [
+        "koža",
+        "obl",
+        "ísť"
+      ],
+      [
+        "na",
+        "case",
+        "trh"
+      ],
+      [
+        "s",
+        "case",
+        "koža"
+      ],
+      [
+        "trh",
+        "nmod",
+        "koža"
+      ]
+    ],
+    "hits": [],
+    "counts": {}
+  },
+  {
+    "lemma": "ísť",
+    "target": "ide",
+    "pattern": "ísť cez mŕtvoly",
+    "sense": "en-ísť-sk-verb-bWOiz1JH",
+    "source": "English Wiktionary via cached Kaikki Slovak JSONL",
+    "edges": [
+      [
+        "cez",
+        "case",
+        "mŕtvola"
+      ],
+      [
+        "mŕtvola",
+        "obl",
+        "ísť"
+      ]
+    ],
+    "hits": [],
+    "counts": {}
+  },
+  {
+    "lemma": "ísť",
+    "target": "ide",
+    "pattern": "ísť dolu vodou",
+    "sense": "en-ísť-sk-verb-bWOiz1JH",
+    "source": "English Wiktionary via cached Kaikki Slovak JSONL",
+    "edges": [
+      [
+        "dolu",
+        "case",
+        "voda"
+      ],
+      [
+        "voda",
+        "obl",
+        "ísť"
+      ]
+    ],
+    "hits": [],
+    "counts": {}
+  },
+  {
+    "lemma": "ísť",
+    "target": "ide",
+    "pattern": "ísť na dračku",
+    "sense": "en-ísť-sk-verb-bWOiz1JH",
+    "source": "English Wiktionary via cached Kaikki Slovak JSONL",
+    "edges": [
+      [
+        "dračka",
+        "obl",
+        "ísť"
+      ],
+      [
+        "na",
+        "case",
+        "dračka"
+      ]
+    ],
+    "hits": [],
+    "counts": {}
+  },
+  {
+    "lemma": "ísť",
+    "target": "ide",
+    "pattern": "ísť na doraz",
+    "sense": "en-ísť-sk-verb-bWOiz1JH",
+    "source": "English Wiktionary via cached Kaikki Slovak JSONL",
+    "edges": [
+      [
+        "doraz",
+        "advmod",
+        "ísť"
+      ],
+      [
+        "na",
+        "case",
+        "doraz"
+      ]
+    ],
+    "hits": [],
+    "counts": {}
+  },
+  {
+    "lemma": "ísť",
+    "target": "ide",
+    "pattern": "ísť k niekomu na koberček",
+    "sense": "en-ísť-sk-verb-bWOiz1JH",
+    "source": "English Wiktionary via cached Kaikki Slovak JSONL",
+    "edges": [
+      [
+        "k",
+        "case",
+        "niekto"
+      ],
+      [
+        "koberček",
+        "obl",
+        "ísť"
+      ],
+      [
+        "na",
+        "case",
+        "koberček"
+      ],
+      [
+        "niekto",
+        "obl",
+        "ísť"
+      ]
+    ],
+    "hits": [],
+    "counts": {}
+  },
+  {
+    "lemma": "ísť",
+    "target": "ide",
+    "pattern": "ísť tam, kam aj králi chodia pešo",
+    "sense": "en-ísť-sk-verb-bWOiz1JH",
+    "source": "English Wiktionary via cached Kaikki Slovak JSONL",
+    "edges": [
+      [
+        ",",
+        "punct",
+        "král"
+      ],
+      [
+        "aj",
+        "cc",
+        "král"
+      ],
+      [
+        "chodie",
+        "nsubj",
+        "král"
+      ],
+      [
+        "kam",
+        "advmod",
+        "král"
+      ],
+      [
+        "král",
+        "ccomp",
+        "ísť"
+      ],
+      [
+        "pešo",
+        "nsubj",
+        "král"
+      ],
+      [
+        "tam",
+        "advmod",
+        "ísť"
+      ]
+    ],
+    "hits": [],
+    "counts": {}
+  },
+  {
+    "lemma": "ísť",
+    "target": "ide",
+    "pattern": "ísť proti prúdu",
+    "sense": "en-ísť-sk-verb-bWOiz1JH",
+    "source": "English Wiktionary via cached Kaikki Slovak JSONL",
+    "edges": [
+      [
+        "proti",
+        "case",
+        "prúd"
+      ],
+      [
+        "prúd",
+        "obl",
+        "ísť"
+      ]
+    ],
+    "hits": [],
+    "counts": {}
+  },
+  {
+    "lemma": "ísť",
+    "target": "ide",
+    "pattern": "láska ide cez žalúdok",
+    "sense": "en-ísť-sk-verb-bWOiz1JH",
+    "source": "English Wiktionary via cached Kaikki Slovak JSONL",
+    "edges": [
+      [
+        "cez",
+        "case",
+        "žalúdok"
+      ],
+      [
+        "láska",
+        "nsubj",
+        "ísť"
+      ],
+      [
+        "žalúdok",
+        "obl",
+        "ísť"
+      ]
+    ],
+    "hits": [
+      {
+        "id": "Tatoeba/13546522",
+        "matches": [
+          "exact",
+          "lemma sequence",
+          "bounded unordered",
+          "dependency frame",
+          "partial frame"
+        ]
+      }
+    ],
+    "counts": {
+      "exact": 1,
+      "lemma sequence": 1,
+      "bounded unordered": 1,
+      "dependency frame": 1,
+      "partial frame": 1
+    }
+  },
+  {
+    "lemma": "ísť",
+    "target": "ide",
+    "pattern": "nejde mi to do hlavy",
+    "sense": "en-ísť-sk-verb-bWOiz1JH",
+    "source": "English Wiktionary via cached Kaikki Slovak JSONL",
+    "edges": [
+      [
+        "do",
+        "case",
+        "hlava"
+      ],
+      [
+        "hlava",
+        "obl",
+        "jsť"
+      ],
+      [
+        "ja",
+        "obj",
+        "jsť"
+      ],
+      [
+        "to",
+        "nsubj",
+        "jsť"
+      ]
+    ],
+    "hits": [],
+    "counts": {}
+  },
+  {
+    "lemma": "ísť",
+    "target": "ide",
+    "pattern": "mráz mu ide po chrbte",
+    "sense": "en-ísť-sk-verb-bWOiz1JH",
+    "source": "English Wiktionary via cached Kaikki Slovak JSONL",
+    "edges": [
+      [
+        "chrbát",
+        "obl",
+        "ísť"
+      ],
+      [
+        "mráz",
+        "nsubj",
+        "ísť"
+      ],
+      [
+        "on",
+        "obj",
+        "ísť"
+      ],
+      [
+        "po",
+        "case",
+        "chrbát"
+      ]
+    ],
+    "hits": [],
+    "counts": {}
+  },
+  {
+    "lemma": "ísť",
+    "target": "ide",
+    "pattern": "ísť ako po masle",
+    "sense": "en-ísť-sk-verb-KIsO7bhX",
+    "source": "English Wiktionary via cached Kaikki Slovak JSONL",
+    "edges": [
+      [
+        "ako",
+        "mark",
+        "maslo"
+      ],
+      [
+        "maslo",
+        "dep",
+        "ísť"
+      ],
+      [
+        "po",
+        "case",
+        "maslo"
+      ]
+    ],
+    "hits": [],
+    "counts": {}
+  },
+  {
+    "lemma": "ísť",
+    "target": "ide",
+    "pattern": "robota mu ide od ruky",
+    "sense": "en-ísť-sk-verb-KIsO7bhX",
+    "source": "English Wiktionary via cached Kaikki Slovak JSONL",
+    "edges": [
+      [
+        "od",
+        "case",
+        "ruka"
+      ],
+      [
+        "on",
+        "obj",
+        "ísť"
+      ],
+      [
+        "robota",
+        "nsubj",
+        "ísť"
+      ],
+      [
+        "ruka",
+        "obl",
+        "ísť"
+      ]
+    ],
+    "hits": [],
+    "counts": {}
+  },
+  {
+    "lemma": "ísť",
+    "target": "ide",
+    "pattern": "ide mu karta",
+    "sense": "en-ísť-sk-verb-KIsO7bhX",
+    "source": "English Wiktionary via cached Kaikki Slovak JSONL",
+    "edges": [
+      [
+        "karta",
+        "nsubj",
+        "ísť"
+      ],
+      [
+        "on",
+        "obj",
+        "ísť"
+      ]
+    ],
+    "hits": [],
+    "counts": {}
+  },
+  {
+    "lemma": "ísť",
+    "target": "ide",
+    "pattern": "ide do tuhého",
+    "sense": "en-ísť-sk-verb-izNOowq3",
+    "source": "English Wiktionary via cached Kaikki Slovak JSONL",
+    "edges": [
+      [
+        "do",
+        "case",
+        "tuhý"
+      ],
+      [
+        "tuhý",
+        "obl:arg",
+        "ísť"
+      ]
+    ],
+    "hits": [],
+    "counts": {}
+  }
+]

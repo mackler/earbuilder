@@ -1,0 +1,148 @@
+[
+  {
+    "pattern": "pravá ruka",
+    "sense": "en-ruka-sk-noun-qp8WcG07",
+    "found": []
+  },
+  {
+    "pattern": "podať pomocnú ruku",
+    "sense": "en-ruka-sk-noun-qp8WcG07",
+    "found": [
+      {
+        "source": "UD/psiakoza:Psia-koza-049:Psia_koza_049-p4s4",
+        "labels": [
+          "case compatible expansion",
+          "inflectional expansion",
+          "ordered gaps"
+        ]
+      },
+      {
+        "source": "Tatoeba/13911484",
+        "labels": [
+          "case compatible expansion",
+          "inflectional expansion",
+          "ordered gaps"
+        ]
+      }
+    ]
+  },
+  {
+    "pattern": "dať za niekoho ruku do ohňa",
+    "sense": "en-ruka-sk-noun-qp8WcG07",
+    "found": []
+  },
+  {
+    "pattern": "mať voľnú ruku",
+    "sense": "en-ruka-sk-noun-qp8WcG07",
+    "found": []
+  },
+  {
+    "pattern": "žiť z ruky do úst",
+    "sense": "en-ruka-sk-noun-qp8WcG07",
+    "found": []
+  },
+  {
+    "pattern": "kúpiť niečo pod rukou",
+    "sense": "en-ruka-sk-noun-qp8WcG07",
+    "found": []
+  },
+  {
+    "pattern": "ruka ruku umýva",
+    "sense": "en-ruka-sk-noun-qp8WcG07",
+    "found": []
+  },
+  {
+    "pattern": "mať plné ruky práce",
+    "sense": "en-ruka-sk-noun-qp8WcG07",
+    "found": []
+  },
+  {
+    "pattern": "je to na dosah ruky",
+    "sense": "en-ruka-sk-noun-qp8WcG07",
+    "found": []
+  },
+  {
+    "pattern": "ísť s kožou na trh",
+    "sense": "en-ísť-sk-verb-bWOiz1JH",
+    "found": []
+  },
+  {
+    "pattern": "ísť cez mŕtvoly",
+    "sense": "en-ísť-sk-verb-bWOiz1JH",
+    "found": []
+  },
+  {
+    "pattern": "ísť dolu vodou",
+    "sense": "en-ísť-sk-verb-bWOiz1JH",
+    "found": []
+  },
+  {
+    "pattern": "ísť na dračku",
+    "sense": "en-ísť-sk-verb-bWOiz1JH",
+    "found": []
+  },
+  {
+    "pattern": "ísť na doraz",
+    "sense": "en-ísť-sk-verb-bWOiz1JH",
+    "found": []
+  },
+  {
+    "pattern": "ísť k niekomu na koberček",
+    "sense": "en-ísť-sk-verb-bWOiz1JH",
+    "found": []
+  },
+  {
+    "pattern": "ísť tam, kam aj králi chodia pešo",
+    "sense": "en-ísť-sk-verb-bWOiz1JH",
+    "found": []
+  },
+  {
+    "pattern": "ísť proti prúdu",
+    "sense": "en-ísť-sk-verb-bWOiz1JH",
+    "found": []
+  },
+  {
+    "pattern": "láska ide cez žalúdok",
+    "sense": "en-ísť-sk-verb-bWOiz1JH",
+    "found": [
+      {
+        "source": "Tatoeba/13546522",
+        "labels": [
+          "case compatible expansion",
+          "inflectional expansion",
+          "ordered gaps"
+        ]
+      }
+    ]
+  },
+  {
+    "pattern": "nejde mi to do hlavy",
+    "sense": "en-ísť-sk-verb-bWOiz1JH",
+    "found": []
+  },
+  {
+    "pattern": "mráz mu ide po chrbte",
+    "sense": "en-ísť-sk-verb-bWOiz1JH",
+    "found": []
+  },
+  {
+    "pattern": "ísť ako po masle",
+    "sense": "en-ísť-sk-verb-KIsO7bhX",
+    "found": []
+  },
+  {
+    "pattern": "robota mu ide od ruky",
+    "sense": "en-ísť-sk-verb-KIsO7bhX",
+    "found": []
+  },
+  {
+    "pattern": "ide mu karta",
+    "sense": "en-ísť-sk-verb-KIsO7bhX",
+    "found": []
+  },
+  {
+    "pattern": "ide do tuhého",
+    "sense": "en-ísť-sk-verb-izNOowq3",
+    "found": []
+  }
+]

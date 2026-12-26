@@ -1,0 +1,1147 @@
+[
+  {
+    "id": 15,
+    "arm": "A",
+    "placement": "S",
+    "source_tag": "SSfs4",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "SSfs4"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [
+        "o",
+        "rastline"
+      ],
+      [
+        "o",
+        "zvierati"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 15,
+    "arm": "A",
+    "placement": "Q",
+    "source_tag": "SSfs4",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "SSfs4"
+    ],
+    "prefix_overlap": [
+      "kukuricu"
+    ],
+    "shared_answer_words": [
+      [],
+      []
+    ],
+    "keyed_polar": [
+      true,
+      true
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 0,
+    "arm": "B",
+    "placement": "S",
+    "source_tag": "PFms3",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "PFis3",
+      "PFms3",
+      "PFns3",
+      "SFms3"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [],
+      []
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 0,
+    "arm": "B",
+    "placement": "Q",
+    "source_tag": "PFms3",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "PFis3",
+      "PFms3",
+      "PFns3",
+      "SFms3"
+    ],
+    "prefix_overlap": [
+      "tvoj"
+    ],
+    "shared_answer_words": [
+      [
+        "knihu"
+      ],
+      [
+        "mapu"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 1,
+    "arm": "B",
+    "placement": "S",
+    "source_tag": "PAfp4",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "PAfp1",
+      "PAfp4",
+      "PAfp5",
+      "PAip1",
+      "PAip4",
+      "PAip5",
+      "PAnp1",
+      "PAnp4",
+      "PAnp5",
+      "PAns1",
+      "PAns4",
+      "PAns5"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [
+        "chyby"
+      ],
+      [
+        "chyby"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 1,
+    "arm": "B",
+    "placement": "Q",
+    "source_tag": "PAfp4",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "PAfp1",
+      "PAfp4",
+      "PAfp5",
+      "PAip1",
+      "PAip4",
+      "PAip5",
+      "PAnp1",
+      "PAnp4",
+      "PAnp5",
+      "PAns1",
+      "PAns4",
+      "PAns5"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [
+        "eva"
+      ],
+      [
+        "boris"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 5,
+    "arm": "B",
+    "placement": "S",
+    "source_tag": "Dx",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "Dx"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [],
+      []
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 5,
+    "arm": "B",
+    "placement": "Q",
+    "source_tag": "Dx",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "Dx"
+    ],
+    "prefix_overlap": [
+      "pred"
+    ],
+    "shared_answer_words": [
+      [
+        "domov"
+      ],
+      [
+        "na",
+        "trh"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 6,
+    "arm": "B",
+    "placement": "S",
+    "source_tag": "AAis4x",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "AAis1x",
+      "AAis4x",
+      "AAis5x",
+      "AAms1x",
+      "AAms5x"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [],
+      []
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 6,
+    "arm": "B",
+    "placement": "Q",
+    "source_tag": "AAis4x",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "AAis1x",
+      "AAis4x",
+      "AAis5x",
+      "AAms1x",
+      "AAms5x"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [
+        "k",
+        "slovníku"
+      ],
+      [
+        "gramatike",
+        "ku"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 8,
+    "arm": "B",
+    "placement": "S",
+    "source_tag": "SSfs6",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "SSfs3",
+      "SSfs6"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [
+        "po"
+      ],
+      [
+        "po"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 8,
+    "arm": "B",
+    "placement": "Q",
+    "source_tag": "SSfs6",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "SSfs3",
+      "SSfs6"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [
+        "do",
+        "prahy"
+      ],
+      [
+        "brna",
+        "do"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 9,
+    "arm": "B",
+    "placement": "S",
+    "source_tag": "SSfp6",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "SSfp6"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [
+        "na"
+      ],
+      [
+        "na"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 9,
+    "arm": "B",
+    "placement": "Q",
+    "source_tag": "SSfp6",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "SSfp6"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [
+        "chris"
+      ],
+      [
+        "martin"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 11,
+    "arm": "B",
+    "placement": "S",
+    "source_tag": "VId+",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "VId+"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [],
+      []
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 11,
+    "arm": "B",
+    "placement": "Q",
+    "source_tag": "VId+",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "VId+"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [
+        "suchý",
+        "sveter"
+      ],
+      [
+        "bundu",
+        "mokrú"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 12,
+    "arm": "B",
+    "placement": "S",
+    "source_tag": "SSis4",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "SSis1",
+      "SSis4",
+      "SSis5",
+      "VMesb+"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [],
+      []
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 12,
+    "arm": "B",
+    "placement": "Q",
+    "source_tag": "SSis4",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "SSis1",
+      "SSis4",
+      "SSis5",
+      "VMesb+"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [
+        "pierkom"
+      ],
+      [
+        "steblom",
+        "trávy"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 14,
+    "arm": "B",
+    "placement": "S",
+    "source_tag": "SFfs1",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "SFfs1",
+      "SFfs5"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [],
+      []
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 14,
+    "arm": "B",
+    "placement": "Q",
+    "source_tag": "SFfs1",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "SFfs1",
+      "SFfs5"
+    ],
+    "prefix_overlap": [
+      "princeznou"
+    ],
+    "shared_answer_words": [
+      [
+        "poslov"
+      ],
+      [
+        "kupcov"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 15,
+    "arm": "B",
+    "placement": "S",
+    "source_tag": "SSfs4",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "SSfs4"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [
+        "po"
+      ],
+      [
+        "po"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 15,
+    "arm": "B",
+    "placement": "Q",
+    "source_tag": "SSfs4",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "SSfs4"
+    ],
+    "prefix_overlap": [
+      "kukuričné",
+      "pšeničné"
+    ],
+    "shared_answer_words": [
+      [
+        "na",
+        "severnom"
+      ],
+      [
+        "južnom",
+        "na"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 0,
+    "arm": "C",
+    "placement": "S",
+    "source_tag": "PFms3",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "PFis3",
+      "PFms3",
+      "PFns3",
+      "SFms3",
+      "SFns3"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [
+        "otec"
+      ],
+      [
+        "otec"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 0,
+    "arm": "C",
+    "placement": "Q",
+    "source_tag": "PFms3",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "PFis3",
+      "PFms3",
+      "PFns3",
+      "SFms3",
+      "SFns3"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [],
+      []
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 1,
+    "arm": "C",
+    "placement": "S",
+    "source_tag": "PAfp4",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "PAfp1",
+      "PAfp4",
+      "PAfp5",
+      "PAip1",
+      "PAip4",
+      "PAip5",
+      "PAnp1",
+      "PAnp4",
+      "PAnp5",
+      "PAns1",
+      "PAns4",
+      "PAns5"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [
+        "chyby"
+      ],
+      [
+        "chyby"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 1,
+    "arm": "C",
+    "placement": "Q",
+    "source_tag": "PAfp4",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "PAfp1",
+      "PAfp4",
+      "PAfp5",
+      "PAip1",
+      "PAip4",
+      "PAip5",
+      "PAnp1",
+      "PAnp4",
+      "PAnp5",
+      "PAns1",
+      "PAns4",
+      "PAns5"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [
+        "dátumoch",
+        "v"
+      ],
+      [
+        "menách",
+        "v"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 5,
+    "arm": "C",
+    "placement": "S",
+    "source_tag": "Dx",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "Dx"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [
+        "na"
+      ],
+      [
+        "na",
+        "obdobie"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 5,
+    "arm": "C",
+    "placement": "Q",
+    "source_tag": "Dx",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "Dx",
+      "SSip3",
+      "SSis7",
+      "T"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [
+        "na",
+        "poštu"
+      ],
+      [
+        "na",
+        "stanicu"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 6,
+    "arm": "C",
+    "placement": "S",
+    "source_tag": "AAis4x",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "AAis1x",
+      "AAis4x",
+      "AAis5x",
+      "AAms1x",
+      "AAms5x"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [
+        "ako"
+      ],
+      [
+        "ako"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 6,
+    "arm": "C",
+    "placement": "Q",
+    "source_tag": "AAis4x",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "AAis1x",
+      "AAis4x",
+      "AAis5x",
+      "AAms1x",
+      "AAms5x"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [
+        "anna"
+      ],
+      [
+        "ján"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 8,
+    "arm": "C",
+    "placement": "S",
+    "source_tag": "SSfs2",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "SSfp1",
+      "SSfp4",
+      "SSfp5",
+      "SSfs2"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [],
+      []
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 8,
+    "arm": "C",
+    "placement": "Q",
+    "source_tag": "SSfs2",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "SSfp1",
+      "SSfp4",
+      "SSfp5",
+      "SSfs2"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [
+        "prvá"
+      ],
+      [
+        "druhá"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 9,
+    "arm": "C",
+    "placement": "S",
+    "source_tag": "SSfp6",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "SSfp6"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [
+        "na"
+      ],
+      [
+        "materiáli",
+        "na"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 9,
+    "arm": "C",
+    "placement": "Q",
+    "source_tag": "SSfp6",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "SSfp6"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [
+        "igor"
+      ],
+      [
+        "eva"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 11,
+    "arm": "C",
+    "placement": "S",
+    "source_tag": "VId+",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "VId+"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [],
+      []
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 11,
+    "arm": "C",
+    "placement": "Q",
+    "source_tag": "VId+",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "VId+"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [
+        "sveter"
+      ],
+      [
+        "pyžamo"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 12,
+    "arm": "C",
+    "placement": "S",
+    "source_tag": "SSis4",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "SSis1",
+      "SSis4",
+      "SSis5",
+      "VMesb+"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [],
+      []
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 12,
+    "arm": "C",
+    "placement": "Q",
+    "source_tag": "SSis4",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "SSis1",
+      "SSis4",
+      "SSis5",
+      "VMesb+"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [
+        "chvostom"
+      ],
+      [
+        "pierkom"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 13,
+    "arm": "C",
+    "placement": "S",
+    "source_tag": "SSns1",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "SSns1",
+      "SSns4",
+      "SSns5"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [],
+      [
+        "sa",
+        "so"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 13,
+    "arm": "C",
+    "placement": "Q",
+    "source_tag": "SSns1",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "SSns1",
+      "SSns4",
+      "SSns5"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [
+        "eva"
+      ],
+      [
+        "ivan"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 14,
+    "arm": "C",
+    "placement": "S",
+    "source_tag": "SFfs1",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "SFfs1",
+      "SFfs5"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [
+        "titul"
+      ],
+      [
+        "titul"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 14,
+    "arm": "C",
+    "placement": "Q",
+    "source_tag": "SFfs1",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "SFfs1",
+      "SFfs5"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [
+        "okne",
+        "pri"
+      ],
+      [
+        "dverách",
+        "pri"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 15,
+    "arm": "C",
+    "placement": "S",
+    "source_tag": "SSfs4",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "SSfs4"
+    ],
+    "prefix_overlap": [],
+    "shared_answer_words": [
+      [],
+      []
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  },
+  {
+    "id": 15,
+    "arm": "C",
+    "placement": "Q",
+    "source_tag": "SSfs4",
+    "same_tag_attested": true,
+    "alternative_analyses": [
+      "SSfs4"
+    ],
+    "prefix_overlap": [
+      "pšenice"
+    ],
+    "shared_answer_words": [
+      [
+        "na"
+      ],
+      [
+        "na"
+      ]
+    ],
+    "keyed_polar": [
+      false,
+      false
+    ],
+    "masked_pair_identical": true
+  }
+]

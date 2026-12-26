@@ -1,0 +1,229 @@
+[
+  {
+    "pop": "primary",
+    "lemma": "maštaľ",
+    "form": "maštaľ",
+    "pos": "noun",
+    "raw": {},
+    "distinct": 0,
+    "duplicates": 0
+  },
+  {
+    "pop": "primary",
+    "lemma": "fanatik",
+    "form": "fanatik",
+    "pos": "noun",
+    "raw": {},
+    "distinct": 0,
+    "duplicates": 0
+  },
+  {
+    "pop": "primary",
+    "lemma": "algoritmizovať",
+    "form": "algoritmizovať",
+    "pos": "verb",
+    "raw": {},
+    "distinct": 0,
+    "duplicates": 0
+  },
+  {
+    "pop": "primary",
+    "lemma": "vakovať",
+    "form": "vakovať",
+    "pos": "verb",
+    "raw": {},
+    "distinct": 0,
+    "duplicates": 0
+  },
+  {
+    "pop": "primary",
+    "lemma": "široký",
+    "form": "široký",
+    "pos": "adj",
+    "raw": {
+      "Tatoeba": 2
+    },
+    "distinct": 2,
+    "duplicates": 0
+  },
+  {
+    "pop": "primary",
+    "lemma": "lascívny",
+    "form": "lascívny",
+    "pos": "adj",
+    "raw": {},
+    "distinct": 0,
+    "duplicates": 0
+  },
+  {
+    "pop": "primary",
+    "lemma": "bezchybne",
+    "form": "bezchybne",
+    "pos": "adv",
+    "raw": {
+      "Tatoeba": 1
+    },
+    "distinct": 1,
+    "duplicates": 0
+  },
+  {
+    "pop": "primary",
+    "lemma": "oveľa",
+    "form": "oveľa",
+    "pos": "adv",
+    "raw": {
+      "UD": 11,
+      "Tatoeba": 24
+    },
+    "distinct": 35,
+    "duplicates": 0
+  },
+  {
+    "pop": "primary",
+    "lemma": "odo",
+    "form": "odo",
+    "pos": "prep",
+    "raw": {
+      "Tatoeba": 11
+    },
+    "distinct": 11,
+    "duplicates": 0
+  },
+  {
+    "pop": "primary",
+    "lemma": "bezo",
+    "form": "bezo",
+    "pos": "prep",
+    "raw": {
+      "Tatoeba": 2
+    },
+    "distinct": 2,
+    "duplicates": 0
+  },
+  {
+    "pop": "primary",
+    "lemma": "seba",
+    "form": "seba",
+    "pos": "pron",
+    "raw": {
+      "UD": 38,
+      "Tatoeba": 59
+    },
+    "distinct": 96,
+    "duplicates": 1
+  },
+  {
+    "pop": "primary",
+    "lemma": "každý",
+    "form": "každý",
+    "pos": "pron",
+    "raw": {
+      "UD": 20,
+      "Tatoeba": 66
+    },
+    "distinct": 86,
+    "duplicates": 0
+  },
+  {
+    "pop": "diagnostic",
+    "lemma": "ruka",
+    "form": "ruku",
+    "pos": "noun",
+    "raw": {
+      "UD": 34,
+      "Tatoeba": 23
+    },
+    "distinct": 55,
+    "duplicates": 2
+  },
+  {
+    "pop": "diagnostic",
+    "lemma": "mať",
+    "form": "mám",
+    "pos": "verb",
+    "raw": {
+      "UD": 20,
+      "Tatoeba": 116
+    },
+    "distinct": 134,
+    "duplicates": 1
+  },
+  {
+    "pop": "diagnostic",
+    "lemma": "ísť",
+    "form": "ide",
+    "pos": "verb",
+    "raw": {
+      "UD": 23,
+      "Tatoeba": 38
+    },
+    "distinct": 61,
+    "duplicates": 0
+  },
+  {
+    "pop": "diagnostic",
+    "lemma": "čakať",
+    "form": "čaká",
+    "pos": "verb",
+    "raw": {
+      "UD": 9,
+      "Tatoeba": 21
+    },
+    "distinct": 30,
+    "duplicates": 0
+  },
+  {
+    "pop": "diagnostic",
+    "lemma": "pod",
+    "form": "pod",
+    "pos": "prep",
+    "raw": {
+      "UD": 56,
+      "Tatoeba": 49
+    },
+    "distinct": 103,
+    "duplicates": 1
+  },
+  {
+    "pop": "diagnostic",
+    "lemma": "dobrý",
+    "form": "dobrý",
+    "pos": "adj",
+    "raw": {
+      "UD": 8,
+      "Tatoeba": 111
+    },
+    "distinct": 117,
+    "duplicates": 2
+  },
+  {
+    "pop": "diagnostic",
+    "lemma": "už",
+    "form": "už",
+    "pos": "adv",
+    "raw": {
+      "UD": 99,
+      "Tatoeba": 206
+    },
+    "distinct": 305,
+    "duplicates": 0
+  },
+  {
+    "pop": "diagnostic",
+    "lemma": "čpavkový",
+    "form": "čpavkový",
+    "pos": "adj",
+    "raw": {},
+    "distinct": 0,
+    "duplicates": 0
+  },
+  {
+    "pop": "diagnostic",
+    "lemma": "nado",
+    "form": "nado",
+    "pos": "prep",
+    "raw": {},
+    "distinct": 0,
+    "duplicates": 0
+  }
+]

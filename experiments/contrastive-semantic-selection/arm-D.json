@@ -1,0 +1,259 @@
+[
+  {
+    "id": 0,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "Rustling is acoustic; a visible bush or animal cannot establish what the narrator heard. The other anchor describes a suspicion.",
+    "internal": "fail"
+  },
+  {
+    "id": 1,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "Both anchors require relative čo; replacing it with an interrogative would change the construction. Neither propulsion mechanisms nor the meaning of the name is visible.",
+    "internal": "fail"
+  },
+  {
+    "id": 2,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "No source anchor in packet.",
+    "internal": "fail"
+  },
+  {
+    "id": 3,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Distinct depicted referents under lexical and image swaps.",
+    "internal": "pass",
+    "locator": "wikipedia:wiki704:wiki704-p1s31",
+    "s": "Schéma znázorňuje pohyb dvoch planét.",
+    "q": "Akú farbu má planéta, ktorej pohyb okolo Slnka znázorňuje schéma?",
+    "alt": "Akú farbu má planéta, ktorej pohyb od Slnka znázorňuje schéma?",
+    "a": "Je modrá.",
+    "b": "Je červená.",
+    "strategy": "Use the question to select a depicted relation and report its associated colour.",
+    "facts": [
+      "Žltý kotúč predstavuje Slnko.",
+      "Červená planéta sa od Slnka vzďaľuje.",
+      "Modrá planéta obieha Slnko."
+    ],
+    "positions": [
+      3,
+      2
+    ],
+    "image": "D-images/orbits-0.png",
+    "alternate_image": "D-images/orbits-1.png",
+    "alternate_answers": {
+      "a": "Je červená.",
+      "b": "Je modrá."
+    },
+    "scene_specification": "A blue planet on a closed arrowed orbit and a red planet on an outward straight arrow share a yellow sun. The alternate exchanges red and blue only.",
+    "contextual_assumptions": "Schematic trajectories, not an astronomical observation.",
+    "visual_uncertainty": "The outward ray intersects the orbit; its arrowhead continues past the red planet.",
+    "internal_critique": "The outward ray intersects the orbit; its arrowhead continues past the red planet.",
+    "positional_salience_bias": "Positions stay fixed. Position alone cannot identify the requested colour across both images.",
+    "repair_vs_replacement": "Initial submission.",
+    "control": {
+      "s": "Na obrázku sú farebné kotúče.",
+      "q": "Koľko ich je?",
+      "a": "Sú tri."
+    }
+  },
+  {
+    "id": 4,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Distinct depicted referents under lexical and image swaps.",
+    "internal": "pass",
+    "locator": "milosferko2:ferko22:ferko22-p9s5",
+    "s": "Duchovia v tejto rozprávke predstavujú zlé sily.",
+    "q": "Akú farbu majú zlé sily vonku?",
+    "alt": "Akú farbu majú zlé sily vnútri?",
+    "a": "Sú červené.",
+    "b": "Sú modré.",
+    "strategy": "Use the question to select a depicted relation and report its associated colour.",
+    "facts": [
+      "Modrý duch je v dome.",
+      "Červený duch je pri strome."
+    ],
+    "positions": [
+      2,
+      1
+    ],
+    "image": "D-images/spirits-0.png",
+    "alternate_image": "D-images/spirits-1.png",
+    "alternate_answers": {
+      "a": "Sú modré.",
+      "b": "Sú červené."
+    },
+    "scene_specification": "House in cutaway with blue ghost inside; red ghost beside a tree. The alternate exchanges red and blue only.",
+    "contextual_assumptions": "The unbroken house outline denotes an interior shown in section.",
+    "visual_uncertainty": "Without the fairytale premise, ghost icons alone do not imply evil.",
+    "internal_critique": "Without the fairytale premise, ghost icons alone do not imply evil.",
+    "positional_salience_bias": "Positions stay fixed. Position alone cannot identify the requested colour across both images.",
+    "repair_vs_replacement": "Initial submission.",
+    "control": {
+      "s": "Pri dome rastie strom.",
+      "q": "Akú farbu má jeho koruna?",
+      "a": "Je zelená."
+    }
+  },
+  {
+    "id": 5,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "The anchors describe sustained thought or a persistent mental image; repeated visible poses cannot establish either.",
+    "internal": "fail"
+  },
+  {
+    "id": 6,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "No source anchor in packet.",
+    "internal": "fail"
+  },
+  {
+    "id": 7,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "No source anchor in packet.",
+    "internal": "fail"
+  },
+  {
+    "id": 8,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "No source anchor in packet.",
+    "internal": "fail"
+  },
+  {
+    "id": 9,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "No source anchor in packet.",
+    "internal": "fail"
+  },
+  {
+    "id": 10,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "Changing someone’s thinking cannot be read from a change in appearance.",
+    "internal": "fail"
+  },
+  {
+    "id": 11,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "Neither a silent scene nor absence from a scene establishes the reported denial of betrayal.",
+    "internal": "fail"
+  },
+  {
+    "id": 12,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Distinct intended events, but the telephone receivers are too schematic for a confident visual key.",
+    "internal": "fail",
+    "locator": "mojaprvalaska:laa100:laska100-p9s1",
+    "s": "Na oboch obrázkoch som ja.",
+    "q": "Vošla som do modrého alebo červeného bytu?",
+    "alt": "Volala som do modrého alebo červeného bytu?",
+    "a": "Do modrého bytu.",
+    "b": "Do červeného bytu.",
+    "strategy": "Use the question to select a depicted relation and report its associated colour.",
+    "facts": [
+      "Žena telefonuje do červeného bytu.",
+      "Žena prekračuje prah modrého bytu."
+    ],
+    "positions": [
+      2,
+      1
+    ],
+    "image": "D-images/apartments-0.png",
+    "alternate_image": "D-images/apartments-1.png",
+    "alternate_answers": {
+      "a": "Do červeného bytu.",
+      "b": "Do modrého bytu."
+    },
+    "scene_specification": "Two panels show a woman crossing into a blue area and calling from outside a red area. The alternate exchanges red and blue only.",
+    "contextual_assumptions": "The woman narrates; the coloured areas are apartments.",
+    "visual_uncertainty": "The receivers are small arcs and the crossing arrow may be read as an instruction.",
+    "internal_critique": "The receivers are small arcs and the crossing arrow may be read as an instruction.",
+    "positional_salience_bias": "Positions stay fixed. Position alone cannot identify the requested colour across both images.",
+    "repair_vs_replacement": "Initial submission.",
+    "control": {
+      "s": "Výjavy sú v rámčekoch.",
+      "q": "Aký tvar majú rámčeky?",
+      "a": "Sú obdĺžnikové."
+    }
+  },
+  {
+    "id": 13,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "Both anchors concern publication, not physical emergence. Unlabelled copies cannot establish their publication dates.",
+    "internal": "fail"
+  },
+  {
+    "id": 14,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Distinct depicted referents under lexical and image swaps.",
+    "internal": "pass",
+    "locator": "rozpravky:maja02:maja02-p2s1",
+    "s": "Včelár spomína na dva úle.",
+    "q": "Pri ktorom úli panoval ruch?",
+    "alt": "Pri ktorom úli panoval pokoj?",
+    "a": "Pri modrom úli.",
+    "b": "Pri červenom úli.",
+    "strategy": "Use the question to select a depicted relation and report its associated colour.",
+    "facts": [
+      "Pri modrom úli lietajú včely.",
+      "Pri červenom úli žiadnu včelu nevidno."
+    ],
+    "positions": [
+      1,
+      2
+    ],
+    "image": "D-images/hives-0.png",
+    "alternate_image": "D-images/hives-1.png",
+    "alternate_answers": {
+      "a": "Pri červenom úli.",
+      "b": "Pri modrom úli."
+    },
+    "scene_specification": "Five bees cluster around the blue hive; the red hive stands alone. The alternate exchanges red and blue only.",
+    "contextual_assumptions": "Question concerns visible activity immediately outside each hive.",
+    "visual_uncertainty": "Bee density draws attention to the busy hive; quiet concerns the depicted instant.",
+    "internal_critique": "Bee density draws attention to the busy hive; quiet concerns the depicted instant.",
+    "positional_salience_bias": "Positions stay fixed. Position alone cannot identify the requested colour across both images.",
+    "repair_vs_replacement": "Initial submission.",
+    "control": {
+      "s": "Každý úľ má otvor.",
+      "q": "Akú farbu majú otvory?",
+      "a": "Sú tmavomodré."
+    }
+  },
+  {
+    "id": 15,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "A depiction of worship cannot establish the content or purity of belief or divine entrustment.",
+    "internal": "fail"
+  }
+]

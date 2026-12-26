@@ -1,0 +1,18 @@
+{
+  "error_rate_counts": {
+    "false_acceptance": [
+      0,
+      0
+    ],
+    "false_rejection": [
+      0,
+      0
+    ],
+    "automatic_inconclusive": [
+      0,
+      0
+    ]
+  },
+  "disagreements": [],
+  "human_review_seconds": 0
+}

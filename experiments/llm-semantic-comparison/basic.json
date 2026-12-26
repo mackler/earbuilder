@@ -1,0 +1,274 @@
+[
+  {
+    "id": 0,
+    "word": "tvoj",
+    "pos": "pron",
+    "population": "primary",
+    "order": "source-first",
+    "anchors": [
+      {
+        "locator": "mojaprvalaska:laa066:laska066-p4s3",
+        "text": "“ Takže musím zavolať tvojmu otcovi,“ povedala.",
+        "form": "tvojmu",
+        "tag": "Animacy=Anim|Case=Dat|Gender=Masc|Number=Sing|Number[psor]=Sing|Person=2|Poss=Yes|PronType=Prs",
+        "token": "5"
+      },
+      {
+        "locator": "mojaprvalaska:laa090:laska090-p8s2",
+        "text": "“ Poznám tvojho otca veľmi dobre a viem, že sa nikdy nezmení.",
+        "form": "tvojho",
+        "tag": "Animacy=Anim|Case=Acc|Gender=Masc|Number=Sing|Number[psor]=Sing|Person=2|Poss=Yes|PronType=Prs",
+        "token": "3"
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "word": "takýto",
+    "pos": "pron",
+    "population": "primary",
+    "order": "contrast-first",
+    "anchors": [
+      {
+        "locator": "orwell1984:b2102aa2:.ap.",
+        "text": "My takéto chyby nerobíme.",
+        "form": "takéto",
+        "tag": "Case=Acc|Gender=Fem|Number=Plur|PronType=Dem",
+        "token": "2"
+      },
+      {
+        "locator": "orwell1984:b2110aa2:.ai.",
+        "text": "Takýto svet pripravujeme, Winston.",
+        "form": "Takýto",
+        "tag": "Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing|PronType=Dem",
+        "token": "1"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "word": "vo",
+    "pos": "prep",
+    "population": "primary",
+    "order": "source-first",
+    "anchors": []
+  },
+  {
+    "id": 3,
+    "word": "skrz",
+    "pos": "prep",
+    "population": "primary",
+    "order": "contrast-first",
+    "anchors": []
+  },
+  {
+    "id": 4,
+    "word": "aj",
+    "pos": "adv",
+    "population": "primary",
+    "order": "source-first",
+    "anchors": []
+  },
+  {
+    "id": 5,
+    "word": "teraz",
+    "pos": "adv",
+    "population": "primary",
+    "order": "contrast-first",
+    "anchors": [
+      {
+        "locator": "rozpravky:ferdo013:ferdo013-p3s1",
+        "text": "Kam teraz?",
+        "form": "teraz",
+        "tag": "Degree=Pos",
+        "token": "2"
+      },
+      {
+        "locator": "wikipedia:wiki-31:wiki_31-p8s3",
+        "text": "Teraz pripomína kávový list.",
+        "form": "Teraz",
+        "tag": "Degree=Pos",
+        "token": "1"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "word": "obsiahly",
+    "pos": "adj",
+    "population": "primary",
+    "order": "source-first",
+    "anchors": [
+      {
+        "locator": "wikipedia2:wiki-nove-045:wiki_nove_045-p12s1",
+        "text": "Werfelovo dielo je veľmi obsiahle, obsahuje romány, kratšie prozaické diela, drámy aj básne.",
+        "form": "obsiahle",
+        "tag": "Case=Nom|Degree=Pos|Gender=Neut|Number=Sing",
+        "token": "5"
+      },
+      {
+        "locator": "durovic:durovic013:durovic013-p4s1",
+        "text": "Obsiahly vlastivedný úvod (Praefatio) k Doležalovej gramatike napísal o generáciu starší Matej Bel.",
+        "form": "Obsiahly",
+        "tag": "Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing",
+        "token": "1"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "word": "vydrí",
+    "pos": "adj",
+    "population": "primary",
+    "order": "contrast-first",
+    "anchors": []
+  },
+  {
+    "id": 8,
+    "word": "revolúcia",
+    "pos": "noun",
+    "population": "primary",
+    "order": "source-first",
+    "anchors": [
+      {
+        "locator": "wikipedia2:wiki-nove-036:wiki_nove_036-p4s4",
+        "text": "S Francúzskom uzavrel konkordát, ktorý, hoci ho rímska kúria prijala iba s ťažkosťami, bol platný až do Francúzskej revolúcie.",
+        "form": "revolúcie",
+        "tag": "Case=Gen|Gender=Fem|Number=Sing",
+        "token": "22"
+      },
+      {
+        "locator": "wikipedia2:wiki-nove-084:wiki_nove_084-p2s3",
+        "text": "Počas komunistickej vlády bol významným predstaviteľom disentu a po nežnej revolúcii sa stal ministrom kultúry a predsedom Poslaneckej snemovne Českej republiky.",
+        "form": "revolúcii",
+        "tag": "Case=Loc|Gender=Fem|Number=Sing",
+        "token": "11"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "word": "škridla",
+    "pos": "noun",
+    "population": "primary",
+    "order": "contrast-first",
+    "anchors": [
+      {
+        "locator": "mojaprvalaska:laa043:laska043-p8s1",
+        "text": "Chris sa zasmial a pomrvil sa na tvrdých hranatých škridlách.",
+        "form": "škridlách",
+        "tag": "Case=Loc|Gender=Fem|Number=Plur",
+        "token": "10"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "word": "odstať",
+    "pos": "verb",
+    "population": "primary",
+    "order": "source-first",
+    "anchors": []
+  },
+  {
+    "id": 11,
+    "word": "obliecť",
+    "pos": "verb",
+    "population": "primary",
+    "order": "contrast-first",
+    "anchors": [
+      {
+        "locator": "rozpravky:aladin46:aladin46-p12s2",
+        "text": "“ Stále by ti hovorili, kam máš ísť a čo si máš obliecť.“",
+        "form": "obliecť",
+        "tag": "Aspect=Perf|Polarity=Pos|VerbForm=Inf",
+        "token": "14"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "word": "kožuch",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "source-first",
+    "anchors": [
+      {
+        "locator": "rozpravky:kd12:kd12-p5s3",
+        "text": "“ To si mi iba kožuch pošteklil.“",
+        "form": "kožuch",
+        "tag": "Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing",
+        "token": "6"
+      },
+      {
+        "locator": "rozpravky:015-dalmatini:015.dalmatini-p1s1",
+        "text": "Hebký kožuch",
+        "form": "kožuch",
+        "tag": "Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing",
+        "token": "2"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "word": "mláďa",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "contrast-first",
+    "anchors": [
+      {
+        "locator": "rozpravky:kd17:kd17-p1s2",
+        "text": "“ Tak ty si ľudské mláďa!“",
+        "form": "mláďa",
+        "tag": "Case=Nom|Gender=Neut|Number=Sing",
+        "token": "6"
+      },
+      {
+        "locator": "rozpravky:kd03:kd03-p5s1",
+        "text": "“ Ľudské mláďa nemôže ostať so svorkou.“",
+        "form": "mláďa",
+        "tag": "Case=Nom|Gender=Neut|Number=Sing",
+        "token": "3"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "word": "kráľovná",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "source-first",
+    "anchors": [
+      {
+        "locator": "wikipedia:wiki605:wiki605-p1s8",
+        "text": "Niektorí matematici nazývajú matematiku \"kráľovnou vied\".",
+        "form": "kráľovnou",
+        "tag": "Case=Ins|Gender=Fem|Number=Sing",
+        "token": "6"
+      },
+      {
+        "locator": "wikipedia2:wiki-nove-009:wiki_nove_009-p2s2",
+        "text": "Jeho otcom bol kráľ Jazdkart II., matkou kráľovná Dénak.",
+        "form": "kráľovná",
+        "tag": "Case=Nom|Gender=Fem|Number=Sing",
+        "token": "10"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "word": "kukurica",
+    "pos": "noun",
+    "population": "enriched",
+    "order": "contrast-first",
+    "anchors": [
+      {
+        "locator": "rozpravky:maja44:maja44-p8s2",
+        "text": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+        "form": "kukuricu",
+        "tag": "Case=Acc|Gender=Fem|Number=Sing",
+        "token": "11"
+      }
+    ]
+  }
+]

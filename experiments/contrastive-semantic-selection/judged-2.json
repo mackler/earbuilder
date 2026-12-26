@@ -1,0 +1,102 @@
+[
+  {
+    "key": "01e9750f4e52816",
+    "verdict": "fail",
+    "reason": "Elicited A/B: Modrú. / Červenú. Keyed A/B: Taška je modrá. / Taška je červená. The orbit is explicit. Straight-line escape lacks a stated origin or direction relative to the Sun.",
+    "fidelity": "The preposition still attaches to motion, but the discovery, Kepler, explanatory system and nested clauses disappear.",
+    "grammar": "Both questions have ordinary Slovak agreement. The variants use parallel syntax.",
+    "changed": "Moon remains left and changes from red to blue. Star remains right and changes from blue to red. A/B: red / blue. Both inverse keys agree.",
+    "shortcut": "Agreement gives no answer. Orbit versus straight line makes the second answer available by elimination. Neither rendering contains written labels. Repeated panels can teach the position mapping.",
+    "partial_inputs": "Withhold image: S+Q gives star / moon but no colors. Withhold S: Q+image gives two bags with no event-to-symbol link. Withhold Q: S+image does not specify which alternative to select."
+  },
+  {
+    "key": "2dabb9d2037bc47",
+    "verdict": "fail",
+    "reason": "Elicited A/B: Modrú. / Červenú. Keyed A/B: Je modrá. / Je červená. The blue dot lies on an ellipse with a tangent arrow. The red dot lies on a ray pointing away from the yellow center.",
+    "fidelity": "The spatial relation survives. A diagram-identification question replaces the historical assertion and all its subordinate clauses.",
+    "grammar": "Both questions have ordinary Slovak agreement. The variants use parallel syntax.",
+    "changed": "Changed rendering, A/B: ellipse red, outward ray blue. Positions and action cues stay fixed.",
+    "shortcut": "The distinct paths suffice with Q alone alongside the diagram. Neither rendering contains written labels. Repeated panels can teach the position mapping.",
+    "partial_inputs": "Withhold S: Q+image still suggests both elicited colors via ellipse / ray. Withhold image: neither color can be assigned from S+Q. Withhold Q: S+image does not specify which alternative to select."
+  },
+  {
+    "key": "333c424329d816a",
+    "verdict": "fail",
+    "reason": "Elicited A/B: Modrú. / Modrú. Keyed A/B: Taška je modrá. / Taška je červená. Handing the woman over and defending her are compatible. The brother is both sheltered and explicitly denied advocacy. Both questions select him.",
+    "fidelity": "The first-person negative verb survives, but the reported denial about Júlia becomes an inference about a brother.",
+    "grammar": "Both questions have ordinary Slovak agreement. The variants use parallel syntax.",
+    "changed": "Moon remains left and changes from red to blue. Star remains right and changes from blue to red. A/B: red / red. Only A agrees with the supplied inverse keys.",
+    "shortcut": "Negation scopes over defending. A grammatical masculine relative agrees with človek and does not distinguish the two people. Neither rendering contains written labels. Repeated panels can teach the position mapping.",
+    "partial_inputs": "Withhold image: S+Q gives star / star but no colors. Withhold S: Q+image gives two bags with no event-to-symbol link. Withhold Q: S+image does not specify which alternative to select."
+  },
+  {
+    "key": "697b7374b132b95",
+    "verdict": "fail",
+    "reason": "Elicited A/B: Modrú. / Červenú. Keyed A/B: Taška je modrá. / Taška je červená. A queue suggests activity and an empty reading room suggests quiet. Only the saleswoman is established to be at work.",
+    "fidelity": "The collocation vládol ruch survives, but Chris and the concessive contrast with sustained concentration disappear.",
+    "grammar": "Both questions have ordinary Slovak agreement. The variants use parallel syntax.",
+    "changed": "Moon remains left and changes from red to blue. Star remains right and changes from blue to red. A/B: red / blue. Both inverse keys agree.",
+    "shortcut": "Occupational plausibility and elimination favor the keys. Neither rendering contains written labels. Repeated panels can teach the position mapping.",
+    "partial_inputs": "Withhold image: S+Q gives star / moon but no colors. Withhold S: Q+image gives two bags with no event-to-symbol link. Withhold Q: S+image does not specify which alternative to select."
+  },
+  {
+    "key": "6b4cc96ca93a277",
+    "verdict": "fail",
+    "reason": "Elicited A/B: Červenú. / Modrú. Keyed A/B: Sú červené. / Sú modré. The red ghost stands beside the tree outside. The blue ghost is enclosed by the house walls.",
+    "fidelity": "The outside modifier survives. A fairy-tale identification replaces the house as microcosm, historical viewpoint and magical defense.",
+    "grammar": "Both questions have ordinary Slovak agreement. The variants use parallel syntax.",
+    "changed": "Changed rendering, A/B: outside blue, inside red. Positions and action cues stay fixed.",
+    "shortcut": "Ghost salience permits the identification even without the representational premise. Neither rendering contains written labels. Repeated panels can teach the position mapping.",
+    "partial_inputs": "Withhold S: Q+image still suggests both elicited colors via outside / inside. Withhold image: neither color can be assigned from S+Q. Withhold Q: S+image does not specify which alternative to select."
+  },
+  {
+    "key": "72955be40a8048f",
+    "verdict": "fail",
+    "reason": "Elicited A/B: Pri modrom úli. / Pri červenom úli. Keyed A/B: Pri modrom úli. / Pri červenom úli. Five bee symbols cluster above or on the blue hive. None appear at the red hive. Activity versus calm is plausible from that distribution.",
+    "fidelity": "The hive setting and panoval ruch survive, but the old silver fir, metaphorical city and intensifier disappear.",
+    "grammar": "Both questions have ordinary Slovak agreement. The variants use parallel syntax.",
+    "changed": "Changed rendering, A/B: bee cluster red, empty hive blue. Positions and action cues stay fixed.",
+    "shortcut": "The visible cluster draws attention to the left even without a question. The quiet variant requires selecting the other hive. Neither rendering contains written labels. Repeated panels can teach the position mapping.",
+    "partial_inputs": "Withhold S: Q+image still suggests both elicited colors via bees / empty. Withhold image: neither color can be assigned from S+Q. Withhold Q: S+image does not specify which alternative to select."
+  },
+  {
+    "key": "9349e44e6dfe52f",
+    "verdict": "fail",
+    "reason": "Elicited A/B: Červenú. / Modrú. Keyed A/B: Taška je červená. / Taška je modrá. Garden versus chalet interior supports location. Liking a place does not entail judging it beautiful.",
+    "fidelity": "The evaluation of outdoor beauty survives in Q. The dialogue, first-person reply and concessive thought about Chris disappear.",
+    "grammar": "Both questions have ordinary Slovak agreement. The variants use parallel syntax.",
+    "changed": "Moon remains left and changes from red to blue. Star remains right and changes from blue to red. A/B: blue / red. Both inverse keys agree.",
+    "shortcut": "Location vocabulary and the exclusivity cue favor contrasting guesses. Neither rendering contains written labels. Repeated panels can teach the position mapping.",
+    "partial_inputs": "Withhold image: S+Q gives moon / star but no colors. Withhold S: Q+image gives two bags with no event-to-symbol link. Withhold Q: S+image does not specify which alternative to select."
+  },
+  {
+    "key": "ae90ef12ff9610d",
+    "verdict": "inconclusive",
+    "reason": "Elicited A/B: Do modrého. / Do červeného. Keyed A/B: Do modrého bytu. / Do červeného bytu. The left arrow points toward a figure on the blue threshold. The dashed line between handset-like marks suggests a call to the red area, but has no direction.",
+    "fidelity": "First-person feminine entry into an apartment survives. Its quietness is lost, and the picture relies on interpreting blocks as apartments.",
+    "grammar": "Both questions have ordinary Slovak agreement. The variants use parallel syntax.",
+    "changed": "Changed rendering, A/B: entry red, call blue. Positions and action cues stay fixed.",
+    "shortcut": "Panel order and the order of colors in Q favor the original entry answer. Receiver location is inferred. Neither rendering contains written labels. Repeated panels can teach the position mapping.",
+    "partial_inputs": "Withhold S: Q+image still suggests both elicited colors via threshold / call. Withhold image: neither color can be assigned from S+Q. Withhold Q: S+image does not specify which alternative to select."
+  },
+  {
+    "key": "af0220c1811d64e",
+    "verdict": "pass",
+    "reason": "Elicited A/B: S červenou taškou. / S modrou taškou. Keyed A/B: Taška je červená. / Taška je modrá. Crossing the threshold supports entering. Staying in the hall and looking through the door supports peeking.",
+    "fidelity": "The full first-person predicate and quiet-apartment destination remain in the entry question. Quietness is presupposed in both questions.",
+    "grammar": "Both questions have ordinary Slovak agreement. The possessive phrase after bytu can momentarily attach to the apartment; the narrative resolves it.",
+    "changed": "Moon remains left and changes from red to blue. Star remains right and changes from blue to red. A/B: blue / red. Both inverse keys agree.",
+    "shortcut": "Both events and both symbols occur. Matching the verb to the action selects the bag. Neither rendering contains written labels. Repeated panels can teach the position mapping.",
+    "partial_inputs": "Withhold image: S+Q gives moon / star but no colors. Withhold S: Q+image gives two bags with no event-to-symbol link. Withhold Q: S+image does not specify which alternative to select."
+  },
+  {
+    "key": "b4945aa0180024a",
+    "verdict": "inconclusive",
+    "reason": "Elicited A/B: Modrú. / Červenú. Keyed A/B: Taška je modrá. / Taška je červená. January publication is explicit. January completion supports the creation reading only if completion dates the revision coming into existence.",
+    "fidelity": "The last revision remains the subject of publication with a time adjunct, but January replaces 1984 and a manuscript-selection frame is added.",
+    "grammar": "Both questions have ordinary Slovak agreement. The variants use parallel syntax.",
+    "changed": "Moon remains left and changes from red to blue. Star remains right and changes from blue to red. A/B: red / blue. Both inverse keys agree.",
+    "shortcut": "January occurs for both manuscripts. Matching vydala to publication is easier than identifying when a revision arose. Neither rendering contains written labels. Repeated panels can teach the position mapping.",
+    "partial_inputs": "Withhold image: S+Q gives star / moon but no colors. Withhold S: Q+image gives two bags with no event-to-symbol link. Withhold Q: S+image does not specify which alternative to select."
+  }
+]

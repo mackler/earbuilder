@@ -1,0 +1,186 @@
+[
+  {
+    "lemma": "vyhrávať",
+    "locator": "blogsme:2005-9-21-d-313:2005-9-21-d-313-p2s1",
+    "variants": [
+      {
+        "origin": "published",
+        "expected": "Hovoriaci.",
+        "blind": "Hovoriaci.",
+        "agrees": true,
+        "masked": "inconclusive"
+      },
+      {
+        "origin": "derived",
+        "expected": "Oslovený.",
+        "blind": "Oslovený.",
+        "agrees": true,
+        "masked": "inconclusive"
+      }
+    ],
+    "other_ud_counterpart_witness": null,
+    "mechanics": true,
+    "independent_text_pass": false
+  },
+  {
+    "lemma": "pamätať",
+    "locator": "durovic:durovic05:durovic05-p10s2",
+    "variants": [
+      {
+        "origin": "published",
+        "expected": "Hovoriaci.",
+        "blind": "Hovoriaci.",
+        "agrees": true,
+        "masked": "inconclusive"
+      },
+      {
+        "origin": "derived",
+        "expected": "Oslovený.",
+        "blind": "Oslovený.",
+        "agrees": true,
+        "masked": "inconclusive"
+      }
+    ],
+    "other_ud_counterpart_witness": null,
+    "mechanics": true,
+    "independent_text_pass": false
+  },
+  {
+    "lemma": "ostať",
+    "locator": "inzine:inzine6367-01:.aq.",
+    "variants": [
+      {
+        "origin": "published",
+        "expected": "Hovoriaci.",
+        "blind": "Hovoriaci.",
+        "agrees": true,
+        "masked": "inconclusive"
+      },
+      {
+        "origin": "derived",
+        "expected": "Oslovený.",
+        "blind": "Oslovený.",
+        "agrees": true,
+        "masked": "inconclusive"
+      }
+    ],
+    "other_ud_counterpart_witness": "rozpravky:herkules006:herkules006-p17s3",
+    "mechanics": true,
+    "independent_text_pass": false
+  },
+  {
+    "lemma": "začínať",
+    "locator": "inzine:inzine7181-01:.s.",
+    "variants": [
+      {
+        "origin": "published",
+        "expected": "Hovoriaci.",
+        "blind": "Hovoriaci.",
+        "agrees": true,
+        "masked": "inconclusive"
+      },
+      {
+        "origin": "derived",
+        "expected": "Oslovený.",
+        "blind": "Oslovený.",
+        "agrees": true,
+        "masked": "inconclusive"
+      }
+    ],
+    "other_ud_counterpart_witness": null,
+    "mechanics": true,
+    "independent_text_pass": false
+  },
+  {
+    "lemma": "ručiť",
+    "locator": "inzine:inzine7331-01:.ag.",
+    "variants": [
+      {
+        "origin": "published",
+        "expected": "Hovoriaci.",
+        "blind": "Hovoriaci.",
+        "agrees": true,
+        "masked": "inconclusive"
+      },
+      {
+        "origin": "derived",
+        "expected": "Oslovený.",
+        "blind": "Oslovený.",
+        "agrees": true,
+        "masked": "inconclusive"
+      }
+    ],
+    "other_ud_counterpart_witness": null,
+    "mechanics": true,
+    "independent_text_pass": false
+  },
+  {
+    "lemma": "priznať",
+    "locator": "inzine:inzine7860:inzine7860-p2s1",
+    "variants": [
+      {
+        "origin": "published",
+        "expected": "Hovoriaci.",
+        "blind": "Hovoriaci.",
+        "agrees": true,
+        "masked": "inconclusive"
+      },
+      {
+        "origin": "derived",
+        "expected": "Oslovený.",
+        "blind": "Oslovený.",
+        "agrees": true,
+        "masked": "inconclusive"
+      }
+    ],
+    "other_ud_counterpart_witness": null,
+    "mechanics": true,
+    "independent_text_pass": false
+  },
+  {
+    "lemma": "želať",
+    "locator": "inzine:inzine8419:inzine8419-p5s1",
+    "variants": [
+      {
+        "origin": "published",
+        "expected": "Hovoriaci.",
+        "blind": "Hovoriaci.",
+        "agrees": true,
+        "masked": "inconclusive"
+      },
+      {
+        "origin": "derived",
+        "expected": "Oslovený.",
+        "blind": "Oslovený.",
+        "agrees": true,
+        "masked": "inconclusive"
+      }
+    ],
+    "other_ud_counterpart_witness": "rozpravky:maja30:maja30-p15s1",
+    "mechanics": true,
+    "independent_text_pass": false
+  },
+  {
+    "lemma": "podávať",
+    "locator": "milosferko2:ferko01:ferko01-p8s1",
+    "variants": [
+      {
+        "origin": "published",
+        "expected": "Hovoriaci.",
+        "blind": "Hovoriaci.",
+        "agrees": true,
+        "masked": "inconclusive"
+      },
+      {
+        "origin": "derived",
+        "expected": "Oslovený.",
+        "blind": "Oslovený.",
+        "agrees": true,
+        "masked": "inconclusive"
+      }
+    ],
+    "other_ud_counterpart_witness": null,
+    "mechanics": true,
+    "independent_text_pass": false
+  }
+]

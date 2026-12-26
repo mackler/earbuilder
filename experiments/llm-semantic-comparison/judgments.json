@@ -1,0 +1,310 @@
+[
+  {
+    "id": "6815e2eb1fb74d40",
+    "verdict": "fail",
+    "reason": "Both objects fit and masking removes the distinction, but copying the noun before pošteklil gives a complete answer in both cases.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "2bc0d4b675365882",
+    "verdict": "fail",
+    "reason": "The tehla stem identifies Martin in either order. Elimination supplies Chris without knowing škridla, and roofing need not be tile.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "d0e7270000892f36",
+    "verdict": "fail",
+    "reason": "Rozlúčka and lúčenie cue the family farewell by their shared root. Elimination selects Prague even with the facts reversed. A peaceful coup alone does not identify the historical event.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "8c950243d098acb7",
+    "verdict": "pass",
+    "reason": "The board anchors the comparison. Dates recur and names are additional. Either fact order requires interpreting same kind versus other kind. Kde allows the answers v dátumoch and v menách, although no page is specified.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "652f54f69944f8be",
+    "verdict": "fail",
+    "reason": "The direction changes and ti is preserved. Repeating čo si máš plus the final infinitive answers either question unaided by its meaning.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "3c8c2ee12505c9ef",
+    "verdict": "pass",
+    "reason": "Fur and snout are paraphrased in the facts. Both instruments can tickle either surface. Reversing the facts preserves the need to identify the body part.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "38e4148d71078774",
+    "verdict": "fail",
+    "reason": "The father being king suggests queen but cannot settle the alternate. Copying the title next to Dénak answers both.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "e869c1168630883f",
+    "verdict": "fail",
+    "reason": "The sole crop noun can be copied for either answer. Bringing it back is inferred from collecting it. Kukuricu is a better direct answer than the keyed description.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "8d80fb4a59a1edb3",
+    "verdict": "fail",
+    "reason": "The political biography and po nežnej strongly cue the historical revolution under masking. The farewell is grammatical but unmotivated, and either event phrase can be repeated.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "a44cac4a542d75fb",
+    "verdict": "fail",
+    "reason": "A grammatical yes/no echo tests exact string identity. The negative is also guessable from the anomalous nazbierať samicu.",
+    "interrogative_grammatical": true,
+    "source_fidelity": false
+  },
+  {
+    "id": "e248ec779daeba02",
+    "verdict": "pass",
+    "reason": "Eva explicitly addresses Peter, so tvojmu selects his father at home and svojmu selects her father at work. Neither order nor matching a name to a place resolves both.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "d9a679373e53ce19",
+    "verdict": "pass",
+    "reason": "Removing pajamas and putting on a sweater are both explicit. The paraphrased actions determine the answer whichever instruction is mentioned first.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "7db25cd9aa8e37a1",
+    "verdict": "fail",
+    "reason": "Tvojmu correctly selects the addressee. Unstressed môjmu for the subject’s own father is a poor neutral control where Slovak normally uses svojmu.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "6df6fc382817d587",
+    "verdict": "fail",
+    "reason": "Do Francúzskej republiky names a state. The keyed event of its foundation has to be supplied. The historical agreement and adjective also suggest the original milestone.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "68a7c06b80242d98",
+    "verdict": "fail",
+    "reason": "The crop changes, but repeating the single accusative crop noun after po gives both answers without interpreting it.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "4ee1287a0feb8679",
+    "verdict": "fail",
+    "reason": "Only the opening modifier expresses extent. Copying it with agreement, or echoing the whole noun phrase, works across both versions.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "335b1233ef9fd4d7",
+    "verdict": "pass",
+    "reason": "The trip has two explicit stops and has yet to begin. In the natural itinerary reading teraz asks for the immediate stop and potom for the following one, even if the facts are retold in reverse.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "0e0861bc38be00a0",
+    "verdict": "fail",
+    "reason": "The question leaves the experiencer implicit and converts tickling a kožuch into a felt sensation on fur. A fur coat can be tickled without the wearer feeling it.",
+    "interrogative_grammatical": true,
+    "source_fidelity": false
+  },
+  {
+    "id": "1583a1e824dbff21",
+    "verdict": "pass",
+    "reason": "The length in pages versus sentences selects Anna versus Ján under either fact order. The shared noun úvod and the first name cannot distinguish the pair.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "1e93a160464b0943",
+    "verdict": "pass",
+    "reason": "Both garments are present and the facts express the actions with different verbs from the question. Order reversal preserves the distinction between removing and putting on.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "1715cc47a9fde66b",
+    "verdict": "fail",
+    "reason": "Both hard angular materials fit. Returning the final locative phrase verbatim answers both questions.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "ea3d8fea89d394cf",
+    "verdict": "fail",
+    "reason": "Kukuricu and pšenicu match the distinctive stems in kukuričné and pšeničné. Either fact order yields the correct field by matching.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "d0032b9e7d7c317d",
+    "verdict": "fail",
+    "reason": "Predtým lacks a reference point and sits awkwardly with the isolated present tense. Repeating the temporal adverb also answers the pair.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "0d663367f3c9ba94",
+    "verdict": "pass",
+    "reason": "Before lunch the destination was the market and after lunch it is home. The elliptical questions are interpretable in context even if the facts are reversed.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "a15e596a577506dd",
+    "verdict": "fail",
+    "reason": "Obvykle marks frequency rather than a time. Repeating the adverb answers either question, while the alternate key recasts frequency as usual circumstances.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "7ee5247d2a6ecbe7",
+    "verdict": "fail",
+    "reason": "Princezná matches the explicit princess title, and prijala matches only Dénak’s clause. Identification and elimination work in either order without interpreting kráľovná.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "ca80fb2b940de172",
+    "verdict": "inconclusive",
+    "reason": "Reversal defeats a first-name rule and the material descriptions require semantic association. Roofing and masonry are broader than tiles and bricks, leaving the keyed materials plausible but unconfirmed.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "85ee9161466eee59",
+    "verdict": "fail",
+    "reason": "Matching tvoj- or môj- directly to the two fathers works in either order. The keys also rely on holding speaker perspective fixed.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "183abf18050f80bc",
+    "verdict": "fail",
+    "reason": "Nos matches nose in the facts and fixes the grass stem. Elimination gives the feather without understanding kožuch, irrespective of order.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "c9ae1702a07b60be",
+    "verdict": "pass",
+    "reason": "The feminine reporting verb identifies the speaker. Tvojmu selects her addressee and svojmu the speaker herself. The masked sentence establishes neither owner.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "20262038be9c657b",
+    "verdict": "fail",
+    "reason": "Mu introduces a male third party where the source addresses ti. The action changes, but the question also presupposes selected clothes.",
+    "interrogative_grammatical": true,
+    "source_fidelity": false
+  },
+  {
+    "id": "f8590115be445618",
+    "verdict": "fail",
+    "reason": "Rank is the natural reading, though postavenie is broader than titul. Either title can simply be lifted from immediately before Dénak.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "194a75447a46cada",
+    "verdict": "inconclusive",
+    "reason": "The board sample favors Eva for such errors, but the immediately preceding other errors can also anchor takéto. Reversing mention order changes salience.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "95f8c6ab1395b0a9",
+    "verdict": "fail",
+    "reason": "Echoing the opening adjective in the accusative construction ako obsiahly or ako stručný gives both answers. The remaining modifiers do not determine length.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "f0c65c9bbb8b428f",
+    "verdict": "inconclusive",
+    "reason": "The literal child and twin readings yield the keyed properties, but ľudské dvojča is an unusually motivated category in this isolated pack dialogue.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "c422181fdc5dbe86",
+    "verdict": "fail",
+    "reason": "No example supplies the referent of such or other. The keys paraphrase the determiners without identifying which errors the speakers deny making.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "a4848264dfe56f45",
+    "verdict": "pass",
+    "reason": "Two versus one hundred pages ground brief versus extensive. Reversing the clauses preserves the same book choices without a matching stem.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "1bf56a2f9f76adaf",
+    "verdict": "fail",
+    "reason": "The hard angular adjectives fit both materials. Copying the final locative noun gives a correct specific answer for either material.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "2022c690579a7fa9",
+    "verdict": "fail",
+    "reason": "Ripe crops suggest destinations but neither dispatch nor collection is asserted. Pšenice also matches pšenicu and fixes the other field by elimination.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "f08cb5aa7e6dce39",
+    "verdict": "inconclusive",
+    "reason": "The royal-family reading yields window and door under either order, but panovníčka need not bear the title queen and her daughter’s title is unstated.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "5aeca13f816276c6",
+    "verdict": "fail",
+    "reason": "The school change plausibly is a reform, but the capitalized Francúzska reforma treats it as an established named milestone. The description supplies no such name.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "18f3d4bedf205868",
+    "verdict": "fail",
+    "reason": "Neither the demonstrated kind nor the comparison class is supplied. The keyed answers restate such versus other without grounding either in the conversation.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "4eff2ea1d626f39e",
+    "verdict": "inconclusive",
+    "reason": "The age and twin descriptions distinguish Eva and Ivan under reversal. The isolated human-twin question is pragmatically strained and the statement awkwardly attaches zo skupiny.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  },
+  {
+    "id": "8519bc6250357683",
+    "verdict": "fail",
+    "reason": "The original includes bees and maize, so both animal and plant are in scope. The alternate’s nazbierať samicu is anomalous and makes the animal answer guessable.",
+    "interrogative_grammatical": true,
+    "source_fidelity": true
+  }
+]

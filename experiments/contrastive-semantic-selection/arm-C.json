@@ -1,0 +1,819 @@
+[
+  {
+    "id": 0,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "An unidentified rustler can also be a person. A person/thing swap leaves overlapping keys.",
+    "internal": "fail",
+    "selection": "No eligible submission.",
+    "repair": "No distinct supported repair identified.",
+    "elapsed_seconds_arm": 72
+  },
+  {
+    "id": 1,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "The attested relative čo introduces a clause. No single-word contrast retained that clause and selected a distinct fact.",
+    "internal": "fail",
+    "selection": "No eligible submission.",
+    "repair": "No distinct supported repair identified.",
+    "elapsed_seconds_arm": 72
+  },
+  {
+    "id": 2,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "No source anchor in packet.",
+    "internal": "fail",
+    "selection": "No eligible submission.",
+    "repair": "No distinct supported repair identified.",
+    "elapsed_seconds_arm": 72
+  },
+  {
+    "id": 3,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Both selectors have distinct supported keys.",
+    "internal": "pass",
+    "locator": "wikipedia:wiki995:wiki995-p1s3",
+    "q": "Ktorá guľa sa otočí okolo tyče?",
+    "alt": "Ktorá guľa sa otočí bez tyče?",
+    "a": "Otočí sa modrá guľa.",
+    "b": "Otočí sa žltá guľa.",
+    "s": "Modrá guľa sa krúti okolo kovovej tyče, žltá guľa rotuje bez akejkoľvek tyče a biela guľa leží na stole.",
+    "facts": [
+      "modrá guľa sa krúti okolo kovovej tyče",
+      "žltá guľa rotuje bez akejkoľvek tyče",
+      "biela guľa leží na stole"
+    ],
+    "positions": [
+      1,
+      2
+    ],
+    "keys": [
+      "Otočí sa modrá guľa.",
+      "Otočí sa žltá guľa."
+    ],
+    "counterbalanced": {
+      "s": "Žltá guľa rotuje bez akejkoľvek tyče, biela guľa leží na stole a modrá guľa sa krúti okolo kovovej tyče.",
+      "facts": [
+        "žltá guľa rotuje bez akejkoľvek tyče",
+        "biela guľa leží na stole",
+        "modrá guľa sa krúti okolo kovovej tyče"
+      ],
+      "positions": [
+        3,
+        1
+      ],
+      "keys": [
+        "Otočí sa modrá guľa.",
+        "Otočí sa žltá guľa."
+      ]
+    },
+    "strategy": "Select the referent or circumstance satisfying the queried predicate.",
+    "alternative_answers": [
+      "Otočí sa modrá guľa",
+      "Otočí sa žltá guľa"
+    ],
+    "contextual_assumptions": "The balls follow the described motions.",
+    "semantic_assessment": {
+      "requested": [
+        "Ktorá guľa sa otočí okolo tyče?",
+        "Ktorá guľa sa otočí bez tyče?"
+      ],
+      "entailment": "Only blue orbits the rod and only yellow spins unaided.",
+      "verdict": "supported"
+    },
+    "critique": "Order rotation changes both key positions. Only blue orbits the rod and only yellow spins unaided.",
+    "repair": "Initial proposal.",
+    "selection": "Selected at this and all later applicable cutoffs.",
+    "memory_load": 3,
+    "extraction": "Resolve the described relation and supply its argument.",
+    "simplification": "One coordinated statement with one clause per fact.",
+    "elapsed_seconds_arm": 72
+  },
+  {
+    "id": 4,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Both selectors have distinct supported keys.",
+    "internal": "pass",
+    "locator": "milosferko2:ferko22:ferko22-p9s5",
+    "q": "Pred akými zlými silami vonku sa ľudia bránili?",
+    "alt": "Pred akými zlými silami vnútri sa ľudia bránili?",
+    "a": "Bránili sa pred tieňmi.",
+    "b": "Bránili sa pred prízrakmi.",
+    "s": "Pred domom ľudí ohrozovali tiene a v dome ich ohrozovali prízraky.",
+    "facts": [
+      "pred domom ľudí ohrozovali tiene",
+      "v dome ich ohrozovali prízraky"
+    ],
+    "positions": [
+      1,
+      2
+    ],
+    "keys": [
+      "Bránili sa pred tieňmi.",
+      "Bránili sa pred prízrakmi."
+    ],
+    "counterbalanced": {
+      "s": "V dome ich ohrozovali prízraky a pred domom ľudí ohrozovali tiene.",
+      "facts": [
+        "v dome ich ohrozovali prízraky",
+        "pred domom ľudí ohrozovali tiene"
+      ],
+      "positions": [
+        2,
+        1
+      ],
+      "keys": [
+        "Bránili sa pred tieňmi.",
+        "Bránili sa pred prízrakmi."
+      ]
+    },
+    "strategy": "Select the referent or circumstance satisfying the queried predicate.",
+    "alternative_answers": [
+      "Bránili sa pred tieňmi",
+      "Bránili sa pred prízrakmi"
+    ],
+    "contextual_assumptions": "People defended themselves against both named threats.",
+    "semantic_assessment": {
+      "requested": [
+        "Pred akými zlými silami vonku sa ľudia bránili?",
+        "Pred akými zlými silami vnútri sa ľudia bránili?"
+      ],
+      "entailment": "The location of each threat determines its identity.",
+      "verdict": "supported"
+    },
+    "critique": "Order rotation changes both key positions. The location of each threat determines its identity.",
+    "repair": "Initial proposal.",
+    "selection": "Selected at this and all later applicable cutoffs.",
+    "memory_load": 2,
+    "extraction": "Resolve the described relation and supply its argument.",
+    "simplification": "One coordinated statement with one clause per fact.",
+    "elapsed_seconds_arm": 72
+  },
+  {
+    "id": 5,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "A single morning sighting does not establish intermittent recurrence.",
+    "internal": "fail",
+    "locator": "psiakoza:Psia-koza-021:Psia_koza_021-p4s13",
+    "q": "Stále som mal pred sebou obraz ktorej ženy?",
+    "alt": "Občas som mal pred sebou obraz ktorej ženy?",
+    "a": "Bol to obraz matky.",
+    "b": "Bol to obraz sestry.",
+    "s": "Otcov portrét zostal v zásuvke, matkin portrét som videl celý deň a sestrin portrét som videl ráno.",
+    "facts": [
+      "otcov portrét zostal v zásuvke",
+      "matkin portrét som videl celý deň",
+      "sestrin portrét som videl ráno"
+    ],
+    "positions": [
+      2,
+      3
+    ],
+    "keys": [
+      "Bol to obraz matky.",
+      "Bol to obraz sestry."
+    ],
+    "counterbalanced": {
+      "s": "Matkin portrét som videl celý deň, sestrin portrét som videl ráno a otcov portrét zostal v zásuvke.",
+      "facts": [
+        "matkin portrét som videl celý deň",
+        "sestrin portrét som videl ráno",
+        "otcov portrét zostal v zásuvke"
+      ],
+      "positions": [
+        1,
+        2
+      ],
+      "keys": [
+        "Bol to obraz matky.",
+        "Bol to obraz sestry."
+      ]
+    },
+    "strategy": "Select the referent or circumstance satisfying the queried predicate.",
+    "alternative_answers": [
+      "Bol to obraz matky",
+      "Bol to obraz sestry"
+    ],
+    "contextual_assumptions": "Občas denotes intermittent presence.",
+    "semantic_assessment": {
+      "requested": [
+        "Stále som mal pred sebou obraz ktorej ženy?",
+        "Občas som mal pred sebou obraz ktorej ženy?"
+      ],
+      "entailment": "The mother’s image persisted while the sister’s appeared intermittently.",
+      "verdict": "ambiguous"
+    },
+    "critique": "A single morning sighting does not establish intermittent recurrence.",
+    "repair": "Initial proposal.",
+    "selection": "Rejected.",
+    "memory_load": 3,
+    "extraction": "Resolve the described relation and supply its argument.",
+    "simplification": "One coordinated statement with one clause per fact.",
+    "elapsed_seconds_arm": 72,
+    "budget_selection": {
+      "1": "fallback last attempted"
+    }
+  },
+  {
+    "id": 5,
+    "placement": "Q",
+    "attempt": 2,
+    "status": "candidate",
+    "reason": "Both selectors have distinct supported keys.",
+    "internal": "pass",
+    "locator": "psiakoza:Psia-koza-021:Psia_koza_021-p4s13",
+    "q": "Stále som mal pred sebou obraz ktorej ženy?",
+    "alt": "Občas som mal pred sebou obraz ktorej ženy?",
+    "a": "Bol to obraz matky.",
+    "b": "Bol to obraz sestry.",
+    "s": "Otcov zostal v zásuvke, matkin portrét som mal na očiach bez prestávky a sestrin sa mi ukázal len z času na čas.",
+    "facts": [
+      "otcov zostal v zásuvke",
+      "matkin portrét som mal na očiach bez prestávky",
+      "sestrin sa mi ukázal len z času na čas"
+    ],
+    "positions": [
+      2,
+      3
+    ],
+    "keys": [
+      "Bol to obraz matky.",
+      "Bol to obraz sestry."
+    ],
+    "counterbalanced": {
+      "s": "Matkin portrét som mal na očiach bez prestávky, sestrin sa mi ukázal len z času na čas a otcov zostal v zásuvke.",
+      "facts": [
+        "matkin portrét som mal na očiach bez prestávky",
+        "sestrin sa mi ukázal len z času na čas",
+        "otcov zostal v zásuvke"
+      ],
+      "positions": [
+        1,
+        2
+      ],
+      "keys": [
+        "Bol to obraz matky.",
+        "Bol to obraz sestry."
+      ]
+    },
+    "strategy": "Select the referent or circumstance satisfying the queried predicate.",
+    "alternative_answers": [
+      "Bol to obraz matky",
+      "Bol to obraz sestry"
+    ],
+    "contextual_assumptions": "Občas denotes intermittent presence.",
+    "semantic_assessment": {
+      "requested": [
+        "Stále som mal pred sebou obraz ktorej ženy?",
+        "Občas som mal pred sebou obraz ktorej ženy?"
+      ],
+      "entailment": "The mother’s image persisted while the sister’s appeared intermittently.",
+      "verdict": "supported"
+    },
+    "critique": "Order rotation changes both key positions. The mother’s image persisted while the sister’s appeared intermittently.",
+    "repair": "Kept the two portraits and replaced the single sighting with explicit intermittent recurrence.",
+    "selection": "Selected at this and all later applicable cutoffs.",
+    "memory_load": 3,
+    "extraction": "Resolve the described relation and supply its argument.",
+    "simplification": "One coordinated statement with one clause per fact.",
+    "elapsed_seconds_arm": 72,
+    "budget_selection": {
+      "3": "internally eligible",
+      "5": "internally eligible"
+    }
+  },
+  {
+    "id": 6,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "No source anchor in packet.",
+    "internal": "fail",
+    "selection": "No eligible submission.",
+    "repair": "No distinct supported repair identified.",
+    "elapsed_seconds_arm": 72,
+    "budget_selection": {
+      "1": "fallback last attempted",
+      "3": "fallback last attempted",
+      "5": "fallback last attempted"
+    }
+  },
+  {
+    "id": 7,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "No source anchor in packet.",
+    "internal": "fail",
+    "selection": "No eligible submission.",
+    "repair": "No distinct supported repair identified.",
+    "elapsed_seconds_arm": 72,
+    "budget_selection": {
+      "1": "fallback last attempted",
+      "3": "fallback last attempted",
+      "5": "fallback last attempted"
+    }
+  },
+  {
+    "id": 8,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "No source anchor in packet.",
+    "internal": "fail",
+    "selection": "No eligible submission.",
+    "repair": "No distinct supported repair identified.",
+    "elapsed_seconds_arm": 72
+  },
+  {
+    "id": 9,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "abstain",
+    "reason": "No source anchor in packet.",
+    "internal": "fail",
+    "selection": "No eligible submission.",
+    "repair": "No distinct supported repair identified.",
+    "elapsed_seconds_arm": 72,
+    "budget_selection": {
+      "1": "fallback last attempted",
+      "3": "fallback last attempted",
+      "5": "fallback last attempted"
+    }
+  },
+  {
+    "id": 10,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Both selectors have distinct supported keys.",
+    "internal": "pass",
+    "locator": "orwell1984:b2103aa2:.o.",
+    "q": "Koho pretvárame?",
+    "alt": "Koho pozorujeme?",
+    "a": "Meníme Petra.",
+    "b": "Sledujeme Jána.",
+    "s": "Z nesmelého Petra robíme odvážneho rečníka a Jána len z diaľky sledujeme.",
+    "facts": [
+      "z nesmelého Petra robíme odvážneho rečníka",
+      "Jána len z diaľky sledujeme"
+    ],
+    "positions": [
+      1,
+      2
+    ],
+    "keys": [
+      "Meníme Petra.",
+      "Sledujeme Jána."
+    ],
+    "counterbalanced": {
+      "s": "Jána len z diaľky sledujeme a z nesmelého Petra robíme odvážneho rečníka.",
+      "facts": [
+        "Jána len z diaľky sledujeme",
+        "z nesmelého Petra robíme odvážneho rečníka"
+      ],
+      "positions": [
+        2,
+        1
+      ],
+      "keys": [
+        "Meníme Petra.",
+        "Sledujeme Jána."
+      ]
+    },
+    "strategy": "Select the referent or circumstance satisfying the queried predicate.",
+    "alternative_answers": [
+      "Meníme Petra",
+      "Sledujeme Jána"
+    ],
+    "contextual_assumptions": "The question concerns the activity assigned to each man.",
+    "semantic_assessment": {
+      "requested": [
+        "Koho pretvárame?",
+        "Koho pozorujeme?"
+      ],
+      "entailment": "Peter undergoes a change caused by us. Ján is the object of observation.",
+      "verdict": "supported"
+    },
+    "critique": "Order rotation changes both key positions. Peter undergoes a change caused by us. Ján is the object of observation.",
+    "repair": "Initial proposal.",
+    "selection": "Selected at this and all later applicable cutoffs.",
+    "memory_load": 2,
+    "extraction": "Resolve the described relation and supply its argument.",
+    "simplification": "One coordinated statement with one clause per fact.",
+    "elapsed_seconds_arm": 72,
+    "budget_selection": {
+      "1": "internally eligible",
+      "3": "internally eligible",
+      "5": "internally eligible"
+    }
+  },
+  {
+    "id": 11,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Not knowing Eva personally allows a prior encounter and leaves her loyalty status open.",
+    "internal": "fail",
+    "locator": "orwell1984:b2113aa2:.ak.",
+    "q": "Ktorú ženu som nezradil?",
+    "alt": "Ktorú ženu som nestretol?",
+    "a": "Zostal som verný Júlii.",
+    "b": "S Evou som sa nestretol.",
+    "s": "S Annou som sa stretol včera, Júlii som zostal verný a Evu som osobne nepoznal.",
+    "facts": [
+      "s Annou som sa stretol včera",
+      "Júlii som zostal verný",
+      "Evu som osobne nepoznal"
+    ],
+    "positions": [
+      2,
+      3
+    ],
+    "keys": [
+      "Zostal som verný Júlii.",
+      "S Evou som sa nestretol."
+    ],
+    "counterbalanced": {
+      "s": "Júlii som zostal verný, Evu som osobne nepoznal a s Annou som sa stretol včera.",
+      "facts": [
+        "Júlii som zostal verný",
+        "Evu som osobne nepoznal",
+        "s Annou som sa stretol včera"
+      ],
+      "positions": [
+        1,
+        2
+      ],
+      "keys": [
+        "Zostal som verný Júlii.",
+        "S Evou som sa nestretol."
+      ]
+    },
+    "strategy": "Select the referent or circumstance satisfying the queried predicate.",
+    "alternative_answers": [
+      "Zostal som verný Júlii",
+      "S Evou som sa nestretol"
+    ],
+    "contextual_assumptions": "The speaker reports his own conduct.",
+    "semantic_assessment": {
+      "requested": [
+        "Ktorú ženu som nezradil?",
+        "Ktorú ženu som nestretol?"
+      ],
+      "entailment": "Loyalty identifies Júlia and absence of a meeting identifies Eva.",
+      "verdict": "ambiguous"
+    },
+    "critique": "Not knowing Eva personally allows a prior encounter and leaves her loyalty status open.",
+    "repair": "Initial proposal.",
+    "selection": "Rejected.",
+    "memory_load": 3,
+    "extraction": "Resolve the described relation and supply its argument.",
+    "simplification": "One coordinated statement with one clause per fact.",
+    "elapsed_seconds_arm": 72,
+    "budget_selection": {
+      "1": "fallback last attempted"
+    }
+  },
+  {
+    "id": 11,
+    "placement": "Q",
+    "attempt": 2,
+    "status": "candidate",
+    "reason": "Both selectors have distinct supported keys.",
+    "internal": "pass",
+    "locator": "orwell1984:b2113aa2:.ak.",
+    "q": "Ktorú ženu som nezradil?",
+    "alt": "Ktorú ženu som nestretol?",
+    "a": "Zostal som verný Júlii.",
+    "b": "S Evou som sa nestretol.",
+    "s": "Annu som pri osobnom stretnutí zradil, Júlii som pri našom stretnutí zostal verný a Evu som zradil listom bez toho, aby sme sa kedy stretli.",
+    "facts": [
+      "Annu som pri osobnom stretnutí zradil",
+      "Júlii som pri našom stretnutí zostal verný",
+      "Evu som zradil listom bez toho, aby sme sa kedy stretli"
+    ],
+    "positions": [
+      2,
+      3
+    ],
+    "keys": [
+      "Zostal som verný Júlii.",
+      "S Evou som sa nestretol."
+    ],
+    "counterbalanced": {
+      "s": "Júlii som pri našom stretnutí zostal verný, Evu som zradil listom bez toho, aby sme sa kedy stretli a Annu som pri osobnom stretnutí zradil.",
+      "facts": [
+        "Júlii som pri našom stretnutí zostal verný",
+        "Evu som zradil listom bez toho, aby sme sa kedy stretli",
+        "Annu som pri osobnom stretnutí zradil"
+      ],
+      "positions": [
+        1,
+        2
+      ],
+      "keys": [
+        "Zostal som verný Júlii.",
+        "S Evou som sa nestretol."
+      ]
+    },
+    "strategy": "Select the referent or circumstance satisfying the queried predicate.",
+    "alternative_answers": [
+      "Zostal som verný Júlii",
+      "S Evou som sa nestretol"
+    ],
+    "contextual_assumptions": "The speaker reports his own conduct.",
+    "semantic_assessment": {
+      "requested": [
+        "Ktorú ženu som nezradil?",
+        "Ktorú ženu som nestretol?"
+      ],
+      "entailment": "Loyalty identifies Júlia and absence of a meeting identifies Eva.",
+      "verdict": "supported"
+    },
+    "critique": "Order rotation changes both key positions. Loyalty identifies Júlia and absence of a meeting identifies Eva.",
+    "repair": "Specified betrayal and meeting status for all three women.",
+    "selection": "Selected at this and all later applicable cutoffs.",
+    "memory_load": 3,
+    "extraction": "Resolve the described relation and supply its argument.",
+    "simplification": "One coordinated statement with one clause per fact.",
+    "elapsed_seconds_arm": 72,
+    "budget_selection": {
+      "3": "internally eligible",
+      "5": "internally eligible"
+    }
+  },
+  {
+    "id": 12,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Both selectors have distinct supported keys.",
+    "internal": "pass",
+    "locator": "mojaprvalaska:laa100:laska100-p9s1",
+    "q": "Vošla som do ktorého bytu?",
+    "alt": "Nazrela som do ktorého bytu?",
+    "a": "Vstúpila som do päťky.",
+    "b": "Nazrela som do trojky.",
+    "s": "Prekročila som prah bytu číslo päť a do bytu číslo tri som sa len pozrela z chodby.",
+    "facts": [
+      "prekročila som prah bytu číslo päť",
+      "do bytu číslo tri som sa len pozrela z chodby"
+    ],
+    "positions": [
+      1,
+      2
+    ],
+    "keys": [
+      "Vstúpila som do päťky.",
+      "Nazrela som do trojky."
+    ],
+    "counterbalanced": {
+      "s": "Do bytu číslo tri som sa len pozrela z chodby a prekročila som prah bytu číslo päť.",
+      "facts": [
+        "do bytu číslo tri som sa len pozrela z chodby",
+        "prekročila som prah bytu číslo päť"
+      ],
+      "positions": [
+        2,
+        1
+      ],
+      "keys": [
+        "Vstúpila som do päťky.",
+        "Nazrela som do trojky."
+      ]
+    },
+    "strategy": "Select the referent or circumstance satisfying the queried predicate.",
+    "alternative_answers": [
+      "Vstúpila som do päťky",
+      "Nazrela som do trojky"
+    ],
+    "contextual_assumptions": "Each apartment is associated with its described action.",
+    "semantic_assessment": {
+      "requested": [
+        "Vošla som do ktorého bytu?",
+        "Nazrela som do ktorého bytu?"
+      ],
+      "entailment": "Crossing the threshold identifies five and looking in from outside identifies three.",
+      "verdict": "supported"
+    },
+    "critique": "Order rotation changes both key positions. Crossing the threshold identifies five and looking in from outside identifies three.",
+    "repair": "Initial proposal.",
+    "selection": "Selected at this and all later applicable cutoffs.",
+    "memory_load": 2,
+    "extraction": "Resolve the described relation and supply its argument.",
+    "simplification": "One coordinated statement with one clause per fact.",
+    "elapsed_seconds_arm": 72,
+    "budget_selection": {
+      "1": "internally eligible",
+      "3": "internally eligible",
+      "5": "internally eligible"
+    }
+  },
+  {
+    "id": 13,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Both selectors have distinct supported keys.",
+    "internal": "pass",
+    "locator": "wikipedia2:wiki-nove-008:wiki_nove_008-p21s4",
+    "q": "Kedy posledná revízia vyšla?",
+    "alt": "Kedy posledná revízia vznikla?",
+    "a": "Bolo to v júni.",
+    "b": "Bolo to v marci.",
+    "s": "Vydavateľ ju uverejnil v júni, čitatelia ju dostali v júli a poslednú revíziu autori dokončili v marci.",
+    "facts": [
+      "vydavateľ ju uverejnil v júni",
+      "čitatelia ju dostali v júli",
+      "poslednú revíziu autori dokončili v marci"
+    ],
+    "positions": [
+      1,
+      3
+    ],
+    "keys": [
+      "Bolo to v júni.",
+      "Bolo to v marci."
+    ],
+    "counterbalanced": {
+      "s": "Čitatelia ju dostali v júli, poslednú revíziu autori dokončili v marci a vydavateľ ju uverejnil v júni.",
+      "facts": [
+        "čitatelia ju dostali v júli",
+        "poslednú revíziu autori dokončili v marci",
+        "vydavateľ ju uverejnil v júni"
+      ],
+      "positions": [
+        3,
+        2
+      ],
+      "keys": [
+        "Bolo to v júni.",
+        "Bolo to v marci."
+      ]
+    },
+    "strategy": "Select the referent or circumstance satisfying the queried predicate.",
+    "alternative_answers": [
+      "Bolo to v júni",
+      "Bolo to v marci"
+    ],
+    "contextual_assumptions": "Dates refer to the same completed revision.",
+    "semantic_assessment": {
+      "requested": [
+        "Kedy posledná revízia vyšla?",
+        "Kedy posledná revízia vznikla?"
+      ],
+      "entailment": "Release is publication. Creation is completion of the revision.",
+      "verdict": "supported"
+    },
+    "critique": "Order rotation changes both key positions. Release is publication. Creation is completion of the revision.",
+    "repair": "Initial proposal.",
+    "selection": "Selected at this and all later applicable cutoffs.",
+    "memory_load": 3,
+    "extraction": "Resolve the described relation and supply its argument.",
+    "simplification": "One coordinated statement with one clause per fact.",
+    "elapsed_seconds_arm": 72,
+    "budget_selection": {
+      "1": "internally eligible",
+      "3": "internally eligible",
+      "5": "internally eligible"
+    }
+  },
+  {
+    "id": 14,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Both selectors have distinct supported keys.",
+    "internal": "pass",
+    "locator": "rozpravky:maja02:maja02-p2s1",
+    "q": "Pri ktorom strome panoval ruch?",
+    "alt": "Pri ktorom strome panoval pokoj?",
+    "a": "Bolo to pri jedli.",
+    "b": "Bolo to pri lipe.",
+    "s": "Pri jedli sa včely hmýrili a bzučali a pri lipe bolo všetko tiché a nehybné.",
+    "facts": [
+      "pri jedli sa včely hmýrili a bzučali",
+      "pri lipe bolo všetko tiché a nehybné"
+    ],
+    "positions": [
+      1,
+      2
+    ],
+    "keys": [
+      "Bolo to pri jedli.",
+      "Bolo to pri lipe."
+    ],
+    "counterbalanced": {
+      "s": "Pri lipe bolo všetko tiché a nehybné a pri jedli sa včely hmýrili a bzučali.",
+      "facts": [
+        "pri lipe bolo všetko tiché a nehybné",
+        "pri jedli sa včely hmýrili a bzučali"
+      ],
+      "positions": [
+        2,
+        1
+      ],
+      "keys": [
+        "Bolo to pri jedli.",
+        "Bolo to pri lipe."
+      ]
+    },
+    "strategy": "Select the referent or circumstance satisfying the queried predicate.",
+    "alternative_answers": [
+      "Bolo to pri jedli",
+      "Bolo to pri lipe"
+    ],
+    "contextual_assumptions": "Only the two described places are in scope.",
+    "semantic_assessment": {
+      "requested": [
+        "Pri ktorom strome panoval ruch?",
+        "Pri ktorom strome panoval pokoj?"
+      ],
+      "entailment": "Activity and buzzing indicate bustle while stillness indicates calm.",
+      "verdict": "supported"
+    },
+    "critique": "Order rotation changes both key positions. Activity and buzzing indicate bustle while stillness indicates calm.",
+    "repair": "Initial proposal.",
+    "selection": "Selected at this and all later applicable cutoffs.",
+    "memory_load": 2,
+    "extraction": "Resolve the described relation and supply its argument.",
+    "simplification": "One coordinated statement with one clause per fact.",
+    "elapsed_seconds_arm": 72
+  },
+  {
+    "id": 15,
+    "placement": "Q",
+    "attempt": 1,
+    "status": "candidate",
+    "reason": "Both selectors have distinct supported keys.",
+    "internal": "pass",
+    "locator": "wikipedia2:wiki-nove-059:wiki_nove_059-p6s3",
+    "q": "O koho sa opieral pri zachovaní čistoty viery?",
+    "alt": "O koho sa opieral pri zachovaní čistoty povesti?",
+    "a": "Opieral sa o kňazov.",
+    "b": "Opieral sa o priateľov.",
+    "s": "Pri obrane náboženského učenia sa opieral o kňazov, pri ochrane dobrého mena sa spoliehal na priateľov a pri správe majetku mu pomáhali úradníci.",
+    "facts": [
+      "pri obrane náboženského učenia sa opieral o kňazov",
+      "pri ochrane dobrého mena sa spoliehal na priateľov",
+      "pri správe majetku mu pomáhali úradníci"
+    ],
+    "positions": [
+      1,
+      2
+    ],
+    "keys": [
+      "Opieral sa o kňazov.",
+      "Opieral sa o priateľov."
+    ],
+    "counterbalanced": {
+      "s": "Pri ochrane dobrého mena sa spoliehal na priateľov, pri správe majetku mu pomáhali úradníci a pri obrane náboženského učenia sa opieral o kňazov.",
+      "facts": [
+        "pri ochrane dobrého mena sa spoliehal na priateľov",
+        "pri správe majetku mu pomáhali úradníci",
+        "pri obrane náboženského učenia sa opieral o kňazov"
+      ],
+      "positions": [
+        3,
+        1
+      ],
+      "keys": [
+        "Opieral sa o kňazov.",
+        "Opieral sa o priateľov."
+      ]
+    },
+    "strategy": "Select the referent or circumstance satisfying the queried predicate.",
+    "alternative_answers": [
+      "Opieral sa o kňazov",
+      "Opieral sa o priateľov"
+    ],
+    "contextual_assumptions": "Purity of reputation means keeping a good name.",
+    "semantic_assessment": {
+      "requested": [
+        "O koho sa opieral pri zachovaní čistoty viery?",
+        "O koho sa opieral pri zachovaní čistoty povesti?"
+      ],
+      "entailment": "Doctrine selects the priests and reputation selects the friends.",
+      "verdict": "supported"
+    },
+    "critique": "Order rotation changes both key positions. Doctrine selects the priests and reputation selects the friends.",
+    "repair": "Initial proposal.",
+    "selection": "Selected at this and all later applicable cutoffs.",
+    "memory_load": 3,
+    "extraction": "Resolve the described relation and supply its argument.",
+    "simplification": "One coordinated statement with one clause per fact.",
+    "elapsed_seconds_arm": 72
+  }
+]

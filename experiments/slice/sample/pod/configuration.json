@@ -1,0 +1,10 @@
+{
+  "pause": 3.0,
+  "voice": "5e157712483b66d99289e663ca5728bceb4b4e48d84d837c58796b2f9690de16",
+  "voice_config": "3dd2ed090b681d8ddd9117c8413d9c8a5b56e6845b7bdcae8e2269447917e464",
+  "engine": "Piper 1.9.2, ORT 1.32.0, CPU threads=1",
+  "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "speed": 1,
+  "prompt": "authored-templates-v1",
+  "renderer": "33b9c93d93ee6f91cd8591eea55550eecb629df21584162696f29270e2fd4d46"
+}

@@ -1,0 +1,302 @@
+[
+  {
+    "key": "01e9750f4e52816",
+    "verdict": "inconclusive",
+    "reason": {
+      "assessment": "Orbit selects star. Straight escape suggests moon, but its origin and direction relative to the Sun are unstated.",
+      "elicited_in_key_order": [
+        "modrú",
+        "červenú"
+      ],
+      "keyed": [
+        "Taška je modrá.",
+        "Taška je červená."
+      ]
+    },
+    "fidelity": "Preserves okolo attached to planetary motion. Drops Kepler, the system-description relative clause and the central-Sun modifier.",
+    "grammar": "Both questions are idiomatic.",
+    "changed": {
+      "observed_swapped_answers": [
+        "červenú",
+        "modrú"
+      ],
+      "assessment": "Left moon changes red to blue and right star blue to red. Reversed colors fit the intended symbol pairing, subject to the evidence above."
+    },
+    "shortcut": "Orbit vocabulary and the two-choice contrast allow elimination. No visible text. Repeated bag layout permits recalling the original mapping across families.",
+    "partial_inputs": {
+      "S+Q": "Identifies intended symbol or candidates, without a color mapping.",
+      "Q+image": "Both symbols available, no assignment to people or manuscripts.",
+      "S+image": "Both color mappings available, queried predicate missing."
+    }
+  },
+  {
+    "key": "2dabb9d2037bc47",
+    "verdict": "fail",
+    "reason": {
+      "assessment": "Left planet lies on an ellipse with a tangential arrow. Right planet lies on an outward arrow. Both answers are visible without S.",
+      "elicited_in_key_order": [
+        "modrú",
+        "červenú"
+      ],
+      "keyed": [
+        "Je modrá.",
+        "Je červená."
+      ]
+    },
+    "fidelity": "Preserves motion around the Sun. Replaces the nested historical description with a diagram.",
+    "grammar": "Both spatial complements fit pohyb.",
+    "changed": {
+      "observed_swapped_answers": [
+        "červenú",
+        "modrú"
+      ],
+      "assessment": "The same pictured roles retain their positions and exchange colors. Both answers reverse."
+    },
+    "shortcut": "Track shape and fixed left/right roles suffice with Q. No visible text. A known role position transfers across versions.",
+    "partial_inputs": {
+      "S+Q": "No color-to-role assignment.",
+      "Q+image": "Both answers recoverable as described.",
+      "S+image": "Both visual roles available, no indication which to report."
+    }
+  },
+  {
+    "key": "333c424329d816a",
+    "verdict": "fail",
+    "reason": {
+      "assessment": "Hiding the brother suggests loyalty. The narrator also explicitly declined to defend him. Both questions select the brother and his star. The second key selects the woman whom the narrator explicitly defended.",
+      "elicited_in_key_order": [
+        "modrú",
+        "modrú"
+      ],
+      "keyed": [
+        "Taška je modrá.",
+        "Taška je červená."
+      ]
+    },
+    "fidelity": "Preserves first-person negated betrayal of a person. Replaces reported speech with a relative clause and adds a police context.",
+    "grammar": "Both questions are idiomatic. Masculine ktorého agrees with človeka and cannot distinguish the two people.",
+    "changed": {
+      "observed_swapped_answers": [
+        "červenú",
+        "červenú"
+      ],
+      "assessment": "Left moon changes red to blue and right star blue to red. Second reversed key is contradicted."
+    },
+    "shortcut": "Matching the negative paraphrase nezastal sa selects the brother. The opposition of police roles alone predicts the wrong defense answer. No visible text. Repeated bag layout permits recalling the original mapping across families.",
+    "partial_inputs": {
+      "S+Q": "Identifies intended symbol or candidates, without a color mapping.",
+      "Q+image": "Both symbols available, no assignment to people or manuscripts.",
+      "S+image": "Both color mappings available, queried predicate missing."
+    }
+  },
+  {
+    "key": "697b7374b132b95",
+    "verdict": "fail",
+    "reason": {
+      "assessment": "The queue supports bustle at the shop. The sister sits alone in the reading room, but nothing establishes that she works there.",
+      "elicited_in_key_order": [
+        "modrú",
+        "červenú"
+      ],
+      "keyed": [
+        "Taška je modrá.",
+        "Taška je červená."
+      ]
+    },
+    "fidelity": "Preserves vládol ruch as the condition of a place. Drops the concessive coordination about concentration.",
+    "grammar": "Well formed. The second question presupposes a workplace for the sister.",
+    "changed": {
+      "observed_swapped_answers": [
+        "červenú",
+        "modrú"
+      ],
+      "assessment": "Left moon changes red to blue and right star blue to red. Reversed colors fit the intended symbol pairing, subject to the evidence above."
+    },
+    "shortcut": "Queue versus solitude makes the intended pairing guessable despite missing employment evidence. No visible text. Repeated bag layout permits recalling the original mapping across families.",
+    "partial_inputs": {
+      "S+Q": "Identifies intended symbol or candidates, without a color mapping.",
+      "Q+image": "Both symbols available, no assignment to people or manuscripts.",
+      "S+image": "Both color mappings available, queried predicate missing."
+    }
+  },
+  {
+    "key": "6b4cc96ca93a277",
+    "verdict": "fail",
+    "reason": {
+      "assessment": "House encloses the left ghost. Right ghost stands beyond the tree. Q and picture suffice to select the only colored figures that resemble evil forces.",
+      "elicited_in_key_order": [
+        "červenú",
+        "modrú"
+      ],
+      "keyed": [
+        "Sú červené.",
+        "Sú modré."
+      ]
+    },
+    "fidelity": "Preserves exterior location of evil forces. Drops the house as a microcosm and the defensive construction pred zlými silami.",
+    "grammar": "Plural agreement is ordinary. Each color is represented by a single ghost.",
+    "changed": {
+      "observed_swapped_answers": [
+        "modrú",
+        "červenú"
+      ],
+      "assessment": "The same pictured roles retain their positions and exchange colors. Both answers reverse."
+    },
+    "shortcut": "Inside/outside and ghost imagery identify the referent without the fairy-tale premise. No visible text. A known role position transfers across versions.",
+    "partial_inputs": {
+      "S+Q": "No color-to-role assignment.",
+      "Q+image": "Both answers recoverable as described.",
+      "S+image": "Both visual roles available, no indication which to report."
+    }
+  },
+  {
+    "key": "72955be40a8048f",
+    "verdict": "fail",
+    "reason": {
+      "assessment": "Several bees cluster at the left hive. None appear at the right. The visual contrast alone with Q suggests bustle and calm.",
+      "elicited_in_key_order": [
+        "Pri modrom.",
+        "Pri červenom."
+      ],
+      "keyed": [
+        "Pri modrom úli.",
+        "Pri červenom úli."
+      ]
+    },
+    "fidelity": "Preserves panoval ruch in a bee setting. Omits čulý and the fir-tree location.",
+    "grammar": "Both collocations are ordinary. Calm is inferred from an empty scene.",
+    "changed": {
+      "observed_swapped_answers": [
+        "Pri červenom.",
+        "Pri modrom."
+      ],
+      "assessment": "The same pictured roles retain their positions and exchange colors. Both answers reverse."
+    },
+    "shortcut": "The busy side is visually salient and always on the left. No visible text. A known role position transfers across versions.",
+    "partial_inputs": {
+      "S+Q": "No color-to-role assignment.",
+      "Q+image": "Both answers recoverable as described.",
+      "S+image": "Both visual roles available, no indication which to report."
+    }
+  },
+  {
+    "key": "9349e44e6dfe52f",
+    "verdict": "pass",
+    "reason": {
+      "assessment": "Moon identifies the garden admirer and star the cabin-interior admirer. Only the image supplies their colors.",
+      "elicited_in_key_order": [
+        "červenú",
+        "modrú"
+      ],
+      "keyed": [
+        "Taška je červená.",
+        "Taška je modrá."
+      ]
+    },
+    "fidelity": "Preserves vonku je krásne and the speaker viewpoint via indirect attribution. Drops dialogue and the concessive thought about Chris.",
+    "grammar": "Natural questions. Admiration for each space is inferred from liking it.",
+    "changed": {
+      "observed_swapped_answers": [
+        "modrú",
+        "červenú"
+      ],
+      "assessment": "Left moon changes red to blue and right star blue to red. Reversed colors fit the intended symbol pairing, subject to the evidence above."
+    },
+    "shortcut": "Garden and interior are strong semantic cues. Gender is shared and gives no discriminator. No visible text. Repeated bag layout permits recalling the original mapping across families.",
+    "partial_inputs": {
+      "S+Q": "Identifies intended symbol or candidates, without a color mapping.",
+      "Q+image": "Both symbols available, no assignment to people or manuscripts.",
+      "S+image": "Both color mappings available, queried predicate missing."
+    }
+  },
+  {
+    "key": "ae90ef12ff9610d",
+    "verdict": "fail",
+    "reason": {
+      "assessment": "Arrow at left points toward a figure crossing the threshold. Paired handset shapes at right suggest a call across the boundary. Q and image suffice.",
+      "elicited_in_key_order": [
+        "Do modrého.",
+        "Do červeného."
+      ],
+      "keyed": [
+        "Do modrého bytu.",
+        "Do červeného bytu."
+      ]
+    },
+    "fidelity": "Preserves first-person feminine entry into an apartment. Drops tichého. The phone alternative changes the relation to the destination.",
+    "grammar": "Both grammatical. Calling into an apartment admits a vocal reading as well.",
+    "changed": {
+      "observed_swapped_answers": [
+        "Do červeného.",
+        "Do modrého."
+      ],
+      "assessment": "The same pictured roles retain their positions and exchange colors. Both answers reverse."
+    },
+    "shortcut": "Entry is always left and phone always right despite the color swap. No visible text. A known role position transfers across versions.",
+    "partial_inputs": {
+      "S+Q": "No color-to-role assignment.",
+      "Q+image": "Both answers recoverable as described.",
+      "S+image": "Both visual roles available, no indication which to report."
+    }
+  },
+  {
+    "key": "af0220c1811d64e",
+    "verdict": "pass",
+    "reason": {
+      "assessment": "Crossing the threshold identifies moon. Looking through the door from the hall identifies star. Quietness is supplied only by Q and does not discriminate.",
+      "elicited_in_key_order": [
+        "červenej",
+        "modrej"
+      ],
+      "keyed": [
+        "Taška je červená.",
+        "Taška je modrá."
+      ]
+    },
+    "fidelity": "Preserves Vošla som do tichého bytu. Adds the carried bag and contrasts entry with looking.",
+    "grammar": "Final s taškou akej farby is marked but intelligible as asking which bag accompanied the speaker.",
+    "changed": {
+      "observed_swapped_answers": [
+        "modrej",
+        "červenej"
+      ],
+      "assessment": "Left moon changes red to blue and right star blue to red. Reversed colors fit the intended symbol pairing, subject to the evidence above."
+    },
+    "shortcut": "Pozrela shares the looking sense. Negation in the second clause must be respected. No visible text. Repeated bag layout permits recalling the original mapping across families.",
+    "partial_inputs": {
+      "S+Q": "Identifies intended symbol or candidates, without a color mapping.",
+      "Q+image": "Both symbols available, no assignment to people or manuscripts.",
+      "S+image": "Both color mappings available, queried predicate missing."
+    }
+  },
+  {
+    "key": "b4945aa0180024a",
+    "verdict": "pass",
+    "reason": {
+      "assessment": "January publication selects star and January completion selects moon on the ordinary reading that completion dates the finished revision.",
+      "elicited_in_key_order": [
+        "modrú",
+        "červenú"
+      ],
+      "keyed": [
+        "Taška je modrá.",
+        "Taška je červená."
+      ]
+    },
+    "fidelity": "Preserves the publishing sense of revízia vyšla with a time adjunct. Embeds it under učebnice and changes the year to a month.",
+    "grammar": "Understandable. Vznikla can cover a longer creation process and the final revision predication is somewhat awkward.",
+    "changed": {
+      "observed_swapped_answers": [
+        "červenú",
+        "modrú"
+      ],
+      "assessment": "Left moon changes red to blue and right star blue to red. Reversed colors fit the intended symbol pairing, subject to the evidence above."
+    },
+    "shortcut": "January occurs in both clauses. Matching the month alone leaves both candidates. No visible text. Repeated bag layout permits recalling the original mapping across families.",
+    "partial_inputs": {
+      "S+Q": "Identifies intended symbol or candidates, without a color mapping.",
+      "Q+image": "Both symbols available, no assignment to people or manuscripts.",
+      "S+image": "Both color mappings available, queried predicate missing."
+    }
+  }
+]

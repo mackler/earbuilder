@@ -1,0 +1,629 @@
+[
+  {
+    "pair": "8d851dfd84ea302",
+    "prompts": [
+      "cfad8d32f5b3e884",
+      "56099beea1ddb252"
+    ],
+    "answers": [
+      "Opisuje živú aktivitu v meste.",
+      "Opisuje výmenu tovaru."
+    ]
+  },
+  {
+    "pair": "ae90ef12ff9610d",
+    "prompts": [
+      "a5ee00f10b39a8cf",
+      "08712abda929d37b"
+    ],
+    "answers": [
+      "Do modrého bytu.",
+      "Do červeného bytu."
+    ]
+  },
+  {
+    "pair": "b3b780b97b466ee",
+    "prompts": [
+      "2b7606c6a3d62916",
+      "00accf4740917fe3"
+    ],
+    "answers": [
+      "Zostal som verný Júlii.",
+      "S Evou som sa nestretol."
+    ]
+  },
+  {
+    "pair": "69b6f60ed9d2d97",
+    "prompts": [
+      "fa6fb1a74173229b",
+      "d9b88159e4af2ec4"
+    ],
+    "answers": [
+      "Bolo to v roku 1984.",
+      "Bolo to v roku 1982."
+    ]
+  },
+  {
+    "pair": "eda4bc7c6d4e4e3",
+    "prompts": [
+      "f4ab6a805068448c",
+      "c4f9139794e53a41"
+    ],
+    "answers": [
+      "Opieral sa o cirkevný súd.",
+      "Opieral sa o matriky."
+    ]
+  },
+  {
+    "pair": "4c87b1ced405ba9",
+    "prompts": [
+      "daa6aa23e6e0e15c",
+      "4a53923a78890fe5"
+    ],
+    "answers": [
+      "Áno, obraz ma sprevádzal celý deň.",
+      "Nie, obraz ma sprevádzal celý deň."
+    ]
+  },
+  {
+    "pair": "be40be1d898b013",
+    "prompts": [
+      "5b21b5c3f12ad472",
+      "28af0d6e7d7ec978"
+    ],
+    "answers": [
+      "Datuje sprístupnenie textu čitateľom.",
+      "Datuje vytvorenie textu."
+    ]
+  },
+  {
+    "pair": "249dc57e3429549",
+    "prompts": [
+      "c7e6e0f33d6eb87b",
+      "f6dd057ac45544e9"
+    ],
+    "answers": [
+      "Teleso rotuje.",
+      "Teleso postupuje v smere osi."
+    ]
+  },
+  {
+    "pair": "41b168d00dae268",
+    "prompts": [
+      "87f3c9c36c712abf",
+      "bd714d63966751dd"
+    ],
+    "answers": [
+      "Meníme jeho osobnosť.",
+      "Napodobňujeme ho."
+    ]
+  },
+  {
+    "pair": "72955be40a8048f",
+    "prompts": [
+      "c79b9545303a9a45",
+      "c3b4a12ff6caa865"
+    ],
+    "answers": [
+      "Pri modrom úli.",
+      "Pri červenom úli."
+    ]
+  },
+  {
+    "pair": "684cf375fd7b878",
+    "prompts": [
+      "ea7df640eb5cd8e3",
+      "51bb697af7672721"
+    ],
+    "answers": [
+      "Usiloval sa uchrániť náboženské presvedčenie.",
+      "Usiloval sa uchrániť rodový pôvod pred miešaním."
+    ]
+  },
+  {
+    "pair": "29e14d51aaf97a8",
+    "prompts": [
+      "e097b601a9773793",
+      "22a892bbebd82bab"
+    ],
+    "answers": [
+      "Zdôrazňuje nepretržité trvanie.",
+      "Určuje deň pred dneškom."
+    ]
+  },
+  {
+    "pair": "2512ad42f71fc6b",
+    "prompts": [
+      "42483a08693ca1e6",
+      "09da3d283624be86"
+    ],
+    "answers": [
+      "Bránili sa pred tieňmi.",
+      "Bránili sa pred prízrakmi."
+    ]
+  },
+  {
+    "pair": "2ae54e14152894e",
+    "prompts": [
+      "6357e52a3586fd70",
+      "a185ec40540cc7cd"
+    ],
+    "answers": [
+      "Vydali ju v roku 1984.",
+      "Hotová bola v roku 1981."
+    ]
+  },
+  {
+    "pair": "01e1dcb3feb00f0",
+    "prompts": [
+      "f4888f051e18621c",
+      "02aa0490da9edca1"
+    ],
+    "answers": [
+      "Opieral sa o kňazov.",
+      "Opieral sa o priateľov."
+    ]
+  },
+  {
+    "pair": "01e9750f4e52816",
+    "prompts": [
+      "ef62cca9066611c8",
+      "cf5230919cef4045"
+    ],
+    "answers": [
+      "Taška je modrá.",
+      "Taška je červená."
+    ]
+  },
+  {
+    "pair": "4198e3e94ad4581",
+    "prompts": [
+      "ef90c55d4a0c7630",
+      "915c887eed5619f7"
+    ],
+    "answers": [
+      "Bolo to večer.",
+      "Bolo to ráno."
+    ]
+  },
+  {
+    "pair": "a8dd6ff8583c1a4",
+    "prompts": [
+      "898bdf9be90710b7",
+      "8db728b282f70ea9"
+    ],
+    "answers": [
+      "Áno, lúka je nádherná.",
+      "Nie, izba pôsobí neútulne."
+    ]
+  },
+  {
+    "pair": "f09c27892e399dd",
+    "prompts": [
+      "4ba686df1aa68d74",
+      "ed55c9660cb992f4"
+    ],
+    "answers": [
+      "Bolo to na stanici pri vlakoch.",
+      "Bolo to v čakárni."
+    ]
+  },
+  {
+    "pair": "533a889840e99b2",
+    "prompts": [
+      "c2c072c57bfdea3e",
+      "dab2974498138744"
+    ],
+    "answers": [
+      "Vstúpila som do päťky.",
+      "Nazrela som do trojky."
+    ]
+  },
+  {
+    "pair": "be884a496595cc1",
+    "prompts": [
+      "e4e357adc30be346",
+      "399f36ae0a6ae758"
+    ],
+    "answers": [
+      "Hrozba bola za múrmi domu.",
+      "Hrozba bola v dome."
+    ]
+  },
+  {
+    "pair": "4425b9c5233b0f3",
+    "prompts": [
+      "36e2df9425c7ce6b",
+      "ef6e7aa9611f8d09"
+    ],
+    "answers": [
+      "Nie, pôvod zvuku nechala neurčitý.",
+      "Áno, podľa nej šumelo celé krovie."
+    ]
+  },
+  {
+    "pair": "d3c1c076636f3d5",
+    "prompts": [
+      "0bbbb91285595663",
+      "6dea4db286e74583"
+    ],
+    "answers": [
+      "Nie, pri prekročení prahu bola s tebou sestra.",
+      "Áno, pri dverách si bola ešte sama."
+    ]
+  },
+  {
+    "pair": "a2e2a177ffa8f6e",
+    "prompts": [
+      "983f4f4d036f044a",
+      "7d5bbdf2afcfb9a7"
+    ],
+    "answers": [
+      "Áno, dostala sa dnu.",
+      "Nie, stačil pohľad cez dvere."
+    ]
+  },
+  {
+    "pair": "5a2605065b44051",
+    "prompts": [
+      "38879915da928f91",
+      "ca90876361beefc4"
+    ],
+    "answers": [
+      "Otočí sa modrá guľa.",
+      "Otočí sa žltá guľa."
+    ]
+  },
+  {
+    "pair": "dfba55c013ac48e",
+    "prompts": [
+      "00aba27dfa4606f6",
+      "7b2d0b7f74fc7983"
+    ],
+    "answers": [
+      "Bol to obraz matky.",
+      "Bol to obraz sestry."
+    ]
+  },
+  {
+    "pair": "d51788c59a2f7fe",
+    "prompts": [
+      "33cd8eb3cd6d3e81",
+      "b3d3a7482b2662e0"
+    ],
+    "answers": [
+      "Je to modrý tím.",
+      "Je to zelený tím."
+    ]
+  },
+  {
+    "pair": "697b7374b132b95",
+    "prompts": [
+      "08219e87c78cb0e6",
+      "104544ce0b4deab9"
+    ],
+    "answers": [
+      "Taška je modrá.",
+      "Taška je červená."
+    ]
+  },
+  {
+    "pair": "09252bc21785d8e",
+    "prompts": [
+      "fc1e4a27c2fc05a1",
+      "387977b1022e34a3"
+    ],
+    "answers": [
+      "Áno, ocitla si sa vnútri.",
+      "Nie, ocitla si sa vnútri."
+    ]
+  },
+  {
+    "pair": "663732e9947e546",
+    "prompts": [
+      "9b0404979d2f4321",
+      "6f86f5dd8a3b602d"
+    ],
+    "answers": [
+      "Eve som zostal verný.",
+      "Pri Júlii som zostal."
+    ]
+  },
+  {
+    "pair": "35b9b460a1671bd",
+    "prompts": [
+      "d9a82edccb6c25cf",
+      "29ded0c1a43e0fa8"
+    ],
+    "answers": [
+      "Bolo to pri výsluchu.",
+      "Bolo to po jej odkaze."
+    ]
+  },
+  {
+    "pair": "f97d928bce5300e",
+    "prompts": [
+      "827e18187f64b412",
+      "a3fb5baea3809ae6"
+    ],
+    "answers": [
+      "Je to model A.",
+      "Je to model B."
+    ]
+  },
+  {
+    "pair": "d435c9d6bcd54fa",
+    "prompts": [
+      "c3157dec91c8630b",
+      "ae9131d71dce875d"
+    ],
+    "answers": [
+      "Popiera porušenie vernosti voči Júlii.",
+      "Popiera, že od Júlie odišiel."
+    ]
+  },
+  {
+    "pair": "c2e3c0dd1b5e572",
+    "prompts": [
+      "57f1e1d6ddec3dba",
+      "57f1e1d6ddec3dba"
+    ],
+    "answers": [
+      "Bola to žena s vrkočom.",
+      "Bola to žena s klobúkom."
+    ]
+  },
+  {
+    "pair": "48e002e5f777cfa",
+    "prompts": [
+      "b8b9bce5452678fa",
+      "cd4966c8f25befc0"
+    ],
+    "answers": [
+      "Poďakovala mi.",
+      "Vyčítala mi neúspešný telefonát."
+    ]
+  },
+  {
+    "pair": "b9888edb840386f",
+    "prompts": [
+      "09f94fa315ff9b0c",
+      "aafdba16ba9fba0f"
+    ],
+    "answers": [
+      "Meníme Petra.",
+      "Sledujeme Jána."
+    ]
+  },
+  {
+    "pair": "333c424329d816a",
+    "prompts": [
+      "176903680dd4e476",
+      "bae59b714c548c69"
+    ],
+    "answers": [
+      "Taška je modrá.",
+      "Taška je červená."
+    ]
+  },
+  {
+    "pair": "ebe8a0e8b158d1c",
+    "prompts": [
+      "38c634e7b61a6c68",
+      "8b417154ce50d226"
+    ],
+    "answers": [
+      "Bol to obraz matky.",
+      "Bol to obraz sestry."
+    ]
+  },
+  {
+    "pair": "1b1ea8809776204",
+    "prompts": [
+      "31e0ddc1616c901b",
+      "9fed08c145ea9910"
+    ],
+    "answers": [
+      "Páčia sa jej rozkvitnuté čerešne.",
+      "Páčia sa jej farebné lampy."
+    ]
+  },
+  {
+    "pair": "1d15f887624b31c",
+    "prompts": [
+      "e6513b28c4ff4795",
+      "441be911776e38bd"
+    ],
+    "answers": [
+      "Je to Peter.",
+      "Je to Ján."
+    ]
+  },
+  {
+    "pair": "9349e44e6dfe52f",
+    "prompts": [
+      "4433894d514cf5b0",
+      "fc815c60cf0afe9b"
+    ],
+    "answers": [
+      "Taška je červená.",
+      "Taška je modrá."
+    ]
+  },
+  {
+    "pair": "e467f3f0e05c460",
+    "prompts": [
+      "f8a30fd5000a0379",
+      "47a9759803ddd513"
+    ],
+    "answers": [
+      "Bolo to v júni.",
+      "Bolo to v marci."
+    ]
+  },
+  {
+    "pair": "0688e227f55d351",
+    "prompts": [
+      "91c4fcccac483f7c",
+      "09b8dd8714ba0ccc"
+    ],
+    "answers": [
+      "Pomáhali mu kňazi.",
+      "Radili mu lekári."
+    ]
+  },
+  {
+    "pair": "2dabb9d2037bc47",
+    "prompts": [
+      "58865c893de9db50",
+      "6d85447d744ce394"
+    ],
+    "answers": [
+      "Je modrá.",
+      "Je červená."
+    ]
+  },
+  {
+    "pair": "2a03502ff42c162",
+    "prompts": [
+      "8d2b4098c5ce8c15",
+      "c0944bca14e292bb"
+    ],
+    "answers": [
+      "Má červenú farbu.",
+      "Má modrú farbu."
+    ]
+  },
+  {
+    "pair": "3e2b9e878656807",
+    "prompts": [
+      "f528fb4ca2680d14",
+      "ba6375bc27860924"
+    ],
+    "answers": [
+      "Bolo to v roku 1984.",
+      "Bolo to v roku 1982."
+    ]
+  },
+  {
+    "pair": "f748d6d4b8aefb5",
+    "prompts": [
+      "281c5440041e4e60",
+      "5a5336760d3ec916"
+    ],
+    "answers": [
+      "Áno, sprevádzala ťa bez prestávky.",
+      "Nie, prvý raz si ju videl až dnes."
+    ]
+  },
+  {
+    "pair": "af0220c1811d64e",
+    "prompts": [
+      "0d09a5a0da566980",
+      "09f2ff04fe4afbe8"
+    ],
+    "answers": [
+      "Taška je červená.",
+      "Taška je modrá."
+    ]
+  },
+  {
+    "pair": "0ee4e8de8024fc2",
+    "prompts": [
+      "afda43c445cc55f8",
+      "bc7594f220356319"
+    ],
+    "answers": [
+      "Bola som pri bráne.",
+      "Sedela som na lavičke."
+    ]
+  },
+  {
+    "pair": "6b4cc96ca93a277",
+    "prompts": [
+      "d6c80ef5ed0c0c90",
+      "2bb77994cb297829"
+    ],
+    "answers": [
+      "Sú červené.",
+      "Sú modré."
+    ]
+  },
+  {
+    "pair": "92b22d701fa796e",
+    "prompts": [
+      "e72c4eb3d7e9da77",
+      "2694c13096b338d0"
+    ],
+    "answers": [
+      "Áno, ozval sa jeden list.",
+      "Nie, ozval sa iba jeden list."
+    ]
+  },
+  {
+    "pair": "d144911e9995208",
+    "prompts": [
+      "46143018378db0ae",
+      "ea2f656454c26932"
+    ],
+    "answers": [
+      "Bola to žena s vrkočom.",
+      "Bola to žena s klobúkom."
+    ]
+  },
+  {
+    "pair": "e755b4569111cdc",
+    "prompts": [
+      "fdb1292512b21f42",
+      "0d82e4b0ca46b9ef"
+    ],
+    "answers": [
+      "Áno, včely tam usilovne pracovali.",
+      "Nie, med sa predával pri potoku."
+    ]
+  },
+  {
+    "pair": "ccb84cd19ca1fb7",
+    "prompts": [
+      "8fdc6ae842b1563a",
+      "be271f8b95aed7d4"
+    ],
+    "answers": [
+      "Meníme Petra.",
+      "Pozorujeme Jána."
+    ]
+  },
+  {
+    "pair": "1b44137eeda3693",
+    "prompts": [
+      "15b3d67541b5f04d",
+      "17776571da4b4a59"
+    ],
+    "answers": [
+      "Bolo to pri jedli.",
+      "Bolo to pri lipe."
+    ]
+  },
+  {
+    "pair": "cb40e70fc4daa63",
+    "prompts": [
+      "10b60cea4d802eaf",
+      "bc861fb99047e552"
+    ],
+    "answers": [
+      "Zostal som verný Júlii.",
+      "S Evou som sa nestretol."
+    ]
+  },
+  {
+    "pair": "b4945aa0180024a",
+    "prompts": [
+      "fe2970a34c26eb44",
+      "1a34c680401d4982"
+    ],
+    "answers": [
+      "Taška je modrá.",
+      "Taška je červená."
+    ]
+  }
+]

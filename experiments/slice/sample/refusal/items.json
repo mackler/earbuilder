@@ -1,0 +1,68 @@
+{
+  "V-P01/0": {
+    "statement": "Keď Petrovi ponúkli nové pracovné miesto, oznámil, že ponuku neprijíma.",
+    "question": "Čo urobil Peter s ponukou?",
+    "answer": "Odmietol ju.",
+    "origin": "synthetic",
+    "placement": "A",
+    "reason": "The learner can retrieve the word without having heard it. A correct paraphrase evidences understanding but not retrieval of odmietol.",
+    "competence": "target retrieval",
+    "acceptable_alternatives": [
+      {
+        "answer": "Neprijal ju.",
+        "semantic_correct": true,
+        "target_retrieval_demonstrated": false
+      }
+    ],
+    "flags": [
+      "independent review required"
+    ],
+    "status": "synthetic review only",
+    "production_eligible": false,
+    "observed_placement": {
+      "exact_form": "[Answer]",
+      "possible_lemma": "[Answer]"
+    },
+    "audio_use": "listening experiment pending independent text and audio review",
+    "audio": {
+      "path": "review-01.mp3",
+      "seconds": 10.697414965986395,
+      "bytes": 86351,
+      "render_seconds": 17.65863436111249,
+      "pause_seconds": 3.0,
+      "listening_review": "pending",
+      "identity": "1c35d74a8780aa41da9e72ab02a57b9ce98b22eba38eabfb1aa2038f48487a98",
+      "sha256": "0c7decf360b7f68a412ccae227651064c1fae40dbe0d1ea13bf804a9160b19d0"
+    }
+  },
+  "V-P01/1": {
+    "statement": "Keď Petrovi ponúkli nové pracovné miesto, oznámil, že s ponukou súhlasí.",
+    "question": "Čo urobil Peter s ponukou?",
+    "answer": "Prijal ju.",
+    "origin": "synthetic",
+    "placement": "none",
+    "reason": "The learner can retrieve the word without having heard it. A correct paraphrase evidences understanding but not retrieval of odmietol.",
+    "competence": "target retrieval",
+    "acceptable_alternatives": [],
+    "flags": [
+      "independent review required"
+    ],
+    "status": "synthetic review only",
+    "production_eligible": false,
+    "observed_placement": {
+      "exact_form": "[]",
+      "possible_lemma": "[]"
+    },
+    "audio_use": "listening experiment pending independent text and audio review",
+    "audio": {
+      "path": "review-02.mp3",
+      "seconds": 10.63936507936508,
+      "bytes": 85933,
+      "render_seconds": 17.670485984999686,
+      "pause_seconds": 3.0,
+      "listening_review": "pending",
+      "identity": "c7e026da613466a82d7cfe24ebce81454bd221dcbc4d5e23e65648ed8f5f9fec",
+      "sha256": "127ef3ec7a5a5ebfdc8c497cc38bfe73427136e34203a4fb06552bfb6773c871"
+    }
+  }
+}

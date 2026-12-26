@@ -1,0 +1,242 @@
+{
+  "fe9525547a36": {
+    "form": "ruku",
+    "source": "UD",
+    "id": "mojaprvalaska:laa002:laska002-p3s1",
+    "text": "Položila som mu ruku na plece.",
+    "credit": "Gajdošová, Šimková, Zeman; UD Slovak-SNK r2.15 CC BY-SA 4.0",
+    "genre": "mojaprvalaska",
+    "features": "Case=Acc|Gender=Fem|Number=Sing",
+    "finite": true
+  },
+  "76443c5d2018": {
+    "form": "už",
+    "source": "UD",
+    "id": "psiakoza:Psia-koza-022:Psia_koza_022-p1s7",
+    "text": "Povedala, že už neznesie život v takomto špicľovaní.",
+    "credit": "Gajdošová, Šimková, Zeman; UD Slovak-SNK r2.15 CC BY-SA 4.0",
+    "genre": "psiakoza",
+    "features": "Degree=Pos",
+    "finite": true
+  },
+  "2cea83f007bd": {
+    "form": "pod",
+    "source": "UD",
+    "id": "inzine:inzine1296-01:.n.",
+    "text": "Americká premiéra bola plánovaná na júl a v slovenských kinách by sa mal objaviť 21. 10. 1999 pod názvom Spaľujúca túžba.",
+    "credit": "Gajdošová, Šimková, Zeman; UD Slovak-SNK r2.15 CC BY-SA 4.0",
+    "genre": "inzine",
+    "features": "AdpType=Prep|Case=Ins",
+    "finite": false
+  },
+  "971d4badabad": {
+    "form": "pod",
+    "source": "UD",
+    "id": "wikipedia:wiki-22:wiki_22-p13s4",
+    "text": "Napriek nezáujmu o západ sa aj Zenón snažil zachovať ideu jednotnej Rímskej ríše, aj keď jej polovica sa momentálne nachádzala pod kontrolou Germánov.",
+    "credit": "Gajdošová, Šimková, Zeman; UD Slovak-SNK r2.15 CC BY-SA 4.0",
+    "genre": "wikipedia",
+    "features": "AdpType=Prep|Case=Ins",
+    "finite": false
+  },
+  "3d7b7f1c0206": {
+    "form": "oveľa",
+    "source": "UD",
+    "id": "inzine:inzine7471:inzine7471-p5s2",
+    "text": "Došlo mi, že po celý čas nad nami visel oveľa výraznejší dôkaz božskosti Mira Šatana.",
+    "credit": "Gajdošová, Šimková, Zeman; UD Slovak-SNK r2.15 CC BY-SA 4.0",
+    "genre": "inzine",
+    "features": "Degree=Pos",
+    "finite": false
+  },
+  "d2938ce57672": {
+    "form": "už",
+    "source": "UD",
+    "id": "mojaprvalaska:laa107:laska107-p1s2",
+    "text": "Chris už dva dni neprišiel do školy.",
+    "credit": "Gajdošová, Šimková, Zeman; UD Slovak-SNK r2.15 CC BY-SA 4.0",
+    "genre": "mojaprvalaska",
+    "features": "_",
+    "finite": false
+  },
+  "4d36dbd97bcf": {
+    "form": "seba",
+    "source": "UD",
+    "id": "inzine:inzine6852-01:.e.",
+    "text": "Ale aj hlupáci a blbci vedia na seba vziať rôznu podobu.",
+    "credit": "Gajdošová, Šimková, Zeman; UD Slovak-SNK r2.15 CC BY-SA 4.0",
+    "genre": "inzine",
+    "features": "Case=Acc|Number=Sing|PronType=Prs|Reflex=Yes",
+    "finite": true
+  },
+  "84bff4a06ed7": {
+    "form": "už",
+    "source": "UD",
+    "id": "psiakoza:Psia-koza-070:Psia_koza_070-p2s3",
+    "text": "Keď vyniesli nahor aj poslednú stoličku, bolo už celkom tma.",
+    "credit": "Gajdošová, Šimková, Zeman; UD Slovak-SNK r2.15 CC BY-SA 4.0",
+    "genre": "psiakoza",
+    "features": "Degree=Pos",
+    "finite": false
+  },
+  "87e7d3b10437": {
+    "form": "seba",
+    "source": "UD",
+    "id": "psiakoza:Psia-koza-017:Psia_koza_017-p3s18",
+    "text": "Hroby majú vedľa seba a mama ma kedysi brávala každú nedeľu so sebou zapáliť im sviečky.",
+    "credit": "Gajdošová, Šimková, Zeman; UD Slovak-SNK r2.15 CC BY-SA 4.0",
+    "genre": "psiakoza",
+    "features": "Case=Gen|Number=Sing|PronType=Prs|Reflex=Yes",
+    "finite": true
+  },
+  "63f06414dd41": {
+    "form": "ruku",
+    "source": "UD",
+    "id": "rozpravky:maja24:maja24-p2s1",
+    "text": "Škriatok vzal Maju za ruku.",
+    "credit": "Gajdošová, Šimková, Zeman; UD Slovak-SNK r2.15 CC BY-SA 4.0",
+    "genre": "rozpravky",
+    "features": "Case=Acc|Gender=Fem|Number=Sing",
+    "finite": false
+  },
+  "a002f5850e03": {
+    "form": "už",
+    "source": "UD",
+    "id": "wikipedia2:wiki-nove-089:wiki_nove_089-p3s1",
+    "text": "Konstantina vymenovali za spoluvladára cisára Konstanta II. už roku 654.",
+    "credit": "Gajdošová, Šimková, Zeman; UD Slovak-SNK r2.15 CC BY-SA 4.0",
+    "genre": "wikipedia2",
+    "features": "_",
+    "finite": false
+  },
+  "1955f73a0abc": {
+    "form": "už",
+    "source": "UD",
+    "id": "mucska:muca083:mucska083-p3s2",
+    "text": "V uhorských zákonníkoch sa stanovenie týchto pôstnych období objavuje už u sv. Štefana.",
+    "credit": "Gajdošová, Šimková, Zeman; UD Slovak-SNK r2.15 CC BY-SA 4.0",
+    "genre": "mucska",
+    "features": "_",
+    "finite": true
+  },
+  "a2b8994727b7": {
+    "form": "seba",
+    "source": "Tatoeba",
+    "id": "8862786",
+    "text": "Priťahuješ na seba pozornosť.",
+    "credit": "Dominika7 via Tatoeba CC BY 2.0 FR",
+    "genre": "contributed example",
+    "features": null,
+    "finite": null
+  },
+  "95b3e0a19773": {
+    "form": "už",
+    "source": "Tatoeba",
+    "id": "9002681",
+    "text": "Povedal ti už niekto niekedy, že máš krásne oči?",
+    "credit": "Dominika7 via Tatoeba CC BY 2.0 FR",
+    "genre": "contributed example",
+    "features": null,
+    "finite": null
+  },
+  "ada0caf5cd5e": {
+    "form": "mám",
+    "source": "Tatoeba",
+    "id": "14028936",
+    "text": "„Vidíš to tam?“ „Čo mám vidieť?“",
+    "credit": "Adelpa via Tatoeba CC BY 2.0 FR",
+    "genre": "contributed example",
+    "features": null,
+    "finite": null
+  },
+  "56b846f4c210": {
+    "form": "mám",
+    "source": "Tatoeba",
+    "id": "8865671",
+    "text": "Aké iné mám možnosti?",
+    "credit": "Dominika7 via Tatoeba CC BY 2.0 FR",
+    "genre": "contributed example",
+    "features": null,
+    "finite": null
+  },
+  "0093ec2e239d": {
+    "form": "už",
+    "source": "Tatoeba",
+    "id": "9845033",
+    "text": "Vlak je už tu.",
+    "credit": "Dominika7 via Tatoeba CC BY 2.0 FR",
+    "genre": "contributed example",
+    "features": null,
+    "finite": null
+  },
+  "44f4e73019f2": {
+    "form": "už",
+    "source": "Tatoeba",
+    "id": "2913733",
+    "text": "Moje mačky už viac nespia pod posteľou.",
+    "credit": "springfield via Tatoeba CC BY 2.0 FR",
+    "genre": "contributed example",
+    "features": null,
+    "finite": null
+  },
+  "11041f344493": {
+    "form": "už",
+    "source": "Tatoeba",
+    "id": "8976143",
+    "text": "Dočítala už knihu?",
+    "credit": "Dominika7 via Tatoeba CC BY 2.0 FR",
+    "genre": "contributed example",
+    "features": null,
+    "finite": null
+  },
+  "24f4415e3890": {
+    "form": "už",
+    "source": "Tatoeba",
+    "id": "14028860",
+    "text": "Karpatský oblúk je geografický i historický pojem v strednej a východnej Európe, o ktorom sme sa učili už na základnej škole.",
+    "credit": "Adelpa via Tatoeba CC BY 2.0 FR",
+    "genre": "contributed example",
+    "features": null,
+    "finite": null
+  },
+  "5ccc86fae6ca": {
+    "form": "seba",
+    "source": "Tatoeba",
+    "id": "14012408",
+    "text": "Nebuď na seba príliš tvrdá.",
+    "credit": "Adelpa via Tatoeba CC BY 2.0 FR",
+    "genre": "contributed example",
+    "features": null,
+    "finite": null
+  },
+  "c04737cfe051": {
+    "form": "už",
+    "source": "Tatoeba",
+    "id": "5110352",
+    "text": "Pani mala na sebe vyblednutý čierny kabát nemoderného strihu, ktorý už bol riadne zodratý.",
+    "credit": "Aleksandro40 via Tatoeba CC BY 2.0 FR",
+    "genre": "contributed example",
+    "features": null,
+    "finite": null
+  },
+  "083bbc9c57e6": {
+    "form": "čaká",
+    "source": "Tatoeba",
+    "id": "10065106",
+    "text": "Koho Tom čaká?",
+    "credit": "Dominika7 via Tatoeba CC BY 2.0 FR",
+    "genre": "contributed example",
+    "features": null,
+    "finite": null
+  },
+  "7d1773cf9713": {
+    "form": "mám",
+    "source": "Tatoeba",
+    "id": "8205694",
+    "text": "Vždy mám zlú náladu.",
+    "credit": "felvideki via Tatoeba CC BY 2.0 FR",
+    "genre": "contributed example",
+    "features": null,
+    "finite": null
+  }
+}

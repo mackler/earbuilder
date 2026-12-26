@@ -1,0 +1,26 @@
+{
+  "V-M01/0": {
+    "masked_statement": "Keď bude všetko pripravené, […] dokumenty do kancelárie.",
+    "masked_question": "Kto odnesie dokumenty, hovoriaci alebo poslucháč?",
+    "target_lemma_echo": [],
+    "identical_paired_answer": false,
+    "model_answer_tokens_given_in_question": [
+      "hovoriaci"
+    ],
+    "masking_interpretation": "A reviewer must decide whether remaining cues determine the answer.",
+    "semantic_review": "pending",
+    "acoustic_review": "pending"
+  },
+  "V-M01/1": {
+    "masked_statement": "Keď bude všetko pripravené, […] dokumenty do kancelárie.",
+    "masked_question": "Kto odnesie dokumenty, hovoriaci alebo poslucháč?",
+    "target_lemma_echo": [],
+    "identical_paired_answer": false,
+    "model_answer_tokens_given_in_question": [
+      "poslucháč"
+    ],
+    "masking_interpretation": "A reviewer must decide whether remaining cues determine the answer.",
+    "semantic_review": "pending",
+    "acoustic_review": "pending"
+  }
+}

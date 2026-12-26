@@ -1,0 +1,95 @@
+[
+  {
+    "arm": "contrast-first",
+    "population": "enriched",
+    "word": "kukurica",
+    "pos": "noun",
+    "dimension": "Kind",
+    "pole": "Second",
+    "alternative": "samica",
+    "locator": "rozpravky:maja44:maja44-p8s2",
+    "token": "11",
+    "sentence": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+    "source_form": "kukuricu",
+    "tag": "SSfs4",
+    "features": "Case=Acc|Gender=Fem|Number=Sing",
+    "offset": 65,
+    "senses": [
+      [
+        "Kind",
+        "Second",
+        "skwn:12144313"
+      ],
+      [
+        "Kind",
+        "Second",
+        "skwn:12143676"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Kind",
+        "First",
+        "skwn:01320872"
+      ]
+    ],
+    "status": "compatible tag and literal substitution",
+    "mutated": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali samicu.",
+    "alternative_form": "samicu",
+    "question": "O čom je reč – o zvierati alebo o rastline?",
+    "answers": [
+      "O rastline.",
+      "O zvierati."
+    ],
+    "independent": "pending"
+  },
+  {
+    "arm": "contrast-first",
+    "population": "enriched",
+    "word": "kukurica",
+    "pos": "noun",
+    "dimension": "Kind",
+    "pole": "Second",
+    "alternative": "koza",
+    "locator": "rozpravky:maja44:maja44-p8s2",
+    "token": "11",
+    "sentence": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+    "source_form": "kukuricu",
+    "tag": "SSfs4",
+    "features": "Case=Acc|Gender=Fem|Number=Sing",
+    "offset": 65,
+    "senses": [
+      [
+        "Kind",
+        "Second",
+        "skwn:12144313"
+      ],
+      [
+        "Kind",
+        "Second",
+        "skwn:12143676"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Kind",
+        "First",
+        "skwn:02416410"
+      ],
+      [
+        "Kind",
+        "First",
+        "skwn:02416519"
+      ]
+    ],
+    "status": "compatible tag and literal substitution",
+    "mutated": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kozu.",
+    "alternative_form": "kozu",
+    "question": "O čom je reč – o zvierati alebo o rastline?",
+    "answers": [
+      "O rastline.",
+      "O zvierati."
+    ],
+    "independent": "pending"
+  }
+]

@@ -1,0 +1,531 @@
+[
+  {
+    "arm": "source-first",
+    "population": "enriched",
+    "word": "kožuch",
+    "pos": "noun",
+    "dimension": "Kind",
+    "pole": "First",
+    "alternative": "čerkáč",
+    "locator": "rozpravky:kd12:kd12-p5s3",
+    "token": "6",
+    "sentence": "“ To si mi iba kožuch pošteklil.“",
+    "source_form": "kožuch",
+    "tag": "SSis4",
+    "features": "Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing",
+    "offset": 15,
+    "senses": [
+      [
+        "Kind",
+        "First",
+        "skwn:01898731"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Kind",
+        "Second",
+        "en-čerkáč-sk-noun-5zkezQzw"
+      ]
+    ],
+    "status": "placement, sentence type or inconsistent sense class",
+    "mutated": "“ To si mi iba čerkáč pošteklil.“",
+    "alternative_form": "čerkáč"
+  },
+  {
+    "arm": "source-first",
+    "population": "enriched",
+    "word": "kožuch",
+    "pos": "noun",
+    "dimension": "Kind",
+    "pole": "First",
+    "alternative": "áron",
+    "locator": "rozpravky:kd12:kd12-p5s3",
+    "token": "6",
+    "sentence": "“ To si mi iba kožuch pošteklil.“",
+    "source_form": "kožuch",
+    "tag": "SSis4",
+    "features": "Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing",
+    "offset": 15,
+    "senses": [
+      [
+        "Kind",
+        "First",
+        "skwn:01898731"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Kind",
+        "Second",
+        "skwn:11790936"
+      ],
+      [
+        "Kind",
+        "Second",
+        "skwn:11790788"
+      ]
+    ],
+    "status": "placement, sentence type or inconsistent sense class",
+    "mutated": "“ To si mi iba áron pošteklil.“",
+    "alternative_form": "áron"
+  },
+  {
+    "arm": "source-first",
+    "population": "enriched",
+    "word": "kožuch",
+    "pos": "noun",
+    "dimension": "Kind",
+    "pole": "First",
+    "alternative": "čerkáč",
+    "locator": "rozpravky:015-dalmatini:015.dalmatini-p1s1",
+    "token": "2",
+    "sentence": "Hebký kožuch",
+    "source_form": "kožuch",
+    "tag": "SSis1",
+    "features": "Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing",
+    "offset": 6,
+    "senses": [
+      [
+        "Kind",
+        "First",
+        "skwn:01898731"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Kind",
+        "Second",
+        "en-čerkáč-sk-noun-5zkezQzw"
+      ]
+    ],
+    "status": "placement, sentence type or inconsistent sense class",
+    "mutated": "Hebký čerkáč",
+    "alternative_form": "čerkáč"
+  },
+  {
+    "arm": "source-first",
+    "population": "enriched",
+    "word": "kožuch",
+    "pos": "noun",
+    "dimension": "Kind",
+    "pole": "First",
+    "alternative": "áron",
+    "locator": "rozpravky:015-dalmatini:015.dalmatini-p1s1",
+    "token": "2",
+    "sentence": "Hebký kožuch",
+    "source_form": "kožuch",
+    "tag": "SSis1",
+    "features": "Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing",
+    "offset": 6,
+    "senses": [
+      [
+        "Kind",
+        "First",
+        "skwn:01898731"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Kind",
+        "Second",
+        "skwn:11790936"
+      ],
+      [
+        "Kind",
+        "Second",
+        "skwn:11790788"
+      ]
+    ],
+    "status": "placement, sentence type or inconsistent sense class",
+    "mutated": "Hebký áron",
+    "alternative_form": "áron"
+  },
+  {
+    "arm": "contrast-first",
+    "population": "enriched",
+    "word": "mláďa",
+    "pos": "noun",
+    "dimension": "Kind",
+    "pole": "First",
+    "alternative": "osemenie",
+    "locator": "rozpravky:kd17:kd17-p1s2",
+    "token": "6",
+    "sentence": "“ Tak ty si ľudské mláďa!“",
+    "source_form": "mláďa",
+    "tag": "SSns1",
+    "features": "Case=Nom|Gender=Neut|Number=Sing",
+    "offset": 19,
+    "senses": [
+      [
+        "Kind",
+        "First",
+        "skwn:01322685"
+      ],
+      [
+        "Kind",
+        "First",
+        "skwn:01321579"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Kind",
+        "Second",
+        "skwn:11682349"
+      ]
+    ],
+    "status": "placement, sentence type or inconsistent sense class",
+    "mutated": "“ Tak ty si ľudské osemenie!“",
+    "alternative_form": "osemenie"
+  },
+  {
+    "arm": "contrast-first",
+    "population": "enriched",
+    "word": "mláďa",
+    "pos": "noun",
+    "dimension": "Kind",
+    "pole": "First",
+    "alternative": "semeno",
+    "locator": "rozpravky:kd17:kd17-p1s2",
+    "token": "6",
+    "sentence": "“ Tak ty si ľudské mláďa!“",
+    "source_form": "mláďa",
+    "tag": "SSns1",
+    "features": "Case=Nom|Gender=Neut|Number=Sing",
+    "offset": 19,
+    "senses": [
+      [
+        "Kind",
+        "First",
+        "skwn:01322685"
+      ],
+      [
+        "Kind",
+        "First",
+        "skwn:01321579"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Kind",
+        "Second",
+        "skwn:11683989"
+      ],
+      [
+        "Kind",
+        "Second",
+        "skwn:13135832"
+      ]
+    ],
+    "status": "placement, sentence type or inconsistent sense class",
+    "mutated": "“ Tak ty si ľudské semeno!“",
+    "alternative_form": "semeno"
+  },
+  {
+    "arm": "contrast-first",
+    "population": "enriched",
+    "word": "mláďa",
+    "pos": "noun",
+    "dimension": "Kind",
+    "pole": "First",
+    "alternative": "osemenie",
+    "locator": "rozpravky:kd03:kd03-p5s1",
+    "token": "3",
+    "sentence": "“ Ľudské mláďa nemôže ostať so svorkou.“",
+    "source_form": "mláďa",
+    "tag": "SSns1",
+    "features": "Case=Nom|Gender=Neut|Number=Sing",
+    "offset": 9,
+    "senses": [
+      [
+        "Kind",
+        "First",
+        "skwn:01322685"
+      ],
+      [
+        "Kind",
+        "First",
+        "skwn:01321579"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Kind",
+        "Second",
+        "skwn:11682349"
+      ]
+    ],
+    "status": "placement, sentence type or inconsistent sense class",
+    "mutated": "“ Ľudské osemenie nemôže ostať so svorkou.“",
+    "alternative_form": "osemenie"
+  },
+  {
+    "arm": "contrast-first",
+    "population": "enriched",
+    "word": "mláďa",
+    "pos": "noun",
+    "dimension": "Kind",
+    "pole": "First",
+    "alternative": "semeno",
+    "locator": "rozpravky:kd03:kd03-p5s1",
+    "token": "3",
+    "sentence": "“ Ľudské mláďa nemôže ostať so svorkou.“",
+    "source_form": "mláďa",
+    "tag": "SSns1",
+    "features": "Case=Nom|Gender=Neut|Number=Sing",
+    "offset": 9,
+    "senses": [
+      [
+        "Kind",
+        "First",
+        "skwn:01322685"
+      ],
+      [
+        "Kind",
+        "First",
+        "skwn:01321579"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Kind",
+        "Second",
+        "skwn:11683989"
+      ],
+      [
+        "Kind",
+        "Second",
+        "skwn:13135832"
+      ]
+    ],
+    "status": "placement, sentence type or inconsistent sense class",
+    "mutated": "“ Ľudské semeno nemôže ostať so svorkou.“",
+    "alternative_form": "semeno"
+  },
+  {
+    "arm": "source-first",
+    "population": "enriched",
+    "word": "kráľovná",
+    "pos": "noun",
+    "dimension": "Kind",
+    "pole": "First",
+    "alternative": "kambium",
+    "locator": "wikipedia:wiki605:wiki605-p1s8",
+    "token": "6",
+    "sentence": "Niektorí matematici nazývajú matematiku \"kráľovnou vied\".",
+    "source_form": "kráľovnou",
+    "tag": "SFfs7",
+    "features": "Case=Ins|Gender=Fem|Number=Sing",
+    "offset": 41,
+    "senses": [
+      [
+        "Kind",
+        "First",
+        "en-kráľovná-sk-noun-qcPB92dF1"
+      ],
+      [
+        "Kind",
+        "First",
+        "skwn:02313008"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Kind",
+        "Second",
+        "skwn:13097338"
+      ]
+    ],
+    "status": "unsupported surface/tag mapping"
+  },
+  {
+    "arm": "source-first",
+    "population": "enriched",
+    "word": "kráľovná",
+    "pos": "noun",
+    "dimension": "Kind",
+    "pole": "First",
+    "alternative": "Olea",
+    "locator": "wikipedia:wiki605:wiki605-p1s8",
+    "token": "6",
+    "sentence": "Niektorí matematici nazývajú matematiku \"kráľovnou vied\".",
+    "source_form": "kráľovnou",
+    "tag": "SFfs7",
+    "features": "Case=Ins|Gender=Fem|Number=Sing",
+    "offset": 41,
+    "senses": [
+      [
+        "Kind",
+        "First",
+        "en-kráľovná-sk-noun-qcPB92dF1"
+      ],
+      [
+        "Kind",
+        "First",
+        "skwn:02313008"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Kind",
+        "Second",
+        "skwn:12300625"
+      ]
+    ],
+    "status": "unsupported surface/tag mapping"
+  },
+  {
+    "arm": "source-first",
+    "population": "enriched",
+    "word": "kráľovná",
+    "pos": "noun",
+    "dimension": "Kind",
+    "pole": "First",
+    "alternative": "kambium",
+    "locator": "wikipedia2:wiki-nove-009:wiki_nove_009-p2s2",
+    "token": "10",
+    "sentence": "Jeho otcom bol kráľ Jazdkart II., matkou kráľovná Dénak.",
+    "source_form": "kráľovná",
+    "tag": "SFfs1",
+    "features": "Case=Nom|Gender=Fem|Number=Sing",
+    "offset": 41,
+    "senses": [
+      [
+        "Kind",
+        "First",
+        "en-kráľovná-sk-noun-qcPB92dF1"
+      ],
+      [
+        "Kind",
+        "First",
+        "skwn:02313008"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Kind",
+        "Second",
+        "skwn:13097338"
+      ]
+    ],
+    "status": "unsupported surface/tag mapping"
+  },
+  {
+    "arm": "source-first",
+    "population": "enriched",
+    "word": "kráľovná",
+    "pos": "noun",
+    "dimension": "Kind",
+    "pole": "First",
+    "alternative": "Olea",
+    "locator": "wikipedia2:wiki-nove-009:wiki_nove_009-p2s2",
+    "token": "10",
+    "sentence": "Jeho otcom bol kráľ Jazdkart II., matkou kráľovná Dénak.",
+    "source_form": "kráľovná",
+    "tag": "SFfs1",
+    "features": "Case=Nom|Gender=Fem|Number=Sing",
+    "offset": 41,
+    "senses": [
+      [
+        "Kind",
+        "First",
+        "en-kráľovná-sk-noun-qcPB92dF1"
+      ],
+      [
+        "Kind",
+        "First",
+        "skwn:02313008"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Kind",
+        "Second",
+        "skwn:12300625"
+      ]
+    ],
+    "status": "unsupported surface/tag mapping"
+  },
+  {
+    "arm": "contrast-first",
+    "population": "enriched",
+    "word": "kukurica",
+    "pos": "noun",
+    "dimension": "Kind",
+    "pole": "Second",
+    "alternative": "samica",
+    "locator": "rozpravky:maja44:maja44-p8s2",
+    "token": "11",
+    "sentence": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+    "source_form": "kukuricu",
+    "tag": "SSfs4",
+    "features": "Case=Acc|Gender=Fem|Number=Sing",
+    "offset": 65,
+    "senses": [
+      [
+        "Kind",
+        "Second",
+        "skwn:12144313"
+      ],
+      [
+        "Kind",
+        "Second",
+        "skwn:12143676"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Kind",
+        "First",
+        "skwn:01320872"
+      ]
+    ],
+    "status": "compatible tag and literal substitution",
+    "mutated": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali samicu.",
+    "alternative_form": "samicu"
+  },
+  {
+    "arm": "contrast-first",
+    "population": "enriched",
+    "word": "kukurica",
+    "pos": "noun",
+    "dimension": "Kind",
+    "pole": "Second",
+    "alternative": "koza",
+    "locator": "rozpravky:maja44:maja44-p8s2",
+    "token": "11",
+    "sentence": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kukuricu.",
+    "source_form": "kukuricu",
+    "tag": "SSfs4",
+    "features": "Case=Acc|Gender=Fem|Number=Sing",
+    "offset": 65,
+    "senses": [
+      [
+        "Kind",
+        "Second",
+        "skwn:12144313"
+      ],
+      [
+        "Kind",
+        "Second",
+        "skwn:12143676"
+      ]
+    ],
+    "alternative_evidence": [
+      [
+        "Kind",
+        "First",
+        "skwn:02416410"
+      ],
+      [
+        "Kind",
+        "First",
+        "skwn:02416519"
+      ]
+    ],
+    "status": "compatible tag and literal substitution",
+    "mutated": "Kasandra preto vyslala včielky popoludní na pole, aby nazbierali kozu.",
+    "alternative_form": "kozu"
+  }
+]

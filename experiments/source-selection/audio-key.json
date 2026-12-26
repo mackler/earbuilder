@@ -1,0 +1,79 @@
+[
+  {
+    "file": "01.mp3",
+    "family": 1,
+    "variant": "contrast",
+    "s": "Ján ma prebral stisnutím dlane a Peter ma prebral potiahnutím za lakeť.",
+    "q": "Kto ma chytil za lakeť, aby som sa spamätala?",
+    "a": "Peter.",
+    "pause": 3.0,
+    "seconds": 11.353741496598639,
+    "image": ""
+  },
+  {
+    "file": "02.mp3",
+    "family": 6,
+    "variant": "original",
+    "s": "V Dolnej Vsi povodeň zatopila všetky ulice a Horná Ves zostala vysoko nad hladinou.",
+    "q": "Ktoré mesto bolo pod vodou?",
+    "a": "Dolná Ves.",
+    "pause": 3.0,
+    "seconds": 11.191201814058957,
+    "image": ""
+  },
+  {
+    "file": "03.mp3",
+    "family": "visual",
+    "variant": "contrast",
+    "s": "V Dolnej Vsi majú všetky strechy červenú farbu a v Hornej Vsi modrú.",
+    "q": "Ktoré mesto bolo nad vodou?",
+    "a": "Horná Ves.",
+    "pause": 3.0,
+    "seconds": 10.262403628117914,
+    "image": "3b682a6030b4.png"
+  },
+  {
+    "file": "04.mp3",
+    "family": "visual",
+    "variant": "original",
+    "s": "V Dolnej Vsi majú všetky strechy červenú farbu a v Hornej Vsi modrú.",
+    "q": "Ktoré mesto bolo pod vodou?",
+    "a": "Dolná Ves.",
+    "pause": 3.0,
+    "seconds": 10.40172335600907,
+    "image": "3b682a6030b4.png"
+  },
+  {
+    "file": "05.mp3",
+    "family": "control",
+    "variant": "unrelated",
+    "s": "Po víchrici spočítali v každej obci domy.",
+    "q": "Koľko domov vidíš v obci s modrými strechami?",
+    "a": "Tri.",
+    "pause": 3.0,
+    "seconds": 9.589024943310658,
+    "image": "3b682a6030b4.png"
+  },
+  {
+    "file": "06.mp3",
+    "family": 6,
+    "variant": "contrast",
+    "s": "V Dolnej Vsi povodeň zatopila všetky ulice a Horná Ves zostala vysoko nad hladinou.",
+    "q": "Ktoré mesto bolo nad vodou?",
+    "a": "Horná Ves.",
+    "pause": 3.0,
+    "seconds": 11.0518820861678,
+    "image": ""
+  },
+  {
+    "file": "07.mp3",
+    "family": 1,
+    "variant": "original",
+    "s": "Ján ma prebral stisnutím dlane a Peter ma prebral potiahnutím za lakeť.",
+    "q": "Kto ma chytil za ruku, aby som sa spamätala?",
+    "a": "Ján.",
+    "pause": 3.0,
+    "seconds": 11.353741496598639,
+    "image": ""
+  }
+]

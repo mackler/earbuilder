@@ -1,0 +1,353 @@
+[
+  {
+    "id": 0,
+    "source": "Peter Begányi Udatný Petrík",
+    "page": "7",
+    "speaker": "ZLATOVLÁSKA",
+    "text": "Už tu stojíme večnosť, oprav to konečne, ty fagan!",
+    "form": "už",
+    "lemma": "už"
+  },
+  {
+    "id": 1,
+    "source": "Peter Begányi Udatný Petrík",
+    "page": "7",
+    "speaker": "PETRÍK",
+    "text": "Ak dobrú radu dáte, dám aj vlastné gate.",
+    "form": "dám",
+    "lemma": "dať"
+  },
+  {
+    "id": 2,
+    "source": "Peter Begányi Udatný Petrík",
+    "page": "7",
+    "speaker": "PETRÍK",
+    "text": "ja, hrdina, za druhých aj vlastnú dušu dám!",
+    "form": "dám",
+    "lemma": "dať"
+  },
+  {
+    "id": 3,
+    "source": "Čajka Janko Hraško Show",
+    "page": "25",
+    "speaker": "ŽENA",
+    "text": "Všetky susedy už majú deti!",
+    "form": "už",
+    "lemma": "už"
+  },
+  {
+    "id": 4,
+    "source": "Čajka Janko Hraško Show",
+    "page": "25",
+    "speaker": "JANKO HRAŠKO",
+    "text": "Málo, musíš ešte!",
+    "form": "ešte",
+    "lemma": "ešte"
+  },
+  {
+    "id": 5,
+    "source": "Michal Ditte Viola",
+    "page": "43",
+    "speaker": "JAKUB",
+    "text": "Taký tu ešte nebol, ako pri krste Violy...",
+    "form": "ešte",
+    "lemma": "ešte"
+  },
+  {
+    "id": 6,
+    "source": "Michal Ditte Viola",
+    "page": "43",
+    "speaker": "JAKUB",
+    "text": "Dovtedy, kým by sme nepotrebovali cítiť pod nohami zem.",
+    "form": "pod",
+    "lemma": "pod"
+  },
+  {
+    "id": 7,
+    "source": "Michal Ditte Viola",
+    "page": "43",
+    "speaker": "VIOLA",
+    "text": "Vraj je dobrá na kĺby, na nervy, na reumu a jedna pani povedala, že keď zjete chobotničiu ruku, tak nezostarnete...",
+    "form": "dobrá",
+    "lemma": "dobrý"
+  },
+  {
+    "id": 8,
+    "source": "Michal Ditte Viola",
+    "page": "43",
+    "speaker": "VIOLA",
+    "text": "Vraj je dobrá na kĺby, na nervy, na reumu a jedna pani povedala, že keď zjete chobotničiu ruku, tak nezostarnete...",
+    "form": "ruku",
+    "lemma": "ruka"
+  },
+  {
+    "id": 9,
+    "source": "Michal Ditte Viola",
+    "page": "43",
+    "speaker": "JAKUB",
+    "text": "Chobotnice nemajú ruky, ale chápadlá.",
+    "form": "ruky",
+    "lemma": "ruka"
+  },
+  {
+    "id": 10,
+    "source": "Peter Hejhal Tri pierka z draka",
+    "page": "102",
+    "speaker": "SYN",
+    "text": "Haňka moja, idem sa rozlúčiť.",
+    "form": "idem",
+    "lemma": "ísť"
+  },
+  {
+    "id": 11,
+    "source": "Peter Hejhal Tri pierka z draka",
+    "page": "102",
+    "speaker": "DCÉRA",
+    "text": "Zajtra ty len sudcovi povedz, že čakáš na svojho fiškála, ja ti pomoc zariadim, lebo keď si pre mňa na kraj sveta zašiel, ja už len za teba pôjdem...",
+    "form": "už",
+    "lemma": "už"
+  },
+  {
+    "id": 12,
+    "source": "Peter Hejhal Tri pierka z draka",
+    "page": "102",
+    "speaker": "DCÉRA",
+    "text": "Zajtra ty len sudcovi povedz, že čakáš na svojho fiškála, ja ti pomoc zariadim, lebo keď si pre mňa na kraj sveta zašiel, ja už len za teba pôjdem...",
+    "form": "čakáš",
+    "lemma": "čakať"
+  },
+  {
+    "id": 13,
+    "source": "Peter Hejhal Tri pierka z draka",
+    "page": "102",
+    "speaker": "HOSTINSKÝ",
+    "text": "To je, prosím pekne, 432 vajec, z ktorých by bolo práve toľko sliepok, ktoré by mali opäť každá najmenej tucet vajíčok, a to už je viac ako 5 tisíc vajíčok, a na ďalší rok by to bolo trištvrť milióna vajíčok, a za to je, pekne prepytujem, ten mešec dukátov a tri zlaté perá hádam aj málo.",
+    "form": "už",
+    "lemma": "už"
+  },
+  {
+    "id": 14,
+    "source": "Peter Hejhal Tri pierka z draka",
+    "page": "102",
+    "speaker": "SYN",
+    "text": "To práve tiež neviem, pán ctihodný Sudca, už tu mal dávno byť.",
+    "form": "už",
+    "lemma": "už"
+  },
+  {
+    "id": 15,
+    "source": "Peter Hejhal Tri pierka z draka",
+    "page": "102",
+    "speaker": "FIŠKÁL",
+    "text": "Už som tu!",
+    "form": "už",
+    "lemma": "už"
+  },
+  {
+    "id": 16,
+    "source": "Peter Hejhal Tri pierka z draka",
+    "page": "102",
+    "speaker": "FIŠKÁL",
+    "text": "No a ja som musel ešte hrachu navariť, aby som ho ešte dnes zasial.",
+    "form": "ešte",
+    "lemma": "ešte"
+  },
+  {
+    "id": 17,
+    "source": "Peter Hejhal Tri pierka z draka",
+    "page": "102",
+    "speaker": "SUDCA",
+    "text": "Jój, si ty len za hlupáka, veď z uvareného hrachu ti už ani stebielko nevzíde!",
+    "form": "už",
+    "lemma": "už"
+  },
+  {
+    "id": 18,
+    "source": "Peter Hejhal Tri pierka z draka",
+    "page": "102",
+    "speaker": "SUDCA",
+    "text": "Hostinský vráti Kubovi mešec grošov a tri zlaté pierka, Kubo vyplatí hostinskému za požité tri vajcia 3 grajciare a Kubov Fiškál si sám povie o primeranú odmenu.",
+    "form": "sám",
+    "lemma": "sám"
+  },
+  {
+    "id": 19,
+    "source": "Peter Hejhal Tri pierka z draka",
+    "page": "102",
+    "speaker": "FIŠKÁL",
+    "text": "Chcem len, aby tu Hostinský dal dcéru Haňku Kubovi za ženu, ak ju ten ešte stále chce?",
+    "form": "ešte",
+    "lemma": "ešte"
+  },
+  {
+    "id": 20,
+    "source": "Tatiana Lucká Môj veľký brat výmyselník",
+    "page": "133",
+    "speaker": "ŽOFKA",
+    "text": "Na čo sú vlastne dobré?",
+    "form": "dobré",
+    "lemma": "dobrý"
+  },
+  {
+    "id": 21,
+    "source": "Tatiana Lucká Môj veľký brat výmyselník",
+    "page": "133",
+    "speaker": "MATEJ",
+    "text": "Na čo sú dobré?",
+    "form": "dobré",
+    "lemma": "dobrý"
+  },
+  {
+    "id": 22,
+    "source": "Tatiana Lucká Môj veľký brat výmyselník",
+    "page": "133",
+    "speaker": "ŽOFKA",
+    "text": "Alebo ruky.",
+    "form": "ruky",
+    "lemma": "ruka"
+  },
+  {
+    "id": 23,
+    "source": "Tatiana Lucká Môj veľký brat výmyselník",
+    "page": "133",
+    "speaker": "ŽOFKA",
+    "text": "Milá pani Stonožka, toľko nožičiek som ešte nevidela!",
+    "form": "ešte",
+    "lemma": "ešte"
+  },
+  {
+    "id": 24,
+    "source": "Ján Palárik – Dobrodružstvo pri obžinkoch",
+    "page": 102,
+    "speaker": "Orieška",
+    "text": "Ha, moja dcéra sama tuná?",
+    "form": "sama",
+    "lemma": "sám"
+  },
+  {
+    "id": 25,
+    "source": "Ján Palárik – Dobrodružstvo pri obžinkoch",
+    "page": 102,
+    "speaker": "Miluša",
+    "text": "Však znáte, že grófka vo všetkom závisí od svojho pána tútora; ale je už všetko v poriadku, apko.",
+    "form": "už",
+    "lemma": "už"
+  },
+  {
+    "id": 26,
+    "source": "Ján Palárik – Dobrodružstvo pri obžinkoch",
+    "page": 102,
+    "speaker": "Miluša",
+    "text": "Práve včera bol tuná starý pán barón Kostrovicky, tútor grófkin; priniesol jej prečítať list od svojho syna Lajoška z Pešti, v ktorom mu píše, že sa v týchto dňoch konečne domov navráti a že až veľmi túži osobne poznať našu grófku, svoju neznámu oddanicu, ktorá, trebárs ho od detinstva svojho nevidela, predsa mu ruku svoju už prisľúbila.",
+    "form": "domov",
+    "lemma": "dom"
+  },
+  {
+    "id": 27,
+    "source": "Ján Palárik – Dobrodružstvo pri obžinkoch",
+    "page": 102,
+    "speaker": "Miluša",
+    "text": "Práve včera bol tuná starý pán barón Kostrovicky, tútor grófkin; priniesol jej prečítať list od svojho syna Lajoška z Pešti, v ktorom mu píše, že sa v týchto dňoch konečne domov navráti a že až veľmi túži osobne poznať našu grófku, svoju neznámu oddanicu, ktorá, trebárs ho od detinstva svojho nevidela, predsa mu ruku svoju už prisľúbila.",
+    "form": "ruku",
+    "lemma": "ruka"
+  },
+  {
+    "id": 28,
+    "source": "Ján Palárik – Dobrodružstvo pri obžinkoch",
+    "page": 102,
+    "speaker": "Miluša",
+    "text": "Práve včera bol tuná starý pán barón Kostrovicky, tútor grófkin; priniesol jej prečítať list od svojho syna Lajoška z Pešti, v ktorom mu píše, že sa v týchto dňoch konečne domov navráti a že až veľmi túži osobne poznať našu grófku, svoju neznámu oddanicu, ktorá, trebárs ho od detinstva svojho nevidela, predsa mu ruku svoju už prisľúbila.",
+    "form": "už",
+    "lemma": "už"
+  },
+  {
+    "id": 29,
+    "source": "Ján Palárik – Dobrodružstvo pri obžinkoch",
+    "page": 103,
+    "speaker": "Miluša",
+    "text": "A ešte viac nad blízkym splnením svojej dávnej žiadosti ohľadne toho manželstva, keď videl, že je Eržika tak radostne prekvapená tým listom, a hneď v jeho prítomnosti služobníctvu rozkazy dávala, aby sa všemožné prípravy robili k prijatiu mladého pána baróna – aby on všetko u nás našiel v najkrajšom poriadku, všetko čistotné, vkusné.",
+    "form": "ešte",
+    "lemma": "ešte"
+  },
+  {
+    "id": 30,
+    "source": "Ján Palárik – Dobrodružstvo pri obžinkoch",
+    "page": 103,
+    "speaker": "Miluša",
+    "text": "Samá radosť sa mu v tvári zrkadlila; i mne ruku stískal a uisťoval ma, že je so mnou úplne spokojný – že by ani v Paríži nebol mohol lepšej spoločnice vyhľadať pre svoju zverenicu Eržiku.",
+    "form": "ruku",
+    "lemma": "ruka"
+  },
+  {
+    "id": 31,
+    "source": "Ján Palárik – Dobrodružstvo pri obžinkoch",
+    "page": 103,
+    "speaker": "Grófka",
+    "text": "Už mi vaša Miluša povedala, v akej záležitosti sa k nám ustávate.",
+    "form": "už",
+    "lemma": "už"
+  },
+  {
+    "id": 32,
+    "source": "Ján Palárik – Dobrodružstvo pri obžinkoch",
+    "page": 103,
+    "speaker": "Grófka",
+    "text": "Veľmi ma teší, pán učiteľ, že môžem niečo pre obecné dobro učiniť; ...ale hlavne poďakovať sa máte vašej vlastnej dcére, ó, ja som sa už veľa krásneho od nej naučila!",
+    "form": "už",
+    "lemma": "už"
+  },
+  {
+    "id": 33,
+    "source": "Ján Palárik – Dobrodružstvo pri obžinkoch",
+    "page": 104,
+    "speaker": "Grófka",
+    "text": "Už mám dosť toho!",
+    "form": "už",
+    "lemma": "už"
+  },
+  {
+    "id": 34,
+    "source": "Ján Palárik – Dobrodružstvo pri obžinkoch",
+    "page": 104,
+    "speaker": "Grófka",
+    "text": "Už z toho môžem byť múdra!",
+    "form": "už",
+    "lemma": "už"
+  },
+  {
+    "id": 35,
+    "source": "Ján Palárik – Dobrodružstvo pri obžinkoch",
+    "page": 104,
+    "speaker": "Grófka",
+    "text": "Pán úradník, ja chcem, aby sa tie obžinky čím najslávnejším spôsobom vydržiavali – ten dobrý ľud nech má tiež nejakú radosť; zavolajte mi dnu tú dedinskú deputáciu.",
+    "form": "dobrý",
+    "lemma": "dobrý"
+  },
+  {
+    "id": 36,
+    "source": "J. G. Tajovský – Ženský zákon",
+    "page": 110,
+    "speaker": "Anička",
+    "text": "Jaj, už osem hodín, a ešte nejde.",
+    "form": "ešte",
+    "lemma": "ešte"
+  },
+  {
+    "id": 37,
+    "source": "J. G. Tajovský – Ženský zákon",
+    "page": 110,
+    "speaker": "Anička",
+    "text": "Jaj, už osem hodín, a ešte nejde.",
+    "form": "už",
+    "lemma": "už"
+  },
+  {
+    "id": 38,
+    "source": "J. G. Tajovský – Ženský zákon",
+    "page": 110,
+    "speaker": "Anička",
+    "text": "Ide, už ide Miško!",
+    "form": "už",
+    "lemma": "už"
+  }
+]

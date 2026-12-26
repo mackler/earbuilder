@@ -1,0 +1,22 @@
+[
+  {
+    "family": "leg",
+    "verdict": "pass",
+    "reason": "All eight patient identifications agree with the key. The question retains the source wording around nôh. Switching nôh to rúk or swapping the anatomical descriptions reverses the answer, while reversing clause order preserves it. Neither a fixed name nor first mention suffices. The clinic control has a natural, determinate answer. The repeated possessive sounds stiff, and the question takes completion of the required operation for granted. These issues do not change which patient has the described blockage."
+  },
+  {
+    "family": "driver",
+    "verdict": "fail",
+    "reason": "The question preserves the source arrest phrase and reads naturally. All sixteen visual identifications agree. Changing the vehicle noun or swapping the occupants reverses the answer, while paint and left/right position are irrelevant. The patrol control has a clear answer. However, the first digit after v in the visible filename predicts the car occupant’s shirt (0 red, 1 blue), and the bus occupant wears the other colour. Thus the noun and filename suffice without inspecting the picture. The premise also leaves the test results and grounds for arrest implicit."
+  },
+  {
+    "family": "factory",
+    "verdict": "inconclusive",
+    "reason": "The source sentence is verbatim and the question reads naturally. With the rest of the item fixed, changing otvorili to zatvorili reverses the keyed answer. Both blind responses agree. The opening/beginning and closing/end associations suffice, so the pair demonstrates verb discrimination but gives no evidence of broader sentence comprehension. The control admits two natural referents for ho. The tools were taken to the store, while the apprentice’s current location is unspecified. The blind response recorded this ambiguity."
+  },
+  {
+    "family": "visit",
+    "verdict": "pass",
+    "reason": "The arrival sentence is verbatim. Substituting Odišli reverses the inferred change in headcount with the same question and answer order. Both responses agree, and the separate delegation control yields three people. The question is understandable though wordy, and the departure version sounds less idiomatic as a declaration on behalf of humanity. The inference assumes no simultaneous movement by others. Recognizing the movement verb alone suffices here, limiting the finding to that lexical distinction."
+  }
+]

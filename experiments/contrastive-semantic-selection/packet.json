@@ -1,0 +1,2313 @@
+[
+  {
+    "id": 0,
+    "pop": "primary",
+    "pos": "pron",
+    "lemma": "čosi",
+    "nested": false,
+    "facts": 2,
+    "order": "source-first",
+    "visual_order": "source-first",
+    "anchors": [
+      {
+        "locator": "mojaprvalaska:laa107:laska107-p5s1",
+        "text": "Najprv som začula, ako čosi v kríkoch zašumelo.",
+        "form": "čosi",
+        "token": "6",
+        "features": "Case=Nom|Gender=Neut|Number=Sing|PronType=Ind",
+        "syntax": [
+          [
+            "Najprv",
+            "najprv",
+            "ADV",
+            "3",
+            "advmod"
+          ],
+          [
+            "som",
+            "byť",
+            "AUX",
+            "3",
+            "aux"
+          ],
+          [
+            "začula",
+            "začuť",
+            "VERB",
+            "0",
+            "root"
+          ],
+          [
+            ",",
+            ",",
+            "PUNCT",
+            "9",
+            "punct"
+          ],
+          [
+            "ako",
+            "ako",
+            "SCONJ",
+            "9",
+            "mark"
+          ],
+          [
+            "čosi",
+            "čosi",
+            "PRON",
+            "9",
+            "nsubj"
+          ],
+          [
+            "v",
+            "v",
+            "ADP",
+            "8",
+            "case"
+          ],
+          [
+            "kríkoch",
+            "krík",
+            "NOUN",
+            "9",
+            "obl"
+          ],
+          [
+            "zašumelo",
+            "zašumieť",
+            "VERB",
+            "3",
+            "ccomp"
+          ],
+          [
+            ".",
+            ".",
+            "PUNCT",
+            "3",
+            "punct"
+          ]
+        ]
+      },
+      {
+        "locator": "psiakoza:Psia-koza-037:Psia_koza_037-p2s3",
+        "text": "Vždy som mal podozrenie, že v mojich vzťahoch s neznámou ženou vycítil čosi nečisté.",
+        "form": "čosi",
+        "token": "14",
+        "features": "Case=Acc|Gender=Neut|Number=Sing|PronType=Ind",
+        "syntax": [
+          [
+            "Vždy",
+            "vždy",
+            "ADV",
+            "3",
+            "advmod"
+          ],
+          [
+            "som",
+            "byť",
+            "AUX",
+            "3",
+            "aux"
+          ],
+          [
+            "mal",
+            "mať",
+            "VERB",
+            "0",
+            "root"
+          ],
+          [
+            "podozrenie",
+            "podozrenie",
+            "NOUN",
+            "3",
+            "obj"
+          ],
+          [
+            ",",
+            ",",
+            "PUNCT",
+            "13",
+            "punct"
+          ],
+          [
+            "že",
+            "že",
+            "SCONJ",
+            "13",
+            "mark"
+          ],
+          [
+            "v",
+            "v",
+            "ADP",
+            "9",
+            "case"
+          ],
+          [
+            "mojich",
+            "môj",
+            "DET",
+            "9",
+            "det"
+          ],
+          [
+            "vzťahoch",
+            "vzťah",
+            "NOUN",
+            "13",
+            "obl"
+          ],
+          [
+            "s",
+            "s",
+            "ADP",
+            "12",
+            "case"
+          ],
+          [
+            "neznámou",
+            "neznámy",
+            "ADJ",
+            "12",
+            "amod"
+          ],
+          [
+            "ženou",
+            "žena",
+            "NOUN",
+            "9",
+            "nmod"
+          ],
+          [
+            "vycítil",
+            "vycítiť",
+            "VERB",
+            "4",
+            "acl"
+          ],
+          [
+            "čosi",
+            "čosi",
+            "PRON",
+            "13",
+            "obj"
+          ],
+          [
+            "nečisté",
+            "nečistý",
+            "ADJ",
+            "14",
+            "amod"
+          ],
+          [
+            ".",
+            ".",
+            "PUNCT",
+            "3",
+            "punct"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "pop": "primary",
+    "pos": "pron",
+    "lemma": "čo",
+    "nested": false,
+    "facts": 3,
+    "order": "contrast-first",
+    "visual_order": "source-first",
+    "anchors": [
+      {
+        "locator": "wikipedia:wiki704:wiki704-p1s6",
+        "text": "Pohyby a polohy objektov sú dnes ľahko určovateľné a moderná astronómia sa zameriava viac na pozorovanie a pochopenie skutočnej fyzickej podstaty nebeských objektov — toho, čo ich poháňa.",
+        "form": "čo",
+        "token": "27",
+        "features": "Case=Nom|Gender=Neut|Number=Sing|PronType=Int,Rel",
+        "syntax": [
+          [
+            "Pohyby",
+            "pohyb",
+            "NOUN",
+            "8",
+            "nsubj"
+          ],
+          [
+            "a",
+            "a",
+            "CCONJ",
+            "3",
+            "cc"
+          ],
+          [
+            "polohy",
+            "poloha",
+            "NOUN",
+            "1",
+            "conj"
+          ],
+          [
+            "objektov",
+            "objekt",
+            "NOUN",
+            "1",
+            "nmod"
+          ],
+          [
+            "sú",
+            "byť",
+            "AUX",
+            "8",
+            "cop"
+          ],
+          [
+            "dnes",
+            "dnes",
+            "ADV",
+            "8",
+            "advmod"
+          ],
+          [
+            "ľahko",
+            "ľahko",
+            "ADV",
+            "8",
+            "advmod"
+          ],
+          [
+            "určovateľné",
+            "určovateľný",
+            "ADJ",
+            "0",
+            "root"
+          ],
+          [
+            "a",
+            "a",
+            "CCONJ",
+            "13",
+            "cc"
+          ],
+          [
+            "moderná",
+            "moderný",
+            "ADJ",
+            "11",
+            "amod"
+          ],
+          [
+            "astronómia",
+            "astronómia",
+            "NOUN",
+            "13",
+            "nsubj"
+          ],
+          [
+            "sa",
+            "sa",
+            "PRON",
+            "13",
+            "expl:pv"
+          ],
+          [
+            "zameriava",
+            "zameriavať",
+            "VERB",
+            "8",
+            "conj"
+          ],
+          [
+            "viac",
+            "veľa",
+            "ADV",
+            "13",
+            "advmod"
+          ],
+          [
+            "na",
+            "na",
+            "ADP",
+            "16",
+            "case"
+          ],
+          [
+            "pozorovanie",
+            "pozorovanie",
+            "NOUN",
+            "13",
+            "obl:arg"
+          ],
+          [
+            "a",
+            "a",
+            "CCONJ",
+            "18",
+            "cc"
+          ],
+          [
+            "pochopenie",
+            "pochopenie",
+            "NOUN",
+            "16",
+            "conj"
+          ],
+          [
+            "skutočnej",
+            "skutočný",
+            "ADJ",
+            "21",
+            "amod"
+          ],
+          [
+            "fyzickej",
+            "fyzický",
+            "ADJ",
+            "21",
+            "amod"
+          ],
+          [
+            "podstaty",
+            "podstata",
+            "NOUN",
+            "16",
+            "nmod"
+          ],
+          [
+            "nebeských",
+            "nebeský",
+            "ADJ",
+            "23",
+            "amod"
+          ],
+          [
+            "objektov",
+            "objekt",
+            "NOUN",
+            "21",
+            "nmod"
+          ],
+          [
+            "—",
+            "—",
+            "PUNCT",
+            "25",
+            "punct"
+          ],
+          [
+            "toho",
+            "to",
+            "DET",
+            "21",
+            "appos"
+          ],
+          [
+            ",",
+            ",",
+            "PUNCT",
+            "29",
+            "punct"
+          ],
+          [
+            "čo",
+            "čo",
+            "PRON",
+            "29",
+            "nsubj"
+          ],
+          [
+            "ich",
+            "on",
+            "PRON",
+            "29",
+            "obj"
+          ],
+          [
+            "poháňa",
+            "poháňať",
+            "VERB",
+            "25",
+            "acl:relcl"
+          ],
+          [
+            ".",
+            ".",
+            "PUNCT",
+            "8",
+            "punct"
+          ]
+        ]
+      },
+      {
+        "locator": "wikipedia2:wiki-nove-005:wiki_nove_005-p2s1",
+        "text": "Bellerofontes alebo Bellerofón (čo znamená Bellerov vrah) bol syn korintského kráľa Glauka a Eurymédy.",
+        "form": "čo",
+        "token": "5",
+        "features": "Case=Nom|Gender=Neut|Number=Sing|PronType=Int,Rel",
+        "syntax": [
+          [
+            "Bellerofontes",
+            "bellerofontes",
+            "PROPN",
+            "11",
+            "nsubj"
+          ],
+          [
+            "alebo",
+            "alebo",
+            "CCONJ",
+            "3",
+            "cc"
+          ],
+          [
+            "Bellerofón",
+            "bellerofón",
+            "PROPN",
+            "1",
+            "flat"
+          ],
+          [
+            "(",
+            "(",
+            "PUNCT",
+            "6",
+            "punct"
+          ],
+          [
+            "čo",
+            "čo",
+            "PRON",
+            "6",
+            "nsubj"
+          ],
+          [
+            "znamená",
+            "znamenať",
+            "VERB",
+            "11",
+            "parataxis"
+          ],
+          [
+            "Bellerov",
+            "bellerov",
+            "ADJ",
+            "8",
+            "amod"
+          ],
+          [
+            "vrah",
+            "vrah",
+            "NOUN",
+            "6",
+            "obj"
+          ],
+          [
+            ")",
+            ")",
+            "PUNCT",
+            "6",
+            "punct"
+          ],
+          [
+            "bol",
+            "byť",
+            "AUX",
+            "11",
+            "cop"
+          ],
+          [
+            "syn",
+            "syn",
+            "NOUN",
+            "0",
+            "root"
+          ],
+          [
+            "korintského",
+            "korintský",
+            "ADJ",
+            "13",
+            "amod"
+          ],
+          [
+            "kráľa",
+            "kráľ",
+            "NOUN",
+            "14",
+            "nmod"
+          ],
+          [
+            "Glauka",
+            "glaukos",
+            "PROPN",
+            "11",
+            "nmod"
+          ],
+          [
+            "a",
+            "a",
+            "CCONJ",
+            "16",
+            "cc"
+          ],
+          [
+            "Eurymédy",
+            "euryméda",
+            "PROPN",
+            "14",
+            "conj"
+          ],
+          [
+            ".",
+            ".",
+            "PUNCT",
+            "11",
+            "punct"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "pop": "primary",
+    "pos": "prep",
+    "lemma": "nado",
+    "nested": false,
+    "facts": 2,
+    "order": "source-first",
+    "visual_order": "scene-first",
+    "anchors": []
+  },
+  {
+    "id": 3,
+    "pop": "primary",
+    "pos": "prep",
+    "lemma": "okolo",
+    "nested": false,
+    "facts": 3,
+    "order": "contrast-first",
+    "visual_order": "scene-first",
+    "anchors": [
+      {
+        "locator": "wikipedia:wiki704:wiki704-p1s31",
+        "text": "Kepler bol prvý, kto vymyslel systém, ktorý správne opisoval detaily pohybov planét okolo Slnka nachádzajúceho sa v strede.",
+        "form": "okolo",
+        "token": "15",
+        "features": "AdpType=Prep|Case=Gen",
+        "syntax": [
+          [
+            "Kepler",
+            "kepler",
+            "PROPN",
+            "3",
+            "nsubj"
+          ],
+          [
+            "bol",
+            "byť",
+            "AUX",
+            "3",
+            "cop"
+          ],
+          [
+            "prvý",
+            "prvý",
+            "ADJ",
+            "0",
+            "root"
+          ],
+          [
+            ",",
+            ",",
+            "PUNCT",
+            "6",
+            "punct"
+          ],
+          [
+            "kto",
+            "kto",
+            "PRON",
+            "6",
+            "nsubj"
+          ],
+          [
+            "vymyslel",
+            "vymyslieť",
+            "VERB",
+            "3",
+            "acl:relcl"
+          ],
+          [
+            "systém",
+            "systém",
+            "NOUN",
+            "6",
+            "obj"
+          ],
+          [
+            ",",
+            ",",
+            "PUNCT",
+            "11",
+            "punct"
+          ],
+          [
+            "ktorý",
+            "ktorý",
+            "DET",
+            "11",
+            "nsubj"
+          ],
+          [
+            "správne",
+            "správne",
+            "ADV",
+            "11",
+            "advmod"
+          ],
+          [
+            "opisoval",
+            "opisovať",
+            "VERB",
+            "7",
+            "acl:relcl"
+          ],
+          [
+            "detaily",
+            "detail",
+            "NOUN",
+            "11",
+            "obj"
+          ],
+          [
+            "pohybov",
+            "pohyb",
+            "NOUN",
+            "12",
+            "nmod"
+          ],
+          [
+            "planét",
+            "planéta",
+            "NOUN",
+            "13",
+            "nmod"
+          ],
+          [
+            "okolo",
+            "okolo",
+            "ADP",
+            "16",
+            "case"
+          ],
+          [
+            "Slnka",
+            "slnko",
+            "PROPN",
+            "13",
+            "nmod"
+          ],
+          [
+            "nachádzajúceho",
+            "nachádzajúci",
+            "ADJ",
+            "16",
+            "amod"
+          ],
+          [
+            "sa",
+            "sa",
+            "PRON",
+            "17",
+            "expl:pv"
+          ],
+          [
+            "v",
+            "v",
+            "ADP",
+            "20",
+            "case"
+          ],
+          [
+            "strede",
+            "stred",
+            "NOUN",
+            "17",
+            "obl"
+          ],
+          [
+            ".",
+            ".",
+            "PUNCT",
+            "3",
+            "punct"
+          ]
+        ]
+      },
+      {
+        "locator": "wikipedia:wiki995:wiki995-p1s3",
+        "text": "Jeden obeh ukončí za rok, okolo osi sa otočí za 24 hviezdnych hodín.",
+        "form": "okolo",
+        "token": "7",
+        "features": "AdpType=Prep|Case=Gen",
+        "syntax": [
+          [
+            "Jeden",
+            "jeden",
+            "NUM",
+            "2",
+            "nummod"
+          ],
+          [
+            "obeh",
+            "obeh",
+            "NOUN",
+            "3",
+            "obj"
+          ],
+          [
+            "ukončí",
+            "ukončiť",
+            "VERB",
+            "0",
+            "root"
+          ],
+          [
+            "za",
+            "za",
+            "ADP",
+            "5",
+            "case"
+          ],
+          [
+            "rok",
+            "rok",
+            "NOUN",
+            "3",
+            "obl"
+          ],
+          [
+            ",",
+            ",",
+            "PUNCT",
+            "10",
+            "punct"
+          ],
+          [
+            "okolo",
+            "okolo",
+            "ADP",
+            "8",
+            "case"
+          ],
+          [
+            "osi",
+            "os",
+            "NOUN",
+            "10",
+            "obl"
+          ],
+          [
+            "sa",
+            "sa",
+            "PRON",
+            "10",
+            "expl:pv"
+          ],
+          [
+            "otočí",
+            "otočiť",
+            "VERB",
+            "3",
+            "conj"
+          ],
+          [
+            "za",
+            "za",
+            "ADP",
+            "12",
+            "case"
+          ],
+          [
+            "24",
+            "24",
+            "NUM",
+            "10",
+            "obl"
+          ],
+          [
+            "hviezdnych",
+            "hviezdny",
+            "ADJ",
+            "14",
+            "amod"
+          ],
+          [
+            "hodín",
+            "hodina",
+            "NOUN",
+            "12",
+            "nmod"
+          ],
+          [
+            ".",
+            ".",
+            "PUNCT",
+            "3",
+            "punct"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "pop": "primary",
+    "pos": "adv",
+    "lemma": "vonku",
+    "nested": false,
+    "facts": 2,
+    "order": "source-first",
+    "visual_order": "source-first",
+    "anchors": [
+      {
+        "locator": "milosferko2:ferko22:ferko22-p9s5",
+        "text": "Dom bol v predstave vtedajších ľudí akýmsi mikrokozmom, svetom samým osebe s prepracovaným systémom magickej obrany pred zlými silami vonku.",
+        "form": "vonku",
+        "token": "21",
+        "features": "Degree=Pos",
+        "syntax": [
+          [
+            "Dom",
+            "dom",
+            "NOUN",
+            "8",
+            "nsubj"
+          ],
+          [
+            "bol",
+            "byť",
+            "AUX",
+            "8",
+            "cop"
+          ],
+          [
+            "v",
+            "v",
+            "ADP",
+            "4",
+            "case"
+          ],
+          [
+            "predstave",
+            "predstava",
+            "NOUN",
+            "8",
+            "obl"
+          ],
+          [
+            "vtedajších",
+            "vtedajší",
+            "ADJ",
+            "6",
+            "amod"
+          ],
+          [
+            "ľudí",
+            "človek",
+            "NOUN",
+            "4",
+            "nmod"
+          ],
+          [
+            "akýmsi",
+            "akýsi",
+            "DET",
+            "8",
+            "det"
+          ],
+          [
+            "mikrokozmom",
+            "mikrokozmos",
+            "NOUN",
+            "0",
+            "root"
+          ],
+          [
+            ",",
+            ",",
+            "PUNCT",
+            "10",
+            "punct"
+          ],
+          [
+            "svetom",
+            "svet",
+            "NOUN",
+            "8",
+            "appos"
+          ],
+          [
+            "samým",
+            "sám",
+            "DET",
+            "10",
+            "xcomp"
+          ],
+          [
+            "osebe",
+            "osebe",
+            "ADV",
+            "10",
+            "advmod"
+          ],
+          [
+            "s",
+            "s",
+            "ADP",
+            "15",
+            "case"
+          ],
+          [
+            "prepracovaným",
+            "prepracovaný",
+            "ADJ",
+            "15",
+            "amod"
+          ],
+          [
+            "systémom",
+            "systém",
+            "NOUN",
+            "10",
+            "nmod"
+          ],
+          [
+            "magickej",
+            "magický",
+            "ADJ",
+            "17",
+            "amod"
+          ],
+          [
+            "obrany",
+            "obrana",
+            "NOUN",
+            "15",
+            "nmod"
+          ],
+          [
+            "pred",
+            "pred",
+            "ADP",
+            "20",
+            "case"
+          ],
+          [
+            "zlými",
+            "zlý",
+            "ADJ",
+            "20",
+            "amod"
+          ],
+          [
+            "silami",
+            "sila",
+            "NOUN",
+            "17",
+            "nmod"
+          ],
+          [
+            "vonku",
+            "vonku",
+            "ADV",
+            "20",
+            "advmod"
+          ],
+          [
+            ".",
+            ".",
+            "PUNCT",
+            "8",
+            "punct"
+          ]
+        ]
+      },
+      {
+        "locator": "mojaprvalaska:laa059:laska059-p4s1",
+        "text": "“ Nie, ale vonku je tak krásne,“ odvetila som, i keď v hlave som mala len Chrisa.",
+        "form": "vonku",
+        "token": "5",
+        "features": "Degree=Pos",
+        "syntax": [
+          [
+            "“",
+            "“",
+            "PUNCT",
+            "2",
+            "punct"
+          ],
+          [
+            "Nie",
+            "nie",
+            "PART",
+            "11",
+            "dep"
+          ],
+          [
+            ",",
+            ",",
+            "PUNCT",
+            "6",
+            "punct"
+          ],
+          [
+            "ale",
+            "ale",
+            "CCONJ",
+            "6",
+            "cc"
+          ],
+          [
+            "vonku",
+            "vonku",
+            "ADV",
+            "6",
+            "advmod"
+          ],
+          [
+            "je",
+            "byť",
+            "VERB",
+            "2",
+            "conj"
+          ],
+          [
+            "tak",
+            "tak",
+            "PART",
+            "8",
+            "advmod"
+          ],
+          [
+            "krásne",
+            "krásne",
+            "ADV",
+            "6",
+            "advmod"
+          ],
+          [
+            ",",
+            ",",
+            "PUNCT",
+            "2",
+            "punct"
+          ],
+          [
+            "“",
+            "“",
+            "PUNCT",
+            "2",
+            "punct"
+          ],
+          [
+            "odvetila",
+            "odvetiť",
+            "VERB",
+            "0",
+            "root"
+          ],
+          [
+            "som",
+            "byť",
+            "AUX",
+            "11",
+            "aux"
+          ],
+          [
+            ",",
+            ",",
+            "PUNCT",
+            "19",
+            "punct"
+          ],
+          [
+            "i",
+            "i",
+            "CCONJ",
+            "19",
+            "mark"
+          ],
+          [
+            "keď",
+            "keď",
+            "SCONJ",
+            "14",
+            "fixed"
+          ],
+          [
+            "v",
+            "v",
+            "ADP",
+            "17",
+            "case"
+          ],
+          [
+            "hlave",
+            "hlava",
+            "NOUN",
+            "19",
+            "obl"
+          ],
+          [
+            "som",
+            "byť",
+            "AUX",
+            "19",
+            "aux"
+          ],
+          [
+            "mala",
+            "mať",
+            "VERB",
+            "11",
+            "advcl"
+          ],
+          [
+            "len",
+            "len",
+            "PART",
+            "21",
+            "advmod:emph"
+          ],
+          [
+            "Chrisa",
+            "chris",
+            "PROPN",
+            "19",
+            "obj"
+          ],
+          [
+            ".",
+            ".",
+            "PUNCT",
+            "11",
+            "punct"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "pop": "primary",
+    "pos": "adv",
+    "lemma": "stále",
+    "nested": true,
+    "facts": 3,
+    "order": "contrast-first",
+    "visual_order": "source-first",
+    "anchors": [
+      {
+        "locator": "mojaprvalaska:laa007:laska007-p6s3",
+        "text": "Stále som v duchu myslela na to, že si udriem päty.",
+        "form": "Stále",
+        "token": "1",
+        "features": "Degree=Pos",
+        "syntax": [
+          [
+            "Stále",
+            "stále",
+            "ADV",
+            "5",
+            "advmod"
+          ],
+          [
+            "som",
+            "byť",
+            "AUX",
+            "5",
+            "aux"
+          ],
+          [
+            "v",
+            "v",
+            "ADP",
+            "4",
+            "case"
+          ],
+          [
+            "duchu",
+            "duch",
+            "NOUN",
+            "5",
+            "obl"
+          ],
+          [
+            "myslela",
+            "myslieť",
+            "VERB",
+            "0",
+            "root"
+          ],
+          [
+            "na",
+            "na",
+            "ADP",
+            "7",
+            "case"
+          ],
+          [
+            "to",
+            "to",
+            "DET",
+            "5",
+            "obl:arg"
+          ],
+          [
+            ",",
+            ",",
+            "PUNCT",
+            "11",
+            "punct"
+          ],
+          [
+            "že",
+            "že",
+            "SCONJ",
+            "11",
+            "mark"
+          ],
+          [
+            "si",
+            "si",
+            "PRON",
+            "11",
+            "iobj"
+          ],
+          [
+            "udriem",
+            "udrieť",
+            "VERB",
+            "7",
+            "acl"
+          ],
+          [
+            "päty",
+            "päta",
+            "NOUN",
+            "11",
+            "obj"
+          ],
+          [
+            ".",
+            ".",
+            "PUNCT",
+            "5",
+            "punct"
+          ]
+        ]
+      },
+      {
+        "locator": "psiakoza:Psia-koza-021:Psia_koza_021-p4s13",
+        "text": "Stále som mal pred sebou obraz ženy v medailóne.",
+        "form": "Stále",
+        "token": "1",
+        "features": "Degree=Pos",
+        "syntax": [
+          [
+            "Stále",
+            "stále",
+            "ADV",
+            "3",
+            "advmod"
+          ],
+          [
+            "som",
+            "byť",
+            "AUX",
+            "3",
+            "aux"
+          ],
+          [
+            "mal",
+            "mať",
+            "VERB",
+            "0",
+            "root"
+          ],
+          [
+            "pred",
+            "pred",
+            "ADP",
+            "5",
+            "case"
+          ],
+          [
+            "sebou",
+            "seba",
+            "PRON",
+            "3",
+            "obl"
+          ],
+          [
+            "obraz",
+            "obraz",
+            "NOUN",
+            "3",
+            "obj"
+          ],
+          [
+            "ženy",
+            "žena",
+            "NOUN",
+            "6",
+            "nmod"
+          ],
+          [
+            "v",
+            "v",
+            "ADP",
+            "9",
+            "case"
+          ],
+          [
+            "medailóne",
+            "medailón",
+            "NOUN",
+            "7",
+            "nmod"
+          ],
+          [
+            ".",
+            ".",
+            "PUNCT",
+            "3",
+            "punct"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "pop": "primary",
+    "pos": "adj",
+    "lemma": "päťslabičný",
+    "nested": true,
+    "facts": 2,
+    "order": "source-first",
+    "visual_order": "scene-first",
+    "anchors": []
+  },
+  {
+    "id": 7,
+    "pop": "primary",
+    "pos": "adj",
+    "lemma": "čpavkový",
+    "nested": true,
+    "facts": 3,
+    "order": "contrast-first",
+    "visual_order": "scene-first",
+    "anchors": []
+  },
+  {
+    "id": 8,
+    "pop": "primary",
+    "pos": "noun",
+    "lemma": "jednobožstvo",
+    "nested": false,
+    "facts": 2,
+    "order": "source-first",
+    "visual_order": "source-first",
+    "anchors": []
+  },
+  {
+    "id": 9,
+    "pop": "primary",
+    "pos": "noun",
+    "lemma": "zemepisec",
+    "nested": true,
+    "facts": 3,
+    "order": "contrast-first",
+    "visual_order": "source-first",
+    "anchors": []
+  },
+  {
+    "id": 10,
+    "pop": "primary",
+    "pos": "verb",
+    "lemma": "pretvárať",
+    "nested": true,
+    "facts": 2,
+    "order": "source-first",
+    "visual_order": "scene-first",
+    "anchors": [
+      {
+        "locator": "orwell1984:b2103aa2:.o.",
+        "text": "Obraciame ho, zmocňujeme sa jeho myslenia, pretvárame ho.",
+        "form": "pretvárame",
+        "token": "9",
+        "features": "Aspect=Imp|Mood=Ind|Number=Plur|Person=1|Polarity=Pos|Tense=Pres|VerbForm=Fin",
+        "syntax": [
+          [
+            "Obraciame",
+            "obracať",
+            "VERB",
+            "0",
+            "root"
+          ],
+          [
+            "ho",
+            "on",
+            "PRON",
+            "1",
+            "obj"
+          ],
+          [
+            ",",
+            ",",
+            "PUNCT",
+            "4",
+            "punct"
+          ],
+          [
+            "zmocňujeme",
+            "zmocňovať",
+            "VERB",
+            "1",
+            "conj"
+          ],
+          [
+            "sa",
+            "sa",
+            "PRON",
+            "4",
+            "expl:pass"
+          ],
+          [
+            "jeho",
+            "jeho",
+            "DET",
+            "7",
+            "det"
+          ],
+          [
+            "myslenia",
+            "myslenie",
+            "NOUN",
+            "4",
+            "obl:arg"
+          ],
+          [
+            ",",
+            ",",
+            "PUNCT",
+            "9",
+            "punct"
+          ],
+          [
+            "pretvárame",
+            "pretvárať",
+            "VERB",
+            "1",
+            "conj"
+          ],
+          [
+            "ho",
+            "on",
+            "PRON",
+            "9",
+            "obj"
+          ],
+          [
+            ".",
+            ".",
+            "PUNCT",
+            "1",
+            "punct"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "pop": "primary",
+    "pos": "verb",
+    "lemma": "zradiť",
+    "nested": true,
+    "facts": 3,
+    "order": "contrast-first",
+    "visual_order": "scene-first",
+    "anchors": [
+      {
+        "locator": "orwell1984:b2113aa2:.ak.",
+        "text": "\"Ale Júliu som nezradil,\" poznamenal.",
+        "form": "nezradil",
+        "token": "5",
+        "features": "Animacy=Anim|Aspect=Perf|Gender=Masc|Number=Sing|Polarity=Neg|Tense=Past|VerbForm=Part",
+        "syntax": [
+          [
+            "\"",
+            "\"",
+            "PUNCT",
+            "5",
+            "punct"
+          ],
+          [
+            "Ale",
+            "ale",
+            "PART",
+            "5",
+            "advmod"
+          ],
+          [
+            "Júliu",
+            "júlia",
+            "PROPN",
+            "5",
+            "obj"
+          ],
+          [
+            "som",
+            "byť",
+            "AUX",
+            "5",
+            "aux"
+          ],
+          [
+            "nezradil",
+            "zradiť",
+            "VERB",
+            "8",
+            "ccomp"
+          ],
+          [
+            ",",
+            ",",
+            "PUNCT",
+            "5",
+            "punct"
+          ],
+          [
+            "\"",
+            "\"",
+            "PUNCT",
+            "5",
+            "punct"
+          ],
+          [
+            "poznamenal",
+            "poznamenať",
+            "VERB",
+            "0",
+            "root"
+          ],
+          [
+            ".",
+            ".",
+            "PUNCT",
+            "8",
+            "punct"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "pop": "space",
+    "pos": "verb",
+    "lemma": "vojsť",
+    "nested": true,
+    "facts": 2,
+    "order": "source-first",
+    "visual_order": "source-first",
+    "anchors": [
+      {
+        "locator": "mojaprvalaska:laa100:laska100-p9s1",
+        "text": "Vošla som do tichého bytu.",
+        "form": "Vošla",
+        "token": "1",
+        "features": "Aspect=Perf|Gender=Fem|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part",
+        "syntax": [
+          [
+            "Vošla",
+            "vojsť",
+            "VERB",
+            "0",
+            "root"
+          ],
+          [
+            "som",
+            "byť",
+            "AUX",
+            "1",
+            "aux"
+          ],
+          [
+            "do",
+            "do",
+            "ADP",
+            "5",
+            "case"
+          ],
+          [
+            "tichého",
+            "tichý",
+            "ADJ",
+            "5",
+            "amod"
+          ],
+          [
+            "bytu",
+            "byt",
+            "NOUN",
+            "1",
+            "obl"
+          ],
+          [
+            ".",
+            ".",
+            "PUNCT",
+            "1",
+            "punct"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "pop": "event",
+    "pos": "verb",
+    "lemma": "vyjsť",
+    "nested": true,
+    "facts": 3,
+    "order": "contrast-first",
+    "visual_order": "source-first",
+    "anchors": [
+      {
+        "locator": "wikipedia2:wiki-nove-008:wiki_nove_008-p21s4",
+        "text": "Posledná revízia vyšla v roku 1984.",
+        "form": "vyšla",
+        "token": "3",
+        "features": "Aspect=Perf|Gender=Fem|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part",
+        "syntax": [
+          [
+            "Posledná",
+            "posledný",
+            "ADJ",
+            "2",
+            "amod"
+          ],
+          [
+            "revízia",
+            "revízia",
+            "NOUN",
+            "3",
+            "nsubj"
+          ],
+          [
+            "vyšla",
+            "vyjsť",
+            "VERB",
+            "0",
+            "root"
+          ],
+          [
+            "v",
+            "v",
+            "ADP",
+            "5",
+            "case"
+          ],
+          [
+            "roku",
+            "rok",
+            "NOUN",
+            "3",
+            "obl"
+          ],
+          [
+            "1984",
+            "1984",
+            "NUM",
+            "5",
+            "nummod"
+          ],
+          [
+            ".",
+            ".",
+            "PUNCT",
+            "3",
+            "punct"
+          ]
+        ]
+      },
+      {
+        "locator": "wikipedia2:wiki-nove-092:wiki_nove_092-p11s2",
+        "text": "V tom istom roku vyšla aj v Československu strojopisová samizdatová verzia a potom znova v 80. rokoch.",
+        "form": "vyšla",
+        "token": "5",
+        "features": "Aspect=Perf|Gender=Fem|Number=Sing|Polarity=Pos|Tense=Past|VerbForm=Part",
+        "syntax": [
+          [
+            "V",
+            "v",
+            "ADP",
+            "4",
+            "case"
+          ],
+          [
+            "tom",
+            "ten",
+            "DET",
+            "4",
+            "det"
+          ],
+          [
+            "istom",
+            "istý",
+            "DET",
+            "4",
+            "det"
+          ],
+          [
+            "roku",
+            "rok",
+            "NOUN",
+            "5",
+            "obl"
+          ],
+          [
+            "vyšla",
+            "vyjsť",
+            "VERB",
+            "0",
+            "root"
+          ],
+          [
+            "aj",
+            "aj",
+            "PART",
+            "8",
+            "advmod:emph"
+          ],
+          [
+            "v",
+            "v",
+            "ADP",
+            "8",
+            "case"
+          ],
+          [
+            "Československu",
+            "československo",
+            "PROPN",
+            "5",
+            "obl"
+          ],
+          [
+            "strojopisová",
+            "strojopisový",
+            "ADJ",
+            "11",
+            "amod"
+          ],
+          [
+            "samizdatová",
+            "samizdatový",
+            "ADJ",
+            "11",
+            "amod"
+          ],
+          [
+            "verzia",
+            "verzia",
+            "NOUN",
+            "5",
+            "nsubj"
+          ],
+          [
+            "a",
+            "a",
+            "CCONJ",
+            "13",
+            "cc"
+          ],
+          [
+            "potom",
+            "potom",
+            "ADV",
+            "5",
+            "conj"
+          ],
+          [
+            "znova",
+            "znova",
+            "ADV",
+            "13",
+            "orphan"
+          ],
+          [
+            "v",
+            "v",
+            "ADP",
+            "18",
+            "case"
+          ],
+          [
+            "80",
+            "80",
+            "NUM",
+            "18",
+            "nummod"
+          ],
+          [
+            ".",
+            ".",
+            "PUNCT",
+            "16",
+            "punct"
+          ],
+          [
+            "rokoch",
+            "rok",
+            "NOUN",
+            "13",
+            "orphan"
+          ],
+          [
+            ".",
+            ".",
+            "PUNCT",
+            "5",
+            "punct"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "pop": "quantity",
+    "pos": "noun",
+    "lemma": "ruch",
+    "nested": false,
+    "facts": 2,
+    "order": "source-first",
+    "visual_order": "scene-first",
+    "anchors": [
+      {
+        "locator": "mojaprvalaska:laa006:laska006-p9s2",
+        "text": "Vládol tu čulý ruch, no Chrisa nevyrušil zo sústredenia.",
+        "form": "ruch",
+        "token": "4",
+        "features": "Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing",
+        "syntax": [
+          [
+            "Vládol",
+            "vládnuť",
+            "VERB",
+            "0",
+            "root"
+          ],
+          [
+            "tu",
+            "tu",
+            "ADV",
+            "1",
+            "advmod"
+          ],
+          [
+            "čulý",
+            "čulý",
+            "ADJ",
+            "4",
+            "amod"
+          ],
+          [
+            "ruch",
+            "ruch",
+            "NOUN",
+            "1",
+            "nsubj"
+          ],
+          [
+            ",",
+            ",",
+            "PUNCT",
+            "8",
+            "punct"
+          ],
+          [
+            "no",
+            "no",
+            "CCONJ",
+            "8",
+            "cc"
+          ],
+          [
+            "Chrisa",
+            "chris",
+            "PROPN",
+            "8",
+            "obj"
+          ],
+          [
+            "nevyrušil",
+            "vyrušiť",
+            "VERB",
+            "1",
+            "conj"
+          ],
+          [
+            "zo",
+            "z",
+            "ADP",
+            "10",
+            "case"
+          ],
+          [
+            "sústredenia",
+            "sústredenie",
+            "NOUN",
+            "8",
+            "obl:arg"
+          ],
+          [
+            ".",
+            ".",
+            "PUNCT",
+            "1",
+            "punct"
+          ]
+        ]
+      },
+      {
+        "locator": "rozpravky:maja02:maja02-p2s1",
+        "text": "V meste včiel pri starej striebornej jedli panoval čulý ruch.",
+        "form": "ruch",
+        "token": "10",
+        "features": "Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing",
+        "syntax": [
+          [
+            "V",
+            "v",
+            "ADP",
+            "2",
+            "case"
+          ],
+          [
+            "meste",
+            "mesto",
+            "NOUN",
+            "8",
+            "obl"
+          ],
+          [
+            "včiel",
+            "včela",
+            "NOUN",
+            "2",
+            "nmod"
+          ],
+          [
+            "pri",
+            "pri",
+            "ADP",
+            "7",
+            "case"
+          ],
+          [
+            "starej",
+            "starý",
+            "ADJ",
+            "7",
+            "amod"
+          ],
+          [
+            "striebornej",
+            "strieborný",
+            "ADJ",
+            "7",
+            "amod"
+          ],
+          [
+            "jedli",
+            "jedľa",
+            "NOUN",
+            "2",
+            "nmod"
+          ],
+          [
+            "panoval",
+            "panovať",
+            "VERB",
+            "0",
+            "root"
+          ],
+          [
+            "čulý",
+            "čulý",
+            "ADJ",
+            "10",
+            "amod"
+          ],
+          [
+            "ruch",
+            "ruch",
+            "NOUN",
+            "8",
+            "nsubj"
+          ],
+          [
+            ".",
+            ".",
+            "PUNCT",
+            "8",
+            "punct"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "pop": "abstract",
+    "pos": "noun",
+    "lemma": "viera",
+    "nested": false,
+    "facts": 3,
+    "order": "contrast-first",
+    "visual_order": "scene-first",
+    "anchors": [
+      {
+        "locator": "wikipedia2:wiki-nove-002:wiki_nove_002-p17s2",
+        "text": "Prorok je ten, komu Boh zveril hlásanie a obnovu pravej viery v jediného Boha.",
+        "form": "viery",
+        "token": "12",
+        "features": "Case=Gen|Gender=Fem|Number=Sing",
+        "syntax": [
+          [
+            "Prorok",
+            "prorok",
+            "NOUN",
+            "3",
+            "nsubj"
+          ],
+          [
+            "je",
+            "byť",
+            "AUX",
+            "3",
+            "cop"
+          ],
+          [
+            "ten",
+            "ten",
+            "DET",
+            "0",
+            "root"
+          ],
+          [
+            ",",
+            ",",
+            "PUNCT",
+            "7",
+            "punct"
+          ],
+          [
+            "komu",
+            "kto",
+            "PRON",
+            "7",
+            "obl:arg"
+          ],
+          [
+            "Boh",
+            "boh",
+            "PROPN",
+            "7",
+            "nsubj"
+          ],
+          [
+            "zveril",
+            "zveriť",
+            "VERB",
+            "3",
+            "acl:relcl"
+          ],
+          [
+            "hlásanie",
+            "hlásanie",
+            "NOUN",
+            "7",
+            "obj"
+          ],
+          [
+            "a",
+            "a",
+            "CCONJ",
+            "10",
+            "cc"
+          ],
+          [
+            "obnovu",
+            "obnova",
+            "NOUN",
+            "8",
+            "conj"
+          ],
+          [
+            "pravej",
+            "pravý",
+            "ADJ",
+            "12",
+            "amod"
+          ],
+          [
+            "viery",
+            "viera",
+            "NOUN",
+            "8",
+            "nmod"
+          ],
+          [
+            "v",
+            "v",
+            "ADP",
+            "15",
+            "case"
+          ],
+          [
+            "jediného",
+            "jediný",
+            "ADJ",
+            "15",
+            "amod"
+          ],
+          [
+            "Boha",
+            "boh",
+            "PROPN",
+            "12",
+            "nmod"
+          ],
+          [
+            ".",
+            ".",
+            "PUNCT",
+            "3",
+            "punct"
+          ]
+        ]
+      },
+      {
+        "locator": "wikipedia2:wiki-nove-059:wiki_nove_059-p6s3",
+        "text": "Vo svojich snahách o zachovanie čistoty viery sa opieral väčšinou o inkvizíciu.",
+        "form": "viery",
+        "token": "7",
+        "features": "Case=Gen|Gender=Fem|Number=Sing",
+        "syntax": [
+          [
+            "Vo",
+            "v",
+            "ADP",
+            "3",
+            "case"
+          ],
+          [
+            "svojich",
+            "svoj",
+            "DET",
+            "3",
+            "det"
+          ],
+          [
+            "snahách",
+            "snaha",
+            "NOUN",
+            "9",
+            "obl"
+          ],
+          [
+            "o",
+            "o",
+            "ADP",
+            "5",
+            "case"
+          ],
+          [
+            "zachovanie",
+            "zachovanie",
+            "NOUN",
+            "3",
+            "nmod"
+          ],
+          [
+            "čistoty",
+            "čistota",
+            "NOUN",
+            "5",
+            "nmod"
+          ],
+          [
+            "viery",
+            "viera",
+            "NOUN",
+            "6",
+            "nmod"
+          ],
+          [
+            "sa",
+            "sa",
+            "PRON",
+            "9",
+            "expl:pv"
+          ],
+          [
+            "opieral",
+            "opierať",
+            "VERB",
+            "0",
+            "root"
+          ],
+          [
+            "väčšinou",
+            "väčšinou",
+            "ADV",
+            "9",
+            "advmod"
+          ],
+          [
+            "o",
+            "o",
+            "ADP",
+            "12",
+            "case"
+          ],
+          [
+            "inkvizíciu",
+            "inkvizícia",
+            "NOUN",
+            "9",
+            "obl:arg"
+          ],
+          [
+            ".",
+            ".",
+            "PUNCT",
+            "9",
+            "punct"
+          ]
+        ]
+      }
+    ]
+  }
+]

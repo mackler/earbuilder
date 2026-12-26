@@ -1,0 +1,70 @@
+{
+  "wikipedia:cernobyl009:cernobyl009-p6s1/published": {
+    "masked_statement": "[…] sarkofágom zostalo po havárii asi 5 ‐ 10 % paliva reaktora, čo predstavuje rádioaktivitu asi 18 miliónov Ci.",
+    "masked_question": "Čo je vyššie, sarkofág alebo palivo?",
+    "target_lemma_echo": [],
+    "identical_paired_answer": false,
+    "model_answer_tokens_given_in_question": [
+      "sarkofág"
+    ],
+    "masking_interpretation": "A reviewer must decide whether remaining cues determine the answer.",
+    "semantic_review": "pending",
+    "acoustic_review": "pending"
+  },
+  "wikipedia:cernobyl009:cernobyl009-p6s1/derived": {
+    "masked_statement": "Nad sarkofágom zostalo po havárii asi 5 ‐ 10 % paliva reaktora, čo predstavuje rádioaktivitu asi 18 miliónov Ci.",
+    "masked_question": "Čo je vyššie, sarkofág alebo palivo?",
+    "target_lemma_echo": [],
+    "identical_paired_answer": false,
+    "model_answer_tokens_given_in_question": [
+      "palivo"
+    ],
+    "masking_interpretation": "A reviewer must decide whether remaining cues determine the answer.",
+    "semantic_review": "pending",
+    "acoustic_review": "pending"
+  },
+  "wikipedia:cernobyl009:cernobyl009-p6s3/published": {
+    "masked_statement": "Podľa triezvych odhadov sa […] železobetónovým obalom nachádzajú najmenej 4 tony rádioaktívneho prachu.",
+    "masked_question": "Čo je vyššie, obal alebo prach?",
+    "target_lemma_echo": [],
+    "identical_paired_answer": false,
+    "model_answer_tokens_given_in_question": [
+      "obal"
+    ],
+    "masking_interpretation": "A reviewer must decide whether remaining cues determine the answer.",
+    "semantic_review": "pending",
+    "acoustic_review": "pending"
+  },
+  "wikipedia:cernobyl009:cernobyl009-p6s3/derived": {
+    "masked_statement": "Podľa triezvych odhadov sa nad železobetónovým obalom nachádzajú najmenej 4 tony rádioaktívneho prachu.",
+    "masked_question": "Čo je vyššie, obal alebo prach?",
+    "target_lemma_echo": [],
+    "identical_paired_answer": false,
+    "model_answer_tokens_given_in_question": [
+      "prach"
+    ],
+    "masking_interpretation": "A reviewer must decide whether remaining cues determine the answer.",
+    "semantic_review": "pending",
+    "acoustic_review": "pending"
+  },
+  "desk/Q": {
+    "masked_statement": "Na stole leží zošit, na ňom kniha a navrchu pero.",
+    "masked_question": "Čo je […] knihou?",
+    "target_lemma_echo": [],
+    "identical_paired_answer": false,
+    "model_answer_tokens_given_in_question": [],
+    "masking_interpretation": "A reviewer must decide whether remaining cues determine the answer.",
+    "semantic_review": "pending",
+    "acoustic_review": "pending"
+  },
+  "desk/none": {
+    "masked_statement": "Na stole leží zošit, na ňom kniha a navrchu pero.",
+    "masked_question": "Čo je nad knihou?",
+    "target_lemma_echo": [],
+    "identical_paired_answer": false,
+    "model_answer_tokens_given_in_question": [],
+    "masking_interpretation": "A reviewer must decide whether remaining cues determine the answer.",
+    "semantic_review": "pending",
+    "acoustic_review": "pending"
+  }
+}

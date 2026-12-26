@@ -1,0 +1,766 @@
+{
+  "arm/population/placement": {
+    "A / enriched / Q": {
+      "slots": 4,
+      "sourced": 4,
+      "abstain": 3,
+      "mechanical failure": 1,
+      "submitted": 1,
+      "attested alternative tag": 1,
+      "exact target": 1,
+      "target free": 0,
+      "model fail": 1
+    },
+    "A / enriched / S": {
+      "slots": 4,
+      "sourced": 4,
+      "abstain": 3,
+      "formal pass": 1,
+      "submitted": 1,
+      "attested alternative tag": 1,
+      "exact target": 1,
+      "target free": 1,
+      "model fail": 1
+    },
+    "A / primary / Q": {
+      "slots": 12,
+      "sourced": 7,
+      "abstain": 12
+    },
+    "A / primary / S": {
+      "slots": 12,
+      "sourced": 7,
+      "abstain": 12
+    },
+    "B / enriched / Q": {
+      "slots": 4,
+      "sourced": 4,
+      "formal pass": 3,
+      "submitted": 3,
+      "attested alternative tag": 3,
+      "exact target": 3,
+      "target free": 3,
+      "model fail": 3,
+      "abstain": 1
+    },
+    "B / enriched / S": {
+      "slots": 4,
+      "sourced": 4,
+      "formal pass": 3,
+      "submitted": 3,
+      "attested alternative tag": 3,
+      "exact target": 3,
+      "target free": 3,
+      "model fail": 3,
+      "abstain": 1
+    },
+    "B / primary / Q": {
+      "slots": 12,
+      "sourced": 7,
+      "mechanical failure": 1,
+      "submitted": 7,
+      "attested alternative tag": 7,
+      "exact target": 7,
+      "target free": 6,
+      "model fail": 3,
+      "formal pass": 6,
+      "model inconclusive": 1,
+      "abstain": 5,
+      "model pass": 3,
+      "both passes": 3
+    },
+    "B / primary / S": {
+      "slots": 12,
+      "sourced": 7,
+      "formal pass": 7,
+      "submitted": 7,
+      "attested alternative tag": 7,
+      "exact target": 7,
+      "target free": 7,
+      "model fail": 7,
+      "abstain": 5
+    },
+    "C / enriched / Q": {
+      "slots": 4,
+      "sourced": 4,
+      "formal pass": 4,
+      "submitted": 4,
+      "attested alternative tag": 4,
+      "exact target": 4,
+      "target free": 4,
+      "model pass": 1,
+      "both passes": 1,
+      "model inconclusive": 2,
+      "model fail": 1
+    },
+    "C / enriched / S": {
+      "slots": 4,
+      "sourced": 4,
+      "formal pass": 4,
+      "submitted": 4,
+      "attested alternative tag": 4,
+      "exact target": 4,
+      "target free": 4,
+      "model fail": 3,
+      "model inconclusive": 1
+    },
+    "C / primary / Q": {
+      "slots": 12,
+      "sourced": 7,
+      "formal pass": 7,
+      "submitted": 7,
+      "attested alternative tag": 7,
+      "exact target": 7,
+      "target free": 7,
+      "model pass": 5,
+      "both passes": 5,
+      "abstain": 5,
+      "model fail": 1,
+      "model inconclusive": 1
+    },
+    "C / primary / S": {
+      "slots": 12,
+      "sourced": 7,
+      "formal pass": 7,
+      "submitted": 7,
+      "attested alternative tag": 7,
+      "exact target": 7,
+      "target free": 7,
+      "model pass": 1,
+      "both passes": 1,
+      "model fail": 6,
+      "abstain": 5
+    }
+  },
+  "arm/pos/placement": {
+    "A / adj / Q": {
+      "slots": 2,
+      "sourced": 1,
+      "abstain": 2
+    },
+    "A / adj / S": {
+      "slots": 2,
+      "sourced": 1,
+      "abstain": 2
+    },
+    "A / adv / Q": {
+      "slots": 2,
+      "sourced": 1,
+      "abstain": 2
+    },
+    "A / adv / S": {
+      "slots": 2,
+      "sourced": 1,
+      "abstain": 2
+    },
+    "A / noun / Q": {
+      "slots": 6,
+      "sourced": 6,
+      "abstain": 5,
+      "mechanical failure": 1,
+      "submitted": 1,
+      "attested alternative tag": 1,
+      "exact target": 1,
+      "target free": 0,
+      "model fail": 1
+    },
+    "A / noun / S": {
+      "slots": 6,
+      "sourced": 6,
+      "abstain": 5,
+      "formal pass": 1,
+      "submitted": 1,
+      "attested alternative tag": 1,
+      "exact target": 1,
+      "target free": 1,
+      "model fail": 1
+    },
+    "A / prep / Q": {
+      "slots": 2,
+      "sourced": 0,
+      "abstain": 2
+    },
+    "A / prep / S": {
+      "slots": 2,
+      "sourced": 0,
+      "abstain": 2
+    },
+    "A / pron / Q": {
+      "slots": 2,
+      "sourced": 2,
+      "abstain": 2
+    },
+    "A / pron / S": {
+      "slots": 2,
+      "sourced": 2,
+      "abstain": 2
+    },
+    "A / verb / Q": {
+      "slots": 2,
+      "sourced": 1,
+      "abstain": 2
+    },
+    "A / verb / S": {
+      "slots": 2,
+      "sourced": 1,
+      "abstain": 2
+    },
+    "B / adj / Q": {
+      "slots": 2,
+      "sourced": 1,
+      "formal pass": 1,
+      "submitted": 1,
+      "attested alternative tag": 1,
+      "exact target": 1,
+      "target free": 1,
+      "model pass": 1,
+      "both passes": 1,
+      "abstain": 1
+    },
+    "B / adj / S": {
+      "slots": 2,
+      "sourced": 1,
+      "formal pass": 1,
+      "submitted": 1,
+      "attested alternative tag": 1,
+      "exact target": 1,
+      "target free": 1,
+      "model fail": 1,
+      "abstain": 1
+    },
+    "B / adv / Q": {
+      "slots": 2,
+      "sourced": 1,
+      "abstain": 1,
+      "formal pass": 1,
+      "submitted": 1,
+      "attested alternative tag": 1,
+      "exact target": 1,
+      "target free": 1,
+      "model pass": 1,
+      "both passes": 1
+    },
+    "B / adv / S": {
+      "slots": 2,
+      "sourced": 1,
+      "abstain": 1,
+      "formal pass": 1,
+      "submitted": 1,
+      "attested alternative tag": 1,
+      "exact target": 1,
+      "target free": 1,
+      "model fail": 1
+    },
+    "B / noun / Q": {
+      "slots": 6,
+      "sourced": 6,
+      "formal pass": 5,
+      "submitted": 5,
+      "attested alternative tag": 5,
+      "exact target": 5,
+      "target free": 5,
+      "model fail": 5,
+      "abstain": 1
+    },
+    "B / noun / S": {
+      "slots": 6,
+      "sourced": 6,
+      "formal pass": 5,
+      "submitted": 5,
+      "attested alternative tag": 5,
+      "exact target": 5,
+      "target free": 5,
+      "model fail": 5,
+      "abstain": 1
+    },
+    "B / prep / Q": {
+      "slots": 2,
+      "sourced": 0,
+      "abstain": 2
+    },
+    "B / prep / S": {
+      "slots": 2,
+      "sourced": 0,
+      "abstain": 2
+    },
+    "B / pron / Q": {
+      "slots": 2,
+      "sourced": 2,
+      "mechanical failure": 1,
+      "submitted": 2,
+      "attested alternative tag": 2,
+      "exact target": 2,
+      "target free": 1,
+      "model fail": 1,
+      "formal pass": 1,
+      "model inconclusive": 1
+    },
+    "B / pron / S": {
+      "slots": 2,
+      "sourced": 2,
+      "formal pass": 2,
+      "submitted": 2,
+      "attested alternative tag": 2,
+      "exact target": 2,
+      "target free": 2,
+      "model fail": 2
+    },
+    "B / verb / Q": {
+      "slots": 2,
+      "sourced": 1,
+      "abstain": 1,
+      "formal pass": 1,
+      "submitted": 1,
+      "attested alternative tag": 1,
+      "exact target": 1,
+      "target free": 1,
+      "model pass": 1,
+      "both passes": 1
+    },
+    "B / verb / S": {
+      "slots": 2,
+      "sourced": 1,
+      "abstain": 1,
+      "formal pass": 1,
+      "submitted": 1,
+      "attested alternative tag": 1,
+      "exact target": 1,
+      "target free": 1,
+      "model fail": 1
+    },
+    "C / adj / Q": {
+      "slots": 2,
+      "sourced": 1,
+      "formal pass": 1,
+      "submitted": 1,
+      "attested alternative tag": 1,
+      "exact target": 1,
+      "target free": 1,
+      "model pass": 1,
+      "both passes": 1,
+      "abstain": 1
+    },
+    "C / adj / S": {
+      "slots": 2,
+      "sourced": 1,
+      "formal pass": 1,
+      "submitted": 1,
+      "attested alternative tag": 1,
+      "exact target": 1,
+      "target free": 1,
+      "model fail": 1,
+      "abstain": 1
+    },
+    "C / adv / Q": {
+      "slots": 2,
+      "sourced": 1,
+      "abstain": 1,
+      "formal pass": 1,
+      "submitted": 1,
+      "attested alternative tag": 1,
+      "exact target": 1,
+      "target free": 1,
+      "model pass": 1,
+      "both passes": 1
+    },
+    "C / adv / S": {
+      "slots": 2,
+      "sourced": 1,
+      "abstain": 1,
+      "formal pass": 1,
+      "submitted": 1,
+      "attested alternative tag": 1,
+      "exact target": 1,
+      "target free": 1,
+      "model fail": 1
+    },
+    "C / noun / Q": {
+      "slots": 6,
+      "sourced": 6,
+      "formal pass": 6,
+      "submitted": 6,
+      "attested alternative tag": 6,
+      "exact target": 6,
+      "target free": 6,
+      "model fail": 2,
+      "model inconclusive": 3,
+      "model pass": 1,
+      "both passes": 1
+    },
+    "C / noun / S": {
+      "slots": 6,
+      "sourced": 6,
+      "formal pass": 6,
+      "submitted": 6,
+      "attested alternative tag": 6,
+      "exact target": 6,
+      "target free": 6,
+      "model fail": 5,
+      "model inconclusive": 1
+    },
+    "C / prep / Q": {
+      "slots": 2,
+      "sourced": 0,
+      "abstain": 2
+    },
+    "C / prep / S": {
+      "slots": 2,
+      "sourced": 0,
+      "abstain": 2
+    },
+    "C / pron / Q": {
+      "slots": 2,
+      "sourced": 2,
+      "formal pass": 2,
+      "submitted": 2,
+      "attested alternative tag": 2,
+      "exact target": 2,
+      "target free": 2,
+      "model pass": 2,
+      "both passes": 2
+    },
+    "C / pron / S": {
+      "slots": 2,
+      "sourced": 2,
+      "formal pass": 2,
+      "submitted": 2,
+      "attested alternative tag": 2,
+      "exact target": 2,
+      "target free": 2,
+      "model pass": 1,
+      "both passes": 1,
+      "model fail": 1
+    },
+    "C / verb / Q": {
+      "slots": 2,
+      "sourced": 1,
+      "abstain": 1,
+      "formal pass": 1,
+      "submitted": 1,
+      "attested alternative tag": 1,
+      "exact target": 1,
+      "target free": 1,
+      "model pass": 1,
+      "both passes": 1
+    },
+    "C / verb / S": {
+      "slots": 2,
+      "sourced": 1,
+      "abstain": 1,
+      "formal pass": 1,
+      "submitted": 1,
+      "attested alternative tag": 1,
+      "exact target": 1,
+      "target free": 1,
+      "model fail": 1
+    }
+  },
+  "arm/strategy": {
+    "A / category membership": {
+      "slots": 2,
+      "sourced": 2,
+      "formal pass": 1,
+      "submitted": 2,
+      "attested alternative tag": 2,
+      "exact target": 2,
+      "target free": 1,
+      "model fail": 2,
+      "mechanical failure": 1
+    },
+    "A / none": {
+      "slots": 30,
+      "sourced": 20,
+      "abstain": 30
+    },
+    "B / degree": {
+      "slots": 2,
+      "sourced": 2,
+      "formal pass": 2,
+      "submitted": 2,
+      "attested alternative tag": 2,
+      "exact target": 2,
+      "target free": 2,
+      "model fail": 1,
+      "model pass": 1,
+      "both passes": 1
+    },
+    "B / demonstrative reference": {
+      "slots": 2,
+      "sourced": 2,
+      "formal pass": 2,
+      "submitted": 2,
+      "attested alternative tag": 2,
+      "exact target": 2,
+      "target free": 2,
+      "model fail": 1,
+      "model inconclusive": 1
+    },
+    "B / direction of action": {
+      "slots": 2,
+      "sourced": 2,
+      "formal pass": 2,
+      "submitted": 2,
+      "attested alternative tag": 2,
+      "exact target": 2,
+      "target free": 2,
+      "model fail": 1,
+      "model pass": 1,
+      "both passes": 1
+    },
+    "B / entity or material identification": {
+      "slots": 6,
+      "sourced": 6,
+      "formal pass": 6,
+      "submitted": 6,
+      "attested alternative tag": 6,
+      "exact target": 6,
+      "target free": 6,
+      "model fail": 6
+    },
+    "B / event identity": {
+      "slots": 2,
+      "sourced": 2,
+      "formal pass": 2,
+      "submitted": 2,
+      "attested alternative tag": 2,
+      "exact target": 2,
+      "target free": 2,
+      "model fail": 2
+    },
+    "B / none": {
+      "slots": 12,
+      "sourced": 2,
+      "abstain": 12
+    },
+    "B / possessor reference": {
+      "slots": 2,
+      "sourced": 2,
+      "formal pass": 1,
+      "submitted": 2,
+      "attested alternative tag": 2,
+      "exact target": 2,
+      "target free": 1,
+      "model fail": 2,
+      "mechanical failure": 1
+    },
+    "B / social role or rank": {
+      "slots": 2,
+      "sourced": 2,
+      "formal pass": 2,
+      "submitted": 2,
+      "attested alternative tag": 2,
+      "exact target": 2,
+      "target free": 2,
+      "model fail": 2
+    },
+    "B / temporal reference or frequency": {
+      "slots": 2,
+      "sourced": 2,
+      "formal pass": 2,
+      "submitted": 2,
+      "attested alternative tag": 2,
+      "exact target": 2,
+      "target free": 2,
+      "model fail": 1,
+      "model pass": 1,
+      "both passes": 1
+    },
+    "C / age or birth relation": {
+      "slots": 2,
+      "sourced": 2,
+      "formal pass": 2,
+      "submitted": 2,
+      "attested alternative tag": 2,
+      "exact target": 2,
+      "target free": 2,
+      "model inconclusive": 2
+    },
+    "C / degree": {
+      "slots": 2,
+      "sourced": 2,
+      "formal pass": 2,
+      "submitted": 2,
+      "attested alternative tag": 2,
+      "exact target": 2,
+      "target free": 2,
+      "model fail": 1,
+      "model pass": 1,
+      "both passes": 1
+    },
+    "C / demonstrative reference": {
+      "slots": 2,
+      "sourced": 2,
+      "formal pass": 2,
+      "submitted": 2,
+      "attested alternative tag": 2,
+      "exact target": 2,
+      "target free": 2,
+      "model fail": 1,
+      "model pass": 1,
+      "both passes": 1
+    },
+    "C / direction of action": {
+      "slots": 2,
+      "sourced": 2,
+      "formal pass": 2,
+      "submitted": 2,
+      "attested alternative tag": 2,
+      "exact target": 2,
+      "target free": 2,
+      "model fail": 1,
+      "model pass": 1,
+      "both passes": 1
+    },
+    "C / entity or material identification": {
+      "slots": 6,
+      "sourced": 6,
+      "formal pass": 6,
+      "submitted": 6,
+      "attested alternative tag": 6,
+      "exact target": 6,
+      "target free": 6,
+      "model fail": 4,
+      "model inconclusive": 1,
+      "model pass": 1,
+      "both passes": 1
+    },
+    "C / event or institutional identity": {
+      "slots": 2,
+      "sourced": 2,
+      "formal pass": 2,
+      "submitted": 2,
+      "attested alternative tag": 2,
+      "exact target": 2,
+      "target free": 2,
+      "model fail": 2
+    },
+    "C / none": {
+      "slots": 10,
+      "sourced": 0,
+      "abstain": 10
+    },
+    "C / possessor reference": {
+      "slots": 2,
+      "sourced": 2,
+      "formal pass": 2,
+      "submitted": 2,
+      "attested alternative tag": 2,
+      "exact target": 2,
+      "target free": 2,
+      "model pass": 2,
+      "both passes": 2
+    },
+    "C / social role or rank": {
+      "slots": 2,
+      "sourced": 2,
+      "formal pass": 2,
+      "submitted": 2,
+      "attested alternative tag": 2,
+      "exact target": 2,
+      "target free": 2,
+      "model fail": 1,
+      "model inconclusive": 1
+    },
+    "C / temporal reference": {
+      "slots": 2,
+      "sourced": 2,
+      "formal pass": 2,
+      "submitted": 2,
+      "attested alternative tag": 2,
+      "exact target": 2,
+      "target free": 2,
+      "model fail": 1,
+      "model pass": 1,
+      "both passes": 1
+    }
+  },
+  "arm/derivation": {
+    "A / derived interrogative": {
+      "slots": 1,
+      "sourced": 1,
+      "mechanical failure": 1,
+      "submitted": 1,
+      "attested alternative tag": 1,
+      "exact target": 1,
+      "target free": 0,
+      "model fail": 1
+    },
+    "A / none": {
+      "slots": 30,
+      "sourced": 20,
+      "abstain": 30
+    },
+    "A / verbatim": {
+      "slots": 1,
+      "sourced": 1,
+      "formal pass": 1,
+      "submitted": 1,
+      "attested alternative tag": 1,
+      "exact target": 1,
+      "target free": 1,
+      "model fail": 1
+    },
+    "B / derived interrogative": {
+      "slots": 9,
+      "sourced": 9,
+      "mechanical failure": 1,
+      "submitted": 9,
+      "attested alternative tag": 9,
+      "exact target": 9,
+      "target free": 8,
+      "model fail": 6,
+      "formal pass": 8,
+      "model inconclusive": 1,
+      "model pass": 2,
+      "both passes": 2
+    },
+    "B / none": {
+      "slots": 12,
+      "sourced": 2,
+      "abstain": 12
+    },
+    "B / verbatim": {
+      "slots": 11,
+      "sourced": 11,
+      "formal pass": 11,
+      "submitted": 11,
+      "attested alternative tag": 11,
+      "exact target": 11,
+      "target free": 11,
+      "model fail": 10,
+      "model pass": 1,
+      "both passes": 1
+    },
+    "C / derived interrogative": {
+      "slots": 10,
+      "sourced": 10,
+      "formal pass": 10,
+      "submitted": 10,
+      "attested alternative tag": 10,
+      "exact target": 10,
+      "target free": 10,
+      "model pass": 5,
+      "both passes": 5,
+      "model fail": 2,
+      "model inconclusive": 3
+    },
+    "C / none": {
+      "slots": 10,
+      "sourced": 0,
+      "abstain": 10
+    },
+    "C / verbatim": {
+      "slots": 12,
+      "sourced": 12,
+      "formal pass": 12,
+      "submitted": 12,
+      "attested alternative tag": 12,
+      "exact target": 12,
+      "target free": 12,
+      "model pass": 2,
+      "both passes": 2,
+      "model fail": 9,
+      "model inconclusive": 1
+    }
+  }
+}

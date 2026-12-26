@@ -1,0 +1,212 @@
+[
+  {
+    "id": "57d9a089198df3",
+    "s": "Moja dcéra má červené šaty.",
+    "q": "Ha, moja dcéra sama tuná?",
+    "image": "scenes/room0.png"
+  },
+  {
+    "id": "05cbc5fc4d487a",
+    "s": "V kuchyni odbilo osem hodín.",
+    "q": "Koľkokrát udreli hodiny?",
+    "image": null
+  },
+  {
+    "id": "8d2facf534f65a",
+    "s": "Z výletu sme priniesli dve mokré bundy.",
+    "q": "Kam ste ich zavesili, ak visia na vešiaku v chodbe?",
+    "image": null
+  },
+  {
+    "id": "d154c893c7ea9d",
+    "s": "Týmito šnúrkami upevníš stan aj pri silnom vetre, no okolo zväzku dreva ich neobtočíš, lebo nedočiahnu.",
+    "q": "Na čo sú prikrátke?",
+    "image": null
+  },
+  {
+    "id": "1ef6836c3feabd",
+    "s": "Týmito šnúrkami obviažeš drevo, no ku kolíkom stanu nedočiahnu.",
+    "q": "Na čo sú prikrátke?",
+    "image": null
+  },
+  {
+    "id": "ef80228a1edc00",
+    "s": "Moja dcéra má červené šaty.",
+    "q": "Ha, moja dcéra sama tuná?",
+    "image": "scenes/room1.png"
+  },
+  {
+    "id": "91e0f5979ddf33",
+    "s": "Jaj, už osem hodín, a ešte nejde.",
+    "q": "Je už pri nej ten, na koho čaká?",
+    "image": null
+  },
+  {
+    "id": "890a45912d0eeb",
+    "s": "Obaja hostia ma uistili o úplnej spokojnosti: starší mi pritom zovrel dlaň a mladší ma pevne chytil za vrchnú časť ramena pri krku.",
+    "q": "Ktorý hosť mi ruku stískal a uisťoval ma, že je so mnou úplne spokojný?",
+    "image": null
+  },
+  {
+    "id": "c2d40f8f37806f",
+    "s": "Obaja mi napísali, že sa tento týždeň vrátia: Oto k rodine do svojho bytu v Košiciach a Ivan z krátkej dovolenky opäť k nám do hotela na služobnú cestu.",
+    "q": "Kto mi píše, že sa v týchto dňoch konečne sem navráti?",
+    "image": null
+  },
+  {
+    "id": "fa279431560ae8",
+    "s": "Haňka moja, idem sa rozlúčiť.",
+    "q": "Oznamuje jej hovoriaci svoj vlastný plán iba za seba alebo aj za iných?",
+    "image": null
+  },
+  {
+    "id": "4eb6de702a147c",
+    "s": "Jaj, už osem hodín, a teraz nejde.",
+    "q": "Je už pri nej ten, na koho čaká?",
+    "image": null
+  },
+  {
+    "id": "e1a25a91316a22",
+    "s": "Pred divadlom sa stretli dvaja susedia.",
+    "q": "Stretli sa v budove?",
+    "image": null
+  },
+  {
+    "id": "81837363b10aec",
+    "s": "Obaja mi napísali, že sa tento týždeň vrátia: Oto k rodine do svojho bytu v Košiciach a Ivan z krátkej dovolenky opäť k nám do hotela na služobnú cestu.",
+    "q": "Kto mi píše, že sa v týchto dňoch konečne domov navráti?",
+    "image": null
+  },
+  {
+    "id": "8baeadc00f856d",
+    "s": "Haňka moja, odmietam sa rozlúčiť.",
+    "q": "Je hovoriaci ochotný povedať zbohom?",
+    "image": null
+  },
+  {
+    "id": "2668f677fe224d",
+    "s": "Haňka moja, ideme sa rozlúčiť.",
+    "q": "Oznamuje jej hovoriaci svoj vlastný plán iba za seba alebo aj za iných?",
+    "image": null
+  },
+  {
+    "id": "5e58da5de015bb",
+    "s": "Ak dobrú radu dáte, dáme aj vlastné gate.",
+    "q": "Koľko ľudí podľa použitého slovesa hovorí o sebe ako o darcovi?",
+    "image": null
+  },
+  {
+    "id": "ab3e7a60797bc1",
+    "s": "Moja dcéra má červené šaty.",
+    "q": "Ha, moja dcéra bosá tuná?",
+    "image": "scenes/room0.png"
+  },
+  {
+    "id": "62a4f680e9fb76",
+    "s": "Po návšteve zostali na stole dva poháre a jedna šálka.",
+    "q": "Z čoho mohli dvaja hostia piť vodu naraz?",
+    "image": null
+  },
+  {
+    "id": "3299f0feb269ee",
+    "s": "Moja dcéra má červené šaty.",
+    "q": "Ha, moja dcéra bosá tuná?",
+    "image": "scenes/room1.png"
+  },
+  {
+    "id": "71589895c7176c",
+    "s": "Hosť nechal lístok na stole pri dverách.",
+    "q": "Kde sa dá nájsť jeho odkaz?",
+    "image": null
+  },
+  {
+    "id": "fefa3e2089ea14",
+    "s": "Hosť ponúkol susede košík jabĺk.",
+    "q": "Aké ovocie jej ponúkol?",
+    "image": null
+  },
+  {
+    "id": "68b8751af0af93",
+    "s": "Obaja hostia ma uistili o úplnej spokojnosti: starší mi pritom zovrel dlaň a mladší ma pevne chytil za vrchnú časť ramena pri krku.",
+    "q": "Ktorý hosť mi plece stískal a uisťoval ma, že je so mnou úplne spokojný?",
+    "image": null
+  },
+  {
+    "id": "edc80f6e83003b",
+    "s": "Obaja mi napísali, že sa tento týždeň vrátia: Ivan k rodine do svojho bytu v Košiciach a Oto z krátkej dovolenky opäť k nám do hotela na služobnú cestu.",
+    "q": "Kto mi píše, že sa v týchto dňoch konečne domov navráti?",
+    "image": null
+  },
+  {
+    "id": "836c5955a12a88",
+    "s": "Pozri sa na postavu v červenom oblečení.",
+    "q": "Má na sebe kabát?",
+    "image": "scenes/room0.png"
+  },
+  {
+    "id": "9fa78251751b93",
+    "s": "Dva kufre už čakajú pri výťahu.",
+    "q": "Pri čom stojí batožina?",
+    "image": null
+  },
+  {
+    "id": "f5ca25611c0f7c",
+    "s": "Týmito šnúrkami obviažeš drevo, no ku kolíkom stanu nedočiahnu.",
+    "q": "Na čo sú dobré?",
+    "image": null
+  },
+  {
+    "id": "639b0062ec4a57",
+    "s": "Ak dobrú radu dáte, dám aj vlastné gate.",
+    "q": "Koľko ľudí podľa použitého slovesa hovorí o sebe ako o darcovi?",
+    "image": null
+  },
+  {
+    "id": "0b8370781a9ac3",
+    "s": "Týmito šnúrkami upevníš stan aj pri silnom vetre, no okolo zväzku dreva ich neobtočíš, lebo nedočiahnu.",
+    "q": "Na čo sú dobré?",
+    "image": null
+  },
+  {
+    "id": "1910deab631405",
+    "s": "Obaja hostia ma uistili o úplnej spokojnosti: mladší mi pritom zovrel dlaň a starší ma pevne chytil za vrchnú časť ramena pri krku.",
+    "q": "Ktorý hosť mi plece stískal a uisťoval ma, že je so mnou úplne spokojný?",
+    "image": null
+  },
+  {
+    "id": "105604b39925d9",
+    "s": "Obaja hostia ma uistili o úplnej spokojnosti: mladší mi pritom zovrel dlaň a starší ma pevne chytil za vrchnú časť ramena pri krku.",
+    "q": "Ktorý hosť mi ruku stískal a uisťoval ma, že je so mnou úplne spokojný?",
+    "image": null
+  },
+  {
+    "id": "1d1c1b9ee581a1",
+    "s": "Ešte som tu!",
+    "q": "Oznamuje človek skôr svoj príchod alebo to, že zatiaľ neodišiel?",
+    "image": null
+  },
+  {
+    "id": "2e71fd30879864",
+    "s": "Už som tu!",
+    "q": "Oznamuje človek skôr svoj príchod alebo to, že zatiaľ neodišiel?",
+    "image": null
+  },
+  {
+    "id": "8259be29896dac",
+    "s": "Po rozlúčke zostala v izbe len Haňka.",
+    "q": "Koľko ľudí zostalo v izbe?",
+    "image": null
+  },
+  {
+    "id": "8df073604db43a",
+    "s": "Haňka moja, idem sa rozlúčiť.",
+    "q": "Je hovoriaci ochotný povedať zbohom?",
+    "image": null
+  },
+  {
+    "id": "cb5644af15d184",
+    "s": "Obaja mi napísali, že sa tento týždeň vrátia: Ivan k rodine do svojho bytu v Košiciach a Oto z krátkej dovolenky opäť k nám do hotela na služobnú cestu.",
+    "q": "Kto mi píše, že sa v týchto dňoch konečne sem navráti?",
+    "image": null
+  }
+]

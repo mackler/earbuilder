@@ -1,0 +1,690 @@
+[
+  {
+    "key": "4425b9c5233b0f3",
+    "source_tag": "PFns1",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      3
+    ],
+    "origin": "wrong",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "92b22d701fa796e",
+    "source_tag": "PFns1",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      3
+    ],
+    "origin": "wrong",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "249dc57e3429549",
+    "source_tag": "Eu2",
+    "alternate_same_tag": true,
+    "freq": [
+      4,
+      0
+    ],
+    "origin": "correct",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "f97d928bce5300e",
+    "source_tag": "Eu2",
+    "alternate_same_tag": true,
+    "freq": [
+      4,
+      42
+    ],
+    "origin": "wrong",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "be884a496595cc1",
+    "source_tag": "Dx",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      3
+    ],
+    "origin": "wrong",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "a8dd6ff8583c1a4",
+    "source_tag": "Dx",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      3
+    ],
+    "origin": "wrong",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "29e14d51aaf97a8",
+    "source_tag": "Dx",
+    "alternate_same_tag": true,
+    "freq": [
+      4,
+      1
+    ],
+    "origin": "correct",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "4c87b1ced405ba9",
+    "source_tag": "Dx",
+    "alternate_same_tag": true,
+    "freq": [
+      4,
+      1
+    ],
+    "origin": "correct",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "f748d6d4b8aefb5",
+    "source_tag": "Dx",
+    "alternate_same_tag": true,
+    "freq": [
+      4,
+      1
+    ],
+    "origin": "correct",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "41b168d00dae268",
+    "source_tag": "VKepa+",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      0
+    ],
+    "origin": "tie",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "ccb84cd19ca1fb7",
+    "source_tag": "VKepa+",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      0
+    ],
+    "origin": "tie",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "d435c9d6bcd54fa",
+    "source_tag": "VLdsam-",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      0
+    ],
+    "origin": "tie",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "663732e9947e546",
+    "source_tag": "VLdsam-",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      0
+    ],
+    "origin": "tie",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "a2e2a177ffa8f6e",
+    "source_tag": "VLdsaf+",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      0
+    ],
+    "origin": "tie",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "09252bc21785d8e",
+    "source_tag": "VLdsaf+",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      0
+    ],
+    "origin": "tie",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "d3c1c076636f3d5",
+    "source_tag": "VLdsaf+",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      0
+    ],
+    "origin": "tie",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "be40be1d898b013",
+    "source_tag": "VLdscf+",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      1
+    ],
+    "origin": "wrong",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "2ae54e14152894e",
+    "source_tag": "VLdscf+",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      1
+    ],
+    "origin": "wrong",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "8d851dfd84ea302",
+    "source_tag": "SSis1",
+    "alternate_same_tag": true,
+    "freq": [
+      1,
+      0
+    ],
+    "origin": "correct",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "e755b4569111cdc",
+    "source_tag": "SSis1",
+    "alternate_same_tag": true,
+    "freq": [
+      1,
+      0
+    ],
+    "origin": "correct",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "684cf375fd7b878",
+    "source_tag": "SSfs2",
+    "alternate_same_tag": true,
+    "freq": [
+      2,
+      0
+    ],
+    "origin": "correct",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "eda4bc7c6d4e4e3",
+    "source_tag": "SSfs2",
+    "alternate_same_tag": true,
+    "freq": [
+      2,
+      0
+    ],
+    "origin": "correct",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "0ee4e8de8024fc2",
+    "source_tag": "PFns1",
+    "alternate_same_tag": false,
+    "freq": [
+      0,
+      1
+    ],
+    "origin": "wrong",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "d51788c59a2f7fe",
+    "source_tag": "PFns1",
+    "alternate_same_tag": false,
+    "freq": [
+      17,
+      0
+    ],
+    "origin": "correct",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "2a03502ff42c162",
+    "source_tag": "Eu2",
+    "alternate_same_tag": true,
+    "freq": [
+      4,
+      42
+    ],
+    "origin": "wrong",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "1b1ea8809776204",
+    "source_tag": "Dx",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      3
+    ],
+    "origin": "wrong",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "c2e3c0dd1b5e572",
+    "source_tag": "Dx",
+    "alternate_same_tag": false,
+    "freq": [
+      4,
+      0
+    ],
+    "origin": "correct",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "d144911e9995208",
+    "source_tag": "Dx",
+    "alternate_same_tag": true,
+    "freq": [
+      4,
+      0
+    ],
+    "origin": "correct",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "1d15f887624b31c",
+    "source_tag": "VKepa+",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      0
+    ],
+    "origin": "tie",
+    "shared_prefix": [
+      "pozorne"
+    ],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "35b9b460a1671bd",
+    "source_tag": "VLdsam-",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      0
+    ],
+    "origin": "tie",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "48e002e5f777cfa",
+    "source_tag": "VLdsam-",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      0
+    ],
+    "origin": "tie",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "4198e3e94ad4581",
+    "source_tag": "VLdsaf+",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      0
+    ],
+    "origin": "tie",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "69b6f60ed9d2d97",
+    "source_tag": "VLdscf+",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      1
+    ],
+    "origin": "wrong",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "3e2b9e878656807",
+    "source_tag": "VLdscf+",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      0
+    ],
+    "origin": "tie",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "f09c27892e399dd",
+    "source_tag": "SSis1",
+    "alternate_same_tag": true,
+    "freq": [
+      1,
+      0
+    ],
+    "origin": "correct",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "0688e227f55d351",
+    "source_tag": "SSfs2",
+    "alternate_same_tag": true,
+    "freq": [
+      2,
+      2
+    ],
+    "origin": "tie",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "5a2605065b44051",
+    "source_tag": "Eu2",
+    "alternate_same_tag": true,
+    "freq": [
+      4,
+      5
+    ],
+    "origin": "wrong",
+    "shared_prefix": [
+      "okolo"
+    ],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "2512ad42f71fc6b",
+    "source_tag": "Dx",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      3
+    ],
+    "origin": "wrong",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "dfba55c013ac48e",
+    "source_tag": "Dx",
+    "alternate_same_tag": true,
+    "freq": [
+      4,
+      1
+    ],
+    "origin": "correct",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "ebe8a0e8b158d1c",
+    "source_tag": "Dx",
+    "alternate_same_tag": true,
+    "freq": [
+      4,
+      1
+    ],
+    "origin": "correct",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "b9888edb840386f",
+    "source_tag": "VKepa+",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      0
+    ],
+    "origin": "tie",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "b3b780b97b466ee",
+    "source_tag": "VLdsam-",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      0
+    ],
+    "origin": "tie",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "cb40e70fc4daa63",
+    "source_tag": "VLdsam-",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      0
+    ],
+    "origin": "tie",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "533a889840e99b2",
+    "source_tag": "VLdsaf+",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      0
+    ],
+    "origin": "tie",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "e467f3f0e05c460",
+    "source_tag": "VLdscf+",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      1
+    ],
+    "origin": "wrong",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "1b44137eeda3693",
+    "source_tag": "SSis1",
+    "alternate_same_tag": true,
+    "freq": [
+      1,
+      0
+    ],
+    "origin": "correct",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "01e1dcb3feb00f0",
+    "source_tag": "SSfs2",
+    "alternate_same_tag": true,
+    "freq": [
+      2,
+      0
+    ],
+    "origin": "correct",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "2dabb9d2037bc47",
+    "source_tag": "Eu2",
+    "alternate_same_tag": true,
+    "freq": [
+      4,
+      42
+    ],
+    "origin": "wrong",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "6b4cc96ca93a277",
+    "source_tag": "Dx",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      3
+    ],
+    "origin": "wrong",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "ae90ef12ff9610d",
+    "source_tag": "VLdsaf+",
+    "alternate_same_tag": false,
+    "freq": [
+      0,
+      0
+    ],
+    "origin": "tie",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "72955be40a8048f",
+    "source_tag": "SSis1",
+    "alternate_same_tag": true,
+    "freq": [
+      1,
+      0
+    ],
+    "origin": "correct",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "01e9750f4e52816",
+    "source_tag": "Eu2",
+    "alternate_same_tag": true,
+    "freq": [
+      4,
+      42
+    ],
+    "origin": "wrong",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "9349e44e6dfe52f",
+    "source_tag": "Dx",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      3
+    ],
+    "origin": "wrong",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "333c424329d816a",
+    "source_tag": "VLdsam-",
+    "alternate_same_tag": false,
+    "freq": [
+      0,
+      0
+    ],
+    "origin": "tie",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "af0220c1811d64e",
+    "source_tag": "VLdsaf+",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      0
+    ],
+    "origin": "tie",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "b4945aa0180024a",
+    "source_tag": "VLdscf+",
+    "alternate_same_tag": true,
+    "freq": [
+      0,
+      1
+    ],
+    "origin": "wrong",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  },
+  {
+    "key": "697b7374b132b95",
+    "source_tag": "SSis1",
+    "alternate_same_tag": true,
+    "freq": [
+      1,
+      0
+    ],
+    "origin": "correct",
+    "shared_prefix": [],
+    "asymmetrical_ne": false
+  }
+]

@@ -1,0 +1,18 @@
+--- programming.md
++++ programming.md
+@@ -4,10 +4,11 @@
+ 
+ ## Functional programming
+ 
+-- Start a behavior change by stating its domain types and function signatures. Model fixed alternatives explicitly and handle every case. When fields depend on each other, give each valid case its own representation.
+-- Parse external data at the boundary. Use constructors that return a valid domain value or an explicit error. Represent meaningful absence explicitly. Test the constructor and parser, then let callers rely on their guarantees.
+-- Write business logic as small, composable, deterministic functions over immutable values. Pass dependencies explicitly. Keep I/O, time, randomness and shared state at identifiable boundaries so the core can be tested directly.
+-- Prefer total functions. Represent expected failures in the return type or the language’s explicit error mechanism. Use idioms appropriate to the language. Where mutation is necessary, keep it local and explain the constraint.
++- **Prefer pure functions.** Make domain decisions depend only on explicit inputs. Return the result as a value. Read the clock, sample randomness, access the database, and perform network or filesystem I/O at the application boundary. Pass the resulting values into the pure core.
++- **Use immutable data structures.** Construct a new value when data changes. Avoid mutable collections, in-place updates, parameter mutation, variable reassignment and shared mutable state. When an external API requires mutation or a measured cost justifies it, isolate it at the smallest boundary, document the reason, and follow the project's exception policy.
++- **Avoid nulls.** Give required parameters and fields non-nullable types. Use an explicit optional type such as `Maybe` or `Option` when absence has domain meaning. Convert external nulls once at the input boundary. Represent a failed operation with an explicit error value.
++- **Design the types first.** State the domain types and function signatures before implementing behavior. Use enumerations for closed sets and tagged unions for alternatives with different fields. Handle every case exhaustively. Parse untrusted inputs with constructors that return either a valid value or a typed error. Test those constructors.
++- **Prefer total functions.** Account for empty collections, missing values and expected failure paths in the signature. Avoid partial accessors, unchecked extraction, and throwing exceptions for ordinary failures. Prefer composition and stack-safe transformations using the language’s idioms.
+ 
+ ## Test-driven development
+ 

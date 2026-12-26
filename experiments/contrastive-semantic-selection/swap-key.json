@@ -1,0 +1,74 @@
+[
+  {
+    "id": "5cdacd4056faca82",
+    "answer": "Bránili sa pred tieňmi.",
+    "family": "2512ad42f71fc6b",
+    "version": "original"
+  },
+  {
+    "id": "f57b01430a38a396",
+    "answer": "Bránili sa pred prízrakmi.",
+    "family": "2512ad42f71fc6b",
+    "version": "original"
+  },
+  {
+    "id": "0a04459eeeb231eb",
+    "answer": "Bránili sa pred prízrakmi.",
+    "family": "2512ad42f71fc6b",
+    "version": "swapped"
+  },
+  {
+    "id": "72e3dc667c0d8799",
+    "answer": "Bránili sa pred tieňmi.",
+    "family": "2512ad42f71fc6b",
+    "version": "swapped"
+  },
+  {
+    "id": "794363075dd75cb3",
+    "answer": "Bol to obraz matky.",
+    "family": "ebe8a0e8b158d1c",
+    "version": "original"
+  },
+  {
+    "id": "45b255f2d0a61239",
+    "answer": "Bol to obraz sestry.",
+    "family": "ebe8a0e8b158d1c",
+    "version": "original"
+  },
+  {
+    "id": "52beabfbfcb1f8aa",
+    "answer": "Bol to obraz sestry.",
+    "family": "ebe8a0e8b158d1c",
+    "version": "swapped"
+  },
+  {
+    "id": "4b119aff82e5e1ec",
+    "answer": "Bol to obraz matky.",
+    "family": "ebe8a0e8b158d1c",
+    "version": "swapped"
+  },
+  {
+    "id": "801f7c0dfd05421b",
+    "answer": "Bolo to v júni.",
+    "family": "e467f3f0e05c460",
+    "version": "original"
+  },
+  {
+    "id": "a68b03cfd8ebfa79",
+    "answer": "Bolo to v marci.",
+    "family": "e467f3f0e05c460",
+    "version": "original"
+  },
+  {
+    "id": "9bc8a8b5935b239f",
+    "answer": "Bolo to v marci.",
+    "family": "e467f3f0e05c460",
+    "version": "swapped"
+  },
+  {
+    "id": "2ce36875939ccc02",
+    "answer": "Bolo to v júni.",
+    "family": "e467f3f0e05c460",
+    "version": "swapped"
+  }
+]

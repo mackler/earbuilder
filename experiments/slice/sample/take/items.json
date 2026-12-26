@@ -1,0 +1,62 @@
+{
+  "V-M01/0": {
+    "statement": "Keď bude všetko pripravené, vezmem dokumenty do kancelárie.",
+    "question": "Kto odnesie dokumenty, hovoriaci alebo poslucháč?",
+    "answer": "Hovoriaci.",
+    "origin": "synthetic",
+    "placement": "S",
+    "reason": "The subject is not expressed separately, so person marking supplies who will act.",
+    "competence": "receptive grammatical person (not an isolated test of lexical meaning)",
+    "acceptable_alternatives": [],
+    "flags": [
+      "independent review required"
+    ],
+    "status": "synthetic review only",
+    "production_eligible": false,
+    "observed_placement": {
+      "exact_form": "[Statement]",
+      "possible_lemma": "[Statement]"
+    },
+    "audio_use": "listening experiment pending independent text and audio review",
+    "audio": {
+      "path": "review-01.mp3",
+      "seconds": 10.929614512471655,
+      "bytes": 88232,
+      "render_seconds": 17.908871652092785,
+      "pause_seconds": 3.0,
+      "listening_review": "pending",
+      "identity": "7d597957703e61c0fb474ef8102a37b4c328a58fb50d17db24a4e108da71577c",
+      "sha256": "dba3c1939f6bef0269cbb713eab015ef3f9c69e7aae712117690ba00df4e03cb"
+    }
+  },
+  "V-M01/1": {
+    "statement": "Keď bude všetko pripravené, vezmeš dokumenty do kancelárie.",
+    "question": "Kto odnesie dokumenty, hovoriaci alebo poslucháč?",
+    "answer": "Poslucháč.",
+    "origin": "synthetic",
+    "placement": "none_of_exact_form",
+    "reason": "The subject is not expressed separately, so person marking supplies who will act.",
+    "competence": "receptive grammatical person (not an isolated test of lexical meaning)",
+    "acceptable_alternatives": [],
+    "flags": [
+      "independent review required"
+    ],
+    "status": "synthetic review only",
+    "production_eligible": false,
+    "observed_placement": {
+      "exact_form": "[]",
+      "possible_lemma": "[Statement]"
+    },
+    "audio_use": "listening experiment pending independent text and audio review",
+    "audio": {
+      "path": "review-02.mp3",
+      "seconds": 11.13859410430839,
+      "bytes": 89904,
+      "render_seconds": 18.220044408924878,
+      "pause_seconds": 3.0,
+      "listening_review": "pending",
+      "identity": "6104c49dd29f871f17d336efccfd10a92246e2058172d189dd59a02b0ee18863",
+      "sha256": "b48ff2489866081207b0bd23482c8b03218ea67ecb71e4e7909b3be8692ba7c8"
+    }
+  }
+}

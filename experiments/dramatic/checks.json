@@ -1,0 +1,171 @@
+[
+  {
+    "id": 0,
+    "target": "dobré",
+    "source_retained": true,
+    "masked_prompt": [
+      "na",
+      "čo",
+      "sú",
+      "___",
+      "?"
+    ],
+    "masking_collapses_variants": true,
+    "distinct_intended_answers": true,
+    "fixed_answer_position_in_spoken_context": true
+  },
+  {
+    "id": 1,
+    "target": "idem",
+    "source_retained": true,
+    "masked_prompt": [
+      "haňka",
+      "moja",
+      ",",
+      "___",
+      "sa",
+      "rozlúčiť",
+      "."
+    ],
+    "masking_collapses_variants": true,
+    "distinct_intended_answers": true,
+    "fixed_answer_position_in_spoken_context": false
+  },
+  {
+    "id": 2,
+    "target": "idem",
+    "source_retained": true,
+    "masked_prompt": [
+      "haňka",
+      "moja",
+      ",",
+      "___",
+      "sa",
+      "rozlúčiť",
+      "."
+    ],
+    "masking_collapses_variants": true,
+    "distinct_intended_answers": true,
+    "fixed_answer_position_in_spoken_context": false
+  },
+  {
+    "id": 3,
+    "target": "ruku",
+    "source_retained": false,
+    "masked_prompt": [
+      "ktorý",
+      "hosť",
+      "mi",
+      "___",
+      "stískal",
+      "a",
+      "uisťoval",
+      "ma",
+      ",",
+      "že",
+      "je",
+      "so",
+      "mnou",
+      "úplne",
+      "spokojný",
+      "?"
+    ],
+    "masking_collapses_variants": true,
+    "distinct_intended_answers": true,
+    "fixed_answer_position_in_spoken_context": true
+  },
+  {
+    "id": 4,
+    "target": "domov",
+    "source_retained": false,
+    "masked_prompt": [
+      "kto",
+      "mi",
+      "píše",
+      ",",
+      "že",
+      "sa",
+      "v",
+      "týchto",
+      "dňoch",
+      "konečne",
+      "___",
+      "navráti",
+      "?"
+    ],
+    "masking_collapses_variants": true,
+    "distinct_intended_answers": true,
+    "fixed_answer_position_in_spoken_context": true
+  },
+  {
+    "id": 5,
+    "target": "sama",
+    "source_retained": true,
+    "masked_prompt": [
+      "ha",
+      ",",
+      "moja",
+      "dcéra",
+      "___",
+      "tuná",
+      "?"
+    ],
+    "masking_collapses_variants": true,
+    "distinct_intended_answers": true,
+    "fixed_answer_position_in_spoken_context": false
+  },
+  {
+    "id": 6,
+    "target": "dám",
+    "source_retained": true,
+    "masked_prompt": [
+      "ak",
+      "dobrú",
+      "radu",
+      "dáte",
+      ",",
+      "___",
+      "aj",
+      "vlastné",
+      "gate",
+      "."
+    ],
+    "masking_collapses_variants": true,
+    "distinct_intended_answers": true,
+    "fixed_answer_position_in_spoken_context": false
+  },
+  {
+    "id": 7,
+    "target": "už",
+    "source_retained": true,
+    "masked_prompt": [
+      "___",
+      "som",
+      "tu",
+      "!"
+    ],
+    "masking_collapses_variants": true,
+    "distinct_intended_answers": true,
+    "fixed_answer_position_in_spoken_context": false
+  },
+  {
+    "id": 8,
+    "target": "ešte",
+    "source_retained": true,
+    "masked_prompt": [
+      "jaj",
+      ",",
+      "už",
+      "osem",
+      "hodín",
+      ",",
+      "a",
+      "___",
+      "nejde",
+      "."
+    ],
+    "masking_collapses_variants": true,
+    "distinct_intended_answers": false,
+    "fixed_answer_position_in_spoken_context": false
+  }
+]
