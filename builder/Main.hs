@@ -1,0 +1,13 @@
+module Main where
+import Core
+import Text.Read (readMaybe)
+import System.Exit (die)
+import Data.List (intercalate)
+main :: IO ()
+main = do
+  input <- getContents
+  case readMaybe input of
+    Nothing -> die "Invalid typed group at the interchange boundary"
+    Just g -> do
+      mapM_ (\(Finding level gate msg) -> putStrLn (intercalate "\t" [level,gate,msg])) (validate g)
+      mapM_ (\(solver,item,prediction,result) -> putStrLn (intercalate "\t" ["probe",solver,item,show result,show prediction])) (probes g)
