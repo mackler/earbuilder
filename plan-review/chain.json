@@ -1,0 +1,50 @@
+{
+  "version": 2,
+  "state": {
+    "settings": {
+      "enabled": false,
+      "limits": {
+        "runs": null,
+        "cutoff": null
+      }
+    },
+    "chain": {
+      "_tag": "Idle",
+      "ended": {
+        "_tag": "TurnedOff",
+        "running": null
+      },
+      "history": [
+        {
+          "item": "1",
+          "title": "Add a Bashly maintenance CLI for the Earbuilder container, shell, and Claude Code",
+          "root": "runs/2026-12-27T15-20-21-973Z-implementation-1",
+          "outcome": {
+            "_tag": "Halted",
+            "park": {
+              "_tag": "ParkFailed",
+              "message": "git commit -q --no-verify -m Work of a halted implementation run of item #1 (2026-12-27T15-20-21-973Z-implementation-1)\n\nInterloq made this commit after the run halted, with --no-verify, skipping the repository's hooks, so the run's work is kept on the branch interloq/halted/1/2026-12-27T15-20-21-973Z-implementation-1.\n\nThe committed work was not checked: this commit skipped the project's hooks.\n\nInterloq-Parked: 2026-12-27T15-20-21-973Z-implementation-1 --pathspec-from-file=/workspace/.git/plan-review-park-1798384898323-30 --pathspec-file-nul failed: Author identity unknown\n\n*** Please tell me who you are.\n\nRun\n\n  git config --global user.email \"you@example.com\"\n  git config --global user.name \"Your Name\"\n\nto set your account's default identity.\nOmit --global to set the identity only in this repository.\n\nfatal: unable to auto-detect email address (got 'node@51585a9c30df.(none)')"
+            }
+          },
+          "returned": {
+            "_tag": "Returned"
+          }
+        }
+      ]
+    },
+    "generation": 1,
+    "queue": {
+      "source": "backlog",
+      "entries": [],
+      "applied": []
+    }
+  },
+  "preparation": {
+    "settings": {
+      "enabled": false,
+      "generation": 0
+    },
+    "failures": [],
+    "released": []
+  }
+}

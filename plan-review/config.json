@@ -1,5 +1,8 @@
 {
   "suiteCommand": "make -C builder test",
+  "ignorePaths": [
+    "scratch/"
+  ],
   "tracker": {
     "kind": "github",
     "owner": "mackler",
