@@ -1,1 +1,10 @@
 /.personal-vocabulary/
+
+# Emacs simple and numbered backups, auto-saves, and edit locks (any directory).
+*~
+\#*\#
+.\#*
+# Recovery manifests and session locks.
+auto-save-list/
+.saves-*
+.emacs.desktop.lock
