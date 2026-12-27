@@ -1,5 +1,14 @@
 [
   {
+    "statementMeanings": {
+      "Máš si obliecť kabát.": "You should put on your coat.",
+      "Máš si vyzliecť kabát.": "You should take off your coat.",
+      "Nemám ani poňatia, čo si mám obliecť.": "I have no idea what to put on.",
+      "Nemám ani poňatia, čo si mám vyzliecť.": "I have no idea what to take off.",
+      "Pozri sa na vešiak.": "Look at the coat stand.",
+      "Stále by ti hovorili, kam máš ísť a čo si máš obliecť.": "They would keep telling you where you should go and what you should put on.",
+      "Stále by ti hovorili, kam máš ísť a čo si máš vyzliecť.": "They would keep telling you where you should go and what you should take off."
+    },
     "version": 1,
     "name": "Getting dressed",
     "form": "obliecť",
@@ -26,68 +35,67 @@
       "fbcd96523fb5ca385669.png",
       "5167be2ad1850f09f8ef.png"
     ],
-    "visualSequences": {
-      "fbcd96523fb5ca385669.png": [
-        "f78991551b60ddb6545b.png",
-        "e0b49ae5ce8c5f64bd57.png"
-      ],
-      "5167be2ad1850f09f8ef.png": [
-        "e0b49ae5ce8c5f64bd57.png",
-        "f78991551b60ddb6545b.png"
-      ],
-      "0770de4b26611c866db1.png": [
-        "36215241f0e5006ac903.png",
-        "54b86f574d4dd5bb2994.png"
-      ],
-      "f1c5173636fb9b63526e.png": [
-        "54b86f574d4dd5bb2994.png",
-        "36215241f0e5006ac903.png"
-      ]
-    },
     "steps": [
       {
         "text": "obliecť",
         "contrast": "vyzliecť",
-        "derivation": "Isolated sound; garment understood."
+        "derivation": "Isolated sound; garment understood.",
+        "meaning": "put on (clothing)",
+        "contrastMeaning": "take off (clothing)"
       },
       {
         "text": "obliecť si",
         "contrast": "vyzliecť si",
-        "derivation": "Add the reflexive pronoun."
+        "derivation": "Add the reflexive pronoun.",
+        "meaning": "to get dressed",
+        "contrastMeaning": "to get undressed"
       },
       {
         "text": "čo si obliecť",
         "contrast": "čo si vyzliecť",
-        "derivation": "Introduce the choice of garment."
+        "derivation": "Introduce the choice of garment.",
+        "meaning": "what to put on",
+        "contrastMeaning": "what to take off"
       },
       {
         "text": "čo si máš obliecť",
         "contrast": "čo si máš vyzliecť",
-        "derivation": "Embedded question extracted from source."
+        "derivation": "Embedded question extracted from source.",
+        "meaning": "what you should put on",
+        "contrastMeaning": "what you should take off"
       },
       {
         "text": "Hovorili by ti, čo si máš obliecť.",
         "contrast": "Hovorili by ti, čo si máš vyzliecť.",
-        "derivation": "Introduce reported advice."
+        "derivation": "Introduce reported advice.",
+        "meaning": "They would tell you what to put on.",
+        "contrastMeaning": "They would tell you what to take off."
       },
       {
         "text": "Stále by ti hovorili, čo si máš obliecť.",
         "contrast": "Stále by ti hovorili, čo si máš vyzliecť.",
-        "derivation": "Restore the frequency adverb."
+        "derivation": "Restore the frequency adverb.",
+        "meaning": "They would keep telling you what to put on.",
+        "contrastMeaning": "They would keep telling you what to take off."
       },
       {
         "text": "Stále by ti hovorili, kam ísť a čo si máš obliecť.",
         "contrast": "Stále by ti hovorili, kam ísť a čo si máš vyzliecť.",
-        "derivation": "Coordinate the two choices."
+        "derivation": "Coordinate the two choices.",
+        "meaning": "They would keep telling you where to go and what to put on.",
+        "contrastMeaning": "They would keep telling you where to go and what to take off."
       },
       {
         "text": "Stále by ti hovorili, kam máš ísť a čo si máš obliecť.",
         "contrast": "Stále by ti hovorili, kam máš ísť a čo si máš vyzliecť.",
-        "derivation": "Complete published speech, quotation delimiters removed."
+        "derivation": "Complete published speech, quotation delimiters removed.",
+        "meaning": "They would keep telling you where you should go and what you should put on.",
+        "contrastMeaning": "They would keep telling you where you should go and what you should take off."
       }
     ],
     "groups": [
       {
+        "questionPreparation": [],
         "level": "short",
         "source": {
           "locator": "train rozpravky:aladin46:aladin46-p12s2",
@@ -135,6 +143,32 @@
         }
       },
       {
+        "questionPreparation": [
+          {
+            "text": "šípka",
+            "meaning": "an arrow"
+          },
+          {
+            "text": "Ukazuje šípka",
+            "meaning": "Does the arrow show"
+          },
+          {
+            "text": "tú činnosť",
+            "meaning": "that action"
+          },
+          {
+            "text": "o ktorej sa hovorí",
+            "meaning": "which is being talked about"
+          },
+          {
+            "text": "pri výbere oblečenia",
+            "meaning": "when choosing clothes"
+          },
+          {
+            "text": "Ukazuje šípka tú činnosť, o ktorej sa hovorí pri výbere oblečenia?",
+            "meaning": "Does the arrow show the action being discussed when choosing clothes?"
+          }
+        ],
         "level": "authentic",
         "source": {
           "locator": "train rozpravky:aladin46:aladin46-p12s2",
@@ -182,6 +216,32 @@
         }
       },
       {
+        "questionPreparation": [
+          {
+            "text": "šípka",
+            "meaning": "an arrow"
+          },
+          {
+            "text": "Ukazuje šípka",
+            "meaning": "Does the arrow show"
+          },
+          {
+            "text": "tú činnosť",
+            "meaning": "that action"
+          },
+          {
+            "text": "o ktorej sa hovorí",
+            "meaning": "which is being talked about"
+          },
+          {
+            "text": "pri výbere oblečenia",
+            "meaning": "when choosing clothes"
+          },
+          {
+            "text": "Ukazuje šípka tú činnosť, o ktorej sa hovorí pri výbere oblečenia?",
+            "meaning": "Does the arrow show the action being discussed when choosing clothes?"
+          }
+        ],
         "level": "transfer",
         "source": {
           "locator": "6366542",
@@ -231,6 +291,15 @@
     ]
   },
   {
+    "statementMeanings": {
+      "Bodka je nad doskou.": "The dot is above the board.",
+      "Bodka je pod doskou.": "The dot is below the board.",
+      "Dvakrát sa mi nad vodou omotal okolo krku a prehodil sa na chrbát.": "Twice he wrapped himself around my neck above water and rolled onto his back.",
+      "Dvakrát sa mi pod vodou omotal okolo krku a prehodil sa na chrbát.": "Twice he wrapped himself around my neck under water and rolled onto his back.",
+      "Na obrázkoch vidíš dve dosky.": "You can see two boards in the pictures.",
+      "Podľa triezvych odhadov sa nad železobetónovým obalom nachádzajú najmenej 4 tony rádioaktívneho prachu.": "According to conservative estimates, there are at least four tonnes of radioactive dust above the reinforced concrete casing.",
+      "Podľa triezvych odhadov sa pod železobetónovým obalom nachádzajú najmenej 4 tony rádioaktívneho prachu.": "According to conservative estimates, there are at least four tonnes of radioactive dust under the reinforced concrete casing."
+    },
     "version": 1,
     "name": "Relative position",
     "form": "pod",
@@ -257,56 +326,74 @@
       "241210f720ba7f3ecfcb.png",
       "c6cff685dccccec04c41.png"
     ],
-    "visualSequences": {},
     "steps": [
       {
         "text": "pod",
         "contrast": "nad",
-        "derivation": "Isolated preposition; hear the following phrase for the case frame."
+        "derivation": "Isolated preposition; hear the following phrase for the case frame.",
+        "meaning": "under",
+        "contrastMeaning": "above"
       },
       {
         "text": "pod obalom",
         "contrast": "nad obalom",
-        "derivation": "Shortened instrumental complement."
+        "derivation": "Shortened instrumental complement.",
+        "meaning": "under the casing",
+        "contrastMeaning": "above the casing"
       },
       {
         "text": "pod železobetónovým obalom",
         "contrast": "nad železobetónovým obalom",
-        "derivation": "Source phrase with adjective restored."
+        "derivation": "Source phrase with adjective restored.",
+        "meaning": "under the reinforced concrete casing",
+        "contrastMeaning": "above the reinforced concrete casing"
       },
       {
         "text": "Prach je pod železobetónovým obalom.",
         "contrast": "Prach je nad železobetónovým obalom.",
-        "derivation": "Add the located material and copula."
+        "derivation": "Add the located material and copula.",
+        "meaning": "The dust is under the reinforced concrete casing.",
+        "contrastMeaning": "The dust is above the reinforced concrete casing."
       },
       {
         "text": "Rádioaktívny prach sa nachádza pod železobetónovým obalom.",
         "contrast": "Rádioaktívny prach sa nachádza nad železobetónovým obalom.",
-        "derivation": "Name the material precisely and use the published predicate."
+        "derivation": "Name the material precisely and use the published predicate.",
+        "meaning": "Radioactive dust is located under the reinforced concrete casing.",
+        "contrastMeaning": "Radioactive dust is located above the reinforced concrete casing."
       },
       {
         "text": "Podľa odhadov sa pod železobetónovým obalom nachádza rádioaktívny prach.",
         "contrast": "Podľa odhadov sa nad železobetónovým obalom nachádza rádioaktívny prach.",
-        "derivation": "Introduce the estimate and restore source word order."
+        "derivation": "Introduce the estimate and restore source word order.",
+        "meaning": "According to estimates, radioactive dust is located under the reinforced concrete casing.",
+        "contrastMeaning": "According to estimates, radioactive dust is located above the reinforced concrete casing."
       },
       {
         "text": "Podľa odhadov sa pod železobetónovým obalom nachádzajú tony rádioaktívneho prachu.",
         "contrast": "Podľa odhadov sa nad železobetónovým obalom nachádzajú tony rádioaktívneho prachu.",
-        "derivation": "Introduce the unit and its genitive complement."
+        "derivation": "Introduce the unit and its genitive complement.",
+        "meaning": "According to estimates, there are tonnes of radioactive dust under the reinforced concrete casing.",
+        "contrastMeaning": "According to estimates, there are tonnes of radioactive dust above the reinforced concrete casing."
       },
       {
         "text": "Podľa odhadov sa pod železobetónovým obalom nachádzajú 4 tony rádioaktívneho prachu.",
         "contrast": "Podľa odhadov sa nad železobetónovým obalom nachádzajú 4 tony rádioaktívneho prachu.",
-        "derivation": "Add the amount."
+        "derivation": "Add the amount.",
+        "meaning": "According to estimates, there are four tonnes of radioactive dust under the reinforced concrete casing.",
+        "contrastMeaning": "According to estimates, there are four tonnes of radioactive dust above the reinforced concrete casing."
       },
       {
         "text": "Podľa triezvych odhadov sa pod železobetónovým obalom nachádzajú najmenej 4 tony rádioaktívneho prachu.",
         "contrast": "Podľa triezvych odhadov sa nad železobetónovým obalom nachádzajú najmenej 4 tony rádioaktívneho prachu.",
-        "derivation": "Restore the two qualifications of estimate and amount."
+        "derivation": "Restore the two qualifications of estimate and amount.",
+        "meaning": "According to conservative estimates, there are at least four tonnes of radioactive dust under the reinforced concrete casing.",
+        "contrastMeaning": "According to conservative estimates, there are at least four tonnes of radioactive dust above the reinforced concrete casing."
       }
     ],
     "groups": [
       {
+        "questionPreparation": [],
         "level": "short",
         "source": {
           "locator": "dev wikipedia:cernobyl009:cernobyl009-p6s3",
@@ -354,6 +441,7 @@
         }
       },
       {
+        "questionPreparation": [],
         "level": "authentic",
         "source": {
           "locator": "dev wikipedia:cernobyl009:cernobyl009-p6s3",
@@ -401,6 +489,7 @@
         }
       },
       {
+        "questionPreparation": [],
         "level": "transfer",
         "source": {
           "locator": "train mojaprvalaska:laa078:laska078-p5s2",
@@ -450,6 +539,13 @@
     ]
   },
   {
+    "statementMeanings": {
+      "Bratia pracovali spolu.": "The brothers worked together.",
+      "Jeho rodina sa v roku 1880 presťahovala do Mníchova, kde jeho otec a jeho strýko otvorili vlastnú továreň.": "In 1880 his family moved to Munich, where his father and his uncle opened their own factory.",
+      "Jeho rodina sa v roku 1880 presťahovala do Mníchova, kde jeho otec a jeho strýko zatvorili vlastnú továreň.": "In 1880 his family moved to Munich, where his father and his uncle closed their own factory.",
+      "Muži otvorili vlastnú továreň.": "The men opened their own factory.",
+      "Muži zatvorili vlastnú továreň.": "The men closed their own factory."
+    },
     "version": 1,
     "name": "Starting operations",
     "form": "otvorili",
@@ -464,51 +560,67 @@
     "visual": "none",
     "pictures": [],
     "prepPictures": [],
-    "visualSequences": {},
     "steps": [
       {
         "text": "otvorili",
         "contrast": "zatvorili",
-        "derivation": "Sound of the past form; institutional sense requires the next phrase."
+        "derivation": "Sound of the past form; institutional sense requires the next phrase.",
+        "meaning": "they opened",
+        "contrastMeaning": "they closed"
       },
       {
         "text": "otvorili vlastnú továreň",
         "contrast": "zatvorili vlastnú továreň",
-        "derivation": "Published predicate and its object."
+        "derivation": "Published predicate and its object.",
+        "meaning": "they opened their own factory",
+        "contrastMeaning": "they closed their own factory"
       },
       {
         "text": "Otec a strýko otvorili vlastnú továreň.",
         "contrast": "Otec a strýko zatvorili vlastnú továreň.",
-        "derivation": "Introduce both agents."
+        "derivation": "Introduce both agents.",
+        "meaning": "The father and uncle opened their own factory.",
+        "contrastMeaning": "The father and uncle closed their own factory."
       },
       {
         "text": "Jeho otec a jeho strýko otvorili vlastnú továreň.",
         "contrast": "Jeho otec a jeho strýko zatvorili vlastnú továreň.",
-        "derivation": "Identify whose relatives are meant."
+        "derivation": "Identify whose relatives are meant.",
+        "meaning": "His father and his uncle opened their own factory.",
+        "contrastMeaning": "His father and his uncle closed their own factory."
       },
       {
         "text": "V Mníchove jeho otec a jeho strýko otvorili vlastnú továreň.",
         "contrast": "V Mníchove jeho otec a jeho strýko zatvorili vlastnú továreň.",
-        "derivation": "Add the location."
+        "derivation": "Add the location.",
+        "meaning": "In Munich his father and his uncle opened their own factory.",
+        "contrastMeaning": "In Munich his father and his uncle closed their own factory."
       },
       {
         "text": "Presťahovali sa do Mníchova, kde jeho otec a jeho strýko otvorili vlastnú továreň.",
         "contrast": "Presťahovali sa do Mníchova, kde jeho otec a jeho strýko zatvorili vlastnú továreň.",
-        "derivation": "Introduce the move and link its destination to the factory."
+        "derivation": "Introduce the move and link its destination to the factory.",
+        "meaning": "They moved to Munich, where his father and his uncle opened their own factory.",
+        "contrastMeaning": "They moved to Munich, where his father and his uncle closed their own factory."
       },
       {
         "text": "Jeho rodina sa presťahovala do Mníchova, kde jeho otec a jeho strýko otvorili vlastnú továreň.",
         "contrast": "Jeho rodina sa presťahovala do Mníchova, kde jeho otec a jeho strýko zatvorili vlastnú továreň.",
-        "derivation": "Identify the moving family explicitly."
+        "derivation": "Identify the moving family explicitly.",
+        "meaning": "His family moved to Munich, where his father and his uncle opened their own factory.",
+        "contrastMeaning": "His family moved to Munich, where his father and his uncle closed their own factory."
       },
       {
         "text": "Jeho rodina sa v roku 1880 presťahovala do Mníchova, kde jeho otec a jeho strýko otvorili vlastnú továreň.",
         "contrast": "Jeho rodina sa v roku 1880 presťahovala do Mníchova, kde jeho otec a jeho strýko zatvorili vlastnú továreň.",
-        "derivation": "Restore the date of the move."
+        "derivation": "Restore the date of the move.",
+        "meaning": "In 1880 his family moved to Munich, where his father and his uncle opened their own factory.",
+        "contrastMeaning": "In 1880 his family moved to Munich, where his father and his uncle closed their own factory."
       }
     ],
     "groups": [
       {
+        "questionPreparation": [],
         "level": "short",
         "source": {
           "locator": "dev wikipedia:wiki1599:wiki1599-p1s3",
@@ -556,6 +668,7 @@
         }
       },
       {
+        "questionPreparation": [],
         "level": "authentic",
         "source": {
           "locator": "dev wikipedia:wiki1599:wiki1599-p1s3",

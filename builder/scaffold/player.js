@@ -34,7 +34,7 @@ function start(data) {
   function log(type,extra={}){db.events.push({type,time:new Date().toISOString(),...db.active,...extra});save();}
   function stop(){playback++;if(sound){sound.pause();sound=null;}}
   function play(text,slow=false,next=null,complete=false){
-    stop();const profile=data.audio.speeds[slow?'slow':db.speed];
+    stop();const profile=data.audio.speeds[slow?'careful':db.speed];
     const name=complete?text:profile.assets[text];sound=new Audio('media/'+name);
     if(next)sound.onended=next;
     sound.play().catch(()=>{notice.textContent='Playback could not start. Check the media files and press Play again.';});
@@ -48,17 +48,7 @@ function start(data) {
   function picture(name,parent){
     if(!name)return;
     const img=node('img',undefined,parent);img.src='media/'+name;img.alt='Listening scene';
-    const frames=plans[db.active.pi].visualSequences?.[name];
-    if(frames?.length){
-      const btn=button('Play ordered frames',()=>{
-        if(db.active.mode==='assessment' && !db.active.locked)aid('ordered frames');else log('visual-replay');
-        btn.disabled=true;let i=0;
-        const tick=()=>{if(!img.isConnected)return;
-          if(i===frames.length){img.src='media/'+name;btn.disabled=false;return;}
-          img.src='media/'+frames[i++];setTimeout(tick,900);
-        };tick();
-      },parent);
-    }
+
   }
   function clear(){stop();replayStudy=null;view.replaceChildren();notice.textContent="";}
   function shuffled(ids){const result=ids.slice();for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}return result;}
@@ -70,9 +60,12 @@ function start(data) {
     }
     db.active={pi,mode:'study',step};log('navigate',{reason});draw();
   }
-  function openGroup(pi,gi,reason='manual'){
+  function openGroup(pi,gi,reason='manual',prepared=false){
     const g=plans[pi].groups[gi],key=pi+'/'+gi;
     if(!g.reviewed){notice.textContent='Independent group review is pending. Preparation is available.';return;}
+    if(g.questionPreparation?.length && !prepared && !db.rounds[key]?.remaining.length){
+      db.active={pi,gi,mode:'question-study',part:0};log('question-preparation');draw();return;
+    }
     if(!db.rounds[key] || db.rounds[key].remaining.length===0){
       db.rounds[key]={number:(db.rounds[key]?.number||0)+1,remaining:shuffled(g.items.map(x=>x.id))};
     }
@@ -160,12 +153,24 @@ function start(data) {
         }
         update();return update;
       }
-      const meaning=disclosure('meaning','meaning',()=>contrastSelected?p.contrastMeaning:p.meaning);
+      const meaning=disclosure('meaning','meaning',()=>contrastSelected?st.contrastMeaning:st.meaning);
       const transcript=disclosure('Slovak','transcript',()=>contrastSelected?st.contrast:st.text);
       function refreshDisclosures(){meaning();transcript();}
       if(a.step>0)button('Shorter expression',()=>study(a.pi,a.step-1));
       if(!last)button('Expand expression',()=>study(a.pi,a.step+1));
       p.groups.forEach((g,gi)=>button('Try '+g.level+' group',()=>openGroup(a.pi,gi)));
+      button('Other paths',home);return;
+    }
+    if(a.mode==='question-study'){
+      const segments=p.groups[a.gi].questionPreparation,part=segments[a.part];
+      node('h2','Prepare the assessment question');
+      node('p','Read the coat pictures from left to right as one action. You will hear a statement and decide whether the pictured action matches.');
+      const card=node('section');node('p',part.text,card).lang='sk';node('p',part.meaning,card);
+      replayStudy=()=>play(part.text);button('Hear question phrase',replayStudy,card,true);
+      function move(index){a.part=index;save();draw();play(segments[index].text);}
+      if(a.part>0)button('Previous phrase',()=>move(a.part-1));
+      if(a.part+1<segments.length)button('Next phrase',()=>move(a.part+1));
+      else button('Start assessment',()=>openGroup(a.pi,a.gi,'after question preparation',true));
       button('Other paths',home);return;
     }
     if(a.mode==='decision'){
@@ -176,13 +181,16 @@ function start(data) {
     const g=p.groups[a.gi],e=g.items.find(x=>x.id===a.item);
     node('h2','Listening assessment');
     const card=node('section');picture(e.image,card);
+    if(p.visual==='coat')node('p',e.id==='control'
+      ? 'Look at the hook itself in either panel. The same hook appears in both.'
+      : 'Read left to right. The two panels show the beginning and end of one action.',card);
     function listen(slow){
       if(a.heard || slow)aid(slow?'slower':'replay');
       if(!a.heard){
         const fresh=a.item!=='control' && markSource(g.source);
         checkpoint({heard:true,firstSource:fresh});
         log('presented',{rate:db.speed,interval:db.pause});
-        if(db.speed==='slow')aid('reduced rate');
+        if(db.speed!=='normal')aid('reduced rate');
       }
       play(e.statement,slow,()=>play(e.question,slow,()=>{
         checkpoint({completePrompt:true});log('prompt-complete');
@@ -200,7 +208,7 @@ function start(data) {
       }
       button('Written word',()=>reveal('word',p.form),help);button('Written phrase',()=>reveal('phrase',p.steps[1].text),help);
       button('Transcript',()=>{markSource(g.source);reveal('transcript',e.statement+' '+e.question);},help);
-      button('Meaning',()=>reveal('meaning',p.meaning),help);
+      if(p.statementMeanings?.[e.statement])button('Statement meaning',()=>reveal('meaning',p.statementMeanings[e.statement]),help);
       const response=node('textarea',undefined,card);response.placeholder='Optional transcription of your spoken answer';response.setAttribute('aria-label','Your answer');
       button('Save response and hear answer',()=>{
         if(!a.completePrompt){notice.textContent='Hear the complete statement and question before recording a response. Replay the prompt if interrupted.';return;}

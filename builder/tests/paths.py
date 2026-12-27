@@ -19,7 +19,7 @@ class LearningPaths(unittest.TestCase):
     def test_recordings_for_each_speed(self):
         media=ROOT/'demo/listening-paths'
         data=json.loads((media/'audio.json').read_text())
-        for speed in ('slow','normal','fast'):
+        for speed in ('careful','slow','normal'):
             profile=data['speeds'][speed]
             self.assertEqual(set(profile['assets']),set(data['assets']))
             self.assertTrue(all((media/'media'/f).is_file() for f in profile['assets'].values()))
@@ -32,6 +32,23 @@ class LearningPaths(unittest.TestCase):
                 self.assertTrue(all(len(x['answers'])==2 for x in g['pairs']))
                 self.assertIn('control',{e['id'] for e in g['items']})
                 self.assertTrue(any(v.get('Wrong') for v in g['probes'].values()))
+    def test_question_preparation_and_meanings(self):
+        coat=self.paths[0]
+        for group in coat['groups'][1:]:
+            segments=group['questionPreparation']
+            self.assertEqual({pair['question'] for pair in group['pairs']},{segments[-1]['text']})
+            self.assertGreater(len(segments),2)
+            audio=json.loads((ROOT/'demo/listening-paths/audio.json').read_text())
+            for segment in segments:
+                self.assertTrue(segment['meaning'].strip())
+                self.assertIn(segment['text'],audio['assets'])
+        for plan in self.paths:
+            for group in plan['groups']:
+                for pair in group['pairs']:
+                    for side in ('statement','variant'):
+                        self.assertTrue(plan['statementMeanings'][pair[side]].strip())
+        del coat['steps'][2]['contrastMeaning']
+        with self.assertRaisesRegex(ValueError,'translation'):validate(coat)
     def test_exact_form_and_transfer_identity(self):
         p=self.paths[0]
         changed=copy.deepcopy(p);changed['steps'][1]['text']='obliekať si kabát'

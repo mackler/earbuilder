@@ -14,6 +14,9 @@ def play_prompt():
     # Simulated listener seeks through actual MP3s; the browser must still
     # dispatch both native ended events before the app accepts a response.
     d.execute_script("if(!window.__nativeAudio){window.__nativeAudio=Audio;window.Audio=function(url){return window.__clip=new window.__nativeAudio(url)}}")
+    if db()['active']['mode']=='question-study':
+        for _ in range(5):click('Next phrase')
+        click('Start assessment')
     click('Play prompt')
     wait=WebDriverWait(d,10)
     for n in range(2):
@@ -37,10 +40,22 @@ try:
         assert matched[:2]==[True,1],matched
         return matched[2]
     click('Hear expression')
-    for speed in ['slow','fast','normal']:
+    for speed in ['careful','slow','normal']:
         d.find_element(By.CSS_SELECTOR,f'#speeds input[value="{speed}"]').click()
         check_clip('text')
-    click('Show meaning');click('Hide meaning')
+    click('Show meaning')
+    click('Expand expression')
+    assert d.find_element(By.ID,'study-meaning').text=='to get dressed'
+    click('Hear contrast')
+    assert d.find_element(By.ID,'study-meaning').text=='to get undressed'
+    click('Hide meaning');click('Shorter expression')
+    click('Try authentic group')
+    for _ in range(5):click('Next phrase')
+    assert 'Does the arrow show the action' in d.find_element(By.ID,'view').text
+    click('Start assessment')
+    assert d.find_element(By.TAG_NAME,'h2').text=='Listening assessment'
+    d.execute_script("localStorage.clear()");d.refresh();click('Getting dressed')
+    d.execute_script("window.__nativeAudio=Audio;window.Audio=function(url){return window.__clip=new window.__nativeAudio(url)}")
     click('Show Slovak')
     for _ in range(3):
         click('Expand expression');click('Hear expression')

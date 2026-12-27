@@ -25,6 +25,8 @@ def validate(p):
     require(steps[-1]['text']==p['source']['text'].strip(' “”.«»') or
             steps[-1]['text'].strip(' “”.«»')==p['source']['text'].strip(' “”.«»'),'Final expression must preserve published wording')
     for st in steps:
+        require(all(isinstance(st.get(k),str) and st[k].strip() for k in ('meaning','contrastMeaning')),
+                'Each expression and contrast needs a complete translation')
         require(st['derivation'].strip() and re.search(pattern,st['text']),'Missing exact form or derivation')
         require((st.get('alternative',p['contrast'])==p['contrast'] or bool(st.get('contrastChange'))) and re.sub(pattern,st.get('alternative',p['contrast']),st['text'],count=1)==st['contrast'],'Incorrect preparatory contrast')
     for number,(before,after) in enumerate(zip(steps,steps[1:]),start=2):
