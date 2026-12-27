@@ -30,3 +30,5 @@ quotations or certified Slovak-language evaluation data.
 ## Use the experimental application
 
 Open the [clinical listening deck](builder/demo/clinical-deck/index.html), or use the [authoring and learning guide](builder/README.md) to enter a word, inspect its forms, request a proposal and record practice. The local CLI supports independent review and retains rejected revisions. [Milestone results](docs/experiments/experimental-vocabulary-builder-results.md)
+
+For shorter listening practice, [start with an isolated expression and build up to a published sentence](builder/demo/listening-paths/index.html). The progressive player includes aural hints, short groups and optional transcript disclosure.

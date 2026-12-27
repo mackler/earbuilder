@@ -1,0 +1,54 @@
+"""Real-browser test. Run with python3; requires Selenium, Chromium and chromedriver."""
+from pathlib import Path
+import json,sys
+from selenium import webdriver
+from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+root=Path(__file__).resolve().parents[1]
+options=webdriver.ChromeOptions()
+for arg in ['--headless','--no-sandbox','--disable-dev-shm-usage','--autoplay-policy=no-user-gesture-required']:options.add_argument(arg)
+d=webdriver.Chrome(options=options,service=Service('/usr/bin/chromedriver'))
+def click(label):d.find_element(By.XPATH,f"//button[normalize-space(.)='{label}']").click()
+def play_prompt():
+    # Simulated listener seeks through actual MP3s; the browser must still
+    # dispatch both native ended events before the app accepts a response.
+    d.execute_script("if(!window.__nativeAudio){window.__nativeAudio=Audio;window.Audio=function(url){return window.__clip=new window.__nativeAudio(url)}}")
+    click('Play prompt')
+    wait=WebDriverWait(d,10)
+    for n in range(2):
+        wait.until(lambda driver: driver.execute_script("return !!window.__clip && Number.isFinite(window.__clip.duration)"))
+        old=d.execute_script("window.__clip.currentTime=Math.max(0,window.__clip.duration-.08);return window.__clip.src")
+        if n==0:wait.until(lambda driver:driver.execute_script("return window.__clip.src")!=old)
+    wait.until(lambda driver:db()['active'].get('completePrompt'))
+def db():return d.execute_script("return JSON.parse(localStorage.getItem('slovak-paths-'+window.LESSONS.version))")
+try:
+    d.get((root/'demo/listening-paths/index.html').as_uri())
+    click('Getting dressed');click('Hear expression');click('Show meaning');click('Expand expression');click('Try short group')
+    assert d.find_element(By.ID,'notice').text==''
+    play_prompt();d.find_element(By.TAG_NAME,'summary').click()
+    click('Focus phrase');click('Save response and hear answer');click('Correct')
+    assert any(e.get('evidence')=='Assisted' for e in db()['events'] if e['type']=='result')
+    click('Continue practice');pending=db()['active']['item'];d.refresh();assert db()['active']['item']==pending
+    for _ in range(4):
+        play_prompt();click('Save response and hear answer');click('Correct');click('Continue practice')
+    assert len({e['item'] for e in db()['events'] if e['type']=='result'})==5
+    play_prompt();click('Save response and hear answer')
+    from selenium.webdriver.support.ui import Select
+    Select(d.find_element(By.CSS_SELECTOR,'section select')).select_by_value('Sound');click('Incorrect')
+    assert db()['active']['nextMode']=='study';click('Hear shorter material')
+    assert db()['active']['step']==0
+    click('Try short group')
+    # Replay the WHOLE remaining round, then one fresh unaided round if needed.
+    # The earlier simulated miss remains recorded; do not clear it to force a pass.
+    for _ in range(10):
+        play_prompt();click('Save response and hear answer');click('Correct')
+        if db()['active']['reason'].startswith('The complete group was heard'):break
+        click('Continue practice')
+    assert db()['active']['nextStep']==1 and db()['active']['nextMode']=='group'
+    events=db()['events']
+    if len(sys.argv)>1:
+        Path(sys.argv[1]).write_text(json.dumps(dict(version=d.execute_script('return window.LESSONS.version'),**db())))
+    print(json.dumps(dict(simulated=True,first_round_items=5,distinct_items=5,assistance_logged=True,
+             decisions=[e['decision'] for e in events if e['type']=='decision'],retreated_to='isolated expression',advanced_to='authentic group')))
+finally:d.quit()

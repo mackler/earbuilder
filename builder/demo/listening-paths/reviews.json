@@ -1,0 +1,42 @@
+{
+  "df64bdb842e6e67b4fa5da1241173c3bfc6bde11158c82f9f81fd4347e64ff03": {
+    "verdict": "pass",
+    "reviewer": "independent model, initial frozen packet",
+    "evidence": "initial-verdicts.json"
+  },
+  "8a3191c6e2f2a3b6ea6f848aae083a58c3583b569f311310b5c2ba70932b8dae": {
+    "verdict": "pass",
+    "reviewer": "independent model, initial frozen packet",
+    "evidence": "initial-verdicts.json"
+  },
+  "db175cc2dd93fae99196024d28be1dc196952be320900dae7f2b127ce9076626": {
+    "verdict": "pass",
+    "reviewer": "independent model, initial frozen packet",
+    "evidence": "initial-verdicts.json"
+  },
+  "ab909dc678d8e52af4a8928905199a3f95eed4fe70093e79d8ba8e3511020a05": {
+    "verdict": "pass",
+    "reviewer": "independent model, initial frozen packet",
+    "evidence": "initial-verdicts.json"
+  },
+  "0653fda500a179f92eb4453e73b2a090b70407b5305ced1ec2ebb3bacb51a3ef": {
+    "verdict": "pass",
+    "reviewer": "independent model, initial frozen packet",
+    "evidence": "initial-verdicts.json"
+  },
+  "cf3025282ed40a3da7421819e790719842dacce4c47b7ee193601828d0ca182a": {
+    "verdict": "pass",
+    "reviewer": "independent model, initial frozen packet",
+    "evidence": "initial-verdicts.json"
+  },
+  "d39086b9cf0faf9389bd0422ce7a2114bd8eb4aa43f121edc14b12b08012ce45": {
+    "verdict": "pass",
+    "reviewer": "independent model, final factory revision",
+    "evidence": "final-repair-verdict.json"
+  },
+  "2955508c96bf8f189819808ddeb54c332dbf8dc532a569be5b9a003cfa1c01d1": {
+    "verdict": "pass",
+    "reviewer": "independent model, initial frozen packet",
+    "evidence": "initial-verdicts.json"
+  }
+}

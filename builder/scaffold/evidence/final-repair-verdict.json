@@ -1,0 +1,9 @@
+{
+  "verdict": "Pass for the likely institutional reading",
+  "matched": 5,
+  "total": 5,
+  "lexical_reason": "Otvorili vlastnú továreň most naturally suggests starting operations. Zatvorili vlastnú továreň suggests ceasing operations, possibly temporarily. Both verbs also allow a physical-access reading. Neither starting a new enterprise nor permanently ending it follows logically. Skôr asks which reading is likelier.",
+  "derivation": "The published clause has his father and his uncle opening their own factory. Muži generalizes the two agents and the probe retains otvorili vlastnú továreň. Closing is an evaluator-created substitution, not a published event.",
+  "targeted_control": "Holding the factory and agents fixed and swapping only otvorili for zatvorili reverses both answers. Reversing the question within each sentence also reverses the answer. This tests sensitivity to the lexical contrast but can be solved by word association alone.",
+  "additional_control": "Bratia pracovali spolu supports Nie to whether each worked alone. It checks a separate contrast. The published wording does not establish that the father and uncle were brothers."
+}

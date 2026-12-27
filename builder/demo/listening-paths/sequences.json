@@ -1,0 +1,542 @@
+[
+  {
+    "version": 1,
+    "name": "Getting dressed",
+    "form": "obliecť",
+    "contrast": "vyzliecť",
+    "meaning": "put on (clothing)",
+    "contrastMeaning": "take off (clothing)",
+    "source": {
+      "locator": "train rozpravky:aladin46:aladin46-p12s2",
+      "text": "“ Stále by ti hovorili, kam máš ísť a čo si máš obliecť.“",
+      "edition": "UD Slovak-SNK r2.15, Gajdošová, Šimková et al., converted by Daniel Zeman; CC BY-SA 4.0"
+    },
+    "visual": "coat",
+    "pictures": [
+      [
+        "fbcd96523fb5ca385669.png",
+        "5167be2ad1850f09f8ef.png"
+      ],
+      [
+        "0770de4b26611c866db1.png",
+        "f1c5173636fb9b63526e.png"
+      ]
+    ],
+    "prepPictures": [
+      "fbcd96523fb5ca385669.png",
+      "5167be2ad1850f09f8ef.png"
+    ],
+    "visualSequences": {
+      "fbcd96523fb5ca385669.png": [
+        "f78991551b60ddb6545b.png",
+        "e0b49ae5ce8c5f64bd57.png"
+      ],
+      "5167be2ad1850f09f8ef.png": [
+        "e0b49ae5ce8c5f64bd57.png",
+        "f78991551b60ddb6545b.png"
+      ],
+      "0770de4b26611c866db1.png": [
+        "36215241f0e5006ac903.png",
+        "54b86f574d4dd5bb2994.png"
+      ],
+      "f1c5173636fb9b63526e.png": [
+        "54b86f574d4dd5bb2994.png",
+        "36215241f0e5006ac903.png"
+      ]
+    },
+    "steps": [
+      {
+        "text": "obliecť",
+        "contrast": "vyzliecť",
+        "derivation": "Isolated sound; garment understood."
+      },
+      {
+        "text": "obliecť si kabát",
+        "contrast": "vyzliecť si kabát",
+        "derivation": "Adapted reflexive phrase with explicit object."
+      },
+      {
+        "text": "čo si máš obliecť",
+        "contrast": "čo si máš vyzliecť",
+        "derivation": "Embedded question extracted from source."
+      },
+      {
+        "text": "Stále by ti hovorili, kam máš ísť a čo si máš obliecť.",
+        "contrast": "Stále by ti hovorili, kam máš ísť a čo si máš vyzliecť.",
+        "derivation": "Complete published speech, quotation delimiters removed."
+      }
+    ],
+    "groups": [
+      {
+        "level": "short",
+        "source": {
+          "locator": "train rozpravky:aladin46:aladin46-p12s2",
+          "text": "“ Stále by ti hovorili, kam máš ísť a čo si máš obliecť.“",
+          "edition": "UD Slovak-SNK r2.15, Gajdošová, Šimková et al., converted by Daniel Zeman; CC BY-SA 4.0"
+        },
+        "derivation": "Short teaching adaptation",
+        "estimates": {
+          "clauseStructure": "short clause or immediate relation",
+          "competingFacts": 2,
+          "grammar": "simplified supporting language",
+          "vocabularyFamiliarity": "unknown until learner reports",
+          "memory": "retain a clause while interpreting the question",
+          "inference": "map spoken distinction to scene"
+        },
+        "pairs": [
+          {
+            "statement": "Máš si obliecť kabát.",
+            "variant": "Máš si vyzliecť kabát.",
+            "question": "Robí to človek na obrázku?",
+            "answers": [
+              "Áno.",
+              "Nie."
+            ],
+            "image": "fbcd96523fb5ca385669.png",
+            "context": "0"
+          },
+          {
+            "statement": "Máš si obliecť kabát.",
+            "variant": "Máš si vyzliecť kabát.",
+            "question": "Robí to človek na obrázku?",
+            "answers": [
+              "Nie.",
+              "Áno."
+            ],
+            "image": "5167be2ad1850f09f8ef.png",
+            "context": "1"
+          }
+        ],
+        "control": {
+          "statement": "Pozri sa na vešiak.",
+          "question": "Má vešiak rukávy?",
+          "answer": "Nie.",
+          "image": "fbcd96523fb5ca385669.png"
+        }
+      },
+      {
+        "level": "authentic",
+        "source": {
+          "locator": "train rozpravky:aladin46:aladin46-p12s2",
+          "text": "“ Stále by ti hovorili, kam máš ísť a čo si máš obliecť.“",
+          "edition": "UD Slovak-SNK r2.15, Gajdošová, Šimková et al., converted by Daniel Zeman; CC BY-SA 4.0"
+        },
+        "derivation": "Published wording; surrounding quotation marks normalized for speech.",
+        "estimates": {
+          "clauseStructure": "embedded or coordinated",
+          "competingFacts": 2,
+          "grammar": "preserve source construction",
+          "vocabularyFamiliarity": "unknown until learner reports",
+          "memory": "retain a clause while interpreting the question",
+          "inference": "map spoken distinction to scene"
+        },
+        "pairs": [
+          {
+            "statement": "Stále by ti hovorili, kam máš ísť a čo si máš obliecť.",
+            "variant": "Stále by ti hovorili, kam máš ísť a čo si máš vyzliecť.",
+            "question": "Ukazuje šípka tú činnosť, o ktorej sa hovorí pri výbere oblečenia?",
+            "answers": [
+              "Áno.",
+              "Nie."
+            ],
+            "image": "0770de4b26611c866db1.png",
+            "context": "0"
+          },
+          {
+            "statement": "Stále by ti hovorili, kam máš ísť a čo si máš obliecť.",
+            "variant": "Stále by ti hovorili, kam máš ísť a čo si máš vyzliecť.",
+            "question": "Ukazuje šípka tú činnosť, o ktorej sa hovorí pri výbere oblečenia?",
+            "answers": [
+              "Nie.",
+              "Áno."
+            ],
+            "image": "f1c5173636fb9b63526e.png",
+            "context": "1"
+          }
+        ],
+        "control": {
+          "statement": "Pozri sa na vešiak.",
+          "question": "Má vešiak rukávy?",
+          "answer": "Nie.",
+          "image": "0770de4b26611c866db1.png"
+        }
+      },
+      {
+        "level": "transfer",
+        "source": {
+          "locator": "6366542",
+          "text": "Nemám ani poňatia, čo si mám obliecť.",
+          "edition": "Tatoeba, felvideki, Slovak detailed export, CC BY 2.0 FR"
+        },
+        "derivation": "Published wording; surrounding quotation marks normalized for speech.",
+        "estimates": {
+          "clauseStructure": "short clause or immediate relation",
+          "competingFacts": 2,
+          "grammar": "preserve source construction",
+          "vocabularyFamiliarity": "unknown until learner reports",
+          "memory": "retain a clause while interpreting the question",
+          "inference": "map spoken distinction to scene"
+        },
+        "pairs": [
+          {
+            "statement": "Nemám ani poňatia, čo si mám obliecť.",
+            "variant": "Nemám ani poňatia, čo si mám vyzliecť.",
+            "question": "Ukazuje šípka tú činnosť, o ktorej sa hovorí pri výbere oblečenia?",
+            "answers": [
+              "Áno.",
+              "Nie."
+            ],
+            "image": "0770de4b26611c866db1.png",
+            "context": "0"
+          },
+          {
+            "statement": "Nemám ani poňatia, čo si mám obliecť.",
+            "variant": "Nemám ani poňatia, čo si mám vyzliecť.",
+            "question": "Ukazuje šípka tú činnosť, o ktorej sa hovorí pri výbere oblečenia?",
+            "answers": [
+              "Nie.",
+              "Áno."
+            ],
+            "image": "f1c5173636fb9b63526e.png",
+            "context": "1"
+          }
+        ],
+        "control": {
+          "statement": "Pozri sa na vešiak.",
+          "question": "Má vešiak rukávy?",
+          "answer": "Nie.",
+          "image": "0770de4b26611c866db1.png"
+        }
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "name": "Relative position",
+    "form": "pod",
+    "contrast": "nad",
+    "meaning": "under (static position)",
+    "contrastMeaning": "above (static position)",
+    "source": {
+      "locator": "dev wikipedia:cernobyl009:cernobyl009-p6s3",
+      "text": "Podľa triezvych odhadov sa pod železobetónovým obalom nachádzajú najmenej 4 tony rádioaktívneho prachu.",
+      "edition": "UD Slovak-SNK r2.15, Gajdošová, Šimková et al., converted by Daniel Zeman; CC BY-SA 4.0"
+    },
+    "visual": "layers",
+    "pictures": [
+      [
+        "66e8252e465a824381e2.png",
+        "4e21fa741eade9e89265.png"
+      ],
+      [
+        "8c6297b1df4087fa63fb.png",
+        "2480b1b44766d980f25f.png"
+      ]
+    ],
+    "prepPictures": [
+      "241210f720ba7f3ecfcb.png",
+      "c6cff685dccccec04c41.png"
+    ],
+    "visualSequences": {},
+    "steps": [
+      {
+        "text": "pod",
+        "contrast": "nad",
+        "derivation": "Isolated preposition; hear the following phrase for the case frame."
+      },
+      {
+        "text": "pod obalom",
+        "contrast": "nad obalom",
+        "derivation": "Shortened instrumental complement."
+      },
+      {
+        "text": "pod železobetónovým obalom",
+        "contrast": "nad železobetónovým obalom",
+        "derivation": "Source phrase with adjective restored."
+      },
+      {
+        "text": "Podľa triezvych odhadov sa pod železobetónovým obalom nachádzajú najmenej 4 tony rádioaktívneho prachu.",
+        "contrast": "Podľa triezvych odhadov sa nad železobetónovým obalom nachádzajú najmenej 4 tony rádioaktívneho prachu.",
+        "derivation": "Full source."
+      }
+    ],
+    "groups": [
+      {
+        "level": "short",
+        "source": {
+          "locator": "dev wikipedia:cernobyl009:cernobyl009-p6s3",
+          "text": "Podľa triezvych odhadov sa pod železobetónovým obalom nachádzajú najmenej 4 tony rádioaktívneho prachu.",
+          "edition": "UD Slovak-SNK r2.15, Gajdošová, Šimková et al., converted by Daniel Zeman; CC BY-SA 4.0"
+        },
+        "derivation": "Short teaching adaptation",
+        "estimates": {
+          "clauseStructure": "short clause or immediate relation",
+          "competingFacts": 2,
+          "grammar": "simplified supporting language",
+          "vocabularyFamiliarity": "unknown until learner reports",
+          "memory": "retain a clause while interpreting the question",
+          "inference": "map spoken distinction to scene"
+        },
+        "pairs": [
+          {
+            "statement": "Bodka je pod doskou.",
+            "variant": "Bodka je nad doskou.",
+            "question": "Ktorý obrázok tomu zodpovedá?",
+            "answers": [
+              "Pravý.",
+              "Ľavý."
+            ],
+            "image": "66e8252e465a824381e2.png",
+            "context": "0"
+          },
+          {
+            "statement": "Bodka je pod doskou.",
+            "variant": "Bodka je nad doskou.",
+            "question": "Ktorý obrázok tomu zodpovedá?",
+            "answers": [
+              "Ľavý.",
+              "Pravý."
+            ],
+            "image": "4e21fa741eade9e89265.png",
+            "context": "1"
+          }
+        ],
+        "control": {
+          "statement": "Na obrázkoch vidíš dve dosky.",
+          "question": "Majú rovnakú farbu?",
+          "answer": "Áno.",
+          "image": "66e8252e465a824381e2.png"
+        }
+      },
+      {
+        "level": "authentic",
+        "source": {
+          "locator": "dev wikipedia:cernobyl009:cernobyl009-p6s3",
+          "text": "Podľa triezvych odhadov sa pod železobetónovým obalom nachádzajú najmenej 4 tony rádioaktívneho prachu.",
+          "edition": "UD Slovak-SNK r2.15, Gajdošová, Šimková et al., converted by Daniel Zeman; CC BY-SA 4.0"
+        },
+        "derivation": "Published wording; surrounding quotation marks normalized for speech.",
+        "estimates": {
+          "clauseStructure": "embedded or coordinated",
+          "competingFacts": 2,
+          "grammar": "preserve source construction",
+          "vocabularyFamiliarity": "unknown until learner reports",
+          "memory": "retain a clause while interpreting the question",
+          "inference": "map spoken distinction to scene"
+        },
+        "pairs": [
+          {
+            "statement": "Podľa triezvych odhadov sa pod železobetónovým obalom nachádzajú najmenej 4 tony rádioaktívneho prachu.",
+            "variant": "Podľa triezvych odhadov sa nad železobetónovým obalom nachádzajú najmenej 4 tony rádioaktívneho prachu.",
+            "question": "Na ktorom obrázku je bodka voči doske v rovnakej polohe ako prach voči obalu?",
+            "answers": [
+              "Pravý.",
+              "Ľavý."
+            ],
+            "image": "8c6297b1df4087fa63fb.png",
+            "context": "0"
+          },
+          {
+            "statement": "Podľa triezvych odhadov sa pod železobetónovým obalom nachádzajú najmenej 4 tony rádioaktívneho prachu.",
+            "variant": "Podľa triezvych odhadov sa nad železobetónovým obalom nachádzajú najmenej 4 tony rádioaktívneho prachu.",
+            "question": "Na ktorom obrázku je bodka voči doske v rovnakej polohe ako prach voči obalu?",
+            "answers": [
+              "Ľavý.",
+              "Pravý."
+            ],
+            "image": "2480b1b44766d980f25f.png",
+            "context": "1"
+          }
+        ],
+        "control": {
+          "statement": "Na obrázkoch vidíš dve dosky.",
+          "question": "Majú rovnakú farbu?",
+          "answer": "Áno.",
+          "image": "8c6297b1df4087fa63fb.png"
+        }
+      },
+      {
+        "level": "transfer",
+        "source": {
+          "locator": "train mojaprvalaska:laa078:laska078-p5s2",
+          "text": "Dvakrát sa mi pod vodou omotal okolo krku a prehodil sa na chrbát.",
+          "edition": "UD Slovak-SNK r2.15, Gajdošová, Šimková et al., converted by Daniel Zeman; CC BY-SA 4.0"
+        },
+        "derivation": "Published wording; surrounding quotation marks normalized for speech.",
+        "estimates": {
+          "clauseStructure": "short clause or immediate relation",
+          "competingFacts": 2,
+          "grammar": "preserve source construction",
+          "vocabularyFamiliarity": "unknown until learner reports",
+          "memory": "retain a clause while interpreting the question",
+          "inference": "map spoken distinction to scene"
+        },
+        "pairs": [
+          {
+            "statement": "Dvakrát sa mi pod vodou omotal okolo krku a prehodil sa na chrbát.",
+            "variant": "Dvakrát sa mi nad vodou omotal okolo krku a prehodil sa na chrbát.",
+            "question": "Na ktorom obrázku je bodka voči doske tam, kde bol voči hladine ten, kto sa mi omotal okolo krku?",
+            "answers": [
+              "Pravý.",
+              "Ľavý."
+            ],
+            "image": "8c6297b1df4087fa63fb.png",
+            "context": "0"
+          },
+          {
+            "statement": "Dvakrát sa mi pod vodou omotal okolo krku a prehodil sa na chrbát.",
+            "variant": "Dvakrát sa mi nad vodou omotal okolo krku a prehodil sa na chrbát.",
+            "question": "Na ktorom obrázku je bodka voči doske tam, kde bol voči hladine ten, kto sa mi omotal okolo krku?",
+            "answers": [
+              "Ľavý.",
+              "Pravý."
+            ],
+            "image": "2480b1b44766d980f25f.png",
+            "context": "1"
+          }
+        ],
+        "control": {
+          "statement": "Na obrázkoch vidíš dve dosky.",
+          "question": "Majú rovnakú farbu?",
+          "answer": "Áno.",
+          "image": "8c6297b1df4087fa63fb.png"
+        }
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "name": "Starting operations",
+    "form": "otvorili",
+    "contrast": "zatvorili",
+    "meaning": "they opened (started operating a business)",
+    "contrastMeaning": "they closed (stopped operating a business)",
+    "source": {
+      "locator": "dev wikipedia:wiki1599:wiki1599-p1s3",
+      "text": "Jeho rodina sa v roku 1880 presťahovala do Mníchova, kde jeho otec a jeho strýko otvorili vlastnú továreň.",
+      "edition": "UD Slovak-SNK r2.15, Gajdošová, Šimková et al., converted by Daniel Zeman; CC BY-SA 4.0"
+    },
+    "visual": "none",
+    "pictures": [],
+    "prepPictures": [],
+    "visualSequences": {},
+    "steps": [
+      {
+        "text": "otvorili",
+        "contrast": "zatvorili",
+        "derivation": "Sound of the past form; institutional sense requires the next phrase."
+      },
+      {
+        "text": "otvorili vlastnú továreň",
+        "contrast": "zatvorili vlastnú továreň",
+        "derivation": "Published predicate and its object."
+      },
+      {
+        "text": "jeho otec a jeho strýko otvorili vlastnú továreň",
+        "contrast": "jeho otec a jeho strýko zatvorili vlastnú továreň",
+        "derivation": "Source clause."
+      },
+      {
+        "text": "Jeho rodina sa v roku 1880 presťahovala do Mníchova, kde jeho otec a jeho strýko otvorili vlastnú továreň.",
+        "contrast": "Jeho rodina sa v roku 1880 presťahovala do Mníchova, kde jeho otec a jeho strýko zatvorili vlastnú továreň.",
+        "derivation": "Complete historical source."
+      }
+    ],
+    "groups": [
+      {
+        "level": "short",
+        "source": {
+          "locator": "dev wikipedia:wiki1599:wiki1599-p1s3",
+          "text": "Jeho rodina sa v roku 1880 presťahovala do Mníchova, kde jeho otec a jeho strýko otvorili vlastnú továreň.",
+          "edition": "UD Slovak-SNK r2.15, Gajdošová, Šimková et al., converted by Daniel Zeman; CC BY-SA 4.0"
+        },
+        "derivation": "Short teaching adaptation",
+        "estimates": {
+          "clauseStructure": "short clause or immediate relation",
+          "competingFacts": 2,
+          "grammar": "simplified supporting language",
+          "vocabularyFamiliarity": "unknown until learner reports",
+          "memory": "retain a clause while interpreting the question",
+          "inference": "institutional consequence"
+        },
+        "pairs": [
+          {
+            "statement": "Muži otvorili vlastnú továreň.",
+            "variant": "Muži zatvorili vlastnú továreň.",
+            "question": "Je reč skôr o začiatku prevádzky?",
+            "answers": [
+              "Áno.",
+              "Nie."
+            ],
+            "image": "",
+            "context": "0"
+          },
+          {
+            "statement": "Muži otvorili vlastnú továreň.",
+            "variant": "Muži zatvorili vlastnú továreň.",
+            "question": "Je reč skôr o ukončení prevádzky?",
+            "answers": [
+              "Nie.",
+              "Áno."
+            ],
+            "image": "",
+            "context": "1"
+          }
+        ],
+        "control": {
+          "statement": "Bratia pracovali spolu.",
+          "question": "Pracoval každý sám?",
+          "answer": "Nie.",
+          "image": ""
+        }
+      },
+      {
+        "level": "authentic",
+        "source": {
+          "locator": "dev wikipedia:wiki1599:wiki1599-p1s3",
+          "text": "Jeho rodina sa v roku 1880 presťahovala do Mníchova, kde jeho otec a jeho strýko otvorili vlastnú továreň.",
+          "edition": "UD Slovak-SNK r2.15, Gajdošová, Šimková et al., converted by Daniel Zeman; CC BY-SA 4.0"
+        },
+        "derivation": "Published wording; surrounding quotation marks normalized for speech.",
+        "estimates": {
+          "clauseStructure": "embedded or coordinated",
+          "competingFacts": 2,
+          "grammar": "preserve source construction",
+          "vocabularyFamiliarity": "unknown until learner reports",
+          "memory": "retain a clause while interpreting the question",
+          "inference": "institutional consequence"
+        },
+        "pairs": [
+          {
+            "statement": "Jeho rodina sa v roku 1880 presťahovala do Mníchova, kde jeho otec a jeho strýko otvorili vlastnú továreň.",
+            "variant": "Jeho rodina sa v roku 1880 presťahovala do Mníchova, kde jeho otec a jeho strýko zatvorili vlastnú továreň.",
+            "question": "Začala tým továreň fungovať?",
+            "answers": [
+              "Áno.",
+              "Nie."
+            ],
+            "image": "",
+            "context": "0"
+          },
+          {
+            "statement": "Jeho rodina sa v roku 1880 presťahovala do Mníchova, kde jeho otec a jeho strýko otvorili vlastnú továreň.",
+            "variant": "Jeho rodina sa v roku 1880 presťahovala do Mníchova, kde jeho otec a jeho strýko zatvorili vlastnú továreň.",
+            "question": "Prestala tým továreň fungovať?",
+            "answers": [
+              "Nie.",
+              "Áno."
+            ],
+            "image": "",
+            "context": "1"
+          }
+        ],
+        "control": {
+          "statement": "Bratia pracovali spolu.",
+          "question": "Pracoval každý sám?",
+          "answer": "Nie.",
+          "image": ""
+        }
+      }
+    ]
+  }
+]

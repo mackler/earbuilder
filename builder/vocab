@@ -27,6 +27,9 @@ def parser():
         c=commands.add_parser(name,help=help)
         for field in fields.split():c.add_argument(field)
         return c
+    command('sequence-history','Import a progressive player history export and inspect coverage','file')
+    c=command('sequence-build','Validate and render progressive listening paths','proposal directory')
+    c.add_argument('--piper-python',required=True);c.add_argument('--voice',required=True);c.add_argument('--pause',type=float,default=3)
     command('schema','Print version 1 proposal JSON schema')
     command('init-demo','Initialize an empty personal store from the two worked examples')
     command('audit','Re-run current validators on an immutable revision','revision')
@@ -63,6 +66,14 @@ def packet(r,state):
 
 def handle(a,s,home):
     cmd=a.cmd
+    if cmd=='sequence-build':
+        from scaffold.package import build
+        result=build(a)
+        s.setdefault('sequences',{})[result['version']]=result
+        return result
+    if cmd=='sequence-history':
+        from scaffold.package import import_history
+        return import_history(load(a.file),s)
     if cmd=='schema':return SCHEMA
     if cmd=='init-demo':
         require(not any(s.values()),'Select an empty personal store for the demo')

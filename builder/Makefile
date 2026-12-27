@@ -11,4 +11,5 @@ test: build
 	runghc -i. -i../experiments/slice tests/CoreTest.hs
 	runghc -i. tests/GateTest.hs
 	runghc -i. tests/ProgressionTest.hs
+	node tests/policy-browser.cjs
 	VOCAB_CORE="$(abspath $(BUILD)/vocab-core)" python3 -m unittest discover -s tests -p '*.py'

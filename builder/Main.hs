@@ -12,6 +12,7 @@ main = do
   args <- getArgs
   case args of
     ["policy"] -> putStr Progression.policyTable
+    ["check-visuals"] -> either die pure (Progression.checkVisuals input)
     ["check-sequence"] -> either die pure (Progression.checkPath input)
     ["progress"] -> case readMaybe input of
       Just (deck, observations) -> let (seen,pending)=progress deck observations

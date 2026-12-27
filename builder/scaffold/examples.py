@@ -1,0 +1,70 @@
+"""Authored sequence proposals. Positions in a pair are independent of its key."""
+import json
+from pathlib import Path
+from scenes import scene,save_image
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/'demo/listening-paths'
+ED='UD Slovak-SNK r2.15, Gajdošová, Šimková et al., converted by Daniel Zeman; CC BY-SA 4.0'
+def source(locator,text,edition=ED):return dict(locator=locator,text=text,edition=edition)
+coat=source('train rozpravky:aladin46:aladin46-p12s2','“ Stále by ti hovorili, kam máš ísť a čo si máš obliecť.“')
+dust=source('dev wikipedia:cernobyl009:cernobyl009-p6s3','Podľa triezvych odhadov sa pod železobetónovým obalom nachádzajú najmenej 4 tony rádioaktívneho prachu.')
+plant=source('dev wikipedia:wiki1599:wiki1599-p1s3','Jeho rodina sa v roku 1880 presťahovala do Mníchova, kde jeho otec a jeho strýko otvorili vlastnú továreň.')
+coat_new=source('6366542','Nemám ani poňatia, čo si mám obliecť.','Tatoeba, felvideki, Slovak detailed export, CC BY 2.0 FR')
+water=source('train mojaprvalaska:laa078:laska078-p5s2','Dvakrát sa mi pod vodou omotal okolo krku a prehodil sa na chrbát.')
+def create(name,form,other,meaning,contrast_meaning,anchor,short,steps,kind,transfer=None):
+    pictures=[[save_image(scene(kind,k,p),OUT/'media') for k in range(2)] for p in range(2)] if kind else []
+    prep=pictures[0] if pictures else []
+    if kind=='layers':
+        plate=scene(kind,0,0)
+        prep=[save_image(plate.crop(box),OUT/'media') for box in [(266,4,465,176),(8,4,207,176)]]
+    motions={}
+    if kind=='coat':
+        for palette,row in enumerate(pictures):
+            # Reuse exactly the same two frames in reverse for removal.
+            plate=scene(kind,0,palette)
+            frames=[save_image(plate.crop(box),OUT/'media') for box in [(8,4,207,176),(260,4,459,176)]]
+            for direction,ref in enumerate(row):
+                motions[ref]=frames if direction==0 else list(reversed(frames))
+    def swap(s):return s.replace(form,other)
+    stages=[]
+    for text,note in steps:
+        stages.append(dict(text=text,contrast=swap(text),derivation=note))
+    def group(stage,s,src):
+        if kind=='coat':
+            q='Robí to človek na obrázku?' if stage=='short' else 'Ukazuje šípka tú činnosť, o ktorej sa hovorí pri výbere oblečenia?'
+            questions=[q,q]
+        elif kind=='layers':
+            q={'short':'Ktorý obrázok tomu zodpovedá?','authentic':'Na ktorom obrázku je bodka voči doske v rovnakej polohe ako prach voči obalu?',
+               'transfer':'Na ktorom obrázku je bodka voči doske tam, kde bol voči hladine ten, kto sa mi omotal okolo krku?'}[stage]
+            questions=[q,q]
+        else:questions=(['Je reč skôr o začiatku prevádzky?','Je reč skôr o ukončení prevádzky?'] if stage=='short' else ['Začala tým továreň fungovať?','Prestala tým továreň fungovať?'])
+        pairs=[]
+        for k in range(2):
+            pic=pictures[int(stage!='short')][k] if pictures else ''
+            if kind=='layers':answers=['Pravý.','Ľavý.'][::1-2*k]
+            else:answers=['Áno.','Nie.'][::1-2*k]
+            pairs.append(dict(statement=s,variant=swap(s),question=questions[k],answers=answers,image=pic,context=str(k)))
+        control={'coat':['Pozri sa na vešiak.','Má vešiak rukávy?','Nie.'],
+                 'layers':['Na obrázkoch vidíš dve dosky.','Majú rovnakú farbu?','Áno.'],
+                 None:['Bratia pracovali spolu.','Pracoval každý sám?','Nie.']}[kind]
+        return dict(level=stage,source=src,derivation='Short teaching adaptation' if stage=='short' else 'Published wording; surrounding quotation marks normalized for speech.',
+                    estimates=dict(clauseStructure='embedded or coordinated' if stage=='authentic' else 'short clause or immediate relation',
+                        competingFacts=2,grammar='preserve source construction' if stage!='short' else 'simplified supporting language',
+                        vocabularyFamiliarity='unknown until learner reports',memory='retain a clause while interpreting the question',
+                        inference='institutional consequence' if not kind else 'map spoken distinction to scene'),
+                    pairs=pairs,control=dict(statement=control[0],question=control[1],answer=control[2],image=pairs[0]['image']))
+    groups=[group('short',short,anchor),group('authentic',steps[-1][0],anchor)]
+    if transfer:groups.append(group('transfer',transfer['text'],transfer))
+    return dict(version=1,name=name,form=form,contrast=other,meaning=meaning,contrastMeaning=contrast_meaning,source=anchor,
+                visual=kind or 'none',pictures=pictures,prepPictures=prep,visualSequences=motions,steps=stages,groups=groups)
+plans=[
+create('Getting dressed','obliecť','vyzliecť','put on (clothing)','take off (clothing)',coat,'Máš si obliecť kabát.',[
+ ('obliecť','Isolated sound; garment understood.'),('obliecť si kabát','Adapted reflexive phrase with explicit object.'),
+ ('čo si máš obliecť','Embedded question extracted from source.'),('Stále by ti hovorili, kam máš ísť a čo si máš obliecť.','Complete published speech, quotation delimiters removed.')],'coat',coat_new),
+create('Relative position','pod','nad','under (static position)','above (static position)',dust,'Bodka je pod doskou.',[
+ ('pod','Isolated preposition; hear the following phrase for the case frame.'),('pod obalom','Shortened instrumental complement.'),
+ ('pod železobetónovým obalom','Source phrase with adjective restored.'),(dust['text'],'Full source.')],'layers',water),
+create('Starting operations','otvorili','zatvorili','they opened (started operating a business)','they closed (stopped operating a business)',plant,'Muži otvorili vlastnú továreň.',[
+ ('otvorili','Sound of the past form; institutional sense requires the next phrase.'),('otvorili vlastnú továreň','Published predicate and its object.'),
+ ('jeho otec a jeho strýko otvorili vlastnú továreň','Source clause.'),(plant['text'],'Complete historical source.')],None)]
+(OUT/'sequences.json').write_text(json.dumps(plans,ensure_ascii=False,indent=2))

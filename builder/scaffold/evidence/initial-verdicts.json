@@ -1,0 +1,175 @@
+{
+  "scope": "Written Slovak and linked PNGs. Derivations compared with the source text supplied in the key.",
+  "blind_matches": 40,
+  "groups": [
+    {
+      "plan": 0,
+      "level": "short",
+      "verdict": "pass",
+      "targets": [
+        "000",
+        "001",
+        "002",
+        "003"
+      ],
+      "derivation": "The short prompt preserves máš si obliecť and supplies kabát as a pictured example of čo. It changes reported advice into a direct instruction. The garment is an adaptation, not a source fact.",
+      "grammar": "Máš si + infinitive is idiomatic. Robí to asks whether the depicted action matches the instruction.",
+      "semantic_keys": "Obliecť matches the transition from coat on stand to coat on body. Vyzliecť matches its reverse. Each verb gives yes on one display and no on the other.",
+      "visual_clarity": "The arrow orders the two states. The empty stand and the coat over the shirt distinguish the endpoints even without identifying the coat colour.",
+      "cognitive_demand": "Match a direct instruction to a two-state event.",
+      "control": {
+        "id": "004",
+        "verdict": "pass",
+        "reason": "Nie. The sleeves belong to the coat, not the stand. Ordinary object knowledge suffices."
+      }
+    },
+    {
+      "plan": 0,
+      "level": "authentic",
+      "verdict": "pass",
+      "targets": [
+        "005",
+        "006",
+        "007",
+        "008"
+      ],
+      "derivation": "The base retains the quoted words after removing outer quotation marks. The contrast substitutes vyzliecť in the same infinitival slot.",
+      "grammar": "The reflexive si and infinitive work with both verbs. Tú činnosť is grammatical, though abstract. Pri výbere oblečenia identifies the relevant action.",
+      "semantic_keys": "Obliecť matches the transition from coat on stand to coat on body. Vyzliecť matches its reverse. Each verb gives yes on one display and no on the other.",
+      "visual_clarity": "The arrow orders the two states. The empty stand and the coat over the shirt distinguish the endpoints even without identifying the coat colour.",
+      "cognitive_demand": "Select the clothing clause over kam máš ísť and compare its verb to the change depicted.",
+      "control": {
+        "id": "009",
+        "verdict": "pass",
+        "reason": "Nie. The sleeves belong to the coat, not the stand. Ordinary object knowledge suffices."
+      }
+    },
+    {
+      "plan": 0,
+      "level": "transfer",
+      "verdict": "pass",
+      "targets": [
+        "010",
+        "011",
+        "012",
+        "013"
+      ],
+      "derivation": "The base matches the supplied independent sentence. The one-verb substitution preserves uncertainty about which garment to choose.",
+      "grammar": "The reflexive si and infinitive work with both verbs. Tú činnosť is grammatical, though abstract. Pri výbere oblečenia identifies the relevant action.",
+      "semantic_keys": "Obliecť matches the transition from coat on stand to coat on body. Vyzliecť matches its reverse. Each verb gives yes on one display and no on the other.",
+      "visual_clarity": "The arrow orders the two states. The empty stand and the coat over the shirt distinguish the endpoints even without identifying the coat colour.",
+      "cognitive_demand": "Extract the action inside an indirect question. Uncertainty about which garment leaves its action determinate.",
+      "control": {
+        "id": "014",
+        "verdict": "pass",
+        "reason": "Nie. The sleeves belong to the coat, not the stand. Ordinary object knowledge suffices."
+      }
+    },
+    {
+      "plan": 1,
+      "level": "short",
+      "verdict": "pass",
+      "targets": [
+        "015",
+        "016",
+        "017",
+        "018"
+      ],
+      "derivation": "Bodka and doska replace dust and its enclosure. This is a faithful schematic adaptation of the vertical relation, not a factual paraphrase of the estimate.",
+      "grammar": "Pod/nad doskou correctly uses the instrumental for static location.",
+      "semantic_keys": "Pod selects the lower dot and nad the upper dot. Each relation occurs on both sides across the two displays.",
+      "visual_clarity": "Each panel contains one dot and one grey board with clear vertical separation. The paired panels reverse their positions.",
+      "cognitive_demand": "Direct relation matching.",
+      "control": {
+        "id": "019",
+        "verdict": "pass",
+        "reason": "Áno. Both boards are grey. Comparing their colour requires no source-position inference."
+      }
+    },
+    {
+      "plan": 1,
+      "level": "authentic",
+      "verdict": "pass",
+      "targets": [
+        "020",
+        "021",
+        "022",
+        "023"
+      ],
+      "derivation": "The base matches the cited estimate. The contrast changes only pod to nad. The estimate and quantity remain grammatical in both versions.",
+      "grammar": "Pod/nad železobetónovým obalom and voči obalu have the required cases. The question supplies both sides of the analogy.",
+      "semantic_keys": "Pod selects the lower dot and nad the upper dot. Each relation occurs on both sides across the two displays.",
+      "visual_clarity": "Each panel contains one dot and one grey board with clear vertical separation. The paired panels reverse their positions.",
+      "cognitive_demand": "Map dust to dot and enclosure to board. The estimate and quantity can be ignored.",
+      "control": {
+        "id": "024",
+        "verdict": "pass",
+        "reason": "Áno. Both boards are grey. Comparing their colour requires no source-position inference."
+      }
+    },
+    {
+      "plan": 1,
+      "level": "transfer",
+      "verdict": "pass",
+      "targets": [
+        "025",
+        "026",
+        "027",
+        "028"
+      ],
+      "derivation": "The base matches the cited event. Nad vodou changes its location while preserving the action. Both readings are physically possible.",
+      "grammar": "Pod/nad vodou correctly marks location. The question is grammatical but the repeated voči and delayed ten, kto make the reference taxing.",
+      "semantic_keys": "Pod selects the lower dot and nad the upper dot. Each relation occurs on both sides across the two displays.",
+      "visual_clarity": "Each panel contains one dot and one grey board with clear vertical separation. The paired panels reverse their positions.",
+      "cognitive_demand": "Infer the water surface as reference plane and map the unnamed participant to the dot. Tracking the neck and back is unnecessary once the location is identified.",
+      "control": {
+        "id": "029",
+        "verdict": "pass",
+        "reason": "Áno. Both boards are grey. Comparing their colour requires no source-position inference."
+      }
+    },
+    {
+      "plan": 2,
+      "level": "short",
+      "verdict": "fail",
+      "targets": [
+        "030",
+        "031",
+        "032",
+        "033"
+      ],
+      "derivation": "Bratia introduces a kinship claim the source does not establish. His uncle could be his mother’s brother. Dropping the move, date and ownership leaves the factory event intelligible, but the subject substitution is unsupported.",
+      "grammar": "Plural past verbs agree with the actors. Začala and prestala agree with továreň and both govern fungovať.",
+      "semantic_keys": "Opening a factory conventionally starts operations and closing it ends operations. Tým ties the change to that event. Switching either the event or the question reverses the answer.",
+      "visual_clarity": "No picture is used.",
+      "cognitive_demand": "Infer the operational consequence and track whether the question asks about starting or stopping.",
+      "control": {
+        "id": "034",
+        "verdict": "pass",
+        "reason": "Nie. Spolu directly contradicts každý sám on the ordinary reading of the same work event."
+      }
+    },
+    {
+      "plan": 2,
+      "level": "authentic",
+      "verdict": "pass",
+      "targets": [
+        "035",
+        "036",
+        "037",
+        "038"
+      ],
+      "derivation": "The base matches the cited sentence. Zatvorili replaces otvorili and supplies a coherent counterfactual closure in the same narrative frame.",
+      "grammar": "Plural past verbs agree with the actors. Začala and prestala agree with továreň and both govern fungovať.",
+      "semantic_keys": "Opening a factory conventionally starts operations and closing it ends operations. Tým ties the change to that event. Switching either the event or the question reverses the answer.",
+      "visual_clarity": "No picture is used.",
+      "cognitive_demand": "Infer the operational consequence and track whether the question asks about starting or stopping. Date, destination and family details can be ignored.",
+      "control": {
+        "id": "039",
+        "verdict": "pass",
+        "reason": "Nie. Spolu directly contradicts každý sám on the ordinary reading of the same work event."
+      }
+    }
+  ],
+  "group_shortcuts": "Within each target quartet, holding the image or question fixed gives opposite answers across sources, and holding the source fixed gives opposite answers across images or questions. Matching a lexical distinction to the cue suffices. Across repeated items, memorizing an earlier pairing can substitute for fresh interpretation. Every sorted quartet follows the same answer pattern within its response format, so sorted IDs or predictable presentation would leak answers. The blind file order was shuffled. Controls repeat verbatim within plans and test only their narrow object, colour or lexical judgment."
+}

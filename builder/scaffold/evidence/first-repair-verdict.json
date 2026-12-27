@@ -1,0 +1,15 @@
+{
+  "verdict": "revise",
+  "blind_matches": 5,
+  "reasons": {
+    "lexical_contrast_and_answers": "Within either fixed question, only otvorili/zatvorili changes, reversing the answer. On the institutional reading, opening starts operation and closing stops it. Both yes and no are warranted on that reading.",
+    "clarity": "The Slovak is natural and tým asks about the effect of the action. Physical opening or closure of the premises need not coincide with starting or stopping production, so the inference is plausible but conditional.",
+    "historical_source_fidelity": "The supplied sentence attests the father and uncle opening their own factory. Muži is a faithful generalization. The source does not report a closure or explicitly date the start of production. The closure works only as a hypothetical foil.",
+    "group_cue_resistance": "The four factory items cross both verbs with both questions. Neither sentence nor question alone predicts polarity. As a visible group, however, one solved item plus an assumption of symmetric reversals supplies the other three answers. Group-level cue resistance is partial.",
+    "control": "Bratia pracovali spolu clearly supports Nie to Pracoval každý sám? It checks comprehension of a separate contrast. Their joint work is plausible but is not explicitly stated in the historical sentence."
+  },
+  "limitations": [
+    "One blind reading with all five items visible together. No learner responses or randomized presentation trials.",
+    "Historical fidelity assessed against the excerpt supplied in the key only."
+  ]
+}

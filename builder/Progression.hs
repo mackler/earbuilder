@@ -1,6 +1,6 @@
 module Progression where
 
-import Data.List (intercalate)
+import Data.List (intercalate,nub)
 import Text.Read (readMaybe)
 
 data Evidence = Guided | Assisted | Unaided deriving (Show,Enum,Bounded,Eq)
@@ -61,3 +61,13 @@ checkPath input = case readMaybe input of
   Nothing -> Left "Malformed learning stages"
   where isAssessment (AssessmentGroup _) = True
         isAssessment _ = False
+
+
+checkVisuals :: String -> Either String ()
+checkVisuals input = case (readMaybe input :: Maybe [VisualAsset]) of
+  Just assets | all valid assets -> Right ()
+              | otherwise -> Left "Ordered action frames need distinct visible states"
+  Nothing -> Left "Invalid visual sequence"
+  where valid (Still name) = not (null name)
+        valid (OrderedFrames frames) = length (nub frames) >= 2 && all (not . null) frames
+        valid (Animation name) = not (null name)

@@ -1,0 +1,50 @@
+[
+  {
+    "filename": "0770de4b26611c866db1.png",
+    "description": "A person in a teal top stands beside a purple coat on a stand. On the right the person wears the purple coat and the stand is empty.",
+    "frame_relationship": "Likely successive time states. A right-pointing arrow connects the two panels.",
+    "ambiguity": "Only the endpoints are shown. The arrow suggests a change in who or what holds the coat, but the act of moving it is unseen."
+  },
+  {
+    "filename": "2480b1b44766d980f25f.png",
+    "description": "The blue dot is below the gray horizontal bar on the left and above it on the right.",
+    "frame_relationship": "Comparison of two positions. There is no arrow or other clear indication of elapsed time.",
+    "ambiguity": "The panels could be snapshots of one moving object, but they show neither a path nor what the dot or bar represents."
+  },
+  {
+    "filename": "4e21fa741eade9e89265.png",
+    "description": "The purple dot is below the gray horizontal bar on the left and above it on the right.",
+    "frame_relationship": "Comparison of two positions. There is no arrow or other clear indication of elapsed time.",
+    "ambiguity": "The panels could be snapshots of one moving object, but they show neither a path nor what the dot or bar represents."
+  },
+  {
+    "filename": "5167be2ad1850f09f8ef.png",
+    "description": "A person wears a rust-red coat beside an empty stand. On the right their teal top is visible and the coat hangs on the stand.",
+    "frame_relationship": "Likely successive time states. A right-pointing arrow connects the two panels.",
+    "ambiguity": "Only the endpoints are shown. The arrow suggests a change in who or what holds the coat, but the act of moving it is unseen."
+  },
+  {
+    "filename": "66e8252e465a824381e2.png",
+    "description": "The purple dot is above the gray horizontal bar on the left and below it on the right.",
+    "frame_relationship": "Comparison of two positions. There is no arrow or other clear indication of elapsed time.",
+    "ambiguity": "The panels could be snapshots of one moving object, but they show neither a path nor what the dot or bar represents."
+  },
+  {
+    "filename": "8c6297b1df4087fa63fb.png",
+    "description": "The blue dot is above the gray horizontal bar on the left and below it on the right.",
+    "frame_relationship": "Comparison of two positions. There is no arrow or other clear indication of elapsed time.",
+    "ambiguity": "The panels could be snapshots of one moving object, but they show neither a path nor what the dot or bar represents."
+  },
+  {
+    "filename": "f1c5173636fb9b63526e.png",
+    "description": "A person wears a purple coat beside an empty stand. On the right their teal top is visible and the coat hangs on the stand.",
+    "frame_relationship": "Likely successive time states. A right-pointing arrow connects the two panels.",
+    "ambiguity": "Only the endpoints are shown. The arrow suggests a change in who or what holds the coat, but the act of moving it is unseen."
+  },
+  {
+    "filename": "fbcd96523fb5ca385669.png",
+    "description": "A person in a teal top stands beside a rust-red coat on a stand. On the right the person wears the coat and the stand is empty.",
+    "frame_relationship": "Likely successive time states. A right-pointing arrow connects the two panels.",
+    "ambiguity": "Only the endpoints are shown. The arrow suggests a change in who or what holds the coat, but the act of moving it is unseen."
+  }
+]

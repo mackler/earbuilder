@@ -85,3 +85,31 @@ python3 builder/demo/prepare.py /tmp/fresh-builder-store /tmp/fresh-builder-mate
 The preparation script uses the real CLI with fresh requests and revisions. It needs the two local input files shown above or VOCAB_MORPH and VOCAB_UD overrides. It stops at blind packets. Historical model verdicts are preserved in the example store. They are never silently copied into a fresh evaluation. The vehicle repair script expects the rejected first visual proposal and creates a new frozen revision for another independent evaluation.
 
 Core.hs defines and checks target, exercise, family, control, group and partial solvers. Lifecycle.hs adjudicates typed review evidence; Main.hs exposes the Haskell core. interchange.py validates versioned JSON and transports typed values; source and media adapters isolate external I/O. The vocab shell locks and atomically updates one local manifest. The optional compiled core avoids launching runghc repeatedly. proposal-v1.schema.json is emitted by the same definition used to validate input. Tests exercise the public CLI and pure gates. [Architecture decision](../docs/decisions/ADR-004-experimental-authoring.md) · [Milestone evidence and limitations](../docs/experiments/experimental-vocabulary-builder-results.md)
+
+## Start with a word or phrase before the long sentence
+
+Open the [progressive listening player](demo/listening-paths/index.html) in a local browser. Choose **Getting dressed**, **Relative position** or **Starting operations**. Click **Hear expression**, then **Hear contrast**. Continue to a longer expression when ready. In the coat path, **Play ordered frames** shows the same two states in opposite order. The **Try short group** button starts five shuffled listening trials. You can go straight to an authentic group or return to a shorter expression.
+
+During assessment, hear the prompt and answer aloud. Open listening assistance if needed. Commit your response before hearing the model answer, then record correct, incorrect or unsure and optionally the source of difficulty. The assessment never requires typing a transcript of your own answer. The model answer is used for manual self-assessment. After answering, replay the complete exercise with your configured interval or download the fixed-pause MP3. **Inspect progress** shows preparation, assisted and unaided counts, encountered items and counterexamples. Settings allow speed, response interval and advancement threshold changes. Actual listening and written help are logged separately. The local history applies to this bundle and browser profile. Use **Export learning history** to keep a copy before moving the deck or clearing browser data.
+
+The two transfer groups reserve a different published sentence. The factory path has no independently sourced transfer example for the same institutional sense. “First exposure” means first recorded within this player, not proof that you have never heard the source elsewhere.
+
+### Author and rebuild a path
+
+Use [sequences.json](demo/listening-paths/sequences.json) as the version 1 interchange example. Give an agent a permitted published occurrence and its exact form. Ask it to work backwards, record each derivation, explain the sense, and preserve the original wording at the end. Each sequence contains a short and authentic group, optionally a different transfer source. Each group provides strict one-token statement pairs, distinct contexts with reversible keys, and a meaningful target-free control. The existing builder continues to support question-target proposals; this path exporter currently accepts statement-target pairs. An optional step-specific `alternative` needs a `contrastChange` explanation. Have a separate reviewer judge naturalness, source fidelity and actual visuals before learning from new material. The mechanical export is not an independent review.
+
+Keep content-addressed PNGs in a sibling media directory (first 20 hexadecimal characters of SHA-256 plus .png). `prepPictures` supplies the target and foil illustrations. `visualSequences` maps a scene to ordered PNG frames. Paired static panels and a replay of the ordered frames can coexist. The generated portable directory contains a single HTML entry point, local scripts, independent audio segments and full recordings. Keep the directory together.
+
+```sh
+make -C builder test
+export VOCAB_CORE="$PWD/builder/.build/vocab-core"
+builder/vocab --home "$store" sequence-build builder/demo/listening-paths/sequences.json my-paths --piper-python /tmp/vocab-piper-env/bin/python --voice /tmp/sk_SK-lili-medium.onnx --pause 4
+xdg-open my-paths/index.html
+builder/vocab --home "$store" sequence-history ~/Downloads/listening-history.json
+```
+
+The new release suite requires Node.js for the portable policy regressions. The optional real-browser simulation uses system Python with Selenium, Chromium and chromedriver: `python3 builder/scaffold/browser_smoke.py`. It uses a temporary browser profile and simulated responses. [Evidence and limits](../docs/experiments/progressive-auditory-results.md)
+
+### Release a sequence for assessment
+
+A new or edited group's preparatory audio can be exported immediately. The player opens assessment only for groups with a matching independent-review receipt. The exporter writes the content-derived `reviewId` for each group into the private authoring data in bundle.js. Checkpoint blind responses before exposing the pair keys. After adjudication, place a sibling reviews.json mapping each passing reviewId to a record with verdict, reviewer and evidence locator, then export to a new directory. Treat the receipt as a local reviewer attestation. The application does not authenticate identity. For the shipped demonstration, `PYTHONPATH=builder python3 builder/scaffold/bind_reviews.py` verifies the reviewed stimuli and source against the saved blind packets before generating receipts. A change to the question, key, source, control, sense or referenced assessment picture requires a new receipt. Previously declined revisions remain in the research record.

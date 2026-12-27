@@ -1,0 +1,146 @@
+"""Build a standalone progressive player from an agent-authored proposal."""
+import hashlib,json,re,shutil,subprocess,tempfile
+from pathlib import Path
+from interchange import run_core,assess
+from .synthesize import render
+HERE=Path(__file__).resolve().parent
+def require(condition,msg):
+    if not condition:raise ValueError(msg)
+def texts(value):
+    if isinstance(value,str):yield value
+    elif isinstance(value,list):
+        for part in value:yield from texts(part)
+    elif isinstance(value,dict):
+        for part in value.values():yield from texts(part)
+def refs(p):
+    return {f for row in p.get('visualSequences',{}).values() for f in row} | set(p.get('prepPictures',[])) | {f for row in p['pictures'] for f in row} | {x['image'] for g in p['groups'] for x in [*g['pairs'],g['control']] if x['image']}
+def item(i,s,q,a,image):
+    return dict(id=i,statement=s,question=q,answer=a,image=image)
+def validate(p):
+    require(p['version']==1 and all(isinstance(s,str) and s.strip() and '\n' not in s for s in texts(p) if s!=''),'Invalid sequence version or text')
+    for k in ('name','form','contrast','meaning','contrastMeaning'):
+        require(isinstance(p[k],str) and p[k].strip(),f'Missing {k}')
+    form=p['form'];pattern=r'(?<!\w)'+re.escape(form)+r'(?!\w)'
+    steps=p['steps'];require(len(steps)>=2 and steps[0]['text']==form,'Start with the exact isolated form')
+    require(steps[-1]['text']==p['source']['text'].strip(' “”.«»') or
+            steps[-1]['text'].strip(' “”.«»')==p['source']['text'].strip(' “”.«»'),'Final expression must preserve published wording')
+    for st in steps:
+        require(st['derivation'].strip() and re.search(pattern,st['text']),'Missing exact form or derivation')
+        require((st.get('alternative',p['contrast'])==p['contrast'] or bool(st.get('contrastChange'))) and re.sub(pattern,st.get('alternative',p['contrast']),st['text'],count=1)==st['contrast'],'Incorrect preparatory contrast')
+    levels=[g['level'] for g in p['groups']]
+    require(levels in (['short','authentic'],['short','authentic','transfer']),'Expected short, authentic, then optional transfer')
+    def occurrence(source):return 'PublishedOccurrence '+json.dumps(source['edition']+' '+source['locator'],ensure_ascii=False)
+    stages=['Preparation (Isolated '+json.dumps(steps[0]['text'],ensure_ascii=False)+')']
+    stages.extend('Preparation (Expression '+json.dumps(step['text'],ensure_ascii=False)+')' for step in steps[1:-1])
+    stages.append('Preparation (PublishedSpeech ('+occurrence(p['source'])+'))')
+    visuals=['Still '+json.dumps(f) for f in sorted(refs(p))]
+    visuals.extend('OrderedFrames '+json.dumps(frames) for frames in p.get('visualSequences',{}).values())
+    run_core('['+','.join(visuals)+']','check-visuals')
+    for g in p['groups']:
+        src=g['source'];require(all(src[k].strip() for k in ('edition','locator','text')),'Missing source')
+        require(g['level']=='transfer' or src==p['source'],'Unexpected training source')
+        if g['level']=='transfer':
+            require(src['text']!=p['source']['text'],'Transfer cannot repeat the prepared sentence')
+            stages.append('TransferGroup ('+occurrence(src)+') "transfer"')
+        else:stages.append('AssessmentGroup '+json.dumps(g['level']))
+        require(len({x['context'] for x in g['pairs']})>=2,'Two different contexts required')
+        require(len({(x['statement'],x['question'],x['image']) for x in g['pairs']})==len(g['pairs']),'Duplicated context')
+        rows=[];pairs=[]
+        for i,x in enumerate(g['pairs']):
+            require(len(x['answers'])==2,'Expected both model answers')
+            original=item(f'{i}a',x['statement'],x['question'],x['answers'][0],x['image'])
+            variant=item(f'{i}b',x['variant'],x['question'],x['answers'][1],x['image'])
+            rows.extend([original,variant])
+            def exercise(e):
+                return dict(id=e['id'],statement=e['statement'],question=e['question'],answer=e['answer'],
+                            picture=e['image'],alternatives=[],mentions=[])
+            pairs.append(dict(original=exercise(original),variant=exercise(variant),axes=[dict(axis='context',value=x['context'])]))
+        c=g['control'];control=item('control',c['statement'],c['question'],c['answer'],c['image'])
+        modality='Picture' if any(x['image'] for x in rows) else 'Audio'
+        family=dict(source='src',placement='Statement',alternative=p['contrast'],distinction=p['meaning'],
+                    derivation=g['derivation'],modality=modality,pairs=pairs)
+        proposal=dict(version='1',request='sequence',generator='sequence author',strategy='S2' if modality=='Picture' else 'S3',
+            competence='Lexical',justification='',families=[family],controls=[dict(exercise=exercise(control),purpose='Break fixed target or image response')])
+        diagnostics=assess(proposal,dict(lemma=form,form=form,sense=p['meaning'],pos='lexical',features='as published',inventory=[form]),
+            dict(pictures={f:True for f in refs(p)},sources={'src':dict(edition=src['edition'],locator=src['locator'],text=src['text'],usage=src['edition'])}))
+        require(not diagnostics['errors'],str(diagnostics['errors']))
+        for r in rows+[control]:
+            r['difficulty']=dict(statementWords=len(r['statement'].split()),questionWords=len(r['question'].split()),answerWords=len(r['answer'].split()),
+                targetExpressionWords=len(p['steps'][-1]['text'].split()) if g['level']=='authentic' else None,
+                estimated=g.get('estimates',{}), targetOffset=next((i for i,w in enumerate(re.findall(r'\w+',r['statement'])) if w in (form,p['contrast'])),None),visual=bool(r['image']))
+        g['items']=rows+[control];g['probes']=diagnostics['probes']
+    run_core('LearningSequence ['+','.join(stages)+']','check-sequence')
+def full_audio(plans,media,audio,pause):
+    assets=audio['assets'];done={}
+    for plan in plans:
+        for g in plan['groups']:
+            for e in g['items']:
+                parts=[assets[e[k]] for k in ('statement','question','answer')]
+                key=tuple(parts+[pause])
+                name=hashlib.sha256(repr(key).encode()).hexdigest()[:24]+'.mp3'
+                if key not in done and not (media/name).exists():
+                    args=['ffmpeg','-nostdin','-v','error']
+                    for f in parts:args+=['-i',str(media/f)]
+                    filt=f'[0:a]apad=pad_dur=0.25[s];[1:a]apad=pad_dur={pause}[q];[s][q][2:a]concat=n=3:v=0:a=1[out]'
+                    subprocess.run(args+['-filter_complex',filt,'-map','[out]','-codec:a','libmp3lame','-q:a','4',str(media/name)],check=True)
+                done[key]=name;e['full']=name
+def review_id(plan,group):
+    material=[plan['form'],plan['contrast'],plan['meaning'],plan['contrastMeaning'],
+              {k:group[k] for k in ('level','source','derivation','pairs','control')}]
+    return hashlib.sha256(json.dumps(material,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+def finish(plans,out,audio,pause,reviews=None):
+    require(0.25<=pause<=60,'Pause must be between 0.25 and 60 seconds')
+    pause=int(pause) if float(pause).is_integer() else pause
+    require(bool(plans) and len({p['name'] for p in plans})==len(plans),'Expected distinct named sequences')
+    for p in plans:
+        validate(p)
+        for group in p['groups']:
+            record=(reviews or {}).get(review_id(p,group),{})
+            group['reviewed']=bool(record.get('verdict')=='pass' and record.get('reviewer') and record.get('evidence'))
+            group['reviewId']=review_id(p,group)
+    full_audio(plans,out/'media',audio,pause)
+    policies={','.join(parts[:-1]):parts[-1] for line in run_core('','policy').splitlines() if (parts:=line.split('\t'))}
+    version=hashlib.sha256(json.dumps([plans,audio,pause,policies,hashlib.sha256((HERE/'player.js').read_bytes()).hexdigest()],sort_keys=True).encode()).hexdigest()[:16]
+    data=dict(version=version,plans=plans,audio=audio,pause=pause,policy=policies)
+    (out/'bundle.js').write_text('window.LESSONS='+json.dumps(data,ensure_ascii=False)+';\n')
+    for f in ('index.html','player.js'):shutil.copyfile(HERE/f,out/f)
+    return version
+def build(args):
+    src=Path(args.proposal);out=Path(args.directory).resolve()
+    require(not out.exists(),'Choose a new export directory');out.parent.mkdir(exist_ok=True,parents=True)
+    plans=json.loads(src.read_text())
+    with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
+        dest=Path(tmp)/'deck';media=dest/'media';media.mkdir(parents=True)
+        for p in plans:
+            validate(p)
+            for f in refs(p):
+                require(bool(re.fullmatch(r'[a-f0-9]{20}\.png',f)),'Expected content-addressed PNG')
+                image=(src.parent/'media'/f).read_bytes()
+                require(hashlib.sha256(image).hexdigest()[:20]==Path(f).stem,'Image digest mismatch')
+                (media/f).write_bytes(image)
+        cache=args.home.resolve()/'scaffold-audio'
+        audio=render(plans,cache,args.piper_python,args.voice)
+        for name in set(audio['assets'].values()):shutil.copyfile(cache/name,media/name)
+        review_file=src.with_name('reviews.json')
+        reviews=json.loads(review_file.read_text()) if review_file.exists() else {}
+        ver=finish(plans,dest,audio,args.pause,reviews)
+        dest.rename(out)
+    return dict(directory=str(out),version=ver,sequences=len(plans))
+
+def import_history(value,state):
+    """Keep adaptive self-report separate from reviewed-deck judgments."""
+    version=value['version']
+    require(isinstance(version,str) and re.fullmatch('[a-f0-9]{16}',version),'Invalid bundle version')
+    require(isinstance(value['events'],list),'Expected an event list')
+    sums={}
+    for event in value['events']:
+        require(isinstance(event,dict) and isinstance(event.get('type'),str),'Malformed history event')
+        if event['type']!='result':continue
+        require(event.get('evidence') in ('Assisted','Unaided') and event.get('result') in ('Good','Miss','Uncertain'),'Invalid assessment evidence')
+        row=sums.setdefault(str(event['pi']),{'Assisted':0,'Unaided':0,'first_exposure_observations':0})
+        row[event['evidence']]+=1
+        row['first_exposure_observations']+=int(event.get('firstTransfer') is True)
+    # Content-addressed snapshots are idempotent; do not add cumulative counts across exports.
+    digest=hashlib.sha256(json.dumps(value,sort_keys=True).encode()).hexdigest()
+    state.setdefault('sequence_histories',{})[digest]=value
+    return dict(version=version,snapshot=digest,by_sequence=sums,kind='learner-reported observations')
