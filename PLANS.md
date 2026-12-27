@@ -1,8 +1,14 @@
 # Implementation plan
 
-Status: proposed. Only Phase 0 is the suggested immediate task; no code has
-been written. Advance one approved phase at a time and retain evidence.
-Do not infer that optional functionality is approved.
+Status: historical plan, partly superseded. The phases below were proposed
+during the documentation-only bootstrap, before any code existed. Phase 0 was
+carried out through the feasibility study and experiments in
+`docs/experiments/`. Repeated experiments showed poor autonomous generation
+yield, so ADR-004 replaced the sequential path through phases 1–5 with an
+agent-assisted authoring and learning application, and ADR-005 added adaptive
+listening paths. The working application now covers parts of phases 3 and 5
+for a few lemmas. The phase exit criteria remain useful quality goals, not a
+current schedule; current work is tracked as issues in `mackler/earbuilder`.
 
 ## Phase 0 — requirements refinement
 
