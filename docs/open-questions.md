@@ -53,3 +53,20 @@ bounded questions; do not turn assumptions into requirements.
   application interface, deployment and dependency choices.
 - Q-21: How to isolate models/providers and deterministic transformations;
   how to version model prompts, cache outputs and reproduce evaluations.
+
+## Decisions and provisional choices bearing on these questions
+
+These links say where an adopted decision or the working application already
+makes a choice. Unless a row says resolved, the question stays open: a
+provisional choice is not an approved requirement.
+
+| Question | Bearing decision or provisional choice |
+| --- | --- |
+| Q-04, Q-14 | **Resolved** by [ADR-008](decisions/ADR-008-modified-published-sentences.md): prefer a published full sentence; otherwise minimally modify the closest similar published sentence, keeping the original and its edits. |
+| Q-06 | [ADR-004](decisions/ADR-004-experimental-authoring.md): only unanimously passing independent assessments admit a revision to the experimental deck; model review is provisional. Who the independent Slovak reviewer is remains open. |
+| Q-08 | [ADR-009](decisions/ADR-009-web-sources-for-authoring.md): the authoring agent may query the priority web sources within their terms, for personal use. [ADR-002](decisions/ADR-002-source-validation.md) remains proposed. The builder uses the 2015-02-05 Slovak Morphological Database under its research-use terms ([results](experiments/word-centred-progression-results.md)). Citation granularity and per-source terms remain open. |
+| Q-12 | The vocabulary home accepts a lemma or an encountered form and asks the learner to choose among analyses rather than guess ([results](experiments/word-centred-progression-results.md)). Idioms and multiword expressions remain open. |
+| Q-15 | The player has a configurable response interval (provisional). |
+| Q-16 | Regulus male voice is the default; Piper Lili remains available. Normal, slow and slow-with-pauses speeds are synthesized independently ([speech results](experiments/immediate-speech-quality-results.md), [player guide](../builder/README.md)). The target of at least three satisfactory voices is not met. |
+| Q-18 | [ADR-005](decisions/ADR-005-progressive-listening.md): a local browser player with adaptive progression, alongside MP3 decks. Speech recognition and scheduling remain unapproved. |
+| Q-20, Q-21 | [ADR-004](decisions/ADR-004-experimental-authoring.md): Haskell core and Python command shell, versioned private-file interface for models, for the experimental milestone only. [ADR-001](decisions/ADR-001-local-core.md) remains proposed. |

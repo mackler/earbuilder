@@ -5,5 +5,6 @@ One record per decision; use stable identifiers and explicit status (proposed,
 accepted, rejected, superseded). Do not retroactively rewrite the rationale
 of an accepted decision; supersede it with a new linked record if needed.
 
-Use [template.md](template.md). No architecture decisions have been accepted
-in this bootstrap, and no source/provider has been selected.
+Use [template.md](template.md). ADR-004 and ADR-005 are adopted for the
+personal experimental builder only, ADR-006 to ADR-009 are accepted, and
+ADR-001–003 remain proposed. No paid provider has been selected; ADR-009 permits querying published Slovak web sources for authoring.
