@@ -50,7 +50,7 @@ try:
     click('Hear contrast')
     assert d.find_element(By.ID,'study-meaning').text=='to get undressed'
     click('Hide meaning');click('Shorter expression')
-    click('Try authentic group')
+    click('Practice the published sentence')
     click('Right panel');assert 'Try again' in d.find_element(By.ID,'notice').text
     click('Left panel');click('The coat’s colour')
     assert len(db()['knownTasks'])==2
@@ -58,6 +58,11 @@ try:
     assert 'Is the person in the picture doing that?' in d.find_element(By.ID,'view').text
     click('Start assessment')
     assert d.find_element(By.TAG_NAME,'h2').text=='Listening assessment'
+    play_prompt()
+    entry=d.find_element(By.CSS_SELECTOR,'input[aria-label="Your Slovak answer"]')
+    expected=d.execute_script("let a=JSON.parse(localStorage.getItem('slovak-paths-'+LESSONS.version)).active;return LESSONS.plans[a.pi].groups[a.gi].items.find(x=>x.id===a.item).answer")
+    entry.send_keys(expected+'\n')
+    assert db()['active']['mode']=='decision' and db()['active']['feedback'].startswith('Correct.')
     d.execute_script("localStorage.clear()");d.refresh();click('Getting dressed')
     d.execute_script("window.__nativeAudio=Audio;window.Audio=function(url){return window.__clip=new window.__nativeAudio(url)}")
     click('Show Slovak')
@@ -68,29 +73,29 @@ try:
     assert d.find_element(By.ID,'study-transcript').text==check_clip('contrast')
     click('Hide Slovak')
     assert not d.find_element(By.ID,'study-transcript').is_displayed()
-    click('Try short group')
+    click('Practice with short sentences')
     assert d.find_element(By.ID,'notice').text==''
     play_prompt();d.find_element(By.TAG_NAME,'summary').click()
-    click('Focus phrase');click('Save response and hear answer');click('Correct')
+    click('Focus phrase');click('Hear the model answer');click('Correct')
     assert any(e.get('evidence')=='Assisted' for e in db()['events'] if e['type']=='result')
     click('Continue practice');pending=db()['active']['item'];d.refresh();assert db()['active']['item']==pending
     for _ in range(11):
-        play_prompt();click('Save response and hear answer');click('Correct');click('Continue practice')
+        play_prompt();click('Hear the model answer');click('Correct');click('Continue practice')
     assert len({e['item'] for e in db()['events'] if e['type']=='result'})==12
     # A sound difficulty on a lexical trial should lead back to its target form.
     play_prompt()
     while db()['active']['item'].startswith('control'):
-        click('Save response and hear answer');click('Correct');click('Continue practice');play_prompt()
-    click('Save response and hear answer')
+        click('Hear the model answer');click('Correct');click('Continue practice');play_prompt()
+    click('Hear the model answer')
     from selenium.webdriver.support.ui import Select
     Select(d.find_element(By.CSS_SELECTOR,'section select')).select_by_value('Sound');click('Incorrect')
     assert db()['active']['nextMode']=='study';click('Hear shorter material')
     assert db()['active']['step']==0
-    click('Try short group')
+    click('Practice with short sentences')
     # Replay the WHOLE remaining round, then one fresh unaided round if needed.
     # The earlier simulated miss remains recorded; do not clear it to force a pass.
     for _ in range(24):
-        play_prompt();click('Save response and hear answer');click('Correct')
+        play_prompt();click('Hear the model answer');click('Correct')
         if db()['active']['reason'].startswith('The complete group was heard'):break
         click('Continue practice')
     assert db()['active']['nextStep']==1 and db()['active']['nextMode']=='group'

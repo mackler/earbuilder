@@ -26,3 +26,9 @@ const yesOnly=all.map(e=>({...e,result:group.items.find(x=>x.id===e.item).answer
 assert.equal(assessRound(group,yesOnly,2).enough,false);
 assert.ok(seenCounterexamples(group,all)['always-yes'].length>0);
 console.log('Simulated repeated, assisted, missing-control, complete, memory and acoustic cases passed.');
+const {typedResult}=require('../scaffold/player.js');
+assert.equal(typedResult('  ÁNO! ',{answer:'Áno.'}),'Good');
+assert.equal(typedResult('Nie',{answer:'Áno.'}),'Miss');
+assert.equal(typedResult('Pravý obrázok.',{answer:'Pravý.'}),'Good');
+assert.equal(typedResult('nie je červený',{answer:'Áno.'}),'Uncertain');
+assert.equal(typedResult('Áno, je.',{answer:'Áno.',counterexample:{alternatives:['Áno, je.']}}),'Good');
