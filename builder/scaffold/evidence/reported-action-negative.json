@@ -1,0 +1,8 @@
+{
+  "statement": "Stále by ti hovorili, kam máš ísť a čo si máš vyzliecť.",
+  "question": "Robí to človek na obrázku?",
+  "visual": "A person and coat before and after undressing",
+  "reject": ["unresolved referent of to", "reported instruction does not entail performance", "picture supplies no evidence of repeated speech"],
+  "counterexample": "The person removes the coat without being told to do so.",
+  "evidence": "Product-owner listening report"
+}

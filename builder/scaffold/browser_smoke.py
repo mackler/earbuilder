@@ -64,19 +64,18 @@ try:
     click('Hear contrast')
     assert d.find_element(By.ID,'study-meaning').text=='to get undressed'
     click('Hide meaning');click('Shorter expression')
-    click('Practice the published sentence')
-    click('Right panel');assert 'Try again' in d.find_element(By.ID,'notice').text
-    click('Left panel');click('The coat’s colour')
-    assert len(db()['knownTasks'])==2
-    click('Next phrase');click('Next phrase')
-    assert 'Is the person in the picture doing that?' in d.find_element(By.ID,'view').text
-    click('Start assessment')
-    assert d.find_element(By.TAG_NAME,'h2').text=='Listening assessment'
-    play_prompt()
-    entry=d.find_element(By.CSS_SELECTOR,'input[aria-label="Your Slovak answer"]')
-    expected=d.execute_script("let a=JSON.parse(localStorage.getItem('slovak-paths-'+LESSONS.version)).active;return LESSONS.plans[a.pi].groups[a.gi].items.find(x=>x.id===a.item).answer")
-    entry.send_keys(expected+'\n')
-    assert db()['active']['mode']=='decision' and db()['active']['feedback'].startswith('Correct.')
+    click('Choose the matching picture')
+    assert 'Which sequence shows the named clothing action?' in d.find_element(By.ID,'view').text
+    for _ in range(4):
+        click('Hear expression')
+        WebDriverWait(d,10).until(lambda _: db()['active'].get('heard'))
+        d.find_elements(By.CSS_SELECTOR,'button:has(img)')[0].click()
+        feedback=d.find_element(By.ID,'view').text
+        assert 'Correct answer:' in feedback and 'Your answer:' in feedback
+        d.refresh()
+        assert feedback==d.find_element(By.ID,'view').text,(feedback,d.find_element(By.ID,'view').text)
+        if d.find_elements(By.XPATH,"//button[.='Next example']"):click('Next example')
+    assert 'Picture practice complete.' in d.find_element(By.ID,'view').text
     d.execute_script("localStorage.clear()");d.refresh();click('Getting dressed')
     d.execute_script("window.__nativeAudio=Audio;window.Audio=function(url){return window.__clip=new window.__nativeAudio(url)}")
     click('Show Slovak')
@@ -87,35 +86,27 @@ try:
     assert d.find_element(By.ID,'study-transcript').text==check_clip('contrast')
     click('Hide Slovak')
     assert not d.find_element(By.ID,'study-transcript').is_displayed()
-    click('Practice with short sentences')
-    assert d.find_element(By.ID,'notice').text==''
-    play_prompt();d.find_element(By.TAG_NAME,'summary').click()
-    click('Focus phrase');click('Hear the model answer');click('Correct')
-    assert any(e.get('evidence')=='Assisted' for e in db()['events'] if e['type']=='result')
-    click('Continue practice');pending=db()['active']['item'];d.refresh();assert db()['active']['item']==pending
-    for _ in range(11):
-        play_prompt();click('Hear the model answer');click('Correct');click('Continue practice')
-    assert len({e['item'] for e in db()['events'] if e['type']=='result'})==12
-    # A sound difficulty on a lexical trial should lead back to its target form.
+    click('Other paths');click('Relative position');click('Choose the matching picture')
+    assert len(d.find_elements(By.CSS_SELECTOR,'button:has(img)'))==2
+    click('Other paths');click('Starting operations');click('Practice with short sentences')
     play_prompt()
-    while db()['active']['item'].startswith('control'):
-        click('Hear the model answer');click('Correct');click('Continue practice');play_prompt()
-    click('Hear the model answer')
-    from selenium.webdriver.support.ui import Select
-    Select(d.find_element(By.CSS_SELECTOR,'section select')).select_by_value('Sound');click('Incorrect')
-    assert db()['active']['nextMode']=='study';click('Hear shorter material')
-    assert db()['active']['step']==0
-    click('Practice with short sentences')
-    # Replay the WHOLE remaining round, then one fresh unaided round if needed.
-    # The earlier simulated miss remains recorded; do not clear it to force a pass.
-    for _ in range(24):
-        play_prompt();click('Hear the model answer');click('Correct')
-        if db()['active']['reason'].startswith('The complete group was heard'):break
-        click('Continue practice')
-    assert db()['active']['nextStep']==1 and db()['active']['nextMode']=='group'
-    events=db()['events']
-    if len(sys.argv)>1:
-        Path(sys.argv[1]).write_text(json.dumps(dict(version=d.execute_script('return window.LESSONS.version'),**db())))
-    print(json.dumps(dict(simulated=True,first_round_items=12,distinct_items=12,assistance_logged=True,
-             decisions=[e['decision'] for e in events if e['type']=='decision'],retreated_to='isolated expression',advanced_to='authentic group')))
+    expected=d.execute_script("let a=JSON.parse(localStorage.getItem('slovak-paths-'+LESSONS.version)).active;return LESSONS.plans[a.pi].groups[a.gi].items.find(x=>x.id===a.item).answer")
+    click(expected)
+    assert db()['active']['feedback'].startswith('Correct.')
+    d.refresh()
+    assert 'Your answer: '+expected in d.find_element(By.ID,'view').text
+    click('Continue practice')
+    play_prompt()
+    d.find_element(By.CSS_SELECTOR,'input[aria-label="Your Slovak answer"]').send_keys('moja odpoveď\n')
+    assert 'moja odpoveď' in d.find_element(By.ID,'view').text
+    d.refresh()
+    assert 'moja odpoveď' in d.find_element(By.ID,'view').text
+    d.get((root/'demo/mixed-deck/index.html').as_uri())
+    driver=d.find_element(By.CSS_SELECTOR,'[data-question^="Ktorý muž"]')
+    driver.find_element(By.CSS_SELECTOR,'button').click()
+    assert 'Your answer:' in driver.find_element(By.CSS_SELECTOR,'[role=status]').text
+    shirt=d.find_element(By.CSS_SELECTOR,'[data-key="Nie."]')
+    shirt.find_element(By.CSS_SELECTOR,'button[data-answer="Nie."]').click()
+    assert 'Correct.' in shirt.find_element(By.CSS_SELECTOR,'[role=status]').text
+    print('Voice playback, complete sequence selection, spatial choices, yes/no and persistent written feedback passed.')
 finally:d.quit()

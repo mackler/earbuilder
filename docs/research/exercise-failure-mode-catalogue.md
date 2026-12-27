@@ -62,3 +62,9 @@ F03, F04, F05 and F17 are group-level vulnerabilities when the solver succeeds o
 | F26 · Memorized material credited as transfer | Compare the proposed source and sentence with earlier study and the learner's recorded exposures. Check whether the first response followed a hint or a controlled foil. | A rehearsed final sentence and repetitions of one held-out sentence provide insufficient evidence of generalization. Keep first-exposure responses, later practice and gaps separate. |
 
 These gates complement F03, F11 and F14–20. No universal threshold for auditory load, mastery or transfer has been established. [Visual elicitation and adaptive trial](../experiments/progressive-auditory-results.md)
+
+| ID | Exposure test | Consequence and correction |
+|---|---|---|
+| F27 · Mention mistaken for occurrence | Ask whether a person could be given the reported instruction and never carry it out. Ask what *to* denotes without showing a key. | A picture of changing clothes settles neither compliance nor the truth of the reported speech. Use the utterance for listening and test the named action separately. |
+| F28 · Interface convention mistaken for comprehension | Mute the Slovak. Can the learner answer “The arrow points right. Which picture shows the beginning?” | Explain the convention once. Exclude the response from scoring and advancement. |
+| F29 · Response encoding adds an unrelated competence | Compare touching the matching sequence with producing a panel number, side or shirt colour in Slovak. | Accept a direct picture choice. Keep the question, selection, correct alternative and visual together during feedback. |

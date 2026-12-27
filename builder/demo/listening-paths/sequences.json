@@ -523,7 +523,28 @@
           "image": "fbcd96523fb5ca385669.png"
         }
       }
-    ]
+    ],
+    "picturePractice": {
+      "phrases": [
+        "čo si máš obliecť",
+        "čo si máš vyzliecť"
+      ],
+      "images": [
+        [
+          "fbcd96523fb5ca385669.png",
+          "5167be2ad1850f09f8ef.png"
+        ],
+        [
+          "0770de4b26611c866db1.png",
+          "f1c5173636fb9b63526e.png"
+        ]
+      ],
+      "question": "Which sequence shows the named clothing action?",
+      "labels": [
+        "Putting the coat on",
+        "Taking the coat off"
+      ]
+    }
   },
   {
     "statementMeanings": {
@@ -864,7 +885,24 @@
           "image": "8c6297b1df4087fa63fb.png"
         }
       }
-    ]
+    ],
+    "picturePractice": {
+      "phrases": [
+        "Bodka je pod doskou.",
+        "Bodka je nad doskou."
+      ],
+      "images": [
+        [
+          "241210f720ba7f3ecfcb.png",
+          "c6cff685dccccec04c41.png"
+        ]
+      ],
+      "question": "Which picture matches the sentence?",
+      "labels": [
+        "Dot below the board",
+        "Dot above the board"
+      ]
+    }
   },
   {
     "statementMeanings": {

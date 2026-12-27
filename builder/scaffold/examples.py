@@ -87,4 +87,15 @@ create('Starting operations','otvorili','zatvorili','they opened (started operat
  ('Presťahovali sa do Mníchova, kde jeho otec a jeho strýko otvorili vlastnú továreň.','Introduce the move and link its destination to the factory.'),
  ('Jeho rodina sa presťahovala do Mníchova, kde jeho otec a jeho strýko otvorili vlastnú továreň.','Identify the moving family explicitly.'),
  (plant['text'],'Restore the date of the move.')],None)]
+# The legacy reviewed groups remain reproducible inputs for older audio exports.
+# The playable paths replace them with the following unscored picture practice.
+for plan in plans:
+    if plan['visual']=='coat':
+        step=plan['steps'][3]
+        plan['picturePractice']=dict(phrases=[step['text'],step['contrast']], images=plan['pictures'],
+            question='Which sequence shows the named clothing action?', labels=['Putting the coat on','Taking the coat off'])
+    elif plan['visual']=='layers':
+        pair=plan['groups'][0]['pairs'][0]
+        plan['picturePractice']=dict(phrases=[pair['statement'],pair['variant']], images=[plan['prepPictures']],
+            question='Which picture matches the sentence?', labels=['Dot below the board','Dot above the board'])
 (OUT/'sequences.json').write_text(json.dumps(plans,ensure_ascii=False,indent=2))

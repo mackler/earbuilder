@@ -105,3 +105,9 @@ These procedures support learning before or between assessed groups. The owner's
 | L5 · Withdrawal and adaptive progression | Present intact shuffled contrast groups. Count distinct unaided responses, varied contexts, controls and experienced counterexamples before advancing. Address sound difficulty with a short clip and sentence-level difficulty with a shorter construction. | An override is a navigation decision. Assisted responses and preparation plays cannot certify independent assessment. Reserve separate published occurrences for transfer and label prior exposure. |
 
 All five are available in an experimental workflow. Their efficacy and ideal progression thresholds await learner evidence. The institutional-opening group illustrates why shortening needs a fresh source check. “Father and uncle” did not justify calling the two men brothers. [Listening-path report](../experiments/progressive-auditory-results.md)
+
+### Match a named action or relation directly
+
+Extract a phrase with a specific referent. When an utterance embeds an action under a report, obligation, question or hypothetical, ask which action is named. Offer whole reversible sequences as alternatives. For a spatial assertion, depict the actual named objects on each alternative and vary their relation. Randomize the location of the correct choice separately from the temporal order within each sequence.
+
+Keep full published listening, synthetic visual practice and reviewed assessment distinct in the learner history. Record what the picture establishes, what the utterance commits the speaker to, and which word changes the answer. Try the same question with the target muted and with a compatible lexical substitute. Retire items whose answer can be recovered entirely from interface conventions. A reviewer guessing the author's key does not resolve ambiguity.

@@ -86,10 +86,6 @@ function start(data) {
     if(!voiceAvailable(pi))return;
     const g=plans[pi].groups[gi],key=pi+'/'+gi;
     if(!g.reviewed){notice.textContent='Independent group review is pending. Preparation is available.';return;}
-    const unfamiliar=g.tasks?.find(t=>!db.knownTasks?.includes(t.id));
-    if(!prepared && unfamiliar && !db.rounds[key]?.remaining.length){
-      taskStudy(pi,gi,unfamiliar.id);return;
-    }
     if(g.questionPreparation?.length && !prepared && !db.knownQuestions?.includes(g.questionPreparation.at(-1).text) && !db.rounds[key]?.remaining.length){
       db.active={pi,gi,mode:'question-study',part:0};log('question-preparation');draw();return;
     }
@@ -121,13 +117,13 @@ function start(data) {
     db.active=null;save();clear();node('h2','Choose a listening path');
     plans.forEach((p,i)=>button(p.name,()=>study(i)));
     node('p','Start with the sound, or try a group without preparation.');
-    const eligible=plans.map((p,i)=>i).filter(i=>plans[i].groups[0].reviewed && (!selectedVoice().paths||selectedVoice().paths.includes(plans[i].name)));
+    const eligible=plans.map((p,i)=>i).filter(i=>plans[i].groups[0]?.reviewed && (!selectedVoice().paths||selectedVoice().paths.includes(plans[i].name)));
     if(eligible.length)button('Start a listening assessment without preparation',()=>openGroup(eligible[Math.floor(Math.random()*eligible.length)],0,'blind',true),view,true);
     button('Inspect progress',history);
   }
   function history(){
     clear();node('h2','Listening history');
-    node('p','Instruction checks passed: '+(db.knownTasks||[]).join(', '));
+
     for(const [pi,p] of plans.entries()){
       const section=node('section');node('h3',p.name,section);
       const events=db.events.filter(r=>r.pi===pi && r.type==='result');
@@ -146,9 +142,44 @@ function start(data) {
     }
     button('Back to paths',home);
   }
+  function startMatching(pi){
+    const trials=plans[pi].matching;
+    db.active={pi,mode:'matching',order:shuffled(trials.map((_,i)=>i)),index:0,options:shuffled([0,1])};
+    save();draw();
+  }
+  function matching(a,p){
+    const trial=p.matching[a.order[a.index]],answered=Number.isInteger(a.choice);
+    node('h2',p.name+' · picture practice');
+    node('p','Example '+(a.index+1)+' of '+a.order.length);
+    node('p',trial.question);
+    if(p.visual==='coat')node('p','Each arrow joins the beginning and end of one action. Select a whole sequence.');
+    button('Hear expression',()=>play(trial.phrase,false,()=>{a.heard=true;save();}),view,true);
+    for(const i of a.options){
+      const option=button('',()=>{
+        if(!a.heard){notice.textContent='Listen to the expression before choosing.';return;}
+        a.choice=i;log('picture-choice',{phrase:trial.phrase,correct:i===trial.key});draw();
+      });
+      picture(trial.images[i],option);
+      option.setAttribute('aria-label',trial.labels[i]);option.disabled=answered;
+      if(answered){
+        if(i===a.choice)node('span','Your choice',option);
+        if(i===trial.key)node('span','Correct choice',option);
+      }
+    }
+    if(answered){
+      node('p',trial.phrase).lang='sk';
+      node('p',(a.choice===trial.key?'Correct.':'Incorrect.')+' Your answer: '+trial.labels[a.choice]+'. Correct answer: '+trial.labels[trial.key]+'.');
+      if(a.index+1<a.order.length)button('Next example',()=>{
+        db.active={pi:a.pi,mode:'matching',order:a.order,index:a.index+1,options:shuffled([0,1])};save();draw();
+      });
+      else node('p','Picture practice complete.');
+    }
+    button('Return to preparation',()=>study(a.pi));button('Other paths',home);
+  }
   function draw(){
     if(!db.active){home();return;}clear();
     const a=db.active,p=plans[a.pi];
+    if(a.mode==='matching'){matching(a,p);return;}
     if(a.mode==='study'){
       const st=p.steps[a.step],last=a.step===p.steps.length-1;
       node('h2',p.name);node('p','Preparation · expression '+(a.step+1)+' of '+p.steps.length);
@@ -159,7 +190,7 @@ function start(data) {
         if(last)markSource(p.source);
         log('study-play',{contrast,voice:db.voice||'lili',speed:db.speed});play(contrast?st.contrast:st.text);
         refreshDisclosures();
-        const pic=p.prepPictures?.[Number(contrast)];scene.replaceChildren();picture(pic,scene);
+        const pic=(!p.matching || a.step===0) && p.prepPictures?.[Number(contrast)];scene.replaceChildren();picture(pic,scene);
       }
       replayStudy=()=>hear(contrastSelected);
       button('Hear expression',()=>hear(false),card,true);button('Hear contrast',()=>hear(true),card);
@@ -189,6 +220,11 @@ function start(data) {
       function refreshDisclosures(){meaning();transcript();}
       if(a.step>0)button('Shorter expression',()=>study(a.pi,a.step-1));
       if(!last)button('Expand expression',()=>study(a.pi,a.step+1));
+      if(p.matching){
+        button('Choose the matching picture',()=>startMatching(a.pi));
+        if(!last)button('Practice the full published sentence',()=>study(a.pi,p.steps.length-1));
+        for(const src of p.additionalListening)button('Hear another published sentence',()=>{markSource(src);play(src.text);});
+      }
       p.groups.forEach((g,gi)=>button(levels[g.level],()=>openGroup(a.pi,gi)));
       button('Other paths',home);return;
     }
@@ -199,14 +235,7 @@ function start(data) {
       const help=node('details');node('summary','Slovak and English meaning',help);
       node('p',task.phrases.at(-1),help).lang='sk';node('p',task.meaning,help);
       if(task.id==='successive-states'||task.id==='property'||task.id==='simultaneous-scenes')picture(g.pairs[0].image,view);
-      node('p',task.check);
-      task.choices.forEach((choice,i)=>button(choice,()=>{
-        log('task-check',{task:task.id,correct:i===task.correct});
-        if(i!==task.correct){notice.textContent='Try again. '+task.task;return;}
-        db.knownTasks=[...new Set([...(db.knownTasks||[]),task.id])];save();
-        openGroup(a.pi,a.gi);
-      }));
-      button('Go straight to assessment',()=>openGroup(a.pi,a.gi,'skipped instruction practice',true));
+      button('Return to listening',()=>openGroup(a.pi,a.gi,'after instructions',true));
       button('Other paths',home);return;
     }
     if(a.mode==='question-study'){
@@ -225,7 +254,10 @@ function start(data) {
       button('Other paths',home);return;
     }
     if(a.mode==='decision'){
-      node('h2','Next listening step');if(a.feedback)node('p',a.feedback);node('p',a.reason);
+      node('h2','Answer feedback');
+      const item=p.groups[a.gi].items.find(x=>x.id===a.item);
+      node('p',item.statement);node('p',item.question);picture(item.image,view);
+      node('p',a.feedback);node('p',a.reason);
       button(a.nextLabel,()=>{
         if(a.nextMode==='task'){taskStudy(a.pi,a.nextStep,a.taskId);return;}
         if(a.nextMode==='question'){db.active={pi:a.pi,gi:a.nextStep,mode:'question-study',part:0};save();draw();return;}
@@ -250,8 +282,8 @@ function start(data) {
       }
       play(e.statement,slow,()=>play(e.question,slow,()=>{
         checkpoint({completePrompt:true});log('prompt-complete');
-        const token=playback;notice.textContent='Answer aloud now.';
-        setTimeout(()=>{if(token===playback)notice.textContent='Record your answer before hearing the model.';},db.pause*1000);
+        const token=playback;notice.textContent='Choose or enter your answer.';
+        setTimeout(()=>{if(token===playback)notice.textContent='Choose or enter your answer.';},db.pause*1000);
       }));
     }
     if(!a.locked){
@@ -268,16 +300,19 @@ function start(data) {
       if(p.statementMeanings?.[e.statement])button('Statement meaning',()=>reveal('meaning',p.statementMeanings[e.statement]),help);
       const response=node('input',undefined,card);response.type='text';response.autocomplete='off';
       response.placeholder='Type your answer and press Enter';response.setAttribute('aria-label','Your Slovak answer');
-      function submit(){
+      function submit(choice){
         if(!a.completePrompt){notice.textContent='Hear the complete statement and question before answering.';return;}
-        const typed=response.value.trim();
-        checkpoint({answer:typed,locked:true});log('response',{value:typed,method:typed?'typed':'spoken'});
+        const typed=typeof choice==='string'?choice:response.value.trim();
+        checkpoint({answer:typed,locked:true});log('response',{value:typed,method:typeof choice==='string'?'choice':typed?'typed':'spoken'});
         if(typed){
           const result=typedResult(typed,e);
           const feedback={Good:'Correct.',Miss:'Incorrect.',Uncertain:'I couldn’t verify that wording.'}[result];
           finish(result,'NoIssue',feedback+' Your answer: '+typed+' · Model answer: '+e.answer);
         }else draw();
         play(e.answer);
+      }
+      if(['Áno.','Nie.'].includes(e.answer)){
+        for(const choice of ['Áno.','Nie.'])button(choice,()=>submit(choice),card,true);
       }
       const submitButton=button('Hear the model answer',submit,card);
       response.oninput=()=>{submitButton.textContent=response.value.trim()?'Check typed answer':'Hear the model answer';};
@@ -322,7 +357,7 @@ function start(data) {
       ContinueGroup:['group',a.gi,'Continue the shuffled group, including its counterexamples.'],
       RepeatGroup:['group',a.gi,'Practice at this level again; sufficient varied unaided evidence is still missing.']};
     const [mode,step,reason]=moves[decision];log('decision',{decision,threshold:db.threshold,complete,enough,reason});
-    db.active={pi:a.pi,mode:'decision',feedback,nextMode:mode,nextStep:step,taskId:g.items.find(e=>e.id===a.item)?.grounding?.task||g.tasks?.[0]?.id,reason,nextLabel:mode==='study'?'Hear shorter material':'Continue practice'};save();draw();
+    db.active={pi:a.pi,gi:a.gi,item:a.item,mode:'decision',feedback:feedback||({Good:'Correct.',Miss:'Incorrect.',Uncertain:'Unsure.'}[result]+' Your answer: '+(a.answer||'(spoken)')+' · Model answer: '+g.items.find(e=>e.id===a.item).answer),nextMode:mode,nextStep:step,taskId:g.items.find(e=>e.id===a.item)?.grounding?.task||g.tasks?.[0]?.id,reason,nextLabel:mode==='study'?'Hear shorter material':'Continue practice'};save();draw();
   }
   const voiceSelect=$('voice');
   for(const [key,voice] of Object.entries(data.audio.voices||{})){

@@ -3,6 +3,7 @@ import hashlib,json,math,os,random,secrets,shutil,tempfile
 from pathlib import Path
 from interchange import ROOT,exercises
 from sources import key
+from scene_answers import FEEDBACK, scene_response
 import sys
 sys.path.insert(0,str(ROOT.parent/'experiments/feasibility'))
 from render import render
@@ -43,10 +44,10 @@ def deck(args,state,home):
             if e['picture']:
                 picture=secrets.token_hex(10)+'.png'
                 shutil.copyfile(home/(e['picture']+'.png'),build/picture)
-                visual=f'<img src="{picture}" alt="Exercise scene">'
+                visual=scene_response(e,picture)
             mapping[alias]=dict(revision=revision,item=e['id'],number=index)
             sections.append(f'<section><h2>{index}</h2>{visual}<audio controls preload="none" src="{filename}"></audio><p>Clip <code>{alias}</code></p></section>')
-        (build/'index.html').write_text('<!doctype html><meta charset=utf-8><title>Slovak listening</title><style>body{max-width:48em;margin:auto;font:18px sans-serif}section{margin:2em 0}img{display:block;max-width:100%}</style><h1>Slovak listening</h1><p>Answer aloud during the pause. Use the clip ID to record your response.</p>'+''.join(sections))
+        (build/'index.html').write_text('<!doctype html><meta charset=utf-8><title>Slovak listening</title><style>body{max-width:48em;margin:auto;font:18px sans-serif}section{margin:2em 0}img{display:block;max-width:100%}</style><h1>Slovak listening</h1><p>Choose an answer when choices are shown. Otherwise answer aloud during the pause. Use the clip ID to record your response.</p>'+''.join(sections)+FEEDBACK)
         # The private mapping is recoverable if interrupted between publishing and the next state save.
         receipt=home/('deck-'+deck_id+'.json')
         receipt.write_text(json.dumps(mapping))

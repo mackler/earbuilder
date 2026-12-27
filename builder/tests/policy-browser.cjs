@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const {assessRound,seenCounterexamples}=require('../scaffold/player.js');
 const env={window:{}};
 vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../demo/listening-paths/bundle.js'),'utf8'),env);
-const data=env.window.LESSONS,group=data.plans[0].groups[0];
+const data=env.window.LESSONS,group=data.plans.find(plan=>plan.groups.length).groups[0];
 const correct=item=>({item,result:'Good',evidence:'Unaided'});
 const all=group.items.map(x=>correct(x.id));
 assert.equal(assessRound(group,Array(10).fill(correct('0a')),2).enough,false);

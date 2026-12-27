@@ -121,6 +121,19 @@ def review_id(plan,group):
     if group.get('direction'):material.append(group['direction'])
     if group.get('otherControls'):material.append(group['otherControls'])
     return hashlib.sha256(json.dumps(material,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+def published_player_plan(plan):
+    """Retire the pilot's visually ungrounded groups; retain their source listening."""
+    practice=plan.get('picturePractice')
+    if practice is None:
+        return plan
+    require(len(practice['phrases'])==len(practice['labels'])==2, 'Picture practice needs two named alternatives')
+    require(all(len(set(row))==len(row)==2 and set(row)<=refs(plan) for row in practice['images']),
+            'Picture practice requires two distinct registered images per choice')
+    trials = [dict(phrase=text, question=practice['question'], images=row, labels=practice['labels'], key=key)
+              for row in practice['images'] for key,text in enumerate(practice['phrases'])]
+    additional = [g['source'] for g in plan['groups'] if g['level']=='transfer']
+    return dict(plan, groups=[], matching=trials, additionalListening=additional)
+
 def finish(plans,out,audio,pause,reviews=None):
     require(0.25<=pause<=60,'Pause must be between 0.25 and 60 seconds')
     pause=int(pause) if float(pause).is_integer() else pause
@@ -132,6 +145,7 @@ def finish(plans,out,audio,pause,reviews=None):
             group['reviewed']=bool(record.get('verdict')=='pass' and record.get('reviewer') and record.get('evidence'))
             group['reviewId']=review_id(p,group)
     full_audio(plans,out/'media',audio,pause)
+    plans=[published_player_plan(plan) for plan in plans]
     policies={','.join(parts[:-1]):parts[-1] for line in run_core('','policy').splitlines() if (parts:=line.split('\t'))}
     version=hashlib.sha256(json.dumps([plans,audio,pause,policies,hashlib.sha256((HERE/'player.js').read_bytes()).hexdigest()],sort_keys=True).encode()).hexdigest()[:16]
     data=dict(version=version,plans=plans,audio=audio,pause=pause,policy=policies)
