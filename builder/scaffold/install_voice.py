@@ -17,9 +17,8 @@ def install(deck,manifest,voice_id='sk_a',label='Regulus · Slovak male (preview
         speeds[speed]=dict(assets=assets)
         for file in assets.values():
             if not (deck/'media'/file).is_file():raise FileNotFoundError(file)
-    available=[p['name'] for p in plans if all(text in speed['assets']
-               for speed in speeds.values() for text in collect([p]))]
-    if not available:raise ValueError('No complete listening path at all three speeds for this voice')
+    available=[p['name'] for p in plans if all(text in speeds['normal']['assets'] for text in collect([p]))]
+    if not available:raise ValueError('No complete normal-speed listening path for this voice')
     assets=speeds['normal']['assets']
     # Use the same check, timing and segment assembler as the baseline deck.
     from scaffold.package import validate

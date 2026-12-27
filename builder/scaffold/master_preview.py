@@ -20,11 +20,19 @@ def main():
     profiles=json.loads((DECK/'audio.json').read_text())['speeds']
     texts=set(source['samples'])|{r['text'] for r in source['records'].values()}
     out=DECK/'media/regulus';out.mkdir(exist_ok=True,parents=True)
+    manifest=audition/'recordings.json'
+    previous=json.loads(manifest.read_text())['records'] if manifest.exists() else {}
     records={}
     def add(text,raw,config):
         mode=config['mode']
         reference=profiles[{'normal':'normal','words':'careful'}.get(mode,'slow')]['assets'][text]
         config=dict(config,level_reference=reference,encoder=ENCODER,master='K-weighted active speech matched, smooth 0.80 peak ceiling')
+        # Preserve the exact reviewed clip even when another MP3 encoder is installed.
+        for old_key,old in previous.items():
+            if (old['text']==text and dict(old['config'],encoder=ENCODER)==config
+                    and (out/old['file']).is_file()):
+                records[old_key]=old
+                return old
         key=hashlib.sha256(json.dumps([text,config],sort_keys=True).encode()).hexdigest()[:24]
         dest=out/(key+'.mp3')
         signal=decode(raw)

@@ -33,9 +33,30 @@ class VoicePreview(unittest.TestCase):
         deck=DEMO/'listening-paths'
         data=json.loads((deck/'bundle.js').read_text().removeprefix('window.LESSONS=').rstrip(';\n'))
         preview=data['audio']['voices']['sk_a']
+        self.assertEqual(set(preview['paths']), {p['name'] for p in data['plans']})
         self.assertEqual(set(preview['speeds']),{'normal','slow','careful'})
+        missing_allowed={
+            'Dvakrát sa mi pod vodou omotal okolo krku a prehodil sa na chrbát.',
+            'Podľa odhadov sa nad železobetónovým obalom nachádza rádioaktívny prach.',
+            'Podľa odhadov sa nad železobetónovým obalom nachádzajú 4 tony rádioaktívneho prachu.',
+            'Podľa odhadov sa nad železobetónovým obalom nachádzajú tony rádioaktívneho prachu.',
+            'Podľa odhadov sa pod železobetónovým obalom nachádza rádioaktívny prach.',
+            'Podľa odhadov sa pod železobetónovým obalom nachádzajú tony rádioaktívneho prachu.',
+            'Presťahovali sa do Mníchova, kde jeho otec a jeho strýko otvorili vlastnú továreň.',
+            'Presťahovali sa do Mníchova, kde jeho otec a jeho strýko zatvorili vlastnú továreň.',
+        }
+        normal=set(preview['speeds']['normal']['assets'])
+        self.assertFalse(normal-set(preview['speeds']['slow']['assets']))
+        self.assertLessEqual(normal-set(preview['speeds']['careful']['assets']),missing_allowed)
         for plan in data['plans']:
-            if plan['name'] not in preview['paths']:continue
+            required={step[k] for step in plan['steps'] for k in ('text','contrast')}
+            required.update(item['phrase'] for item in plan.get('matching',[]))
+            required.update(src['text'] for src in plan.get('additionalListening',[]))
+            for speed,profile in preview['speeds'].items():
+                for text in required:
+                    if speed=='careful' and text not in profile['assets']:
+                        continue  # Partial word-separated coverage is reported at playback.
+                    self.assertTrue((deck/'media'/profile['assets'][text]).is_file(),text)
             for group in plan['groups']:
                 for trial in group['items']:
                     for field in ['statement','question','answer']:

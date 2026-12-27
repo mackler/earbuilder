@@ -110,5 +110,16 @@ try:
     shirt=d.find_element(By.CSS_SELECTOR,'[data-key="Nie."]')
     shirt.find_element(By.CSS_SELECTOR,'button[data-answer="Nie."]').click()
     assert 'Correct.' in shirt.find_element(By.CSS_SELECTOR,'[role=status]').text
+    d.get((root/'demo/listening-paths/index.html').as_uri())
+    d.execute_script("localStorage.clear()");d.refresh()
+    assert Select(d.find_element(By.ID,'voice')).first_selected_option.get_attribute('value')=='sk_a'
+    d.execute_script("const Native=Audio;window.Audio=function(url){return window.__clip=new Native(url)}")
+    for path in ('Relative position','Starting operations'):
+        click(path);click('Hear expression')
+        for rate in ('normal','slow','careful'):
+            d.find_element(By.CSS_SELECTOR,f'#speeds input[value={rate}]').click()
+            WebDriverWait(d,10).until(lambda driver:driver.execute_script('return window.__clip.duration>0'))
+            assert '/regulus/' in d.execute_script('return window.__clip.src')
+        click('Other paths')
     print('Voice playback, complete sequence selection, spatial choices, yes/no and persistent written feedback passed.')
 finally:d.quit()

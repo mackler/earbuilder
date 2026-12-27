@@ -69,4 +69,14 @@ with webdriver.Chrome(options=options,service=Service('/usr/bin/chromedriver')) 
                 control_audio_clock()
         assert len(ids)==5 and 'control' in ids
         assert 'Attempts 5' in browser.find_element(By.CSS_SELECTOR,'.coverage').text
+        click('Continue practice')
+        control_audio_clock()
+        response=button('Hear the model answer')
+        before=location(response)
+        click('Play prompt');js('clip.onended()');js('clip.onended()')
+        response.click()
+        assert before==location(response)
+        click('Correct')
+        progress=browser.find_element(By.CSS_SELECTOR,'.coverage').text
+        assert 'Attempts 6' in progress and 'Seen 5/5' in progress and 'Unaided 1/5' in progress
         print(f'{width}×{height}: all five transcripts, answer states, layout, feedback sounds and preferences passed.')

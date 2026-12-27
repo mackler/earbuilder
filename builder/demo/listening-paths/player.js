@@ -114,7 +114,7 @@ function start(data) {
   function play(text,slow=false,next=null,complete=false){
     stop();const profile=selectedVoice().speeds[slow?'careful':db.speed];
     const name=complete?text:profile?.assets[text];
-    if(!name){notice.textContent='This recording is unavailable for the selected voice and speed.';return;}
+    if(!name){notice.textContent='This recording is unavailable for the selected voice and speed. Choose another speed or voice.';return;}
     sound=new Audio('media/'+name);
     sound.onerror=()=>{notice.textContent='The selected recording could not be loaded. Try another delivery or choose a different voice.';};
     if(next)sound.onended=next;

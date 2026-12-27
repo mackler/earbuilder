@@ -11,3 +11,11 @@ The former dressing colour control tested a known direction-based shortcut. The 
 ## Evidence boundaries
 
 Coverage reports behaviour in this local player. Unaided success may include a self-rated spoken answer. It does not independently establish learner mastery. The browser tests check playback, cue selection and layout. Perceived loudness and pronunciation of new voice recordings remain listening judgments.
+
+## Reproduce the interface checks
+
+Run `make -C builder test`, `python3 builder/scaffold/interface_smoke.py` and `python3 builder/scaffold/browser_smoke.py` from the repository root. The interface check controls the audio end events to compare button positions before and after playback and answer submission. At 390×844 and 1280×900 it exercises all five factory permutations, assisted answers, a repeat without assistance, cue muting, an unknown response, and persisted feedback. The separate playback check uses Chromium's native MP3 player.
+
+## Audio recovered after the shutdown
+
+Regulus Normal and Slow recordings survived for all 86 texts. Eight longer texts had no completed Slow with pauses take (six in Relative position, two in Starting operations). The installer now makes a path available when its Normal coverage is complete. Requesting a missing take displays a message; select Slow or Normal to hear the same expression in Regulus. The installer reused the completed recordings without restarting neural synthesis. The comparison samples and the Getting dressed path retain all three deliveries.
