@@ -3,6 +3,7 @@ import hashlib,json,re,shutil,subprocess,tempfile
 from pathlib import Path
 from interchange import run_core,assess
 from .synthesize import render
+from .tasks import VISUAL_TASKS
 HERE=Path(__file__).resolve().parent
 def require(condition,msg):
     if not condition:raise ValueError(msg)
@@ -13,7 +14,7 @@ def texts(value):
     elif isinstance(value,dict):
         for part in value.values():yield from texts(part)
 def refs(p):
-    return {f for row in p.get('visualSequences',{}).values() for f in row} | set(p.get('prepPictures',[])) | {f for row in p['pictures'] for f in row} | {x['image'] for g in p['groups'] for x in [*g['pairs'],g['control']] if x['image']}
+    return {f for row in p.get('visualSequences',{}).values() for f in row} | set(p.get('prepPictures',[])) | {f for row in p['pictures'] for f in row} | {x['image'] for g in p['groups'] for x in [*g['pairs'],g['control'],*g.get('otherControls',[])] if x['image']}
 def item(i,s,q,a,image):
     return dict(id=i,statement=s,question=q,answer=a,image=image)
 def validate(p):
@@ -62,19 +63,43 @@ def validate(p):
                             picture=e['image'],alternatives=[],mentions=[])
             pairs.append(dict(original=exercise(original),variant=exercise(variant),axes=[dict(axis='context',value=x['context'])]))
         c=g['control'];control=item('control',c['statement'],c['question'],c['answer'],c['image'])
+        controls=[control]+[item('control'+str(i),x['statement'],x['question'],x['answer'],x['image'])
+                            for i,x in enumerate(g.get('otherControls',[]),start=2)]
         modality='Picture' if any(x['image'] for x in rows) else 'Audio'
         family=dict(source='src',placement='Statement',alternative=p['contrast'],distinction=p['meaning'],
                     derivation=g['derivation'],modality=modality,pairs=pairs)
         proposal=dict(version='1',request='sequence',generator='sequence author',strategy='S2' if modality=='Picture' else 'S3',
-            competence='Lexical',justification='',families=[family],controls=[dict(exercise=exercise(control),purpose='Break fixed target or image response')])
+            competence='Lexical',justification='',families=[family],controls=[dict(exercise=exercise(c),purpose='Test a fixed colour answer' if p['visual']=='coat' else 'General unrelated control') for c in controls])
         diagnostics=assess(proposal,dict(lemma=form,form=form,sense=p['meaning'],pos='lexical',features='as published',inventory=[form]),
             dict(pictures={f:True for f in refs(p)},sources={'src':dict(edition=src['edition'],locator=src['locator'],text=src['text'],usage=src['edition'])}))
         require(not diagnostics['errors'],str(diagnostics['errors']))
-        for r in rows+[control]:
+        for r in rows+controls:
             r['difficulty']=dict(statementWords=len(r['statement'].split()),questionWords=len(r['question'].split()),answerWords=len(r['answer'].split()),
                 targetExpressionWords=len(p['steps'][-1]['text'].split()) if g['level']=='authentic' else None,
                 estimated=g.get('estimates',{}), targetOffset=next((i for i,w in enumerate(re.findall(r'\w+',r['statement'])) if w in (form,p['contrast'])),None),visual=bool(r['image']))
-        g['items']=rows+[control];g['probes']=diagnostics['probes']
+        for r in rows+controls:
+            filler=r in controls
+            if p['visual']=='coat':
+                r['grounding']=dict(task='property' if filler else 'successive-states',referent='coat colour' if filler else 'person and coat',
+                                    panels='both',time='either endpoint' if filler else 'left before right',
+                                    evidence='same garment colour across panels' if filler else 'change in who wears the coat')
+            elif p['visual']=='layers':
+                r['grounding']=dict(task='property' if filler else 'simultaneous-scenes',referent='two boards' if filler else 'dot relative to board',
+                                    panels='both',time='simultaneous',evidence='board colour' if filler else 'dot above or below board')
+            if 'grounding' in r:
+                require(r['grounding']['task'] in VISUAL_TASKS and bool(r['image']),'Visual task requires a referenced scene')
+            if filler:r['role']='targeted colour counterexample' if p['visual']=='coat' else 'general filler'
+        if p['visual']=='coat':
+            require(len({c['answer'] for c in controls})==2,'Colour controls need both answers')
+            expected_scenes={f for row in p['pictures'] for f in row}
+            require({r['image'] for r in controls}==expected_scenes,'Cross coat colour with both actions')
+            require({x['image'] for x in g['pairs']}==expected_scenes,'Cross lexical trials with both colours and actions')
+            for c in controls:
+                c['counterexample']=dict(strategy='Answer from direction alone',needed='Inspect the coat colour in either state',
+                    evidence='Same movement occurs with opposite answers',alternatives=['Áno, je.'] if c['answer']=='Áno.' else ['Nie, nie je.'])
+            for pair in g['pairs']:
+                require(pair['image'] in {f for row in p['pictures'] for f in row},'Unknown dressing scene')
+        g['items']=rows+controls;g['probes']=diagnostics['probes']
     run_core('LearningSequence ['+','.join(stages)+']','check-sequence')
 def full_audio(plans,media,audio,pause):
     assets=audio['assets'];done={}
@@ -93,6 +118,8 @@ def full_audio(plans,media,audio,pause):
 def review_id(plan,group):
     material=[plan['form'],plan['contrast'],plan['meaning'],plan['contrastMeaning'],
               {k:group[k] for k in ('level','source','derivation','pairs','control')}]
+    if group.get('direction'):material.append(group['direction'])
+    if group.get('otherControls'):material.append(group['otherControls'])
     return hashlib.sha256(json.dumps(material,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
 def finish(plans,out,audio,pause,reviews=None):
     require(0.25<=pause<=60,'Pause must be between 0.25 and 60 seconds')

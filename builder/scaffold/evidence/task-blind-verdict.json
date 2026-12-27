@@ -1,0 +1,378 @@
+{
+  "visuals": {
+    "0770de4b26611c866db1.png": "Purple coat goes from stand to figure; putting it on is inferred between snapshots.",
+    "2480b1b44766d980f25f.png": "Blue dot below left bar, above right bar. Could be two objects or two snapshots; bar has no identifying detail.",
+    "4e21fa741eade9e89265.png": "Purple dot below left bar, above right bar. Could be separate objects or snapshots; bar is generic.",
+    "5167be2ad1850f09f8ef.png": "Rust-red coat goes from figure to stand; removal inferred, hands and action unseen.",
+    "66e8252e465a824381e2.png": "Purple dot above left bar, below right bar. Same-dot continuity and bar identity unclear.",
+    "8c6297b1df4087fa63fb.png": "Blue dot above left bar, below right bar. Same-dot continuity and bar identity unclear.",
+    "f1c5173636fb9b63526e.png": "Purple coat goes from figure to stand; removal inferred between panels.",
+    "fbcd96523fb5ca385669.png": "Rust-red coat goes from stand to figure; putting it on inferred between panels."
+  },
+  "rows": [
+    {
+      "answer": "nie",
+      "evidence": "The brothers worked together, which rules out each working alone. No panels.",
+      "verdict": "pass",
+      "alternatives": []
+    },
+    {
+      "answer": "pravý",
+      "evidence": "The pravý panel places the dot above its bar; the other panel reverses that relation.",
+      "verdict": "pass",
+      "alternatives": []
+    },
+    {
+      "answer": "ľavý",
+      "evidence": "The ľavý panel places the dot below its bar; the other panel reverses that relation. This choice requires treating the bar as the water surface and the dot as the submerged or airborne participant. Neither the neck, the wrapping, nor the roll onto the back is identifiable.",
+      "verdict": "revise",
+      "alternatives": [
+        "Neither panel depicts the full statement."
+      ]
+    },
+    {
+      "answer": "nie",
+      "evidence": "The coat moves from person to stand, indicating undressing. Each panel alone shows only the coat’s location.",
+      "verdict": "pass",
+      "alternatives": []
+    },
+    {
+      "answer": "áno",
+      "evidence": "The coat moves from person to stand, indicating undressing. Each panel alone shows only the coat’s location. The answer selects the embedded clothing action as the referent of “to”.",
+      "verdict": "revise",
+      "alternatives": [
+        "The whole utterance expresses uncertainty about what to wear or remove; the picture cannot establish that mental state."
+      ]
+    },
+    {
+      "answer": "pravý",
+      "evidence": "The pravý panel places the dot below its bar; the other panel reverses that relation.",
+      "verdict": "pass",
+      "alternatives": []
+    },
+    {
+      "answer": "ľavý",
+      "evidence": "The ľavý panel places the dot above its bar; the other panel reverses that relation.",
+      "verdict": "pass",
+      "alternatives": []
+    },
+    {
+      "answer": "nie",
+      "evidence": "The coat moves from stand to person, indicating dressing. Each panel alone shows only the coat’s location. The answer selects the embedded clothing action as the referent of “to”.",
+      "verdict": "revise",
+      "alternatives": [
+        "“To” could refer to going somewhere, giving directions, or following the hypothetical instructions; these readings have no determinate visual answer."
+      ]
+    },
+    {
+      "answer": "nie",
+      "evidence": "The coat moves from person to stand, indicating undressing. Each panel alone shows only the coat’s location. The answer selects the embedded clothing action as the referent of “to”.",
+      "verdict": "revise",
+      "alternatives": [
+        "“To” could refer to going somewhere, giving directions, or following the hypothetical instructions; these readings have no determinate visual answer."
+      ]
+    },
+    {
+      "answer": "ľavý",
+      "evidence": "The ľavý panel places the dot above its bar; the other panel reverses that relation. This choice requires treating the bar as the water surface and the dot as the submerged or airborne participant. Neither the neck, the wrapping, nor the roll onto the back is identifiable.",
+      "verdict": "revise",
+      "alternatives": [
+        "Neither panel depicts the full statement."
+      ]
+    },
+    {
+      "answer": "pravý",
+      "evidence": "The pravý panel places the dot below its bar; the other panel reverses that relation. This choice requires treating the bar as the water surface and the dot as the submerged or airborne participant. Neither the neck, the wrapping, nor the roll onto the back is identifiable.",
+      "verdict": "revise",
+      "alternatives": [
+        "Neither panel depicts the full statement."
+      ]
+    },
+    {
+      "answer": "nie",
+      "evidence": "The coat moves from stand to person, indicating dressing. Each panel alone shows only the coat’s location. The answer selects the embedded clothing action as the referent of “to”.",
+      "verdict": "revise",
+      "alternatives": [
+        "The whole utterance expresses uncertainty about what to wear or remove; the picture cannot establish that mental state."
+      ]
+    },
+    {
+      "answer": "áno",
+      "evidence": "The coat moves from stand to person, indicating dressing. Each panel alone shows only the coat’s location. The answer selects the embedded clothing action as the referent of “to”.",
+      "verdict": "revise",
+      "alternatives": [
+        "“To” could refer to going somewhere, giving directions, or following the hypothetical instructions; these readings have no determinate visual answer."
+      ]
+    },
+    {
+      "answer": "ľavý",
+      "evidence": "The ľavý panel places the dot above its bar; the other panel reverses that relation. This choice requires treating the dot as dust and the bar as a reinforced-concrete shell. Neither material nor the estimated quantity is depicted.",
+      "verdict": "revise",
+      "alternatives": [
+        "Neither panel depicts the full statement."
+      ]
+    },
+    {
+      "answer": "áno",
+      "evidence": "The coat moves from person to stand, indicating undressing. Each panel alone shows only the coat’s location. The answer selects the embedded clothing action as the referent of “to”.",
+      "verdict": "revise",
+      "alternatives": [
+        "“To” could refer to going somewhere, giving directions, or following the hypothetical instructions; these readings have no determinate visual answer."
+      ]
+    },
+    {
+      "answer": "nie",
+      "evidence": "The coat moves from person to stand, indicating undressing. Each panel alone shows only the coat’s location.",
+      "verdict": "pass",
+      "alternatives": []
+    },
+    {
+      "answer": "áno",
+      "evidence": "The coat moves from person to stand, indicating undressing. Each panel alone shows only the coat’s location. The answer selects the embedded clothing action as the referent of “to”.",
+      "verdict": "revise",
+      "alternatives": [
+        "“To” could refer to going somewhere, giving directions, or following the hypothetical instructions; these readings have no determinate visual answer."
+      ]
+    },
+    {
+      "answer": "áno",
+      "evidence": "The coat moves from stand to person, indicating dressing. Each panel alone shows only the coat’s location. The answer selects the embedded clothing action as the referent of “to”.",
+      "verdict": "revise",
+      "alternatives": [
+        "The whole utterance expresses uncertainty about what to wear or remove; the picture cannot establish that mental state."
+      ]
+    },
+    {
+      "answer": "áno",
+      "evidence": "The coat moves from stand to person, indicating dressing. Each panel alone shows only the coat’s location. The answer selects the embedded clothing action as the referent of “to”.",
+      "verdict": "revise",
+      "alternatives": [
+        "The whole utterance expresses uncertainty about what to wear or remove; the picture cannot establish that mental state."
+      ]
+    },
+    {
+      "answer": "nie",
+      "evidence": "Opening their own factory indicates the start of operation. No panels.",
+      "verdict": "pass",
+      "alternatives": [
+        "A physical door is possible in isolation; the business context favors operations."
+      ]
+    },
+    {
+      "answer": "áno",
+      "evidence": "The coat moves from stand to person, indicating dressing. Each panel alone shows only the coat’s location.",
+      "verdict": "pass",
+      "alternatives": []
+    },
+    {
+      "answer": "áno",
+      "evidence": "The coat moves from stand to person, indicating dressing. Each panel alone shows only the coat’s location.",
+      "verdict": "pass",
+      "alternatives": []
+    },
+    {
+      "answer": "áno",
+      "evidence": "The coat moves from person to stand, indicating undressing. Each panel alone shows only the coat’s location.",
+      "verdict": "pass",
+      "alternatives": []
+    },
+    {
+      "answer": "áno",
+      "evidence": "Opening their own factory indicates the start of operation. No panels.",
+      "verdict": "pass",
+      "alternatives": [
+        "A physical door is possible in isolation; the business context favors operations."
+      ]
+    },
+    {
+      "answer": "nie",
+      "evidence": "The coat moves from stand to person, indicating dressing. Each panel alone shows only the coat’s location.",
+      "verdict": "pass",
+      "alternatives": []
+    },
+    {
+      "answer": "áno",
+      "evidence": "Rust red in both panels, whether worn or hanging.",
+      "verdict": "pass",
+      "alternatives": [
+        "Rust red could also be called reddish brown."
+      ]
+    },
+    {
+      "answer": "áno",
+      "evidence": "Both boards are gray. Comparing the panels gives the same color.",
+      "verdict": "pass",
+      "alternatives": [
+        "The dots also match, so attending to them gives the same answer."
+      ]
+    },
+    {
+      "answer": "pravý",
+      "evidence": "The pravý panel places the dot below its bar; the other panel reverses that relation. This choice requires treating the dot as dust and the bar as a reinforced-concrete shell. Neither material nor the estimated quantity is depicted.",
+      "verdict": "revise",
+      "alternatives": [
+        "Neither panel depicts the full statement."
+      ]
+    },
+    {
+      "answer": "ľavý",
+      "evidence": "The ľavý panel places the dot below its bar; the other panel reverses that relation.",
+      "verdict": "pass",
+      "alternatives": []
+    },
+    {
+      "answer": "nie",
+      "evidence": "The coat moves from stand to person, indicating dressing. Each panel alone shows only the coat’s location.",
+      "verdict": "pass",
+      "alternatives": []
+    },
+    {
+      "answer": "pravý",
+      "evidence": "The pravý panel places the dot above its bar; the other panel reverses that relation. This choice requires treating the dot as dust and the bar as a reinforced-concrete shell. Neither material nor the estimated quantity is depicted.",
+      "verdict": "revise",
+      "alternatives": [
+        "Neither panel depicts the full statement."
+      ]
+    },
+    {
+      "answer": "áno",
+      "evidence": "The coat moves from person to stand, indicating undressing. Each panel alone shows only the coat’s location. The answer selects the embedded clothing action as the referent of “to”.",
+      "verdict": "revise",
+      "alternatives": [
+        "The whole utterance expresses uncertainty about what to wear or remove; the picture cannot establish that mental state."
+      ]
+    },
+    {
+      "answer": "nie",
+      "evidence": "Opening their own factory indicates the start of operation. No panels.",
+      "verdict": "pass",
+      "alternatives": [
+        "A physical door is possible in isolation; the business context favors operations."
+      ]
+    },
+    {
+      "answer": "nie",
+      "evidence": "The coat moves from stand to person, indicating dressing. Each panel alone shows only the coat’s location. The answer selects the embedded clothing action as the referent of “to”.",
+      "verdict": "revise",
+      "alternatives": [
+        "The whole utterance expresses uncertainty about what to wear or remove; the picture cannot establish that mental state."
+      ]
+    },
+    {
+      "answer": "áno",
+      "evidence": "The coat moves from person to stand, indicating undressing. Each panel alone shows only the coat’s location.",
+      "verdict": "pass",
+      "alternatives": []
+    },
+    {
+      "answer": "nie",
+      "evidence": "Closing their own factory indicates the end of operation. No panels.",
+      "verdict": "pass",
+      "alternatives": [
+        "A physical door is possible in isolation; the business context favors operations."
+      ]
+    },
+    {
+      "answer": "áno",
+      "evidence": "Closing their own factory indicates the end of operation. No panels.",
+      "verdict": "pass",
+      "alternatives": [
+        "A physical door is possible in isolation; the business context favors operations."
+      ]
+    },
+    {
+      "answer": "nie",
+      "evidence": "Closing their own factory indicates the end of operation. No panels.",
+      "verdict": "pass",
+      "alternatives": [
+        "A physical door is possible in isolation; the business context favors operations."
+      ]
+    },
+    {
+      "answer": "nie",
+      "evidence": "Purple in both panels, whether worn or hanging.",
+      "verdict": "pass",
+      "alternatives": []
+    },
+    {
+      "answer": "áno",
+      "evidence": "The coat moves from stand to person, indicating dressing. Each panel alone shows only the coat’s location. The answer selects the embedded clothing action as the referent of “to”.",
+      "verdict": "revise",
+      "alternatives": [
+        "“To” could refer to going somewhere, giving directions, or following the hypothetical instructions; these readings have no determinate visual answer."
+      ]
+    },
+    {
+      "answer": "nie",
+      "evidence": "The coat moves from person to stand, indicating undressing. Each panel alone shows only the coat’s location. The answer selects the embedded clothing action as the referent of “to”.",
+      "verdict": "revise",
+      "alternatives": [
+        "The whole utterance expresses uncertainty about what to wear or remove; the picture cannot establish that mental state."
+      ]
+    },
+    {
+      "answer": "nie",
+      "evidence": "The coat moves from person to stand, indicating undressing. Each panel alone shows only the coat’s location. The answer selects the embedded clothing action as the referent of “to”.",
+      "verdict": "revise",
+      "alternatives": [
+        "The whole utterance expresses uncertainty about what to wear or remove; the picture cannot establish that mental state."
+      ]
+    },
+    {
+      "answer": "áno",
+      "evidence": "Both boards are gray. Comparing the panels gives the same color.",
+      "verdict": "pass",
+      "alternatives": [
+        "The dots also match, so attending to them gives the same answer."
+      ]
+    },
+    {
+      "answer": "áno",
+      "evidence": "Opening their own factory indicates the start of operation. No panels.",
+      "verdict": "pass",
+      "alternatives": [
+        "A physical door is possible in isolation; the business context favors operations."
+      ]
+    },
+    {
+      "answer": "nie",
+      "evidence": "The coat moves from stand to person, indicating dressing. Each panel alone shows only the coat’s location. The answer selects the embedded clothing action as the referent of “to”.",
+      "verdict": "revise",
+      "alternatives": [
+        "“To” could refer to going somewhere, giving directions, or following the hypothetical instructions; these readings have no determinate visual answer."
+      ]
+    },
+    {
+      "answer": "nie",
+      "evidence": "The coat moves from person to stand, indicating undressing. Each panel alone shows only the coat’s location. The answer selects the embedded clothing action as the referent of “to”.",
+      "verdict": "revise",
+      "alternatives": [
+        "“To” could refer to going somewhere, giving directions, or following the hypothetical instructions; these readings have no determinate visual answer."
+      ]
+    },
+    {
+      "answer": "áno",
+      "evidence": "Closing their own factory indicates the end of operation. No panels.",
+      "verdict": "pass",
+      "alternatives": [
+        "A physical door is possible in isolation; the business context favors operations."
+      ]
+    },
+    {
+      "answer": "ľavý",
+      "evidence": "The ľavý panel places the dot below its bar; the other panel reverses that relation. This choice requires treating the dot as dust and the bar as a reinforced-concrete shell. Neither material nor the estimated quantity is depicted.",
+      "verdict": "revise",
+      "alternatives": [
+        "Neither panel depicts the full statement."
+      ]
+    },
+    {
+      "answer": "pravý",
+      "evidence": "The pravý panel places the dot above its bar; the other panel reverses that relation. This choice requires treating the bar as the water surface and the dot as the submerged or airborne participant. Neither the neck, the wrapping, nor the roll onto the back is identifiable.",
+      "verdict": "revise",
+      "alternatives": [
+        "Neither panel depicts the full statement."
+      ]
+    }
+  ]
+}

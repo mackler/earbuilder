@@ -10,6 +10,10 @@ const all=group.items.map(x=>correct(x.id));
 assert.equal(assessRound(group,Array(10).fill(correct('0a')),2).enough,false);
 assert.equal(assessRound(group,all.slice(0,-1),2).complete,false);
 assert.equal(assessRound(group,all,4).enough,true);
+for(const control of group.items.filter(x=>x.id.startsWith('control'))){
+  const missed=all.map(record=>record.item===control.id?{...record,result:'Miss'}:record);
+  assert.equal(assessRound(group,missed,2).enough,false);
+}
 const assisted=all.map(e=>({...e,evidence:'Assisted'}));
 assert.equal(assessRound(group,assisted,2).enough,false);
 assert.equal(data.policy['Assisted,Good,False,True,NoIssue'],'RepeatGroup');

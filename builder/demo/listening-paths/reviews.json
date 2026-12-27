@@ -1,42 +1,64 @@
 {
-  "df64bdb842e6e67b4fa5da1241173c3bfc6bde11158c82f9f81fd4347e64ff03": {
+  "b36a3cc5717f9f1fe2bd762b4498651949036cad02078b5e444bed9e3e72e497": {
     "verdict": "pass",
-    "reviewer": "independent model, initial frozen packet",
-    "evidence": "initial-verdicts.json"
+    "reviewer": "Independent blind model review",
+    "evidence": [
+      "task-grounded-verdict.json",
+      "task-property-verdict.json"
+    ]
   },
-  "8a3191c6e2f2a3b6ea6f848aae083a58c3583b569f311310b5c2ba70932b8dae": {
+  "4e7011c320ed2b102040313a46b743574ce66cdcabd045ac23304784bec0b3cc": {
     "verdict": "pass",
-    "reviewer": "independent model, initial frozen packet",
-    "evidence": "initial-verdicts.json"
+    "reviewer": "Independent blind model review",
+    "evidence": [
+      "task-grounded-verdict.json",
+      "task-property-verdict.json"
+    ]
   },
-  "db175cc2dd93fae99196024d28be1dc196952be320900dae7f2b127ce9076626": {
+  "f2feb20aa1abdc42277f3c3b1267368425af19995e4dd2e87e9ca95e30ebe748": {
     "verdict": "pass",
-    "reviewer": "independent model, initial frozen packet",
-    "evidence": "initial-verdicts.json"
+    "reviewer": "Independent blind model review",
+    "evidence": [
+      "task-grounded-verdict.json",
+      "task-property-verdict.json"
+    ]
   },
-  "ab909dc678d8e52af4a8928905199a3f95eed4fe70093e79d8ba8e3511020a05": {
+  "9426fad44563bc85c993962179d291cd1fc4b5ba51e8ea65c71d4bb0264100db": {
     "verdict": "pass",
-    "reviewer": "independent model, initial frozen packet",
-    "evidence": "initial-verdicts.json"
+    "reviewer": "Independent blind model review",
+    "evidence": [
+      "task-blind-verdict.json",
+      "task-grounded-verdict.json"
+    ]
   },
-  "0653fda500a179f92eb4453e73b2a090b70407b5305ced1ec2ebb3bacb51a3ef": {
+  "7f1f424c29e218352e1c3704df5e2c3970e0bfd425492f91865c346d9ee84eb1": {
     "verdict": "pass",
-    "reviewer": "independent model, initial frozen packet",
-    "evidence": "initial-verdicts.json"
+    "reviewer": "Independent blind model review",
+    "evidence": [
+      "task-blind-verdict.json",
+      "task-grounded-verdict.json"
+    ]
   },
-  "cf3025282ed40a3da7421819e790719842dacce4c47b7ee193601828d0ca182a": {
+  "86ecbe3604165bb0260a5dc841c4f96e861478d567316258ed68d5700a78e569": {
     "verdict": "pass",
-    "reviewer": "independent model, initial frozen packet",
-    "evidence": "initial-verdicts.json"
+    "reviewer": "Independent blind model review",
+    "evidence": [
+      "task-blind-verdict.json",
+      "task-grounded-verdict.json"
+    ]
   },
   "d39086b9cf0faf9389bd0422ce7a2114bd8eb4aa43f121edc14b12b08012ce45": {
     "verdict": "pass",
-    "reviewer": "independent model, final factory revision",
-    "evidence": "final-repair-verdict.json"
+    "reviewer": "Independent blind model review",
+    "evidence": [
+      "task-blind-verdict.json"
+    ]
   },
   "2955508c96bf8f189819808ddeb54c332dbf8dc532a569be5b9a003cfa1c01d1": {
     "verdict": "pass",
-    "reviewer": "independent model, initial frozen packet",
-    "evidence": "initial-verdicts.json"
+    "reviewer": "Independent blind model review",
+    "evidence": [
+      "task-blind-verdict.json"
+    ]
   }
 }

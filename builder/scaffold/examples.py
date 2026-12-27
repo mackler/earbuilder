@@ -1,7 +1,8 @@
 """Authored sequence proposals. Positions in a pair are independent of its key."""
 import json
 from pathlib import Path
-from preparation import ARROW, MEANINGS, OTHER_STATEMENTS
+from tasks import ACTION, COMPARE, CONFIRM, PROPERTY
+from preparation import MEANINGS, OTHER_STATEMENTS
 from scenes import scene,save_image
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'demo/listening-paths'
@@ -24,23 +25,34 @@ def create(name,form,other,meaning,contrast_meaning,anchor,short,steps,kind,tran
         stages.append(dict(text=text,contrast=swap(text),derivation=note,meaning=translation,contrastMeaning=foil_translation))
     def group(stage,s,src):
         if kind=='coat':
-            q='Robí to človek na obrázku?' if stage=='short' else 'Ukazuje šípka tú činnosť, o ktorej sa hovorí pri výbere oblečenia?'
+            q='Robí to človek na obrázku?'
             questions=[q,q]
         elif kind=='layers':
-            q={'short':'Ktorý obrázok tomu zodpovedá?','authentic':'Na ktorom obrázku je bodka voči doske v rovnakej polohe ako prach voči obalu?',
-               'transfer':'Na ktorom obrázku je bodka voči doske tam, kde bol voči hladine ten, kto sa mi omotal okolo krku?'}[stage]
+            q='Ktorý obrázok tomu zodpovedá?'
             questions=[q,q]
         else:questions=(['Je reč skôr o začiatku prevádzky?','Je reč skôr o ukončení prevádzky?'] if stage=='short' else ['Začala tým továreň fungovať?','Prestala tým továreň fungovať?'])
         pairs=[]
-        for k in range(2):
-            pic=pictures[int(stage!='short')][k] if pictures else ''
+        for context in range(4 if kind=='coat' else 2):
+            k=context%2
+            pic=pictures[context//2 if kind=='coat' else int(stage!='short')][k] if pictures else ''
             if kind=='layers':answers=['Pravý.','Ľavý.'][::1-2*k]
             else:answers=['Áno.','Nie.'][::1-2*k]
-            pairs.append(dict(statement=s,variant=swap(s),question=questions[k],answers=answers,image=pic,context=str(k)))
-        control={'coat':['Pozri sa na vešiak.','Má vešiak rukávy?','Nie.'],
+            pairs.append(dict(statement=s,variant=swap(s),question=questions[k],answers=answers,image=pic,context=str(context)))
+        control={'coat':['Pozri sa na kabát.','Je kabát červený?','Áno.'],
                  'layers':['Na obrázkoch vidíš dve dosky.','Majú rovnakú farbu?','Áno.'],
                  None:['Bratia pracovali spolu.','Pracoval každý sám?','Nie.']}[kind]
-        return dict(questionPreparation=[dict(text=t,meaning=m) for t,m in ARROW] if kind=="coat" and stage!="short" else [],level=stage,source=src,derivation='Short teaching adaptation' if stage=='short' else 'Published wording; surrounding quotation marks normalized for speech.',
+        chunks={'coat':[('človek','a person'),('na obrázku','in the picture'),(questions[0],'Is the person in the picture doing that?')],
+                'layers':[('Ktorý obrázok?','Which picture?'),(questions[0],'Which picture matches that?')],
+                None:[(questions[0],'Is this more about starting operations?' if stage=='short' else 'Did the factory start operating as a result?'),
+                      (questions[1],'Is this more about ending operations?' if stage=='short' else 'Did the factory stop operating as a result?')]}[kind]
+        direction={'coat':'Listen for what the person is supposed to do with clothing. Read the pictures from left to right. Does the change match that clothing action?',
+                   'layers':'Match position only. The dot stands for the thing being located, and the board stands for the casing or water surface.',
+                   None:''}[kind]
+        return dict(direction=direction,questionPreparation=[dict(text=t,meaning=m) for t,m in chunks],
+                    tasks={'coat':[ACTION,PROPERTY],'layers':[COMPARE],None:[CONFIRM]}[kind],
+                    otherControls=[dict(statement=control[0],question=control[1],answer=('Nie.' if palette else 'Áno.'),image=pictures[palette][order])
+                                   for palette,order in [(0,1),(1,0),(1,1)]] if kind=='coat' else [],
+                    level=stage,source=src,derivation='Short teaching adaptation' if stage=='short' else 'Published wording; surrounding quotation marks normalized for speech.',
                     estimates=dict(clauseStructure='embedded or coordinated' if stage=='authentic' else 'short clause or immediate relation',
                         competingFacts=2,grammar='preserve source construction' if stage!='short' else 'simplified supporting language',
                         vocabularyFamiliarity='unknown until learner reports',memory='retain a clause while interpreting the question',

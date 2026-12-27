@@ -8,6 +8,7 @@ def collect(plans):
     for p in plans:
         for step in p['steps']:words.update([step['text'],step['contrast']])
         for group in p['groups']:
+            for task in group.get('tasks',[]):words.update(task['phrases'])
             for segment in group.get('questionPreparation',[]):words.add(segment['text'])
             for pair in group['pairs']:words.update([pair['statement'],pair['variant'],pair['question'],*pair['answers']])
             words.update(group['control'][k] for k in ('statement','question','answer'))
@@ -19,37 +20,38 @@ def render(plans,out,python,voice):
     config=dict(model=digest(voice),config=digest(str(voice)+'.json'),adapter=digest(adapter),length_scale=1,
                 runtime=subprocess.check_output([python,str(adapter),'--version'],text=True).strip(),method='independent utterance synthesis')
     phrases=collect(plans)
-    def synthesize_rate(rate):
-        scale=rates[rate]
-        renderer=adapter if rate!="careful" else Path(__file__).with_name("careful_speech.py")
-        provenance=dict(config,length_scale=scale)
-        if rate=="careful":provenance.update(adapter=digest(renderer),method="word-separated synthesis",gap_ms=120)
-        # Preserve the natural onset and release when a word is heard alone.
-        def settings(text):
-            if rate=='careful' and len(text.split())==1:
-                return dict(config,length_scale=scale)
-            return provenance
-        assets={s:hashlib.sha256(json.dumps([s,settings(s)],sort_keys=True).encode()).hexdigest()[:24]+'.mp3' for s in phrases}
-        missing=[s for s,name in assets.items() if not (out/name).is_file()]
-        batches=[(renderer,missing)]
-        if rate=='careful':
-            batches=[(adapter,[s for s in missing if len(s.split())==1]),
-                     (renderer,[s for s in missing if len(s.split())>1])]
-        for engine,batch in batches:
-            if not batch:continue
-            with tempfile.TemporaryDirectory(dir=out) as tmp:
-                subprocess.run([python,str(engine),'-m',voice,'--length-scale',str(scale),'-d',tmp],
-                               input='\n'.join(batch)+'\n',text=True,check=True)
-                for i,s in enumerate(batch):
-                    path=Path(tmp)/assets[s]
-                    subprocess.run(['ffmpeg','-nostdin','-loglevel','error','-threads','1','-i',str(Path(tmp)/f'{i}.wav'),
-                                    '-codec:a','libmp3lame','-threads','1','-q:a','4',str(path)],check=True)
-                    path.replace(out/assets[s])
-        if rate=='careful':provenance=dict(provenance,isolated_word_voice=dict(config,length_scale=scale))
+    careful=Path(__file__).with_name('careful_speech.py')
+    isolated=dict(config,length_scale=1.55)
+    connected=dict(isolated,adapter=digest(careful),method='aligned connected utterance')
+    separated=dict(connected,method='same connected utterance with word breaks',gap_ms=90)
+    def profile(provenance):
+        assets={}
+        for text in phrases:
+            settings=isolated if provenance!=config and len(text.split())==1 else provenance
+            assets[text]=hashlib.sha256(json.dumps([text,settings],sort_keys=True).encode()).hexdigest()[:24]+'.mp3'
         return dict(voice=provenance,assets=assets)
-    rates={'normal':1,'slow':1.55,'careful':1.85}
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        profiles=dict(zip(rates,pool.map(synthesize_rate,rates)))
+    profiles={name:profile(settings) for name,settings in
+              [('normal',config),('slow',connected),('careful',separated)]}
+    for name in ('slow','careful'):profiles[name]['voice']=dict(profiles[name]['voice'],isolated_word_voice=isolated)
+    def batch(engine,scale,names,selected):
+        missing=[text for text in selected if any(not (out/profiles[n]['assets'][text]).is_file() for n in names)]
+        if not missing:return
+        with tempfile.TemporaryDirectory(dir=out) as tmp:
+            subprocess.run([python,str(engine),'-m',voice,'--length-scale',str(scale),'-d',tmp],
+                           input='\n'.join(missing)+'\n',text=True,check=True)
+            def encode(job):
+                index,text,name=job
+                stem=f'{index}-{name}' if len(names)>1 else str(index)
+                target=out/profiles[name]['assets'][text]
+                path=Path(tmp)/target.name
+                subprocess.run(['ffmpeg','-nostdin','-loglevel','error','-threads','1','-i',str(Path(tmp)/(stem+'.wav')),
+                                '-codec:a','libmp3lame','-threads','1','-q:a','4',str(path)],check=True)
+                path.replace(target)
+            with ThreadPoolExecutor(max_workers=3) as workers:
+                list(workers.map(encode,[(i,t,n) for i,t in enumerate(missing) for n in names]))
+    batch(adapter,1,['normal'],phrases)
+    batch(adapter,1.55,['slow'],[s for s in phrases if len(s.split())==1])
+    batch(careful,1.55,['slow','careful'],[s for s in phrases if len(s.split())>1])
     return dict(**profiles['normal'],speeds=profiles)
 if __name__=='__main__':
     bundle=Path(sys.argv[1])

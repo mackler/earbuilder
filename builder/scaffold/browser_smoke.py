@@ -14,8 +14,9 @@ def play_prompt():
     # Simulated listener seeks through actual MP3s; the browser must still
     # dispatch both native ended events before the app accepts a response.
     d.execute_script("if(!window.__nativeAudio){window.__nativeAudio=Audio;window.Audio=function(url){return window.__clip=new window.__nativeAudio(url)}}")
+    if db()['active']['mode']=='task-study':click('Go straight to assessment')
     if db()['active']['mode']=='question-study':
-        for _ in range(5):click('Next phrase')
+        while d.find_elements(By.XPATH,"//button[.='Next phrase']"):click('Next phrase')
         click('Start assessment')
     click('Play prompt')
     wait=WebDriverWait(d,10)
@@ -50,8 +51,11 @@ try:
     assert d.find_element(By.ID,'study-meaning').text=='to get undressed'
     click('Hide meaning');click('Shorter expression')
     click('Try authentic group')
-    for _ in range(5):click('Next phrase')
-    assert 'Does the arrow show the action' in d.find_element(By.ID,'view').text
+    click('Right panel');assert 'Try again' in d.find_element(By.ID,'notice').text
+    click('Left panel');click('The coat’s colour')
+    assert len(db()['knownTasks'])==2
+    click('Next phrase');click('Next phrase')
+    assert 'Is the person in the picture doing that?' in d.find_element(By.ID,'view').text
     click('Start assessment')
     assert d.find_element(By.TAG_NAME,'h2').text=='Listening assessment'
     d.execute_script("localStorage.clear()");d.refresh();click('Getting dressed')
@@ -70,10 +74,14 @@ try:
     click('Focus phrase');click('Save response and hear answer');click('Correct')
     assert any(e.get('evidence')=='Assisted' for e in db()['events'] if e['type']=='result')
     click('Continue practice');pending=db()['active']['item'];d.refresh();assert db()['active']['item']==pending
-    for _ in range(4):
+    for _ in range(11):
         play_prompt();click('Save response and hear answer');click('Correct');click('Continue practice')
-    assert len({e['item'] for e in db()['events'] if e['type']=='result'})==5
-    play_prompt();click('Save response and hear answer')
+    assert len({e['item'] for e in db()['events'] if e['type']=='result'})==12
+    # A sound difficulty on a lexical trial should lead back to its target form.
+    play_prompt()
+    while db()['active']['item'].startswith('control'):
+        click('Save response and hear answer');click('Correct');click('Continue practice');play_prompt()
+    click('Save response and hear answer')
     from selenium.webdriver.support.ui import Select
     Select(d.find_element(By.CSS_SELECTOR,'section select')).select_by_value('Sound');click('Incorrect')
     assert db()['active']['nextMode']=='study';click('Hear shorter material')
@@ -81,7 +89,7 @@ try:
     click('Try short group')
     # Replay the WHOLE remaining round, then one fresh unaided round if needed.
     # The earlier simulated miss remains recorded; do not clear it to force a pass.
-    for _ in range(10):
+    for _ in range(24):
         play_prompt();click('Save response and hear answer');click('Correct')
         if db()['active']['reason'].startswith('The complete group was heard'):break
         click('Continue practice')
@@ -89,6 +97,6 @@ try:
     events=db()['events']
     if len(sys.argv)>1:
         Path(sys.argv[1]).write_text(json.dumps(dict(version=d.execute_script('return window.LESSONS.version'),**db())))
-    print(json.dumps(dict(simulated=True,first_round_items=5,distinct_items=5,assistance_logged=True,
+    print(json.dumps(dict(simulated=True,first_round_items=12,distinct_items=12,assistance_logged=True,
              decisions=[e['decision'] for e in events if e['type']=='decision'],retreated_to='isolated expression',advanced_to='authentic group')))
 finally:d.quit()

@@ -5,7 +5,7 @@
       "Máš si vyzliecť kabát.": "You should take off your coat.",
       "Nemám ani poňatia, čo si mám obliecť.": "I have no idea what to put on.",
       "Nemám ani poňatia, čo si mám vyzliecť.": "I have no idea what to take off.",
-      "Pozri sa na vešiak.": "Look at the coat stand.",
+      "Pozri sa na kabát.": "Look at the coat.",
       "Stále by ti hovorili, kam máš ísť a čo si máš obliecť.": "They would keep telling you where you should go and what you should put on.",
       "Stále by ti hovorili, kam máš ísť a čo si máš vyzliecť.": "They would keep telling you where you should go and what you should take off."
     },
@@ -95,7 +95,80 @@
     ],
     "groups": [
       {
-        "questionPreparation": [],
+        "direction": "Listen for what the person is supposed to do with clothing. Read the pictures from left to right. Does the change match that clothing action?",
+        "questionPreparation": [
+          {
+            "text": "človek",
+            "meaning": "a person"
+          },
+          {
+            "text": "na obrázku",
+            "meaning": "in the picture"
+          },
+          {
+            "text": "Robí to človek na obrázku?",
+            "meaning": "Is the person in the picture doing that?"
+          }
+        ],
+        "tasks": [
+          {
+            "id": "successive-states",
+            "phrases": [
+              "najprv",
+              "potom",
+              "Čo bolo najprv?"
+            ],
+            "meaning": "What happened first?",
+            "grammar": "Interrogative čo + past copula + time adverb",
+            "task": "Read a before-and-after action.",
+            "ambiguity": "Two panels can also represent simultaneous alternatives.",
+            "alternative": "Čo sa stalo?",
+            "check": "The arrow points right. Which picture shows the beginning?",
+            "choices": [
+              "Left panel",
+              "Right panel"
+            ],
+            "correct": 0
+          },
+          {
+            "id": "property",
+            "phrases": [
+              "kabát",
+              "Je kabát červený?"
+            ],
+            "meaning": "Is the coat red?",
+            "grammar": "Predicate adjective agrees with masculine subject",
+            "task": "Identify the colour of one garment.",
+            "ambiguity": "The coat changes location between panels. Its colour stays constant.",
+            "alternative": "Akú farbu má kabát?",
+            "check": "The same coat is on the stand and then on the person. What should you inspect?",
+            "choices": [
+              "The coat’s location",
+              "The coat’s colour"
+            ],
+            "correct": 1
+          }
+        ],
+        "otherControls": [
+          {
+            "statement": "Pozri sa na kabát.",
+            "question": "Je kabát červený?",
+            "answer": "Áno.",
+            "image": "5167be2ad1850f09f8ef.png"
+          },
+          {
+            "statement": "Pozri sa na kabát.",
+            "question": "Je kabát červený?",
+            "answer": "Nie.",
+            "image": "0770de4b26611c866db1.png"
+          },
+          {
+            "statement": "Pozri sa na kabát.",
+            "question": "Je kabát červený?",
+            "answer": "Nie.",
+            "image": "f1c5173636fb9b63526e.png"
+          }
+        ],
         "level": "short",
         "source": {
           "locator": "train rozpravky:aladin46:aladin46-p12s2",
@@ -133,40 +206,110 @@
             ],
             "image": "5167be2ad1850f09f8ef.png",
             "context": "1"
+          },
+          {
+            "statement": "Máš si obliecť kabát.",
+            "variant": "Máš si vyzliecť kabát.",
+            "question": "Robí to človek na obrázku?",
+            "answers": [
+              "Áno.",
+              "Nie."
+            ],
+            "image": "0770de4b26611c866db1.png",
+            "context": "2"
+          },
+          {
+            "statement": "Máš si obliecť kabát.",
+            "variant": "Máš si vyzliecť kabát.",
+            "question": "Robí to človek na obrázku?",
+            "answers": [
+              "Nie.",
+              "Áno."
+            ],
+            "image": "f1c5173636fb9b63526e.png",
+            "context": "3"
           }
         ],
         "control": {
-          "statement": "Pozri sa na vešiak.",
-          "question": "Má vešiak rukávy?",
-          "answer": "Nie.",
+          "statement": "Pozri sa na kabát.",
+          "question": "Je kabát červený?",
+          "answer": "Áno.",
           "image": "fbcd96523fb5ca385669.png"
         }
       },
       {
+        "direction": "Listen for what the person is supposed to do with clothing. Read the pictures from left to right. Does the change match that clothing action?",
         "questionPreparation": [
           {
-            "text": "šípka",
-            "meaning": "an arrow"
+            "text": "človek",
+            "meaning": "a person"
           },
           {
-            "text": "Ukazuje šípka",
-            "meaning": "Does the arrow show"
+            "text": "na obrázku",
+            "meaning": "in the picture"
           },
           {
-            "text": "tú činnosť",
-            "meaning": "that action"
+            "text": "Robí to človek na obrázku?",
+            "meaning": "Is the person in the picture doing that?"
+          }
+        ],
+        "tasks": [
+          {
+            "id": "successive-states",
+            "phrases": [
+              "najprv",
+              "potom",
+              "Čo bolo najprv?"
+            ],
+            "meaning": "What happened first?",
+            "grammar": "Interrogative čo + past copula + time adverb",
+            "task": "Read a before-and-after action.",
+            "ambiguity": "Two panels can also represent simultaneous alternatives.",
+            "alternative": "Čo sa stalo?",
+            "check": "The arrow points right. Which picture shows the beginning?",
+            "choices": [
+              "Left panel",
+              "Right panel"
+            ],
+            "correct": 0
           },
           {
-            "text": "o ktorej sa hovorí",
-            "meaning": "which is being talked about"
+            "id": "property",
+            "phrases": [
+              "kabát",
+              "Je kabát červený?"
+            ],
+            "meaning": "Is the coat red?",
+            "grammar": "Predicate adjective agrees with masculine subject",
+            "task": "Identify the colour of one garment.",
+            "ambiguity": "The coat changes location between panels. Its colour stays constant.",
+            "alternative": "Akú farbu má kabát?",
+            "check": "The same coat is on the stand and then on the person. What should you inspect?",
+            "choices": [
+              "The coat’s location",
+              "The coat’s colour"
+            ],
+            "correct": 1
+          }
+        ],
+        "otherControls": [
+          {
+            "statement": "Pozri sa na kabát.",
+            "question": "Je kabát červený?",
+            "answer": "Áno.",
+            "image": "5167be2ad1850f09f8ef.png"
           },
           {
-            "text": "pri výbere oblečenia",
-            "meaning": "when choosing clothes"
+            "statement": "Pozri sa na kabát.",
+            "question": "Je kabát červený?",
+            "answer": "Nie.",
+            "image": "0770de4b26611c866db1.png"
           },
           {
-            "text": "Ukazuje šípka tú činnosť, o ktorej sa hovorí pri výbere oblečenia?",
-            "meaning": "Does the arrow show the action being discussed when choosing clothes?"
+            "statement": "Pozri sa na kabát.",
+            "question": "Je kabát červený?",
+            "answer": "Nie.",
+            "image": "f1c5173636fb9b63526e.png"
           }
         ],
         "level": "authentic",
@@ -188,58 +331,128 @@
           {
             "statement": "Stále by ti hovorili, kam máš ísť a čo si máš obliecť.",
             "variant": "Stále by ti hovorili, kam máš ísť a čo si máš vyzliecť.",
-            "question": "Ukazuje šípka tú činnosť, o ktorej sa hovorí pri výbere oblečenia?",
+            "question": "Robí to človek na obrázku?",
             "answers": [
               "Áno.",
               "Nie."
             ],
-            "image": "0770de4b26611c866db1.png",
+            "image": "fbcd96523fb5ca385669.png",
             "context": "0"
           },
           {
             "statement": "Stále by ti hovorili, kam máš ísť a čo si máš obliecť.",
             "variant": "Stále by ti hovorili, kam máš ísť a čo si máš vyzliecť.",
-            "question": "Ukazuje šípka tú činnosť, o ktorej sa hovorí pri výbere oblečenia?",
+            "question": "Robí to človek na obrázku?",
+            "answers": [
+              "Nie.",
+              "Áno."
+            ],
+            "image": "5167be2ad1850f09f8ef.png",
+            "context": "1"
+          },
+          {
+            "statement": "Stále by ti hovorili, kam máš ísť a čo si máš obliecť.",
+            "variant": "Stále by ti hovorili, kam máš ísť a čo si máš vyzliecť.",
+            "question": "Robí to človek na obrázku?",
+            "answers": [
+              "Áno.",
+              "Nie."
+            ],
+            "image": "0770de4b26611c866db1.png",
+            "context": "2"
+          },
+          {
+            "statement": "Stále by ti hovorili, kam máš ísť a čo si máš obliecť.",
+            "variant": "Stále by ti hovorili, kam máš ísť a čo si máš vyzliecť.",
+            "question": "Robí to človek na obrázku?",
             "answers": [
               "Nie.",
               "Áno."
             ],
             "image": "f1c5173636fb9b63526e.png",
-            "context": "1"
+            "context": "3"
           }
         ],
         "control": {
-          "statement": "Pozri sa na vešiak.",
-          "question": "Má vešiak rukávy?",
-          "answer": "Nie.",
-          "image": "0770de4b26611c866db1.png"
+          "statement": "Pozri sa na kabát.",
+          "question": "Je kabát červený?",
+          "answer": "Áno.",
+          "image": "fbcd96523fb5ca385669.png"
         }
       },
       {
+        "direction": "Listen for what the person is supposed to do with clothing. Read the pictures from left to right. Does the change match that clothing action?",
         "questionPreparation": [
           {
-            "text": "šípka",
-            "meaning": "an arrow"
+            "text": "človek",
+            "meaning": "a person"
           },
           {
-            "text": "Ukazuje šípka",
-            "meaning": "Does the arrow show"
+            "text": "na obrázku",
+            "meaning": "in the picture"
           },
           {
-            "text": "tú činnosť",
-            "meaning": "that action"
+            "text": "Robí to človek na obrázku?",
+            "meaning": "Is the person in the picture doing that?"
+          }
+        ],
+        "tasks": [
+          {
+            "id": "successive-states",
+            "phrases": [
+              "najprv",
+              "potom",
+              "Čo bolo najprv?"
+            ],
+            "meaning": "What happened first?",
+            "grammar": "Interrogative čo + past copula + time adverb",
+            "task": "Read a before-and-after action.",
+            "ambiguity": "Two panels can also represent simultaneous alternatives.",
+            "alternative": "Čo sa stalo?",
+            "check": "The arrow points right. Which picture shows the beginning?",
+            "choices": [
+              "Left panel",
+              "Right panel"
+            ],
+            "correct": 0
           },
           {
-            "text": "o ktorej sa hovorí",
-            "meaning": "which is being talked about"
+            "id": "property",
+            "phrases": [
+              "kabát",
+              "Je kabát červený?"
+            ],
+            "meaning": "Is the coat red?",
+            "grammar": "Predicate adjective agrees with masculine subject",
+            "task": "Identify the colour of one garment.",
+            "ambiguity": "The coat changes location between panels. Its colour stays constant.",
+            "alternative": "Akú farbu má kabát?",
+            "check": "The same coat is on the stand and then on the person. What should you inspect?",
+            "choices": [
+              "The coat’s location",
+              "The coat’s colour"
+            ],
+            "correct": 1
+          }
+        ],
+        "otherControls": [
+          {
+            "statement": "Pozri sa na kabát.",
+            "question": "Je kabát červený?",
+            "answer": "Áno.",
+            "image": "5167be2ad1850f09f8ef.png"
           },
           {
-            "text": "pri výbere oblečenia",
-            "meaning": "when choosing clothes"
+            "statement": "Pozri sa na kabát.",
+            "question": "Je kabát červený?",
+            "answer": "Nie.",
+            "image": "0770de4b26611c866db1.png"
           },
           {
-            "text": "Ukazuje šípka tú činnosť, o ktorej sa hovorí pri výbere oblečenia?",
-            "meaning": "Does the arrow show the action being discussed when choosing clothes?"
+            "statement": "Pozri sa na kabát.",
+            "question": "Je kabát červený?",
+            "answer": "Nie.",
+            "image": "f1c5173636fb9b63526e.png"
           }
         ],
         "level": "transfer",
@@ -261,31 +474,53 @@
           {
             "statement": "Nemám ani poňatia, čo si mám obliecť.",
             "variant": "Nemám ani poňatia, čo si mám vyzliecť.",
-            "question": "Ukazuje šípka tú činnosť, o ktorej sa hovorí pri výbere oblečenia?",
+            "question": "Robí to človek na obrázku?",
             "answers": [
               "Áno.",
               "Nie."
             ],
-            "image": "0770de4b26611c866db1.png",
+            "image": "fbcd96523fb5ca385669.png",
             "context": "0"
           },
           {
             "statement": "Nemám ani poňatia, čo si mám obliecť.",
             "variant": "Nemám ani poňatia, čo si mám vyzliecť.",
-            "question": "Ukazuje šípka tú činnosť, o ktorej sa hovorí pri výbere oblečenia?",
+            "question": "Robí to človek na obrázku?",
+            "answers": [
+              "Nie.",
+              "Áno."
+            ],
+            "image": "5167be2ad1850f09f8ef.png",
+            "context": "1"
+          },
+          {
+            "statement": "Nemám ani poňatia, čo si mám obliecť.",
+            "variant": "Nemám ani poňatia, čo si mám vyzliecť.",
+            "question": "Robí to človek na obrázku?",
+            "answers": [
+              "Áno.",
+              "Nie."
+            ],
+            "image": "0770de4b26611c866db1.png",
+            "context": "2"
+          },
+          {
+            "statement": "Nemám ani poňatia, čo si mám obliecť.",
+            "variant": "Nemám ani poňatia, čo si mám vyzliecť.",
+            "question": "Robí to človek na obrázku?",
             "answers": [
               "Nie.",
               "Áno."
             ],
             "image": "f1c5173636fb9b63526e.png",
-            "context": "1"
+            "context": "3"
           }
         ],
         "control": {
-          "statement": "Pozri sa na vešiak.",
-          "question": "Má vešiak rukávy?",
-          "answer": "Nie.",
-          "image": "0770de4b26611c866db1.png"
+          "statement": "Pozri sa na kabát.",
+          "question": "Je kabát červený?",
+          "answer": "Áno.",
+          "image": "fbcd96523fb5ca385669.png"
         }
       }
     ]
@@ -393,7 +628,38 @@
     ],
     "groups": [
       {
-        "questionPreparation": [],
+        "direction": "Match position only. The dot stands for the thing being located, and the board stands for the casing or water surface.",
+        "questionPreparation": [
+          {
+            "text": "Ktorý obrázok?",
+            "meaning": "Which picture?"
+          },
+          {
+            "text": "Ktorý obrázok tomu zodpovedá?",
+            "meaning": "Which picture matches that?"
+          }
+        ],
+        "tasks": [
+          {
+            "id": "simultaneous-scenes",
+            "phrases": [
+              "obrázok",
+              "Ktorý obrázok?"
+            ],
+            "meaning": "Which picture?",
+            "grammar": "Interrogative adjective agrees with masculine obrázok",
+            "task": "Choose a scene matching a spatial relation.",
+            "ambiguity": "The two pictures could be mistaken for two moments.",
+            "alternative": "Na ktorom obrázku?",
+            "check": "One dot is above a board and the other below it. What are you comparing?",
+            "choices": [
+              "Two positions",
+              "Two moments in time"
+            ],
+            "correct": 0
+          }
+        ],
+        "otherControls": [],
         "level": "short",
         "source": {
           "locator": "dev wikipedia:cernobyl009:cernobyl009-p6s3",
@@ -441,7 +707,38 @@
         }
       },
       {
-        "questionPreparation": [],
+        "direction": "Match position only. The dot stands for the thing being located, and the board stands for the casing or water surface.",
+        "questionPreparation": [
+          {
+            "text": "Ktorý obrázok?",
+            "meaning": "Which picture?"
+          },
+          {
+            "text": "Ktorý obrázok tomu zodpovedá?",
+            "meaning": "Which picture matches that?"
+          }
+        ],
+        "tasks": [
+          {
+            "id": "simultaneous-scenes",
+            "phrases": [
+              "obrázok",
+              "Ktorý obrázok?"
+            ],
+            "meaning": "Which picture?",
+            "grammar": "Interrogative adjective agrees with masculine obrázok",
+            "task": "Choose a scene matching a spatial relation.",
+            "ambiguity": "The two pictures could be mistaken for two moments.",
+            "alternative": "Na ktorom obrázku?",
+            "check": "One dot is above a board and the other below it. What are you comparing?",
+            "choices": [
+              "Two positions",
+              "Two moments in time"
+            ],
+            "correct": 0
+          }
+        ],
+        "otherControls": [],
         "level": "authentic",
         "source": {
           "locator": "dev wikipedia:cernobyl009:cernobyl009-p6s3",
@@ -461,7 +758,7 @@
           {
             "statement": "Podľa triezvych odhadov sa pod železobetónovým obalom nachádzajú najmenej 4 tony rádioaktívneho prachu.",
             "variant": "Podľa triezvych odhadov sa nad železobetónovým obalom nachádzajú najmenej 4 tony rádioaktívneho prachu.",
-            "question": "Na ktorom obrázku je bodka voči doske v rovnakej polohe ako prach voči obalu?",
+            "question": "Ktorý obrázok tomu zodpovedá?",
             "answers": [
               "Pravý.",
               "Ľavý."
@@ -472,7 +769,7 @@
           {
             "statement": "Podľa triezvych odhadov sa pod železobetónovým obalom nachádzajú najmenej 4 tony rádioaktívneho prachu.",
             "variant": "Podľa triezvych odhadov sa nad železobetónovým obalom nachádzajú najmenej 4 tony rádioaktívneho prachu.",
-            "question": "Na ktorom obrázku je bodka voči doske v rovnakej polohe ako prach voči obalu?",
+            "question": "Ktorý obrázok tomu zodpovedá?",
             "answers": [
               "Ľavý.",
               "Pravý."
@@ -489,7 +786,38 @@
         }
       },
       {
-        "questionPreparation": [],
+        "direction": "Match position only. The dot stands for the thing being located, and the board stands for the casing or water surface.",
+        "questionPreparation": [
+          {
+            "text": "Ktorý obrázok?",
+            "meaning": "Which picture?"
+          },
+          {
+            "text": "Ktorý obrázok tomu zodpovedá?",
+            "meaning": "Which picture matches that?"
+          }
+        ],
+        "tasks": [
+          {
+            "id": "simultaneous-scenes",
+            "phrases": [
+              "obrázok",
+              "Ktorý obrázok?"
+            ],
+            "meaning": "Which picture?",
+            "grammar": "Interrogative adjective agrees with masculine obrázok",
+            "task": "Choose a scene matching a spatial relation.",
+            "ambiguity": "The two pictures could be mistaken for two moments.",
+            "alternative": "Na ktorom obrázku?",
+            "check": "One dot is above a board and the other below it. What are you comparing?",
+            "choices": [
+              "Two positions",
+              "Two moments in time"
+            ],
+            "correct": 0
+          }
+        ],
+        "otherControls": [],
         "level": "transfer",
         "source": {
           "locator": "train mojaprvalaska:laa078:laska078-p5s2",
@@ -509,7 +837,7 @@
           {
             "statement": "Dvakrát sa mi pod vodou omotal okolo krku a prehodil sa na chrbát.",
             "variant": "Dvakrát sa mi nad vodou omotal okolo krku a prehodil sa na chrbát.",
-            "question": "Na ktorom obrázku je bodka voči doske tam, kde bol voči hladine ten, kto sa mi omotal okolo krku?",
+            "question": "Ktorý obrázok tomu zodpovedá?",
             "answers": [
               "Pravý.",
               "Ľavý."
@@ -520,7 +848,7 @@
           {
             "statement": "Dvakrát sa mi pod vodou omotal okolo krku a prehodil sa na chrbát.",
             "variant": "Dvakrát sa mi nad vodou omotal okolo krku a prehodil sa na chrbát.",
-            "question": "Na ktorom obrázku je bodka voči doske tam, kde bol voči hladine ten, kto sa mi omotal okolo krku?",
+            "question": "Ktorý obrázok tomu zodpovedá?",
             "answers": [
               "Ľavý.",
               "Pravý."
@@ -620,7 +948,38 @@
     ],
     "groups": [
       {
-        "questionPreparation": [],
+        "direction": "",
+        "questionPreparation": [
+          {
+            "text": "Je reč skôr o začiatku prevádzky?",
+            "meaning": "Is this more about starting operations?"
+          },
+          {
+            "text": "Je reč skôr o ukončení prevádzky?",
+            "meaning": "Is this more about ending operations?"
+          }
+        ],
+        "tasks": [
+          {
+            "id": "confirm",
+            "phrases": [
+              "pravda",
+              "Je to pravda?"
+            ],
+            "meaning": "Is it true?",
+            "grammar": "Copula + demonstrative + predicate noun",
+            "task": "Confirm or contradict a proposition.",
+            "ambiguity": "A yes answer confirms the question even when it describes closure.",
+            "alternative": "Je to tak?",
+            "check": "If the question describes the opposite of what you heard, how do you answer?",
+            "choices": [
+              "Áno.",
+              "Nie."
+            ],
+            "correct": 1
+          }
+        ],
+        "otherControls": [],
         "level": "short",
         "source": {
           "locator": "dev wikipedia:wiki1599:wiki1599-p1s3",
@@ -668,7 +1027,38 @@
         }
       },
       {
-        "questionPreparation": [],
+        "direction": "",
+        "questionPreparation": [
+          {
+            "text": "Začala tým továreň fungovať?",
+            "meaning": "Did the factory start operating as a result?"
+          },
+          {
+            "text": "Prestala tým továreň fungovať?",
+            "meaning": "Did the factory stop operating as a result?"
+          }
+        ],
+        "tasks": [
+          {
+            "id": "confirm",
+            "phrases": [
+              "pravda",
+              "Je to pravda?"
+            ],
+            "meaning": "Is it true?",
+            "grammar": "Copula + demonstrative + predicate noun",
+            "task": "Confirm or contradict a proposition.",
+            "ambiguity": "A yes answer confirms the question even when it describes closure.",
+            "alternative": "Je to tak?",
+            "check": "If the question describes the opposite of what you heard, how do you answer?",
+            "choices": [
+              "Áno.",
+              "Nie."
+            ],
+            "correct": 1
+          }
+        ],
+        "otherControls": [],
         "level": "authentic",
         "source": {
           "locator": "dev wikipedia:wiki1599:wiki1599-p1s3",

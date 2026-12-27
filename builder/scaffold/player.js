@@ -6,12 +6,12 @@ function assessRound(group, records, threshold) {
     const r = latest.get(x.id);
     return r && r.result === 'Good' && r.evidence === 'Unaided';
   });
-  const main = successful.filter(x => x.id !== 'control');
+  const main = successful.filter(x => !x.id.startsWith('control'));
   const successes=new Set(successful.map(x=>x.id));
   const challenged=Object.values(group.probes).filter(s=>s.Correct?.length && s.Wrong?.length);
   const defeated=challenged.every(s=>s.Wrong.some(counter=>successes.has(counter.item)));
   return {complete: group.items.every(x => latest.has(x.id)),
-    enough: defeated && successful.some(x => x.id === 'control') && main.length >= threshold &&
+    enough: defeated && group.items.filter(x=>x.id.startsWith('control')).every(x=>successes.has(x.id)) && main.length >= threshold &&
       new Set(main.map(x => x.id.slice(0,-1))).size >= 2 &&
       new Set(main.map(x => x.id.slice(-1))).size >= 2};
 }
@@ -63,7 +63,11 @@ function start(data) {
   function openGroup(pi,gi,reason='manual',prepared=false){
     const g=plans[pi].groups[gi],key=pi+'/'+gi;
     if(!g.reviewed){notice.textContent='Independent group review is pending. Preparation is available.';return;}
-    if(g.questionPreparation?.length && !prepared && !db.rounds[key]?.remaining.length){
+    const unfamiliar=g.tasks?.find(t=>!db.knownTasks?.includes(t.id));
+    if(!prepared && unfamiliar && !db.rounds[key]?.remaining.length){
+      taskStudy(pi,gi,unfamiliar.id);return;
+    }
+    if(g.questionPreparation?.length && !prepared && !db.knownQuestions?.includes(g.questionPreparation.at(-1).text) && !db.rounds[key]?.remaining.length){
       db.active={pi,gi,mode:'question-study',part:0};log('question-preparation');draw();return;
     }
     if(!db.rounds[key] || db.rounds[key].remaining.length===0){
@@ -74,6 +78,9 @@ function start(data) {
     // recorded as prior exposure, even if this particular trial is unaided.
     const previous=db.attempts?.[key+'/'+round.number+'/'+item];
     db.active={pi,gi,mode:'assessment',round:round.number,item,...previous};log('navigate',{reason});draw();
+  }
+  function taskStudy(pi,gi,id){
+    db.active={pi,gi,mode:'task-study',id};log('task-preparation');draw();
   }
   function checkpoint(fields){
     Object.assign(db.active,fields);
@@ -92,17 +99,18 @@ function start(data) {
     plans.forEach((p,i)=>button(p.name,()=>study(i)));
     node('p','Start with the sound, or try a group without preparation.');
     const eligible=plans.map((p,i)=>i).filter(i=>plans[i].groups[0].reviewed);
-    if(eligible.length)button('Try a blind group',()=>openGroup(eligible[Math.floor(Math.random()*eligible.length)],0),view,true);
+    if(eligible.length)button('Try a blind group',()=>openGroup(eligible[Math.floor(Math.random()*eligible.length)],0,'blind',true),view,true);
     button('Inspect progress',history);
   }
   function history(){
     clear();node('h2','Listening history');
+    node('p','Instruction checks passed: '+(db.knownTasks||[]).join(', '));
     for(const [pi,p] of plans.entries()){
       const section=node('section');node('h3',p.name,section);
       const events=db.events.filter(r=>r.pi===pi && r.type==='result');
       const guided=db.events.filter(r=>r.pi===pi && r.type==='study-play').length;
       node('p',guided+' preparatory plays · '+events.filter(e=>e.evidence==='Unaided').length+' unaided assessments · '+events.filter(e=>e.evidence==='Assisted').length+' assisted assessments',section);
-      for(const [issue,label] of Object.entries({Sound:'Auditory recognition',Inflection:'Inflected form',Sense:'Lexical meaning',Syntax:'Sentence comprehension',NovelContext:'New contexts'})){
+      for(const [issue,label] of Object.entries({Sound:'Auditory recognition',Inflection:'Inflected form',Sense:'Lexical meaning',Syntax:'Construction',Vocabulary:'Surrounding vocabulary',Statement:'Statement',Question:'Question',Instruction:'Instructions',Visual:'Visual context',Production:'Spoken response',Memory:'Memory',Recording:'Speech clarity',Ambiguity:'Ambiguity',Time:'Time',NovelContext:'New contexts'})){
         const count=events.filter(r=>r.issue===issue).length;if(count)node('p',label+': '+count+' reported difficulties.',section);
       }
       for(const [gi,g] of p.groups.entries()){
@@ -161,33 +169,58 @@ function start(data) {
       p.groups.forEach((g,gi)=>button('Try '+g.level+' group',()=>openGroup(a.pi,gi)));
       button('Other paths',home);return;
     }
+    if(a.mode==='task-study'){
+      const g=p.groups[a.gi],task=g.tasks.find(t=>t.id===a.id)||g.tasks[0];
+      node('h2','Practice the instructions');node('p',task.task);
+      task.phrases.forEach((phrase,index)=>button(index===task.phrases.length-1?'Hear instruction':'Hear part '+(index+1),()=>play(phrase)));
+      const help=node('details');node('summary','Slovak and English meaning',help);
+      node('p',task.phrases.at(-1),help).lang='sk';node('p',task.meaning,help);
+      if(task.id==='successive-states'||task.id==='property'||task.id==='simultaneous-scenes')picture(g.pairs[0].image,view);
+      node('p',task.check);
+      task.choices.forEach((choice,i)=>button(choice,()=>{
+        log('task-check',{task:task.id,correct:i===task.correct});
+        if(i!==task.correct){notice.textContent='Try again. '+task.task;return;}
+        db.knownTasks=[...new Set([...(db.knownTasks||[]),task.id])];save();
+        openGroup(a.pi,a.gi);
+      }));
+      button('Go straight to assessment',()=>openGroup(a.pi,a.gi,'skipped instruction practice',true));
+      button('Other paths',home);return;
+    }
     if(a.mode==='question-study'){
       const segments=p.groups[a.gi].questionPreparation,part=segments[a.part];
       node('h2','Prepare the assessment question');
-      node('p','Read the coat pictures from left to right as one action. You will hear a statement and decide whether the pictured action matches.');
+      node('p','Practice the wording before hearing the statement.');
       const card=node('section');node('p',part.text,card).lang='sk';node('p',part.meaning,card);
       replayStudy=()=>play(part.text);button('Hear question phrase',replayStudy,card,true);
       function move(index){a.part=index;save();draw();play(segments[index].text);}
       if(a.part>0)button('Previous phrase',()=>move(a.part-1));
       if(a.part+1<segments.length)button('Next phrase',()=>move(a.part+1));
-      else button('Start assessment',()=>openGroup(a.pi,a.gi,'after question preparation',true));
+      else button('Start assessment',()=>{
+        db.knownQuestions=[...new Set([...(db.knownQuestions||[]),part.text])];
+        openGroup(a.pi,a.gi,'after question preparation',true);
+      });
       button('Other paths',home);return;
     }
     if(a.mode==='decision'){
       node('h2','Next listening step');node('p',a.reason);
-      button(a.nextLabel,()=>a.nextMode==='study'?study(a.pi,a.nextStep,'recommendation'):openGroup(a.pi,a.nextStep,'recommendation'),view,true);
+      button(a.nextLabel,()=>{
+        if(a.nextMode==='task'){taskStudy(a.pi,a.nextStep,a.taskId);return;}
+        if(a.nextMode==='question'){db.active={pi:a.pi,gi:a.nextStep,mode:'question-study',part:0};save();draw();return;}
+        if(a.nextMode==='study')study(a.pi,a.nextStep,'recommendation');else openGroup(a.pi,a.nextStep,'recommendation');
+      },view,true);
       button('Choose another level',()=>study(a.pi));button('Inspect progress',history);return;
     }
     const g=p.groups[a.gi],e=g.items.find(x=>x.id===a.item);
     node('h2','Listening assessment');
     const card=node('section');picture(e.image,card);
-    if(p.visual==='coat')node('p',e.id==='control'
-      ? 'Look at the hook itself in either panel. The same hook appears in both.'
-      : 'Read left to right. The two panels show the beginning and end of one action.',card);
+    if(p.visual==='coat')node('p',e.id.startsWith('control')
+      ? 'Look at the coat in either panel.'
+      : g.direction,card);
+    if(p.visual==='layers' && !e.id.startsWith('control'))node('p',g.direction,card);
     function listen(slow){
       if(a.heard || slow)aid(slow?'slower':'replay');
       if(!a.heard){
-        const fresh=a.item!=='control' && markSource(g.source);
+        const fresh=!a.item.startsWith('control') && markSource(g.source);
         checkpoint({heard:true,firstSource:fresh});
         log('presented',{rate:db.speed,interval:db.pause});
         if(db.speed!=='normal')aid('reduced rate');
@@ -202,6 +235,7 @@ function start(data) {
       button(a.heard?'Replay prompt':'Play prompt',()=>listen(false),card,true);
       const help=node('details',undefined,card);node('summary','Listening assistance',help);
       const reveal=(name,text)=>{aid(name);notice.textContent=text;};
+      for(const task of g.tasks||[])button(task.task,()=>{aid('task practice');taskStudy(a.pi,a.gi,task.id);},help);
       button('Slower prompt',()=>listen(true),help);
       for(const [label,text] of [['Statement',e.statement],['Question',e.question],['Focus phrase',p.steps[1].text],['Isolated sound',p.form]]){
         button(label,()=>{aid(label);markSource(g.source);play(text);},help);
@@ -221,7 +255,7 @@ function start(data) {
       })),card);
       const link=node('a','Complete MP3 ('+data.pause+' s pause)',card);link.href='media/'+e.full;link.download='exercise.mp3';
       const issue=node('select',undefined,card);issue.setAttribute('aria-label','What made this difficult?');
-      for(const [v,t] of Object.entries({NoIssue:'No specific difficulty',Sound:'Recognizing the sound',Sense:'Meaning',Inflection:'Word form',Vocabulary:'Surrounding vocabulary',Syntax:'Syntax',Memory:'Remembering details',Time:'Response time',Ambiguity:'Ambiguous exercise',Recording:'Audio quality',NovelContext:'Unfamiliar context'})){
+      for(const [v,t] of Object.entries({NoIssue:'Cause unknown or no specific difficulty',Question:'Understanding the question',Instruction:'Understanding the instructions',Visual:'Reading the picture',Statement:'Understanding the statement',Production:'Formulating a spoken answer',Sound:'Recognizing the sound',Sense:'Meaning',Inflection:'Word form',Vocabulary:'Surrounding vocabulary',Syntax:'Syntax',Memory:'Remembering details',Time:'Response time',Ambiguity:'Ambiguous exercise',Recording:'Audio quality',NovelContext:'Unfamiliar context'})){
         const opt=node('option',t,issue);opt.value=v;
       }
       for(const [result,label] of [['Good','Correct'],['Miss','Incorrect'],['Uncertain','Unsure']])button(label,()=>finish(result,issue.value),card);
@@ -231,13 +265,17 @@ function start(data) {
   function finish(result,issue){
     const a=db.active,p=plans[a.pi],g=p.groups[a.gi],round=db.rounds[a.pi+'/'+a.gi];
     const evidence=a.aids?.length?'Assisted':'Unaided';
-    log('result',{result,issue,evidence,firstTransfer:g.level==='transfer' && a.item.endsWith('a') && a.firstSource && evidence==='Unaided'});
+    log('result',{result,issue,evidence,reportedTargetDifficulty:!a.item.startsWith('control') && ['Sound','Sense','Inflection'].includes(issue),firstTransfer:g.level==='transfer' && a.item.endsWith('a') && a.firstSource && evidence==='Unaided'});
     round.remaining=round.remaining.filter(i=>i!==a.item);
     const records=db.events.filter(r=>r.type==='result' && r.pi===a.pi && r.gi===a.gi && r.round===a.round);
     const {complete,enough}=assessRound(g,records,db.threshold);
     const bool=x=>x?'True':'False';
-    const decision=policy[[evidence,result,bool(enough),bool(complete),issue].join(',')];
-    const moves={Focus:['study',0,'Hear the distinguishing sound and phrase again.'],
+    const control=a.item.startsWith('control');
+    const addressedIssue=control && result!=='Good' && ['Sound','Sense','Inflection','Vocabulary','Syntax','Statement'].includes(issue)
+      ? 'Instruction' : issue;
+    const decision=policy[[evidence,result,bool(enough),bool(complete),addressedIssue].join(',')];
+    const moves={PrepareQuestion:[g.questionPreparation?.length?'question':'group',a.gi,'Practice the question separately.'],
+      PrepareTask:[g.tasks?.length?'task':'group',a.gi,'Practice interpreting the task separately.'],Focus:['study',0,'Hear the distinguishing sound and phrase again.'],
       Shorten:['study',1,'Return to a shorter expression. The surrounding sentence may be the difficulty.'],
       Flag:['group',a.gi,'Review the reported ambiguity or recording concern; no mastery inference.'],
       AdjustPause:['group',a.gi,'Increase the response interval in settings and continue.'],
@@ -246,7 +284,7 @@ function start(data) {
       ContinueGroup:['group',a.gi,'Continue the shuffled group, including its counterexamples.'],
       RepeatGroup:['group',a.gi,'Practice at this level again; sufficient varied unaided evidence is still missing.']};
     const [mode,step,reason]=moves[decision];log('decision',{decision,threshold:db.threshold,complete,enough,reason});
-    db.active={pi:a.pi,mode:'decision',nextMode:mode,nextStep:step,reason,nextLabel:mode==='study'?'Hear shorter material':'Continue practice'};save();draw();
+    db.active={pi:a.pi,mode:'decision',nextMode:mode,nextStep:step,taskId:g.items.find(e=>e.id===a.item)?.grounding?.task||g.tasks?.[0]?.id,reason,nextLabel:mode==='study'?'Hear shorter material':'Continue practice'};save();draw();
   }
   for(const option of document.querySelectorAll('#speeds input')){
     option.checked=option.value===db.speed;

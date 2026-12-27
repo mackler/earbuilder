@@ -33,21 +33,11 @@ MEANINGS = {
     ],
 }
 
-ARROW = [
-    ('šípka', 'an arrow'),
-    ('Ukazuje šípka', 'Does the arrow show'),
-    ('tú činnosť', 'that action'),
-    ('o ktorej sa hovorí', 'which is being talked about'),
-    ('pri výbere oblečenia', 'when choosing clothes'),
-    ('Ukazuje šípka tú činnosť, o ktorej sa hovorí pri výbere oblečenia?',
-     'Does the arrow show the action being discussed when choosing clothes?'),
-]
-
 # Statements used outside the preparation staircase (short, control and transfer).
 OTHER_STATEMENTS = {
     'Máš si obliecť kabát.': 'You should put on your coat.',
     'Máš si vyzliecť kabát.': 'You should take off your coat.',
-    'Pozri sa na vešiak.': 'Look at the coat stand.',
+    'Pozri sa na kabát.': 'Look at the coat.',
     'Nemám ani poňatia, čo si mám obliecť.': 'I have no idea what to put on.',
     'Nemám ani poňatia, čo si mám vyzliecť.': 'I have no idea what to take off.',
     'Bodka je pod doskou.': 'The dot is below the board.',

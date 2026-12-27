@@ -1,0 +1,220 @@
+{
+  "rows": [
+    {
+      "answer": "Pravý obrázok.",
+      "evidence": "The statement places the described subject relative to the water surface below. The right panel shows the dot below the horizontal bar.",
+      "alternatives": "The other panel reverses the relation and would give the opposite match.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Pravý obrázok.",
+      "evidence": "The statement places the dot relative to the board above. The right panel shows the dot above the horizontal bar.",
+      "alternatives": "The other panel reverses the relation and would give the opposite match.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Nie.",
+      "evidence": "The purple coat starts on the person and ends on the rack. Read left to right this shows taking it off. The spoken action is putting clothing on.",
+      "alternatives": "Either panel alone shows only a state. Reversing the sequence flips the answer. The speaker is unsure which item to choose, but the direction asks only about the action.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Áno.",
+      "evidence": "The rust-red coat starts on the person and ends on the rack. Read left to right this shows taking it off. The spoken action is taking clothing off.",
+      "alternatives": "Either panel alone shows only a state. Reversing the sequence flips the answer.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Ľavý obrázok.",
+      "evidence": "The statement places the described subject relative to the water surface above. The left panel shows the dot above the horizontal bar.",
+      "alternatives": "The other panel reverses the relation and would give the opposite match.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Pravý obrázok.",
+      "evidence": "The statement places the dot relative to the board below. The right panel shows the dot below the horizontal bar.",
+      "alternatives": "The other panel reverses the relation and would give the opposite match.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Áno.",
+      "evidence": "The purple coat starts on the rack and ends on the person. Read left to right this shows putting it on. The spoken action is putting clothing on.",
+      "alternatives": "Either panel alone shows only a state. Reversing the sequence flips the answer. The speaker is unsure which item to choose, but the direction asks only about the action.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Nie.",
+      "evidence": "The rust-red coat starts on the rack and ends on the person. Read left to right this shows putting it on. The spoken action is taking clothing off.",
+      "alternatives": "Either panel alone shows only a state. Reversing the sequence flips the answer. The hypothetical advice also mentions where to go, outside the clothing question.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Áno.",
+      "evidence": "The purple coat starts on the person and ends on the rack. Read left to right this shows taking it off. The spoken action is taking clothing off.",
+      "alternatives": "Either panel alone shows only a state. Reversing the sequence flips the answer. The speaker is unsure which item to choose, but the direction asks only about the action.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Nie.",
+      "evidence": "The purple coat starts on the rack and ends on the person. Read left to right this shows putting it on. The spoken action is taking clothing off.",
+      "alternatives": "Either panel alone shows only a state. Reversing the sequence flips the answer. The speaker is unsure which item to choose, but the direction asks only about the action.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Pravý obrázok.",
+      "evidence": "The statement places the described subject relative to the water surface above. The right panel shows the dot above the horizontal bar.",
+      "alternatives": "The other panel reverses the relation and would give the opposite match.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Áno.",
+      "evidence": "The purple coat starts on the person and ends on the rack. Read left to right this shows taking it off. The spoken action is taking clothing off.",
+      "alternatives": "Either panel alone shows only a state. Reversing the sequence flips the answer. The hypothetical advice also mentions where to go, outside the clothing question.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Ľavý obrázok.",
+      "evidence": "The statement places the dust relative to its casing below. The left panel shows the dot below the horizontal bar.",
+      "alternatives": "The other panel reverses the relation and would give the opposite match.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Nie.",
+      "evidence": "The rust-red coat starts on the rack and ends on the person. Read left to right this shows putting it on. The spoken action is taking clothing off.",
+      "alternatives": "Either panel alone shows only a state. Reversing the sequence flips the answer. The speaker is unsure which item to choose, but the direction asks only about the action.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Áno.",
+      "evidence": "The purple coat starts on the rack and ends on the person. Read left to right this shows putting it on. The spoken action is putting clothing on.",
+      "alternatives": "Either panel alone shows only a state. Reversing the sequence flips the answer.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Áno.",
+      "evidence": "The rust-red coat starts on the rack and ends on the person. Read left to right this shows putting it on. The spoken action is putting clothing on.",
+      "alternatives": "Either panel alone shows only a state. Reversing the sequence flips the answer. The hypothetical advice also mentions where to go, outside the clothing question.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Ľavý obrázok.",
+      "evidence": "The statement places the described subject relative to the water surface below. The left panel shows the dot below the horizontal bar.",
+      "alternatives": "The other panel reverses the relation and would give the opposite match.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Nie.",
+      "evidence": "The rust-red coat starts on the rack and ends on the person. Read left to right this shows putting it on. The spoken action is taking clothing off.",
+      "alternatives": "Either panel alone shows only a state. Reversing the sequence flips the answer.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Áno.",
+      "evidence": "The rust-red coat starts on the person and ends on the rack. Read left to right this shows taking it off. The spoken action is taking clothing off.",
+      "alternatives": "Either panel alone shows only a state. Reversing the sequence flips the answer. The hypothetical advice also mentions where to go, outside the clothing question.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Pravý obrázok.",
+      "evidence": "The statement places the dust relative to its casing below. The right panel shows the dot below the horizontal bar.",
+      "alternatives": "The other panel reverses the relation and would give the opposite match.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Áno.",
+      "evidence": "The rust-red coat starts on the person and ends on the rack. Read left to right this shows taking it off. The spoken action is taking clothing off.",
+      "alternatives": "Either panel alone shows only a state. Reversing the sequence flips the answer. The speaker is unsure which item to choose, but the direction asks only about the action.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Nie.",
+      "evidence": "The purple coat starts on the person and ends on the rack. Read left to right this shows taking it off. The spoken action is putting clothing on.",
+      "alternatives": "Either panel alone shows only a state. Reversing the sequence flips the answer.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Ľavý obrázok.",
+      "evidence": "The statement places the dust relative to its casing above. The left panel shows the dot above the horizontal bar.",
+      "alternatives": "The other panel reverses the relation and would give the opposite match.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Áno.",
+      "evidence": "The purple coat starts on the person and ends on the rack. Read left to right this shows taking it off. The spoken action is taking clothing off.",
+      "alternatives": "Either panel alone shows only a state. Reversing the sequence flips the answer.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Áno.",
+      "evidence": "The purple coat starts on the rack and ends on the person. Read left to right this shows putting it on. The spoken action is putting clothing on.",
+      "alternatives": "Either panel alone shows only a state. Reversing the sequence flips the answer. The hypothetical advice also mentions where to go, outside the clothing question.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Nie.",
+      "evidence": "The rust-red coat starts on the person and ends on the rack. Read left to right this shows taking it off. The spoken action is putting clothing on.",
+      "alternatives": "Either panel alone shows only a state. Reversing the sequence flips the answer.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Nie.",
+      "evidence": "The purple coat starts on the person and ends on the rack. Read left to right this shows taking it off. The spoken action is putting clothing on.",
+      "alternatives": "Either panel alone shows only a state. Reversing the sequence flips the answer. The hypothetical advice also mentions where to go, outside the clothing question.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Áno.",
+      "evidence": "The rust-red coat starts on the rack and ends on the person. Read left to right this shows putting it on. The spoken action is putting clothing on.",
+      "alternatives": "Either panel alone shows only a state. Reversing the sequence flips the answer. The speaker is unsure which item to choose, but the direction asks only about the action.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Pravý obrázok.",
+      "evidence": "The statement places the dust relative to its casing above. The right panel shows the dot above the horizontal bar.",
+      "alternatives": "The other panel reverses the relation and would give the opposite match.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Nie.",
+      "evidence": "The rust-red coat starts on the person and ends on the rack. Read left to right this shows taking it off. The spoken action is putting clothing on.",
+      "alternatives": "Either panel alone shows only a state. Reversing the sequence flips the answer. The hypothetical advice also mentions where to go, outside the clothing question.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Ľavý obrázok.",
+      "evidence": "The statement places the dot relative to the board below. The left panel shows the dot below the horizontal bar.",
+      "alternatives": "The other panel reverses the relation and would give the opposite match.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Nie.",
+      "evidence": "The purple coat starts on the rack and ends on the person. Read left to right this shows putting it on. The spoken action is taking clothing off.",
+      "alternatives": "Either panel alone shows only a state. Reversing the sequence flips the answer.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Áno.",
+      "evidence": "The rust-red coat starts on the rack and ends on the person. Read left to right this shows putting it on. The spoken action is putting clothing on.",
+      "alternatives": "Either panel alone shows only a state. Reversing the sequence flips the answer.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Ľavý obrázok.",
+      "evidence": "The statement places the dot relative to the board above. The left panel shows the dot above the horizontal bar.",
+      "alternatives": "The other panel reverses the relation and would give the opposite match.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Nie.",
+      "evidence": "The rust-red coat starts on the person and ends on the rack. Read left to right this shows taking it off. The spoken action is putting clothing on.",
+      "alternatives": "Either panel alone shows only a state. Reversing the sequence flips the answer. The speaker is unsure which item to choose, but the direction asks only about the action.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Nie.",
+      "evidence": "The purple coat starts on the rack and ends on the person. Read left to right this shows putting it on. The spoken action is taking clothing off.",
+      "alternatives": "Either panel alone shows only a state. Reversing the sequence flips the answer. The hypothetical advice also mentions where to go, outside the clothing question.",
+      "verdict": "pass"
+    }
+  ]
+}

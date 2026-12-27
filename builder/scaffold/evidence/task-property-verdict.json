@@ -1,0 +1,28 @@
+{
+  "rows": [
+    {
+      "answer": "Áno.",
+      "evidence": "The coat is rust-red in both panels, first on the rack, then on the person. Either panel gives the same answer.",
+      "alternatives": "The red has an orange-brown tint but reads as red.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Áno.",
+      "evidence": "The coat is rust-red in both panels, first on the person, then on the rack. Either panel gives the same answer.",
+      "alternatives": "The red has an orange-brown tint but reads as red.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Nie.",
+      "evidence": "The coat is purple in both panels, first on the rack, then on the person. Either panel gives the same answer.",
+      "alternatives": "The coat is purple wherever it is shown.",
+      "verdict": "pass"
+    },
+    {
+      "answer": "Nie.",
+      "evidence": "The coat is purple in both panels, first on the person, then on the rack. Either panel gives the same answer.",
+      "alternatives": "The coat is purple wherever it is shown.",
+      "verdict": "pass"
+    }
+  ]
+}

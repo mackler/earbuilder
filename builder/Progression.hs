@@ -5,9 +5,9 @@ import Text.Read (readMaybe)
 
 data Evidence = Guided | Assisted | Unaided deriving (Show,Enum,Bounded,Eq)
 data Result = Good | Miss | Uncertain deriving (Show,Enum,Bounded,Eq)
-data Difficulty = NoIssue | Sound | Sense | Inflection | Vocabulary | Syntax | Memory | Time | Ambiguity | Recording | NovelContext deriving (Show,Enum,Bounded,Eq)
+data Difficulty = NoIssue | Sound | Sense | Inflection | Vocabulary | Syntax | Memory | Time | Ambiguity | Recording | NovelContext | Question | Instruction | Visual | Statement | Production deriving (Show,Enum,Bounded,Eq)
 data Trial = Trial Evidence Result Int Bool Difficulty
-data Decision = Study | ContinueGroup | RepeatGroup | Advance | Focus | Shorten | AdjustPause | Flag | MoreContexts deriving (Show,Eq)
+data Decision = Study | ContinueGroup | RepeatGroup | Advance | Focus | Shorten | AdjustPause | Flag | MoreContexts | PrepareQuestion | PrepareTask deriving (Show,Eq)
 newtype Policy = Policy Int
 defaultPolicy :: Policy
 defaultPolicy = Policy 2
@@ -20,6 +20,11 @@ decide _ (Trial _ result _ complete issue) | result /= Good = case issue of
     Sound -> Focus
     Sense -> Focus
     Inflection -> Focus
+    Question -> PrepareQuestion
+    Instruction -> PrepareTask
+    Visual -> PrepareTask
+    Statement -> Shorten
+    Production -> AdjustPause
     Vocabulary -> Shorten
     Syntax -> Shorten
     Memory -> Shorten

@@ -24,7 +24,28 @@ class LearningPaths(unittest.TestCase):
             self.assertEqual(set(profile['assets']),set(data['assets']))
             self.assertTrue(all((media/'media'/f).is_file() for f in profile['assets'].values()))
         for text in data['assets']:
-            self.assertEqual(len({v['assets'][text] for v in data['speeds'].values()}),3)
+            self.assertEqual(len({v['assets'][text] for v in data['speeds'].values()}),
+                             2 if len(text.split())==1 else 3)
+    def test_word_breaks_preserve_slow_duration(self):
+        from mutagen.mp3 import MP3
+        media=ROOT/'demo/listening-paths'
+        profiles=json.loads((media/'audio.json').read_text())['speeds']
+        for text,slow in profiles['slow']['assets'].items():
+            careful=profiles['careful']['assets'][text]
+            if len(text.split())==1:self.assertEqual(careful,slow)
+            else:
+                duration=lambda f:MP3(media/'media'/f).info.length
+                self.assertAlmostEqual(duration(careful)-duration(slow),.09*(len(text.split())-1),delta=.028,msg=text)
+    def test_colour_counterexamples_are_independent(self):
+        coat=self.paths[0]
+        validate(coat)
+        group=coat['groups'][0]
+        self.assertEqual(len(group['items']),12)
+        for side in range(2):
+            images={row[side] for row in coat['pictures']}
+            controls=[x for x in group['items'] if x['id'].startswith('control') and x['image'] in images]
+            self.assertEqual({x['answer'] for x in controls},{'Áno.','Nie.'})
+            self.assertTrue(all(x['grounding']['time']=='either endpoint' for x in controls))
     def test_paths(self):
         for p in self.paths:
             validate(p)
