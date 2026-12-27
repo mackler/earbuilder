@@ -1,6 +1,7 @@
 module Main where
 import Core
 import Lifecycle
+import qualified Progression
 import System.Environment (getArgs)
 import Text.Read (readMaybe)
 import System.Exit (die)
@@ -10,6 +11,8 @@ main = do
   input <- getContents
   args <- getArgs
   case args of
+    ["policy"] -> putStr Progression.policyTable
+    ["check-sequence"] -> either die pure (Progression.checkPath input)
     ["progress"] -> case readMaybe input of
       Just (deck, observations) -> let (seen,pending)=progress deck observations
                                   in mapM_ (putStrLn . unwords) [seen,pending]
