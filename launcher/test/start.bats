@@ -23,7 +23,7 @@ expected_run_line() {
   export FAKE_DOCKER_STATE=absent
   run "$LAUNCHER" start
   [ "$status" -eq 0 ]
-  [ "$(actions)" = "$(expected_run_line "$REPO_ROOT")" ]
+  [ "$(actions)" = "$(expected_run_line "$REPO_ROOT")"$'\n'"$WEB_START" ]
   [[ $(actions) != *"[--rm]"* ]]
   run ! grep -q test-token-value-not-for-files "$FAKE_DOCKER_LOG"
   run ! grep -q test-token-value-not-for-files "$LAUNCHER"
@@ -43,15 +43,15 @@ expected_run_line() {
     : > "$FAKE_DOCKER_LOG"
     FAKE_DOCKER_STATE=$state run "$LAUNCHER" start
     [ "$status" -eq 0 ]
-    [ "$(actions)" = "docker [start] [interloq-earbuilder]" ]
+    [ "$(actions)" = "docker [start] [interloq-earbuilder]"$'\n'"$WEB_START" ]
   done
 }
 
-@test "a running container is reused and nothing is done" {
-  export FAKE_DOCKER_STATE=running FAKE_DOCKER_WORKSPACE_SOURCE="$REPO_ROOT"
+@test "a running container is reused and only the web server is checked" {
+  export FAKE_DOCKER_STATE=running FAKE_DOCKER_WORKSPACE_SOURCE="$REPO_ROOT" FAKE_DOCKER_WEB=running
   run "$LAUNCHER" start
   [ "$status" -eq 0 ]
-  [ -z "$(actions)" ]
+  [ "$(actions)" = "$WEB_START" ]
   [[ $output == *"already running"* ]]
 }
 
@@ -85,10 +85,10 @@ expected_run_line() {
 
 @test "a mount through a symlink to the same checkout is not a mismatch" {
   ln -s "$REPO_ROOT" "$BATS_TEST_TMPDIR/link"
-  export FAKE_DOCKER_STATE=running FAKE_DOCKER_WORKSPACE_SOURCE="$BATS_TEST_TMPDIR/link"
+  export FAKE_DOCKER_STATE=running FAKE_DOCKER_WORKSPACE_SOURCE="$BATS_TEST_TMPDIR/link" FAKE_DOCKER_WEB=running
   run "$LAUNCHER" start
   [ "$status" -eq 0 ]
-  [ -z "$(actions)" ]
+  [ "$(actions)" = "$WEB_START" ]
   [[ $output == *"already running"* ]]
   grep -q '^docker \[container\] \[inspect\]' "$FAKE_DOCKER_LOG"
 }
@@ -155,4 +155,27 @@ from_base_image() {
   run "$LAUNCHER" start
   [ "$status" -eq 0 ]
   [[ $output != *"docker rm"* ]]
+}
+
+@test "start starts the web server in a running container" {
+  export FAKE_DOCKER_STATE=running FAKE_DOCKER_WORKSPACE_SOURCE="$REPO_ROOT"
+  run "$LAUNCHER" start
+  [ "$status" -eq 0 ]
+  [ "$(actions)" = "$WEB_START" ]
+  [[ $output == *"Started Interloq's web server"* ]]
+  [[ $output == *"http://127.0.0.1:8091/"* ]]
+}
+
+@test "start leaves a running web server alone" {
+  export FAKE_DOCKER_STATE=running FAKE_DOCKER_WORKSPACE_SOURCE="$REPO_ROOT" FAKE_DOCKER_WEB=running
+  run "$LAUNCHER" start
+  [ "$status" -eq 0 ]
+  [[ $output == *"web server is already running"* ]]
+}
+
+@test "start exits 1 when the web server cannot be started" {
+  export FAKE_DOCKER_STATE=running FAKE_DOCKER_WORKSPACE_SOURCE="$REPO_ROOT" FAKE_DOCKER_WEB=failing
+  run "$LAUNCHER" start
+  [ "$status" -eq 1 ]
+  [[ $output == *"Could not start"* ]]
 }

@@ -1,2 +1,3 @@
 ensure_container_running
+ensure_web_server_running || true
 exec_in_workspace bash

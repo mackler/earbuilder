@@ -14,7 +14,7 @@ version_command() {
 earbuilder_usage() {
   if [[ -n $long_usage ]]; then
     printf "earbuilder\n\n"
-    printf "  Host-side launcher for the Earbuilder container interloq-earbuilder.\n  \n  Every command except build first makes sure the container is running: a\n  running container is reused as it is, a stopped one is started, not recreated,\n  and a missing one is created from the definition this launcher holds. If the\n  container mounts a different checkout at /workspace, the launcher names both\n  paths and does nothing.\n\n"
+    printf "  Host-side launcher for the Earbuilder container interloq-earbuilder.\n  \n  Every command except build first makes sure the container is running: a\n  running container is reused as it is, a stopped one is started, not recreated,\n  and a missing one is created from the definition this launcher holds. It then\n  starts Interloq's web server in the container, in the background, unless it is\n  already running. If the container mounts a different checkout at /workspace,\n  the launcher names both paths and does nothing.\n\n"
   else
     printf "earbuilder - Host-side launcher for the Earbuilder container interloq-earbuilder.\n\n"
   fi
@@ -31,6 +31,7 @@ earbuilder_usage() {
   printf "  %s   Open Bash in /workspace\n" "shell"
   printf "  %s   Run Claude Code in /workspace\n" "run  "
   printf "  %s   Run Codex in /workspace\n" "codex"
+  printf "  %s   Start Interloq's web server in the container\n" "web  "
   echo
 
   if [[ -n "$long_usage" ]]; then
@@ -74,7 +75,7 @@ earbuilder_build_usage() {
 earbuilder_start_usage() {
   if [[ -n $long_usage ]]; then
     printf "earbuilder start\n\n"
-    printf "  Start or resume the container in the background\n  A running container is reused as it is; a stopped one is started, not\n  recreated, so the web server it runs is never interrupted. With no container,\n  one is created from the launcher's definition.\n\n"
+    printf "  Start or resume the container in the background\n  A running container is reused as it is; a stopped one is started, not\n  recreated, so the web server it runs is never interrupted. With no container,\n  one is created from the launcher's definition. Then starts Interloq's web\n  server in the background unless it is already running.\n\n"
   else
     printf "earbuilder start - Start or resume the container in the background\n\n"
   fi
@@ -98,7 +99,7 @@ earbuilder_start_usage() {
 earbuilder_shell_usage() {
   if [[ -n $long_usage ]]; then
     printf "earbuilder shell\n\n"
-    printf "  Open Bash in /workspace\n  Makes sure the container is running, then opens an interactive Bash shell in\n  the project at /workspace.\n\n"
+    printf "  Open Bash in /workspace\n  Makes sure the container and Interloq's web server are running, then opens an\n  interactive Bash shell in the project at /workspace.\n\n"
   else
     printf "earbuilder shell - Open Bash in /workspace\n\n"
   fi
@@ -122,7 +123,7 @@ earbuilder_shell_usage() {
 earbuilder_run_usage() {
   if [[ -n $long_usage ]]; then
     printf "earbuilder run\n\n"
-    printf "  Run Claude Code in /workspace\n  Makes sure the container is running, then starts Claude Code in the project at\n  /workspace. Its arguments are passed to claude unchanged, joined forms such as\n  --model=opus, combined short flags such as -vv and -- included.\n\n"
+    printf "  Run Claude Code in /workspace\n  Makes sure the container and Interloq's web server are running, then starts\n  Claude Code in the project at /workspace. Its arguments are passed to claude\n  unchanged, joined forms such as --model=opus, combined short flags such as -vv\n  and -- included.\n\n"
   else
     printf "earbuilder run - Run Claude Code in /workspace\n\n"
   fi
@@ -158,7 +159,7 @@ earbuilder_run_usage() {
 earbuilder_codex_usage() {
   if [[ -n $long_usage ]]; then
     printf "earbuilder codex\n\n"
-    printf "  Run Codex in /workspace\n  Makes sure the container is running, then starts Codex in the project at\n  /workspace. Its arguments are passed to codex unchanged, joined forms,\n  combined short flags and -- included.\n\n"
+    printf "  Run Codex in /workspace\n  Makes sure the container and Interloq's web server are running, then starts\n  Codex in the project at /workspace. Its arguments are passed to codex\n  unchanged, joined forms, combined short flags and -- included.\n\n"
   else
     printf "earbuilder codex - Run Codex in /workspace\n\n"
   fi
@@ -185,6 +186,30 @@ earbuilder_codex_usage() {
     printf "%s\n" "Examples:"
     printf "  earbuilder codex\n"
     printf "  earbuilder codex --sandbox danger-full-access\n"
+    echo
+
+  fi
+}
+
+earbuilder_web_usage() {
+  if [[ -n $long_usage ]]; then
+    printf "earbuilder web\n\n"
+    printf "  Start Interloq's web server in the container\n  Makes sure the container is running, then starts Interloq's web server (node\n  /opt/interloq/src/web.ts) in the background, on port 8090 in the container,\n  published at http://127.0.0.1:8091/. Closing the terminal does not stop it.\n  Its output goes to /workspace/scratch/interloq-web.log. A server that is\n  already running is left alone, and a start that fails at once is reported.\n\n"
+  else
+    printf "earbuilder web - Start Interloq's web server in the container\n\n"
+  fi
+
+  printf "%s\n" "Usage:"
+  printf "  earbuilder web\n"
+  printf "  earbuilder web --help | -h\n"
+  echo
+
+  if [[ -n "$long_usage" ]]; then
+
+    printf "%s\n" "Options:"
+
+    printf "  %s\n" "--help, -h"
+    printf "    Show this help\n"
     echo
 
   fi
@@ -344,6 +369,51 @@ container_definition() {
     "$IMAGE_NAME" bash
 }
 
+WEB_SERVER_COMMAND='node /opt/interloq/src/web.ts'
+WEB_SERVER_LOG=/workspace/scratch/interloq-web.log
+WEB_SERVER_LOCK=/tmp/interloq-web.lock
+WEB_SERVER_SETTLE=1
+WEB_SERVER_URL=http://127.0.0.1:8091/
+
+web_server_script() {
+  local cmd=${1:-$WEB_SERVER_COMMAND} log=${2:-$WEB_SERVER_LOG}
+  local lock=${3:-$WEB_SERVER_LOCK} settle=${4:-$WEB_SERVER_SETTLE}
+  local -a words
+  local line words_q dir_q log_q lock_q settle_q
+  read -r -a words <<< "$cmd"
+  printf -v line '%q' "$cmd "
+  printf -v words_q ' %q' "${words[@]}"
+  printf -v dir_q '%q' "$(dirname "$log")"
+  printf -v log_q '%q' "$log"
+  printf -v lock_q '%q' "$lock"
+  printf -v settle_q '%q' "$settle"
+  printf '%s' \
+    "running() { for f in /proc/[0-9]*/cmdline; do [[ \$(tr '\\0' ' ' 2>/dev/null < \"\$f\") == $line ]] && return 0; done; return 1; }; " \
+    "exec 9>>$lock_q || exit 1; flock -w 30 9 || exit 1; " \
+    "running && exit 3; " \
+    "mkdir -p $dir_q || exit 1; " \
+    "setsid$words_q >> $log_q 2>&1 < /dev/null 9>&- & " \
+    "sleep $settle_q; running || exit 1; exit 0"
+}
+
+ensure_web_server_running() {
+  local status=0
+  docker exec --user node --workdir /workspace "$CONTAINER_NAME" \
+    bash -c "$(web_server_script)" >&2 || status=$?
+  case $status in
+    0)
+      echo "Started Interloq's web server at $WEB_SERVER_URL; its output goes to $WEB_SERVER_LOG" >&2
+      ;;
+    3)
+      echo "Interloq's web server is already running at $WEB_SERVER_URL" >&2
+      ;;
+    *)
+      echo "Could not start Interloq's web server in $CONTAINER_NAME; see $WEB_SERVER_LOG" >&2
+      return 1
+      ;;
+  esac
+}
+
 earbuilder_build_command() {
 
   exec docker build --tag "$IMAGE_NAME" "$CHECKOUT/container"
@@ -353,12 +423,14 @@ earbuilder_build_command() {
 earbuilder_start_command() {
 
   ensure_container_running
+  ensure_web_server_running || exit 1
 
 }
 
 earbuilder_shell_command() {
 
   ensure_container_running
+  ensure_web_server_running || true
   exec_in_workspace bash
 
 }
@@ -366,6 +438,7 @@ earbuilder_shell_command() {
 earbuilder_run_command() {
 
   ensure_container_running
+  ensure_web_server_running || true
   exec_forwarding claude
 
 }
@@ -373,7 +446,15 @@ earbuilder_run_command() {
 earbuilder_codex_command() {
 
   ensure_container_running
+  ensure_web_server_running || true
   exec_forwarding codex
+
+}
+
+earbuilder_web_command() {
+
+  ensure_container_running
+  ensure_web_server_running || exit 1
 
 }
 
@@ -438,6 +519,13 @@ parse_requirements() {
       action="codex"
       shift
       earbuilder_codex_parse_requirements "$@"
+      shift $#
+      ;;
+
+    web)
+      action="web"
+      shift
+      earbuilder_web_parse_requirements "$@"
       shift $#
       ;;
 
@@ -744,6 +832,60 @@ earbuilder_codex_parse_requirements() {
 
 }
 
+earbuilder_web_parse_requirements() {
+  local key
+
+  while [[ $# -gt 0 ]]; do
+    key="$1"
+    case "$key" in
+      --help | -h)
+        long_usage=yes
+        earbuilder_web_usage
+        exit
+        ;;
+
+      *)
+        break
+        ;;
+
+    esac
+  done
+
+  action="web"
+
+  while [[ $# -gt 0 ]]; do
+    key="$1"
+    case "$key" in
+
+      --)
+        shift
+        while [[ $# -gt 0 ]]; do
+          key="$1"
+
+          printf "invalid argument: %s\n" "$key" >&2
+          exit 1
+
+        done
+        break
+        ;;
+
+      -?*)
+        printf "invalid option: %s\n" "$key" >&2
+        exit 1
+        ;;
+
+      *)
+
+        printf "invalid argument: %s\n" "$key" >&2
+        exit 1
+
+        ;;
+
+    esac
+  done
+
+}
+
 initialize() {
   declare -g version="0.1.0"
   set -euo pipefail
@@ -773,6 +915,7 @@ run() {
     "shell") earbuilder_shell_command ;;
     "run") earbuilder_run_command ;;
     "codex") earbuilder_codex_command ;;
+    "web") earbuilder_web_command ;;
   esac
 }
 

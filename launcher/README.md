@@ -15,9 +15,10 @@ earbuilder
   
   Every command except build first makes sure the container is running: a
   running container is reused as it is, a stopped one is started, not recreated,
-  and a missing one is created from the definition this launcher holds. If the
-  container mounts a different checkout at /workspace, the launcher names both
-  paths and does nothing.
+  and a missing one is created from the definition this launcher holds. It then
+  starts Interloq's web server in the container, in the background, unless it is
+  already running. If the container mounts a different checkout at /workspace,
+  the launcher names both paths and does nothing.
 
 Usage:
   earbuilder COMMAND
@@ -30,6 +31,7 @@ Commands:
   shell   Open Bash in /workspace
   run     Run Claude Code in /workspace
   codex   Run Codex in /workspace
+  web     Start Interloq's web server in the container
 
 Options:
   --help, -h
@@ -43,14 +45,20 @@ Options:
 - `build` runs `docker build --tag interloq-earbuilder container/` on the
   checkout's `container/` directory, from any directory, without `--pull`.
   Docker's output and exit status pass through unchanged. It never touches
-  the container.
-- `start` makes sure the container is running and returns.
-- `shell` makes sure the container is running, then opens interactive Bash
-  in `/workspace`.
-- `run [args...]` makes sure the container is running, then starts Claude
-  Code (`claude`) in `/workspace`.
-- `codex [args...]` makes sure the container is running, then starts Codex
-  in `/workspace`.
+  the container or the web server.
+- `start` makes sure the container and Interloq's web server are running,
+  and returns.
+- `web` does the same as `start`: it makes sure the container is running,
+  then starts Interloq's web server unless it is already running.
+- `shell` makes sure the container and the web server are running, then
+  opens interactive Bash in `/workspace`.
+- `run [args...]` makes sure the container and the web server are running,
+  then starts Claude Code (`claude`) in `/workspace`.
+- `codex [args...]` makes sure the container and the web server are running,
+  then starts Codex in `/workspace`.
+
+`start` and `web` exit with status 1 if the web server cannot be started.
+`shell`, `run` and `codex` report that on stderr and still run their program.
 
 `run` and `codex` pass their arguments on unchanged, with their boundaries
 intact. This covers words with spaces, empty arguments, joined forms such as
@@ -67,8 +75,11 @@ gives Claude Code the words `-- --help`, which it reads as text, not as a
 flag. To see Claude Code's or Codex's own help, run `claude --help` or
 `codex --help` from `earbuilder shell`.
 
-Status messages (`Created`, `Started`, `already running`) and the two image
-warnings (see [Earbuilder's image](#earbuilders-image)) go to stderr.
+Status messages go to stderr: the container's (`Created`, `Started`,
+`already running`), the two image warnings (see
+[Earbuilder's image](#earbuilders-image)) and the web server's
+(`Started Interloq's web server`, `web server is already running`,
+`Could not start Interloq's web server`).
 
 ## Earbuilder's image
 
@@ -107,6 +118,36 @@ web server and any agent in it, which is why the launcher never does it.
 A mismatched `/workspace` mount still stops the launcher with status 1, with
 no image warning.
 
+## Interloq's web server
+
+The server is `node /opt/interloq/src/web.ts`, on port 8090 in the container,
+which the definition publishes at `http://127.0.0.1:8091/`. Assumption, not
+checked here: `web.ts` listens on 8090 by default, as the earlier container
+ran it with exactly this command on that port.
+
+`start`, `web`, `shell`, `run` and `codex` start it with one ordinary
+`docker exec --user node --workdir /workspace`, which has the container's
+environment (including `INTERLOQ_GITHUB_TOKEN`) and runs a one-line script
+(`web_server_script` in `src/lib/web_server.sh`). The script:
+
+- holds an `flock` on `/tmp/interloq-web.lock` in the container throughout;
+- looks for a process whose command line is exactly the server's, in `/proc`,
+  and exits with status 3 (reported as `already running`) if it finds one;
+- starts the server with `setsid` in the background, its output appended to
+  `/workspace/scratch/interloq-web.log`, so it outlives the exec and the
+  terminal;
+- checks after 1 second that the server is still alive, and fails otherwise.
+
+The requirements had assumed `docker exec --detach`. A detached exec returns
+before anything has started, so it cannot report whether the server came up,
+and a separate check before it would let two overlapping commands start two
+servers. With the lock, an overlapping second command waits and then finds
+the first one's server. The exact command line is matched instead of using
+`pgrep`, because `pgrep` may be missing from the image and a substring match
+would find the script itself.
+
+Limit: a crash after the first second shows only in the log.
+
 ## Installation
 
 Requirements: Docker and Bash 4.4 or later on the host. On an older Bash the
@@ -138,6 +179,7 @@ is created. Its value is never written into the launcher.
   reported, and nothing is done.
 - It never stops or removes a container because of its image, and never
   builds the image unasked.
+- It never starts a second web server.
 
 ## The container definition
 
@@ -188,9 +230,11 @@ loses a literal `--`.
 ## Adding a command
 
 1. Add the command to `src/bashly.yml`.
-2. Add `src/<name>_command.sh`. Typically this means `ensure_container_running`
-   followed by `exec_in_workspace <program>` or `exec_forwarding <program>`
-   (both are in `src/lib/container.sh`).
+2. Add `src/<name>_command.sh`. Typically this means `ensure_container_running`,
+   then `ensure_web_server_running || true` (or `|| exit 1` if the command
+   is about the server), then `exec_in_workspace <program>` or
+   `exec_forwarding <program>` (in `src/lib/container.sh` and
+   `src/lib/web_server.sh`).
 3. Regenerate, and add tests in `test/`.
 
 ## Layout
@@ -200,7 +244,7 @@ loses a literal `--`.
 | `src/bashly.yml` | Commands and help |
 | `src/*_command.sh` | One file per command |
 | `src/initialize.sh` | Checks the Bash version, then resolves the checkout from the launcher's location |
-| `src/lib/` | Shared functions and the container definition |
+| `src/lib/` | Shared functions, the container definition and the web server's start |
 | `bashly-settings.yml` | Bashly settings |
 | `earbuilder` | The generated launcher (committed) |
 | `test/` | bats tests, with a fake `docker` in `test/bin/` |
@@ -215,22 +259,63 @@ The tests use bats and need neither Docker nor Bashly. They run the
 committed `earbuilder` against `test/bin/docker`, a fake that records each
 call with its arguments in brackets and reports scripted container state:
 the container's status and mount, its image, the ID of the image tagged
-`interloq-earbuilder` (or no image), and the build's exit status.
+`interloq-earbuilder` (or no image), the build's exit status, and the web
+server's state (`running`, `stopped`, `failing`). `web_server_script.bats`
+runs the server's start script against this machine's `/proc`, with `sleep`
+standing in for the server; it covers the lock, two overlapping starts, the
+acknowledgement and the failures.
 The project suite, `make -C builder test`, runs them too. The `--tty` branch
 is not covered, because bats has no terminal.
 
 ## Manual check with real Docker, on the host
 
-This check is not automated, because Docker is not available inside the
-container. Rename or remove an existing `interloq-earbuilder` only if you
-mean to.
+These checks are not automated, because Docker is not available inside the
+container. Run every command from the checkout's root.
 
-Run `launcher/earbuilder build` first; without the image, `start` with no
-container refuses to create one.
+**Scenario A: the existing container, still from `claude-code-base`.** Run
+these before replacing it.
 
-1. With no container, run `launcher/earbuilder start`. Confirm that
-   `docker inspect interloq-earbuilder` shows the expected mounts and the
-   port, and that `docker ps` still lists the container a few seconds later.
-2. Run `start` again and see `already running`.
-3. Run `docker stop interloq-earbuilder`, then `start`, and see `Started`.
-4. Run `launcher/earbuilder shell` and check `pwd` prints `/workspace`.
+1. Run `launcher/earbuilder build`, then
+   `docker image inspect --format '{{.Id}}' interloq-earbuilder`. The second
+   command prints a `sha256:` ID.
+2. Run `launcher/earbuilder start`. It prints the warning naming
+   `claude-code-base` and both IDs, and a web-server message.
+   `docker ps --filter name=interloq-earbuilder --format '{{.Image}} {{.Status}}'`
+   still shows `claude-code-base` and `Up`.
+3. Once no agent is working in the container, run
+   `docker stop interloq-earbuilder && { ! docker container inspect interloq-earbuilder >/dev/null 2>&1 || docker rm interloq-earbuilder; } && launcher/earbuilder start`.
+   The middle part removes the container only if it still exists: one started
+   by hand with `--rm` removes itself on `docker stop`. It prints
+   `Created interloq-earbuilder` and `Started Interloq's web server`.
+
+**Scenario B: a fresh container from the new image.** Run these after A3.
+
+1. `docker inspect --format '{{.Config.Image}}' interloq-earbuilder` prints
+   `interloq-earbuilder`. `launcher/earbuilder start` prints `already running`
+   twice, once for the container and once for the web server, and no image
+   warning.
+2. `curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8091/` prints
+   an HTTP status, not a connection error.
+3. In a second terminal, run
+   `launcher/earbuilder web & launcher/earbuilder web; wait`. Then
+   `docker exec interloq-earbuilder bash -c 'for f in /proc/[0-9]*/cmdline; do tr "\0" " " < "$f"; echo; done' | grep -c '^node /opt/interloq/src/web.ts $'`
+   prints `1`.
+4. Close every terminal, open a new one, and repeat the `curl` from B2.
+5. Run `docker stop interloq-earbuilder`, then `launcher/earbuilder start`. It
+   prints `Started interloq-earbuilder` and `Started Interloq's web server`.
+6. Run `launcher/earbuilder shell`, and check that `pwd` prints `/workspace`,
+   that `ghc --version` succeeds and that `python3 -c 'import PIL'` succeeds.
+
+**Unverified in the container:**
+
+- the real `docker build`;
+- the real `{{.Image}}` and `{{.Config.Image}}` output;
+- the start script against the real container's `/proc`, and `flock` and
+  `setsid` in that image;
+- the server listening on 8090 and answering at 8091;
+- the server surviving the end of the `docker exec` and a closed terminal;
+- how the current container's image was originally built and tagged, which is
+  assumed to be `claude-code-base`;
+- the refusal to create a container while the image is missing. Only bats
+  covers this, because reproducing it on the host would mean removing the
+  image.

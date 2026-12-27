@@ -10,21 +10,21 @@ last_action() {
 }
 
 running_here() {
-  export FAKE_DOCKER_STATE=running FAKE_DOCKER_WORKSPACE_SOURCE="$REPO_ROOT"
+  export FAKE_DOCKER_STATE=running FAKE_DOCKER_WORKSPACE_SOURCE="$REPO_ROOT" FAKE_DOCKER_WEB=running
 }
 
 @test "shell opens bash in /workspace" {
   running_here
   run "$LAUNCHER" shell
   [ "$status" -eq 0 ]
-  [ "$(actions)" = "$EXEC_PREFIX [bash]" ]
+  [ "$(actions)" = "$WEB_START"$'\n'"$EXEC_PREFIX [bash]" ]
 }
 
 @test "shell starts a stopped container first" {
   export FAKE_DOCKER_STATE=exited FAKE_DOCKER_WORKSPACE_SOURCE="$REPO_ROOT"
   run "$LAUNCHER" shell
   [ "$status" -eq 0 ]
-  [ "$(actions)" = "docker [start] [interloq-earbuilder]"$'\n'"$EXEC_PREFIX [bash]" ]
+  [ "$(actions)" = "docker [start] [interloq-earbuilder]"$'\n'"$WEB_START"$'\n'"$EXEC_PREFIX [bash]" ]
 }
 
 @test "shell creates a missing container first" {
@@ -32,8 +32,9 @@ running_here() {
   run "$LAUNCHER" shell
   [ "$status" -eq 0 ]
   [[ $(actions | sed -n 1p) == "docker [run] "* ]]
-  [ "$(actions | sed -n 2p)" = "$EXEC_PREFIX [bash]" ]
-  [ "$(actions | wc -l)" -eq 2 ]
+  [ "$(actions | sed -n 2p)" = "$WEB_START" ]
+  [ "$(actions | sed -n 3p)" = "$EXEC_PREFIX [bash]" ]
+  [ "$(actions | wc -l)" -eq 3 ]
 }
 
 @test "run forwards its arguments to claude with their boundaries" {
@@ -115,4 +116,35 @@ running_here() {
   run --separate-stderr "$LAUNCHER" run -p hi
   [ -z "$output" ]
   [[ $stderr == *"docker rm interloq-earbuilder"* ]]
+}
+
+@test "shell, run and codex start the web server before the program" {
+  running_here
+  export FAKE_DOCKER_WEB=stopped
+  local command program
+  for command in shell:bash run:claude codex:codex; do
+    program=${command#*:}
+    : > "$FAKE_DOCKER_LOG"
+    run "$LAUNCHER" "${command%%:*}"
+    [ "$status" -eq 0 ]
+    [ "$(actions)" = "$WEB_START"$'\n'"$EXEC_PREFIX [$program]" ]
+    [[ $output == *"Started Interloq's web server"* ]]
+  done
+}
+
+@test "a failed web server start does not stop the program" {
+  running_here
+  export FAKE_DOCKER_WEB=failing
+  run "$LAUNCHER" run -p hi
+  [ "$status" -eq 0 ]
+  [ "$(last_action)" = "$EXEC_PREFIX [claude] [-p] [hi]" ]
+  [[ $output == *"Could not start"* ]]
+}
+
+@test "the web server's messages keep codex's stdout clean" {
+  running_here
+  export FAKE_DOCKER_WEB=stopped
+  run --separate-stderr "$LAUNCHER" codex
+  [ -z "$output" ]
+  [[ $stderr == *"http://127.0.0.1:8091/"* ]]
 }

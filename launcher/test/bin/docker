@@ -10,6 +10,9 @@
 #   FAKE_DOCKER_CONTAINER_IMAGE_REF  name the container was created with
 #                                    (default interloq-earbuilder)
 #   FAKE_DOCKER_BUILD_STATUS      exit status of a build (default 0)
+#   FAKE_DOCKER_WEB               the web server, for the exec of its start script:
+#                                 stopped (default, exit 0), running (exit 3),
+#                                 failing (exit 1)
 { printf 'docker'; printf ' [%s]' "$@"; printf '\n'; } >> "${FAKE_DOCKER_LOG:?}"
 
 case "${1:-} ${2:-}" in
@@ -37,6 +40,13 @@ case "${1:-} ${2:-}" in
     exit "${FAKE_DOCKER_BUILD_STATUS:-0}"
     ;;
   exec\ *)
+    if [[ $* == */proc/* ]]; then
+      case ${FAKE_DOCKER_WEB:-stopped} in
+        running) exit 3 ;;
+        stopped) exit 0 ;;
+        *) exit 1 ;;
+      esac
+    fi
     exit "${FAKE_DOCKER_EXEC_STATUS:-0}"
     ;;
 esac

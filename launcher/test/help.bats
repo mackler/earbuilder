@@ -10,6 +10,8 @@ load helper
   [[ $output =~ shell[[:space:]]+Open\ Bash\ in\ /workspace ]]
   [[ $output =~ run[[:space:]]+Run\ Claude\ Code\ in\ /workspace ]]
   [[ $output =~ codex[[:space:]]+Run\ Codex\ in\ /workspace ]]
+  local web_re="web[[:space:]]+Start Interloq's web server in the container"
+  [[ $output =~ $web_re ]]
 }
 
 @test "run --help mentions Claude Code, /workspace and unchanged arguments" {
@@ -34,6 +36,7 @@ load helper
   text="$(tr -s '[:space:]' ' ' <<< "$output")"
   [[ $text == *"running container is reused"* ]]
   [[ $text == *"stopped one is started, not recreated"* ]]
+  [[ $text == *"starts Interloq's web server in the background"* ]]
 }
 
 @test "build --help says it never touches the container" {
@@ -44,4 +47,22 @@ load helper
   [[ $text == *"docker build"* ]]
   [[ $text == *"container/Dockerfile"* ]]
   [[ $text == *"never touches the container"* ]]
+}
+
+@test "web --help names the port, the background and the log" {
+  run "$LAUNCHER" web --help
+  [ "$status" -eq 0 ]
+  local text
+  text="$(tr -s '[:space:]' ' ' <<< "$output")"
+  [[ $text == *"http://127.0.0.1:8091/"* ]]
+  [[ $text == *"in the background"* ]]
+  [[ $text == *"/workspace/scratch/interloq-web.log"* ]]
+}
+
+@test "--help says commands start the web server" {
+  run "$LAUNCHER" --help
+  [ "$status" -eq 0 ]
+  local text
+  text="$(tr -s '[:space:]' ' ' <<< "$output")"
+  [[ $text == *"starts Interloq's web server"* ]]
 }

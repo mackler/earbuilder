@@ -3,7 +3,7 @@ version: 0.1.0
 help: |-
   Host-side launcher for the Earbuilder container interloq-earbuilder.
 
-  Every command except build first makes sure the container is running: a running container is reused as it is, a stopped one is started, not recreated, and a missing one is created from the definition this launcher holds. If the container mounts a different checkout at /workspace, the launcher names both paths and does nothing.
+  Every command except build first makes sure the container is running: a running container is reused as it is, a stopped one is started, not recreated, and a missing one is created from the definition this launcher holds. It then starts Interloq's web server in the container, in the background, unless it is already running. If the container mounts a different checkout at /workspace, the launcher names both paths and does nothing.
 
 commands:
 - name: build
@@ -14,17 +14,17 @@ commands:
 - name: start
   help: |-
     Start or resume the container in the background
-    A running container is reused as it is; a stopped one is started, not recreated, so the web server it runs is never interrupted. With no container, one is created from the launcher's definition.
+    A running container is reused as it is; a stopped one is started, not recreated, so the web server it runs is never interrupted. With no container, one is created from the launcher's definition. Then starts Interloq's web server in the background unless it is already running.
 
 - name: shell
   help: |-
     Open Bash in /workspace
-    Makes sure the container is running, then opens an interactive Bash shell in the project at /workspace.
+    Makes sure the container and Interloq's web server are running, then opens an interactive Bash shell in the project at /workspace.
 
 - name: run
   help: |-
     Run Claude Code in /workspace
-    Makes sure the container is running, then starts Claude Code in the project at /workspace. Its arguments are passed to claude unchanged, joined forms such as --model=opus, combined short flags such as -vv and -- included.
+    Makes sure the container and Interloq's web server are running, then starts Claude Code in the project at /workspace. Its arguments are passed to claude unchanged, joined forms such as --model=opus, combined short flags such as -vv and -- included.
   catch_all:
     label: args
     help: Arguments for Claude Code, passed to claude unchanged
@@ -36,10 +36,15 @@ commands:
 - name: codex
   help: |-
     Run Codex in /workspace
-    Makes sure the container is running, then starts Codex in the project at /workspace. Its arguments are passed to codex unchanged, joined forms, combined short flags and -- included.
+    Makes sure the container and Interloq's web server are running, then starts Codex in the project at /workspace. Its arguments are passed to codex unchanged, joined forms, combined short flags and -- included.
   catch_all:
     label: args
     help: Arguments for Codex, passed to codex unchanged
   examples:
   - earbuilder codex
   - earbuilder codex --sandbox danger-full-access
+
+- name: web
+  help: |-
+    Start Interloq's web server in the container
+    Makes sure the container is running, then starts Interloq's web server (node /opt/interloq/src/web.ts) in the background, on port 8090 in the container, published at http://127.0.0.1:8091/. Closing the terminal does not stop it. Its output goes to /workspace/scratch/interloq-web.log. A server that is already running is left alone, and a start that fails at once is reported.
