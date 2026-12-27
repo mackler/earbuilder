@@ -13,3 +13,4 @@ test: build
 	runghc -i. tests/ProgressionTest.hs
 	node tests/policy-browser.cjs
 	VOCAB_CORE="$(abspath $(BUILD)/vocab-core)" python3 -m unittest discover -s tests -p '*.py'
+	$(MAKE) -C ../launcher test

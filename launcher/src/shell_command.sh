@@ -1,0 +1,2 @@
+ensure_container_running
+exec_in_workspace bash

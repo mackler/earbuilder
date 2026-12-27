@@ -21,6 +21,7 @@ word matching or redundant contextual clues.
 | docs/decisions/ | Decision records, including template |
 | examples/ | Synthetic positive/negative evaluation fixtures |
 | PLANS.md | Proposed phased development plan |
+| launcher/ | Host-side Bashly launcher for the Earbuilder container (start, shell, run, codex) |
 
 These files started as a specification
 baseline. The requirements distinguish the user's expressed goals from

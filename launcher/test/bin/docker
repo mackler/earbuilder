@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# A fake docker for the launcher's tests. It records every call, one line per
+# call with each argument in brackets, and answers from scripted state:
+#   FAKE_DOCKER_STATE             absent (default), running, exited, created, ...
+#   FAKE_DOCKER_WORKSPACE_SOURCE  host source of the container's /workspace mount
+#   FAKE_DOCKER_EXEC_STATUS       exit status of an exec (default 0)
+{ printf 'docker'; printf ' [%s]' "$@"; printf '\n'; } >> "${FAKE_DOCKER_LOG:?}"
+
+case "${1:-} ${2:-}" in
+  "container inspect")
+    if [[ ${FAKE_DOCKER_STATE:-absent} == absent ]]; then
+      echo 'Error: No such object: interloq-earbuilder' >&2
+      exit 1
+    fi
+    printf '%s\n' "$FAKE_DOCKER_STATE ${FAKE_DOCKER_WORKSPACE_SOURCE:-}"
+    exit 0
+    ;;
+  exec\ *)
+    exit "${FAKE_DOCKER_EXEC_STATUS:-0}"
+    ;;
+esac
+exit 0
