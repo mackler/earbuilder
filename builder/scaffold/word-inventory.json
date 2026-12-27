@@ -1,0 +1,378 @@
+{
+  "edition": "Slovak Morphological Database, Slovak National Corpus, JÚĽŠ SAV, 2015-02-05 (research extract)",
+  "words": {
+    "auto": {
+      "auto": [
+        "SSns1",
+        "SSns4",
+        "SSns5"
+      ],
+      "auta": [
+        "SSns2"
+      ],
+      "autu": [
+        "SSns3"
+      ],
+      "aute": [
+        "SSns6"
+      ],
+      "autom": [
+        "SSns7"
+      ],
+      "autá": [
+        "SSnp1",
+        "SSnp4",
+        "SSnp5"
+      ],
+      "áut": [
+        "SSnp2"
+      ],
+      "autám": [
+        "SSnp3"
+      ],
+      "autách": [
+        "SSnp6"
+      ],
+      "autami": [
+        "SSnp7"
+      ]
+    },
+    "nad": {
+      "nad": [
+        "Eu4",
+        "Eu7"
+      ],
+      "nado": [
+        "Ev4",
+        "Ev7"
+      ]
+    },
+    "noha": {
+      "noha": [
+        "SSfs1",
+        "SSfs5"
+      ],
+      "nohy": [
+        "SSfs2",
+        "SSfp1",
+        "SSfp4",
+        "SSfp5"
+      ],
+      "nohe": [
+        "SSfs3",
+        "SSfs6"
+      ],
+      "nohu": [
+        "SSfs4"
+      ],
+      "nohou": [
+        "SSfs7"
+      ],
+      "nôh": [
+        "SSfp2"
+      ],
+      "nohám": [
+        "SSfp3"
+      ],
+      "nohách": [
+        "SSfp6"
+      ],
+      "nohami": [
+        "SSfp7"
+      ]
+    },
+    "obliecť": {
+      "obliecť": [
+        "VId+"
+      ],
+      "oblečiem": [
+        "VKdsa+"
+      ],
+      "oblečieš": [
+        "VKdsb+"
+      ],
+      "oblečie": [
+        "VKdsc+"
+      ],
+      "oblečieme": [
+        "VKdpa+"
+      ],
+      "oblečiete": [
+        "VKdpb+"
+      ],
+      "oblečú": [
+        "VKdpc+"
+      ],
+      "obleč": [
+        "VMdsb+"
+      ],
+      "oblečme": [
+        "VMdpa+"
+      ],
+      "oblečte": [
+        "VMdpb+"
+      ],
+      "oblečúc": [
+        "VHd+"
+      ],
+      "obliekol": [
+        "VLdsam+",
+        "VLdsai+",
+        "VLdsbm+",
+        "VLdsbi+",
+        "VLdscm+",
+        "VLdsci+"
+      ],
+      "obliekla": [
+        "VLdsaf+",
+        "VLdsbf+",
+        "VLdscf+"
+      ],
+      "oblieklo": [
+        "VLdsan+",
+        "VLdsbn+",
+        "VLdscn+"
+      ],
+      "obliekli": [
+        "VLdpah+",
+        "VLdpbh+",
+        "VLdpcm+",
+        "VLdpci+",
+        "VLdpcf+",
+        "VLdpcn+",
+        "VLdpco+"
+      ]
+    },
+    "otvoriť": {
+      "otvoriť": [
+        "VId+"
+      ],
+      "otvorím": [
+        "VKdsa+"
+      ],
+      "otvoríš": [
+        "VKdsb+"
+      ],
+      "otvorí": [
+        "VKdsc+"
+      ],
+      "otvoríme": [
+        "VKdpa+"
+      ],
+      "otvoríte": [
+        "VKdpb+"
+      ],
+      "otvoria": [
+        "VKdpc+"
+      ],
+      "otvor": [
+        "VMdsb+"
+      ],
+      "otvorme": [
+        "VMdpa+"
+      ],
+      "otvorte": [
+        "VMdpb+"
+      ],
+      "otvoriac": [
+        "VHd+"
+      ],
+      "otvoril": [
+        "VLdsam+",
+        "VLdsai+",
+        "VLdsbm+",
+        "VLdsbi+",
+        "VLdscm+",
+        "VLdsci+"
+      ],
+      "otvorila": [
+        "VLdsaf+",
+        "VLdsbf+",
+        "VLdscf+"
+      ],
+      "otvorilo": [
+        "VLdsan+",
+        "VLdsbn+",
+        "VLdscn+"
+      ],
+      "otvorili": [
+        "VLdpah+",
+        "VLdpbh+",
+        "VLdpcm+",
+        "VLdpci+",
+        "VLdpcf+",
+        "VLdpcn+",
+        "VLdpco+"
+      ]
+    },
+    "pod": {
+      "pod": [
+        "Eu4",
+        "Eu7",
+        "W"
+      ],
+      "podo": [
+        "Ev4",
+        "Ev7"
+      ]
+    },
+    "ruka": {
+      "ruka": [
+        "SSfs1",
+        "SSfs5"
+      ],
+      "ruky": [
+        "SSfs2",
+        "SSfp1",
+        "SSfp4",
+        "SSfp5"
+      ],
+      "ruke": [
+        "SSfs3",
+        "SSfs6"
+      ],
+      "ruku": [
+        "SSfs4"
+      ],
+      "rukou": [
+        "SSfs7"
+      ],
+      "rúk": [
+        "SSfp2"
+      ],
+      "rukám": [
+        "SSfp3"
+      ],
+      "rukách": [
+        "SSfp6"
+      ],
+      "rukami": [
+        "SSfp7"
+      ]
+    },
+    "vyzliecť": {
+      "vyzliecť": [
+        "VId+"
+      ],
+      "vyzlečiem": [
+        "VKdsa+"
+      ],
+      "vyzlečieš": [
+        "VKdsb+"
+      ],
+      "vyzlečie": [
+        "VKdsc+"
+      ],
+      "vyzlečieme": [
+        "VKdpa+"
+      ],
+      "vyzlečiete": [
+        "VKdpb+"
+      ],
+      "vyzlečú": [
+        "VKdpc+"
+      ],
+      "vyzleč": [
+        "VMdsb+"
+      ],
+      "vyzlečme": [
+        "VMdpa+"
+      ],
+      "vyzlečte": [
+        "VMdpb+"
+      ],
+      "vyzlečúc": [
+        "VHd+"
+      ],
+      "vyzliekol": [
+        "VLdsam+",
+        "VLdsai+",
+        "VLdsbm+",
+        "VLdsbi+",
+        "VLdscm+",
+        "VLdsci+"
+      ],
+      "vyzliekla": [
+        "VLdsaf+",
+        "VLdsbf+",
+        "VLdscf+"
+      ],
+      "vyzlieklo": [
+        "VLdsan+",
+        "VLdsbn+",
+        "VLdscn+"
+      ],
+      "vyzliekli": [
+        "VLdpah+",
+        "VLdpbh+",
+        "VLdpcm+",
+        "VLdpci+",
+        "VLdpcf+",
+        "VLdpcn+",
+        "VLdpco+"
+      ]
+    },
+    "zatvoriť": {
+      "zatvoriť": [
+        "VId+"
+      ],
+      "zatvorím": [
+        "VKdsa+"
+      ],
+      "zatvoríš": [
+        "VKdsb+"
+      ],
+      "zatvorí": [
+        "VKdsc+"
+      ],
+      "zatvoríme": [
+        "VKdpa+"
+      ],
+      "zatvoríte": [
+        "VKdpb+"
+      ],
+      "zatvoria": [
+        "VKdpc+"
+      ],
+      "zatvor": [
+        "VMdsb+"
+      ],
+      "zatvorme": [
+        "VMdpa+"
+      ],
+      "zatvorte": [
+        "VMdpb+"
+      ],
+      "zatvoriac": [
+        "VHd+"
+      ],
+      "zatvoril": [
+        "VLdsam+",
+        "VLdsai+",
+        "VLdsbm+",
+        "VLdsbi+",
+        "VLdscm+",
+        "VLdsci+"
+      ],
+      "zatvorila": [
+        "VLdsaf+",
+        "VLdsbf+",
+        "VLdscf+"
+      ],
+      "zatvorilo": [
+        "VLdsan+",
+        "VLdsbn+",
+        "VLdscn+"
+      ],
+      "zatvorili": [
+        "VLdpah+",
+        "VLdpbh+",
+        "VLdpcm+",
+        "VLdpci+",
+        "VLdpcf+",
+        "VLdpcn+",
+        "VLdpco+"
+      ]
+    }
+  }
+}

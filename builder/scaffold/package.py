@@ -21,6 +21,11 @@ def validate(p):
     require(p['version']==1 and all(isinstance(s,str) and s.strip() and '\n' not in s for s in texts(p) if s!=''),'Invalid sequence version or text')
     for k in ('name','form','contrast','meaning','contrastMeaning'):
         require(isinstance(p[k],str) and p[k].strip(),f'Missing {k}')
+    if 'vocabulary' in p:
+        v=p['vocabulary']
+        require(all(isinstance(v.get(k),str) and v[k].strip() for k in
+                    ('lemma','sense','pos','form','tag','grammar','contrastLemma','contrastForm')), 'Incomplete vocabulary association')
+        require((v['form'],v['contrastForm'],v['sense'])==(p['form'],p['contrast'],p['meaning']), 'Vocabulary association differs from trial')
     form=p['form'];pattern=r'(?<!\w)'+re.escape(form)+r'(?!\w)'
     steps=p['steps'];require(len(steps)>=2 and steps[0]['text']==form,'Start with the exact isolated form')
     require(steps[-1]['text']==p['source']['text'].strip(' “”.«»') or
@@ -148,7 +153,13 @@ def finish(plans,out,audio,pause,reviews=None):
     plans=[published_player_plan(plan) for plan in plans]
     policies={','.join(parts[:-1]):parts[-1] for line in run_core('','policy').splitlines() if (parts:=line.split('\t'))}
     version=hashlib.sha256(json.dumps([plans,audio,pause,policies,hashlib.sha256((HERE/'player.js').read_bytes()).hexdigest()],sort_keys=True).encode()).hexdigest()[:16]
-    data=dict(version=version,plans=plans,audio=audio,pause=pause,policy=policies)
+    inventory=json.loads((HERE/'word-inventory.json').read_text())
+    from word_catalog import deck_groups
+    # Migrate only histories with the same ordered trial identities and preparation.
+    signature=hashlib.sha256(json.dumps([[p['form'],p['source'],p['steps'],p.get('matching'),
+        [g['reviewId'] for g in p['groups']]] for p in plans],sort_keys=True).encode()).hexdigest()
+    prior_version='3bde05af7eeb964a' if signature=='955f01fadf41ec9b5aeb9a5b6da91926d1bce26851ab104380b3632ec4449baa' else None
+    data=dict(progressVersion=signature,priorVersion=prior_version,legacy=deck_groups(out.parent),inventory=inventory,version=version,plans=plans,audio=audio,pause=pause,policy=policies)
     (out/'bundle.js').write_text('window.LESSONS='+json.dumps(data,ensure_ascii=False)+';\n')
     for f in ('index.html','player.js'):shutil.copyfile(HERE/f,out/f)
     return version

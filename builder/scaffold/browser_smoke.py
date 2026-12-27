@@ -25,10 +25,10 @@ def play_prompt():
         old=d.execute_script("window.__clip.currentTime=Math.max(0,window.__clip.duration-.08);return window.__clip.src")
         if n==0:wait.until(lambda driver:driver.execute_script("return window.__clip.src")!=old)
     wait.until(lambda driver:db()['active'].get('completePrompt'))
-def db():return d.execute_script("return JSON.parse(localStorage.getItem('slovak-paths-'+window.LESSONS.version))")
+def db():return d.execute_script("return JSON.parse(localStorage.getItem('slovak-paths-'+window.LESSONS.progressVersion))")
 try:
     d.get((root/'demo/listening-paths/index.html').as_uri())
-    click('Getting dressed')
+    click('obliecť');click('Start learning')
     from selenium.webdriver.support.ui import Select
     voice=Select(d.find_element(By.ID,'voice'))
     assert voice.first_selected_option.get_attribute('value')=='sk_a'
@@ -47,7 +47,7 @@ try:
     d.execute_script("window.__nativeAudio=Audio;window.Audio=function(url){return window.__clip=new window.__nativeAudio(url)}")
     def check_clip(side):
         matched=d.execute_script("""
-          const data=window.LESSONS,state=JSON.parse(localStorage.getItem('slovak-paths-'+data.version));
+          const data=window.LESSONS,state=JSON.parse(localStorage.getItem('slovak-paths-'+data.progressVersion));
           const step=data.plans[state.active.pi].steps[state.active.step];
           const expected=step[arguments[0]];
           return [window.__clip.src.endsWith('/'+data.audio.speeds[state.speed].assets[expected]),
@@ -77,7 +77,7 @@ try:
         assert feedback==d.find_element(By.ID,'view').text,(feedback,d.find_element(By.ID,'view').text)
         if d.find_elements(By.XPATH,"//button[.='Next example']"):click('Next example')
     assert 'Picture practice complete.' in d.find_element(By.ID,'view').text
-    d.execute_script("localStorage.clear()");d.refresh();click('Getting dressed')
+    d.execute_script("localStorage.clear()");d.refresh();click('obliecť');click('Start learning')
     d.execute_script("window.__nativeAudio=Audio;window.Audio=function(url){return window.__clip=new window.__nativeAudio(url)}")
     Select(d.find_element(By.ID,'voice')).select_by_value('lili')
     click('Show Slovak')
@@ -88,16 +88,16 @@ try:
     assert d.find_element(By.ID,'study-transcript').text==check_clip('contrast')
     click('Hide Slovak')
     assert not d.find_element(By.ID,'study-transcript').is_displayed()
-    click('Other paths');click('Relative position');click('Choose the matching picture')
+    click('My vocabulary');click('pod');click('Start learning');click('Choose the matching picture')
     assert len(d.find_elements(By.CSS_SELECTOR,'button:has(img)'))==2
-    click('Other paths');click('Starting operations');click('Practice with short sentences')
+    click('My vocabulary');click('otvoriť');click('Start learning');click('Practice with short sentences')
     play_prompt()
-    expected=d.execute_script("let a=JSON.parse(localStorage.getItem('slovak-paths-'+LESSONS.version)).active;return LESSONS.plans[a.pi].groups[a.gi].items.find(x=>x.id===a.item).answer")
+    expected=d.execute_script("let a=JSON.parse(localStorage.getItem('slovak-paths-'+LESSONS.progressVersion)).active;return LESSONS.plans[a.pi].groups[a.gi].items.find(x=>x.id===a.item).answer")
     click(expected)
     assert db()['active']['feedback'].startswith('Correct.')
     d.refresh()
     assert 'Your answer: '+expected in d.find_element(By.ID,'view').text
-    click('Continue practice')
+    click('Attempt the next exercise')
     play_prompt()
     d.find_element(By.CSS_SELECTOR,'input[aria-label="Your Slovak answer"]').send_keys('moja odpoveď\n')
     assert 'moja odpoveď' in d.find_element(By.ID,'view').text
@@ -114,12 +114,12 @@ try:
     d.execute_script("localStorage.clear()");d.refresh()
     assert Select(d.find_element(By.ID,'voice')).first_selected_option.get_attribute('value')=='sk_a'
     d.execute_script("const Native=Audio;window.Audio=function(url){return window.__clip=new Native(url)}")
-    for path in ('Relative position','Starting operations'):
-        click(path);click('Hear expression')
+    for path in ('pod','otvoriť'):
+        click(path);click('Start learning');click('Hear expression')
         for rate in ('normal','slow','careful'):
             d.find_element(By.CSS_SELECTOR,f'#speeds input[value={rate}]').click()
             WebDriverWait(d,10).until(lambda driver:driver.execute_script('return window.__clip.duration>0'))
             assert '/regulus/' in d.execute_script('return window.__clip.src')
-        click('Other paths')
+        click('My vocabulary')
     print('Voice playback, complete sequence selection, spatial choices, yes/no and persistent written feedback passed.')
 finally:d.quit()

@@ -547,6 +547,16 @@
         "Putting the coat on",
         "Taking the coat off"
       ]
+    },
+    "vocabulary": {
+      "lemma": "obliecť",
+      "form": "obliecť",
+      "sense": "put on (clothing)",
+      "pos": "VERB",
+      "tag": "VId+",
+      "grammar": "Perfective infinitive",
+      "contrastLemma": "vyzliecť",
+      "contrastForm": "vyzliecť"
     }
   },
   {
@@ -908,6 +918,16 @@
         "Dot below the board",
         "Dot above the board"
       ]
+    },
+    "vocabulary": {
+      "lemma": "pod",
+      "form": "pod",
+      "sense": "under (static position)",
+      "pos": "ADP",
+      "tag": "Eu7",
+      "grammar": "Static location with instrumental",
+      "contrastLemma": "nad",
+      "contrastForm": "nad"
     }
   },
   {
@@ -1151,6 +1171,16 @@
           "image": ""
         }
       }
-    ]
+    ],
+    "vocabulary": {
+      "lemma": "otvoriť",
+      "form": "otvorili",
+      "sense": "they opened (started operating a business)",
+      "pos": "VERB",
+      "tag": "VLdpcm+",
+      "grammar": "Perfective past, third person plural, masculine animate",
+      "contrastLemma": "zatvoriť",
+      "contrastForm": "zatvorili"
+    }
   }
 ]

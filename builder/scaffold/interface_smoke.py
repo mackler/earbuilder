@@ -25,19 +25,19 @@ with webdriver.Chrome(options=options,service=Service('/usr/bin/chromedriver')) 
         browser.get(url);js('localStorage.clear()');browser.refresh()
         voice=Select(browser.find_element(By.ID,'voice'))
         assert voice.first_selected_option.get_attribute('value')=='sk_a'
-        click('Getting dressed')
+        click('obliecť');click('Start learning')
         js("delete LESSONS.audio.voices.sk_a.speeds.normal.assets['obliecť']")
         click('Hear expression')
         assert 'unavailable' in browser.find_element(By.ID,'notice').text
         voice.select_by_value('lili');browser.refresh()
         assert Select(browser.find_element(By.ID,'voice')).first_selected_option.get_attribute('value')=='lili'
-        click('Other paths');click('Starting operations');click('Practice with short sentences')
+        click('My vocabulary');click('otvoriť');click('Start learning');click('Practice with short sentences')
         while browser.find_elements(By.XPATH,"//button[.='Next phrase']"):click('Next phrase')
         click('Start assessment')
         control_audio_clock()
         ids=set()
         for index in range(5):
-            item=js("""const a=JSON.parse(localStorage.getItem('slovak-paths-'+LESSONS.version)).active;
+            item=js("""const a=JSON.parse(localStorage.getItem('slovak-paths-'+LESSONS.progressVersion)).active;
                 return LESSONS.plans[a.pi].groups[a.gi].items.find(e=>e.id===a.item)""")
             ids.add(item['id'])
             click('Show prompt text')
@@ -65,11 +65,11 @@ with webdriver.Chrome(options=options,service=Service('/usr/bin/chromedriver')) 
             browser.refresh()
             assert 'Your answer:' in browser.find_element(By.ID,'view').text
             if index<4:
-                click('Continue practice')
+                click('Attempt the next exercise')
                 control_audio_clock()
         assert len(ids)==5 and 'control' in ids
         assert 'Attempts 5' in browser.find_element(By.CSS_SELECTOR,'.coverage').text
-        click('Continue practice')
+        click('Repeat the current group')
         control_audio_clock()
         response=button('Hear the model answer')
         before=location(response)

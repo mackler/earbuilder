@@ -46,12 +46,22 @@ function cueFor(result){return {Good:'bell',Miss:'buzz'}[result];}
 if (typeof module !== 'undefined') module.exports = {assessRound,seenCounterexamples,typedResult,coverage,cueFor};
 if (typeof window !== 'undefined') start(window.LESSONS);
 function start(data) {
-  const {plans,policy}=data, storage='slovak-paths-'+data.version;
+  const {plans,policy}=data, storage='slovak-paths-'+(data.progressVersion||data.version);
   const $=id=>document.getElementById(id), view=$('view'), notice=$('notice');
   const init={events:[], rounds:{}, active:null, assisted:[], speed:'normal',pause:data.pause,threshold:2,seenSources:[]};
   let db;
-  try { db=JSON.parse(localStorage.getItem(storage)) || init; }
+  try { db=JSON.parse(localStorage.getItem(storage)) || (data.priorVersion && JSON.parse(localStorage.getItem('slovak-paths-'+data.priorVersion))) || init; }
   catch(e){notice.textContent='Browser history is unavailable. Export your history before closing.';db=init;}
+  const libraryKey='slovak-personal-words-v1';
+  try{
+    const library=JSON.parse(localStorage.getItem(libraryKey));
+    if(library){db.entries=library.entries;db.requests=library.requests;db.extraWords=library.extraWords;}
+  }catch{}
+  function saveLibrary(){
+    try{localStorage.setItem(libraryKey,JSON.stringify({entries:db.entries,requests:db.requests,extraWords:db.extraWords}));}
+    catch{notice.textContent='Vocabulary could not be saved on this device.';}
+    save();
+  }
   const voiceKey='slovak-listening-voice';
   function preferredVoice(){
     try{
@@ -102,7 +112,10 @@ function start(data) {
   }
   let sound=null, playback=0, replayStudy=null;
   function save(){try{localStorage.setItem(storage,JSON.stringify(db));}catch(e){notice.textContent='History could not be saved. Use Export learning history.';}}
-  function log(type,extra={}){db.events.push({type,time:new Date().toISOString(),...db.active,...extra});save();}
+  function log(type,extra={}){
+    const p=plans[db.active?.pi],v=p?.vocabulary;
+    db.events.push({type,time:new Date().toISOString(),...(v?{lemma:v.lemma,sense:v.sense,form:v.form,features:v.tag}:{}),...db.active,...extra});save();
+  }
   function stop(){playback++;if(activeCue){activeCue.stop();activeCue=null;}if(sound){sound.pause();sound=null;}}
   const selectedVoice=()=>db.voice==='lili'?data.audio:(data.audio.voices?.[db.voice]||{paths:[],speeds:{}});
   function voiceAvailable(pi){
@@ -150,7 +163,10 @@ function start(data) {
       db.active={pi,gi,mode:'question-study',part:0};log('question-preparation');draw();return;
     }
     if(!db.rounds[key] || db.rounds[key].remaining.length===0){
-      db.rounds[key]={number:(db.rounds[key]?.number||0)+1,remaining:shuffled(g.items.map(x=>x.id))};
+      const successes=new Set(db.events.filter(e=>e.pi===pi && e.gi===gi && e.type==='result' &&
+        e.result==='Good' && e.evidence==='Unaided').map(e=>e.item));
+      const remaining=shuffled(g.items.map(x=>x.id)).sort((l,r)=>Number(successes.has(l))-Number(successes.has(r)));
+      db.rounds[key]={number:(db.rounds[key]?.number||0)+1,remaining};
     }
     const round=db.rounds[key],item=round.remaining[0];
     // Keep assistance on interrupted attempts. Returning from guided study is
@@ -173,13 +189,149 @@ function start(data) {
     if(novel)db.seenSources.push(src.locator+' '+src.edition);
     save();return novel;
   }
+  const targets=plans.map(p=>p.vocabulary||{lemma:p.form,form:p.form,sense:p.meaning,pos:'Unverified',tag:'',grammar:'Unverified',contrastForm:p.contrast});
+  const lexicon=()=>({...data.inventory?.words,...db.extraWords});
+  const sequences=lemma=>targets.flatMap((t,i)=>t.lemma===lemma?[i]:[]);
+  const savedWords=()=>[...new Set([...targets.map(t=>t.lemma),...(data.legacy||[]).map(t=>t.lemma),...(db.entries||[]).map(x=>x.lemma)])];
+  function remember(){
+    const a=db.active;
+    if(a && Number.isInteger(a.pi) && a.mode!=='overview'){
+      db.bookmarks={...db.bookmarks,[a.pi]:{...a}};
+    }
+  }
+  function wordState(lemma,ids=sequences(lemma)){
+    const events=db.events.filter(e=>ids.includes(e.pi));
+    if(events.some(e=>e.type==='decision' && e.decision==='Advance' && plans[e.pi].groups[e.gi]?.level==='transfer'))return 'Transfer assessment completed on available material';
+    if(events.some(e=>e.type==='decision' && e.decision==='Advance'))return 'Unaided comprehension demonstrated on available material';
+    if(events.some(e=>e.type==='presented'))return 'Comprehension assessment in progress';
+    if(events.some(e=>['study-play','picture-choice'].includes(e.type)))return 'Preparation in progress';
+    return ids.length||(data.legacy||[]).some(r=>r.lemma===lemma)?'Learning material available':'Awaiting learning material';
+  }
   function home(){
-    db.active=null;save();clear();node('h2','Choose a listening path');
-    plans.forEach((p,i)=>button(p.name,()=>study(i)));
-    node('p','Start with the sound, or try a group without preparation.');
-    const eligible=plans.map((p,i)=>i).filter(i=>plans[i].groups[0]?.reviewed && (!selectedVoice().paths||selectedVoice().paths.includes(plans[i].name)));
-    if(eligible.length)button('Start a listening assessment without preparation',()=>openGroup(eligible[Math.floor(Math.random()*eligible.length)],0,'blind',true),view,true);
-    button('Inspect progress',history);
+    remember();db.active=null;save();clear();node('h2','Vocabulary');
+    node('p',location.protocol==='file:'?'Offline lookup uses the bundled morphology sample. You can save any encountered spelling.':'Enter a headword or the form you heard.');
+    const label=node('label','Enter a Slovak word or form');const input=node('input',undefined,label);
+    input.autocomplete='off';input.lang='sk';input.placeholder='otvoriť, otvorili, ruku…';
+    const open=button('Look up word',async()=>{
+      const spelling=input.value.trim().normalize('NFC').toLocaleLowerCase('sk');
+      if(!spelling)return;
+      open.disabled=true;
+      let words=lexicon();
+      if(location.protocol!=='file:'){
+        try{
+          notice.textContent='Checking the local morphology database…';
+          const response=await fetch('/api/analysis?word='+encodeURIComponent(spelling));
+          if(response.ok){
+            const found=await response.json();
+            db.extraWords={...db.extraWords,...found};words=lexicon();saveLibrary();
+          }
+        }catch{/* A static web server may have no morphology endpoint. */}
+      }
+      if(!open.isConnected)return;
+      open.disabled=false;notice.textContent='';choices.replaceChildren();
+      const analyses=Object.entries(words).flatMap(([lemma,forms])=>
+        (Object.hasOwn(forms,spelling)?forms[spelling]:[]).map(tag=>({lemma,tag})));
+      function select(lemma,tag){
+        const entry={lemma,form:spelling,tag};
+        db.entries=[...(db.entries||[]).filter(e=>JSON.stringify(e)!==JSON.stringify(entry)),entry];
+        saveLibrary();overview(lemma,spelling,tag);
+      }
+      if(analyses.length===1){select(analyses[0].lemma,analyses[0].tag);return;}
+      if(!analyses.length){select(spelling,'');return;}
+      node('p','Choose the intended analysis for '+spelling+'.',choices);
+      for(const {lemma,tag} of analyses)button(lemma+' · '+features(tag),()=>select(lemma,tag),choices);
+    });
+    input.onkeydown=e=>{if(e.key==='Enter')open.click();};
+    const choices=node('div'),list=node('section');
+    function filter(){
+      list.replaceChildren();
+      for(const lemma of savedWords().sort((a,b)=>a.localeCompare(b,'sk'))){
+        const q=input.value.trim().normalize('NFC').toLocaleLowerCase('sk');
+        if(!lemma.includes(q) && !Object.keys(lexicon()[lemma]||{}).some(f=>f.includes(q)))continue;
+        const entry=(db.entries||[]).filter(e=>e.lemma===lemma).at(-1);
+        button(lemma,()=>overview(lemma,entry?.form,entry?.tag),list);
+        node('span',wordState(lemma),list);node('br',undefined,list);
+      }
+    }
+    input.oninput=()=>{choices.replaceChildren();filter();};filter();button('Inspect progress',history);
+  }
+  function features(tag){
+    const names={'VId+':'Perfective infinitive',Eu7:'Preposition · instrumental',Eu4:'Preposition · accusative',
+      SSfs4:'Noun · feminine singular accusative',SSfp7:'Noun · feminine plural instrumental',
+      'VKdpa+':'Perfective verb · first person plural', 'VLdpcm+':'Past · third person plural masculine animate'};
+    const participle=/^VLdp([abc])([hmifno])\+$/.exec(tag);
+    if(participle)names[tag]='Past · '+({a:'first',b:'second',c:'third'}[participle[1]])+' person plural'+
+      ({m:' · masculine animate',i:' · masculine inanimate',f:' · feminine',n:' · neuter'}[participle[2]]||'');
+    return (names[tag]?names[tag]+' · ':'')+(tag||'Analysis unverified');
+  }
+  function overview(lemma,form,tag){
+    remember();db.active={mode:'overview',lemma,form:form||'',tag:tag||''};save();draw();
+  }
+  function wordPage(a){
+    const lemma=a.lemma,ids=sequences(lemma),entry=ids.length?targets[ids[0]]:null;
+    const decks=(data.legacy||[]).filter(t=>t.lemma===lemma);
+    const forms=Object.hasOwn(lexicon(),lemma)?lexicon()[lemma]:{};
+    const form=a.form||entry?.form||decks[0]?.form||lemma,raw=a.tag||'';
+    const matching=ids.filter(i=>targets[i].form===form && (!raw||raw===targets[i].tag));
+    node('h2',lemma);node('p',entry?entry.pos+' · '+entry.sense:
+      decks.length?decks[0].pos+' · '+decks[0].sense:Object.keys(forms).length?'Morphological entry · lexical senses awaiting investigation':'Encountered spelling · lemma and senses awaiting analysis');
+    for(const i of ids){
+      const p=plans[i],t=targets[i];
+      node('p',t.form+' · '+t.grammar+' · contrast: '+t.contrastForm+' ('+t.contrastLemma+')');
+      const source=node('details');node('summary','Published examples for '+t.form,source);
+      for(const s of [p.source,...(p.additionalListening||[])]){node('p',s.text,source);node('small',s.edition+' · '+s.locator,source);}
+    }
+    const deckMatches=decks.filter(d=>d.form===form && (!raw||d.features===raw));
+    for(const d of deckMatches){
+      node('p',d.source.text);node('small',d.source.edition+' · '+d.source.locator);
+      node('p',d.form+' · '+d.features+' · contrast: '+d.contrast);
+      const clips=node('details');node('summary','Practise this deck group · '+d.numbers.length+' clips',clips);
+      for(const n of d.numbers){const link=node('a','Clip '+n,clips);link.href='../'+d.deck+'/index.html#clip-'+n;node('span',' ',clips);}
+    }
+    const label=node('label','Practise another form or grammatical analysis');const picker=node('select',undefined,label);
+    const cells=Object.entries(forms).flatMap(([f,tags])=>tags.map(t=>[f,t]));
+    if(!cells.some(([f,t])=>f===form && (!raw||t===raw)))cells.unshift([form,raw]);
+    for(const [f,t] of cells){
+      const available=ids.some(i=>targets[i].form===f && targets[i].tag===t)||decks.some(d=>d.form===f && d.features===t);
+      const option=node('option',f+' · '+features(t)+' · '+(available?'learning material':'identified · awaiting exercises'),picker);
+      option.value=JSON.stringify([f,t]);
+      if(f===form && (t===raw||(!raw && t===(entry?.tag||decks[0]?.features))))option.selected=true;
+    }
+    picker.onchange=()=>overview(lemma,...JSON.parse(picker.value));
+    node('small',data.inventory?.edition||'Source not recorded');node('p','Selected form: '+form+' · '+features(raw||matching.map(i=>targets[i].tag)[0]||deckMatches[0]?.features));
+    for(const i of matching){
+      const p=plans[i],saved=db.bookmarks?.[i];
+      node('h3',p.name);node('p',wordState(lemma,[i]));
+      if(saved)button('Continue learning',()=>{if(voiceAvailable(i)){db.active={...saved};save();draw();}},view,true);
+      button('Start learning',()=>study(i),view,!saved);
+      if(!p.groups.length)node('p','Picture practice is available. Reviewed comprehension assessment is awaiting material.');
+      const completed=new Set(db.events.filter(e=>e.type==='decision' && e.pi===i && e.decision==='Advance').map(e=>e.gi));
+      if(p.groups.length)node('p',completed.size===p.groups.length?'All available assessment levels completed. Additional form and transfer coverage is open.':
+        completed.size+' of '+p.groups.length+' assessment levels completed.');
+      p.groups.forEach((g,gi)=>{
+        const c=coverage(g,db.events.filter(e=>e.pi===i && e.gi===gi));
+        const passed=completed.has(gi);
+        node('p',levels[g.level]+(passed?' · level completed':' · level open')+' · seen '+c.seen+'/'+c.total+' · correct '+c.correct+' · unaided '+c.unaided);
+        button(levels[g.level],()=>openGroup(i,gi));
+      });
+      if(!p.groups.some(g=>g.level==='transfer'))node('p','Unfamiliar-sentence assessment awaiting material.');
+    }
+    if(!matching.length && !deckMatches.length)node('p','No exercise sequence or verified published example linked to this analysis.');
+    node('p',ids.length+' progressive sequence(s); '+decks.length+' published deck group(s). Full coverage of this word is still open.');
+    if(!matching.length && !deckMatches.length){
+      for(const i of ids)button('Practise '+targets[i].form+' · '+targets[i].sense,()=>overview(lemma,targets[i].form,targets[i].tag));
+      const senseLabel=node('label','Meaning to investigate');const sense=node('input',undefined,senseLabel);
+      const pos={S:'NOUN',V:'VERB',E:'ADP',A:'ADJ',D:'ADV',P:'PRON'}[raw[0]]||'Unverified';
+      if(entry?.pos===pos)sense.value=entry.sense;
+      button('Request learning material',()=>{
+        const request={format:'word-request-v1',requestId:crypto.randomUUID(),needsAnalysis:!raw||!sense.value.trim(),lemma,form,sense:sense.value.trim()||'Sense requires investigation',pos,features:raw||'Analysis requires investigation'};
+        db.requests=[...(db.requests||[]),request];saveLibrary();
+        const link=node('a','Download construction request');link.href=URL.createObjectURL(new Blob([JSON.stringify(request,null,2)],{type:'application/json'}));link.download='word-request.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+        notice.textContent='Request saved. Import the download with builder/vocab request-file word-request.json.';
+      });
+      if(db.requests?.some(r=>r.lemma===lemma && r.form===form))node('p','Construction requested · awaiting authoring.');
+    }
+    button('My vocabulary',home);
   }
   function history(){
     clear();node('h2','Listening history');
@@ -200,7 +352,7 @@ function start(data) {
       const transfer=events.filter(e=>e.firstTransfer);
       node('p','First-exposure transfer observations: '+transfer.length+'.',section);
     }
-    button('Back to paths',home);
+    button('My vocabulary',home);
   }
   function startMatching(pi){
     const trials=plans[pi].matching;
@@ -235,7 +387,7 @@ function start(data) {
       });
       else node('p','Picture practice complete.');
     }
-    button('Return to preparation',()=>study(a.pi));button('Other paths',home);
+    button('Return to preparation',()=>study(a.pi));button('Word overview',()=>overview(targets[a.pi].lemma,targets[a.pi].form,targets[a.pi].tag));button('My vocabulary',home);
   }
   function showDecision(a,p){
       badge(a.result,view);
@@ -245,22 +397,25 @@ function start(data) {
       const alternatives=[...(item.alternatives||[]),...(item.counterexample?.alternatives||[])];
       if(alternatives.length)node('p','Also accepted: '+alternatives.join(' / '));
       button('Play model answer',()=>play(item.answer));
-      const details=node('details');node('summary','Why this next step?',details);node('p',a.reason,details);
+      button('Replay this prompt',()=>play(item.statement,false,()=>play(item.question)));
+      node('p',a.reason);if(a.roundSummary)node('p',a.roundSummary);
+      if(a.nextLabel==='Repeat the current group' && a.gi+1<p.groups.length)button('Try the next level manually',()=>openGroup(a.pi,a.gi+1));
       button(a.nextLabel,()=>{
         if(a.nextMode==='task'){taskStudy(a.pi,a.nextStep,a.taskId);return;}
         if(a.nextMode==='question'){db.active={pi:a.pi,gi:a.nextStep,mode:'question-study',part:0};save();draw();return;}
         if(a.nextMode==='study')study(a.pi,a.nextStep,'recommendation');else openGroup(a.pi,a.nextStep,'recommendation');
       },view,true);
-      button('Choose another level',()=>study(a.pi));button('Inspect progress',history);return;
+      button('Return to preparation',()=>study(a.pi));button('Word overview',()=>overview(targets[a.pi].lemma,targets[a.pi].form,targets[a.pi].tag));button('Inspect progress',history);return;
     }
 
   function draw(){
     if(!db.active){home();return;}clear();
     const a=db.active,p=plans[a.pi];
+    if(a.mode==='overview'){wordPage(a);return;}
     if(a.mode==='matching'){matching(a,p);return;}
     if(a.mode==='study'){
       const st=p.steps[a.step],last=a.step===p.steps.length-1;
-      node('h2',p.name);node('p','Preparation · expression '+(a.step+1)+' of '+p.steps.length);
+      node('h2',targets[a.pi].lemma+' · '+p.form);node('p','Preparation · expression '+(a.step+1)+' of '+p.steps.length);
       const card=node('section');
       let contrastSelected=false;
       function hear(contrast){
@@ -304,7 +459,7 @@ function start(data) {
         for(const src of p.additionalListening)button('Hear another published sentence',()=>{markSource(src);play(src.text);});
       }
       p.groups.forEach((g,gi)=>button(levels[g.level],()=>openGroup(a.pi,gi)));
-      button('Other paths',home);return;
+      button('Word overview',()=>overview(targets[a.pi].lemma,targets[a.pi].form,targets[a.pi].tag));button('My vocabulary',home);return;
     }
     if(a.mode==='task-study'){
       const g=p.groups[a.gi],task=g.tasks.find(t=>t.id===a.id)||g.tasks[0];
@@ -314,7 +469,7 @@ function start(data) {
       node('p',task.phrases.at(-1),help).lang='sk';node('p',task.meaning,help);
       if(task.id==='successive-states'||task.id==='property'||task.id==='simultaneous-scenes')picture(g.pairs[0].image,view);
       button('Return to listening',()=>openGroup(a.pi,a.gi,'after instructions',true));
-      button('Other paths',home);return;
+      button('Word overview',()=>overview(targets[a.pi].lemma,targets[a.pi].form,targets[a.pi].tag));button('My vocabulary',home);return;
     }
     if(a.mode==='question-study'){
       const segments=p.groups[a.gi].questionPreparation,part=segments[a.part];
@@ -329,7 +484,7 @@ function start(data) {
         db.knownQuestions=[...new Set([...(db.knownQuestions||[]),part.text])];
         openGroup(a.pi,a.gi,'after question preparation',true);
       });
-      button('Other paths',home);return;
+      button('Word overview',()=>overview(targets[a.pi].lemma,targets[a.pi].form,targets[a.pi].tag));button('My vocabulary',home);return;
     }
     if(a.mode==='decision'){groupProgress(a,p.groups[a.gi],view);showDecision(a,p);return;}
     const g=p.groups[a.gi],e=g.items.find(x=>x.id===a.item);
@@ -415,7 +570,7 @@ function start(data) {
       for(const [result,label] of [['Good','Correct'],['Miss','Incorrect'],['Uncertain','Unsure']])button(label,()=>finish(result,issue.value),card);
     }
     if(a.locked)modelAnswer();
-    button('Return to preparation',()=>study(a.pi));button('Other paths',home);
+    button('Return to preparation',()=>study(a.pi));button('Word overview',()=>overview(targets[a.pi].lemma,targets[a.pi].form,targets[a.pi].tag));button('My vocabulary',home);
   }
   function finish(result,issue,feedback=''){
     const a=db.active,p=plans[a.pi],g=p.groups[a.gi],round=db.rounds[a.pi+'/'+a.gi];
@@ -438,8 +593,11 @@ function start(data) {
       Advance:['group',Math.min(a.gi+1,p.groups.length-1),a.gi+1<p.groups.length?'The complete group was heard, with varied unaided successes. Try the next level.':'This group is complete. More independent sources are needed for stronger transfer evidence.'],
       ContinueGroup:['group',a.gi,'Continue the shuffled group, including its counterexamples.'],
       RepeatGroup:['group',a.gi,'Practice at this level again; sufficient varied unaided evidence is still missing.']};
-    const [mode,step,reason]=moves[decision];log('decision',{decision,threshold:db.threshold,complete,enough,reason});
-    db.active={pi:a.pi,gi:a.gi,item:a.item,mode:'decision',answer:a.answer,result,feedback:feedback||({Good:'Correct.',Miss:'Incorrect.',Uncertain:'Unsure.'}[result]+' Your answer: '+(a.answer||'(spoken)')+' · Model answer: '+g.items.find(e=>e.id===a.item).answer),nextMode:mode,nextStep:step,taskId:g.items.find(e=>e.id===a.item)?.grounding?.task||g.tasks?.[0]?.id,reason,nextLabel:mode==='study'?'Hear shorter material' :'Continue practice'};save();
+    const [mode,step,recommendation]=moves[decision];
+    const end=decision==='Advance' && a.gi===p.groups.length-1;
+    const reason=end?'Final available level completed. This sequence has no further reviewed level. Coverage of the form and word remains open.':
+      complete?(enough?'Level completed. ':'All permutations encountered. The unaided advancement criterion is still open. ')+recommendation:recommendation;log('decision',{decision,threshold:db.threshold,complete,enough,reason});
+    db.active={pi:a.pi,gi:a.gi,item:a.item,mode:'decision',roundSummary:complete?('This round: '+records.filter(r=>r.result==='Good').length+'/'+g.items.length+' correct; '+records.filter(r=>r.result==='Good' && r.evidence==='Unaided').length+'/'+g.items.length+' correct unaided.'):undefined,answer:a.answer,result,feedback:feedback||({Good:'Correct.',Miss:'Incorrect.',Uncertain:'Unsure.'}[result]+' Your answer: '+(a.answer||'(spoken)')+' · Model answer: '+g.items.find(e=>e.id===a.item).answer),nextMode:mode,nextStep:step,taskId:g.items.find(e=>e.id===a.item)?.grounding?.task||g.tasks?.[0]?.id,reason,nextLabel:mode==='study'?'Hear shorter material' :mode==='group'?(step>a.gi?(p.groups[step].level==='transfer'?'Test with unfamiliar sentences':'Continue to a more difficult level'):complete?'Repeat the current group':'Attempt the next exercise'):'Practise the question or instructions'};save();
     signal(result);
     // Keep the submitted controls in place while appending feedback underneath.
     for(const el of view.querySelectorAll('button,input,select'))el.disabled=true;
@@ -467,7 +625,7 @@ function start(data) {
   }
   voiceSelect.onchange=()=>{
     const candidate=data.audio.voices?.[voiceSelect.value];
-    if(db.active && candidate && !candidate.paths.includes(plans[db.active.pi].name)){
+    if(Number.isInteger(db.active?.pi) && candidate && !candidate.paths.includes(plans[db.active.pi].name)){
       notice.textContent='This voice preview covers '+candidate.paths.join(', ')+'.';
       voiceSelect.value=db.voice||'lili';return;
     }

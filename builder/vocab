@@ -42,6 +42,7 @@ def parser():
     command('picture','Import local PNG; strip metadata','file')
     c=command('request','Select the target and export an agent request','lemma form sense pos features')
     c.add_argument('--budget',type=int,default=4)
+    command('request-file','Create an authoring request from the vocabulary player','file')
     command('packet','Re-export an authoring request with current sources','request')
     command('submit','Store a proposal and diagnostics as a new revision','file')
     command('stop','Record an abstention or stop reason','request reason')
@@ -85,7 +86,7 @@ def handle(a,s,home):
             (home/(ident+'.png')).write_bytes(data)
         s.update(imported)
         return {'decks':list(s['decks']),'targets':list(s['inventories'])}
-    if cmd=='status':return dict(requests=s['requests'],revisions={i:r['status'] for i,r in s['revisions'].items()},decks={i:len(clips) for i,clips in s['decks'].items()})
+    if cmd=='status':return dict(pending_analysis=s.get('pending_analysis',{}),requests=s['requests'],revisions={i:r['status'] for i,r in s['revisions'].items()},decks={i:len(clips) for i,clips in s['decks'].items()})
     if cmd=='senses':return senses(a.lemma,a.jsonl)
     if cmd=='inventory':
         forms=inventory(a.lemma,a.xz)
@@ -104,6 +105,23 @@ def handle(a,s,home):
             buffer=BytesIO();image.convert('RGB').save(buffer,format='PNG')
         data=buffer.getvalue();ident=sha256(data).hexdigest()
         (home/(ident+'.png')).write_bytes(data);s['pictures'][ident]=True;return ident
+    if cmd=='request-file':
+        fields=load(a.file)
+        require(isinstance(fields,dict) and fields.get('format')=='word-request-v1','Expected a vocabulary construction request')
+        target={k:fields[k] for k in ('lemma','form','sense','pos','features')}
+        require(all(isinstance(v,str) for v in target.values()),'Expected text target fields')
+        origin=fields['requestId']
+        require(isinstance(origin,str) and re.fullmatch(r'[a-fA-F0-9-]{36}',origin),'Invalid construction request ID')
+        for r in s['requests'].values():
+            if r.get('origin')==origin:return packet(r,s)
+        pending=s.setdefault('pending_analysis',{})
+        if fields.get('needsAnalysis') is not False or target['pos']=='Unverified':
+            pending[origin]=target
+            return dict(status='awaiting linguistic analysis',origin=origin,target=target)
+        result=handle(argparse.Namespace(cmd='request',budget=4,**target),s,home)
+        s['requests'][result['id']]['origin']=origin
+        pending.pop(origin,None)
+        return result
     if cmd=='request':
         require(1<=a.budget<=100,'budget must be 1–100')
         fields={k:getattr(a,k) for k in ('lemma','form','sense','pos','features')}

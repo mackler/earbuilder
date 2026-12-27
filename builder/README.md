@@ -121,3 +121,11 @@ A new or edited group's preparatory audio can be exported immediately. The playe
 In the listening paths, the Speaking voice selector remembers your choice. New listeners start with Regulus when installed. During a listening assessment, **Show prompt text** toggles the current statement and question and records written assistance. **Seen**, **Correct** and **Unaided** count distinct permutations across rounds of this group. **Remaining unseen** counts first encounters still available. **Attempts** counts evaluated responses, including repetitions. Advancement uses the current round’s evidence, so a full Seen bar alone does not advance the learner.
 
 After an answer, the result badge, submitted answer and model answer stay available until you continue. You can play the model answer separately. Under **Playback and progression settings**, turn the short feedback sounds off or adjust their volume. Unassessed answers are silent.
+
+### Learn an encountered word
+
+Open [My Slovak vocabulary](demo/listening-paths/index.html). Enter *otvorili*, select the third-person plural masculine animate reading, then choose **Start learning**. **Word overview** returns to the form inventory and **Continue learning** restores your place. For a missing form such as *otvoríme*, choose **Request learning material**. Import the downloaded JSON with `builder/vocab request-file word-request.json`. The CLI returns the normal authoring packet or records a pending linguistic investigation. Existing submit, review and stop commands still handle proposals, revisions and abstentions.
+
+The file player bundles a research extract for nine headwords. For lookup beyond that sample, run `python3 builder/word_catalog.py /path/to/ma-2015-02-05.txt.xz` and open the localhost address it prints. That mode searches the full local Slovak Morphological Database for both lemmas and encountered spellings. No audio rendering is required. Browser storage is local to the player address; use the same address to resume.
+
+Coverage belongs to a particular sense and form. The factory example has reviewed groups at two levels. Its final group has no unfamiliar-sentence assessment. Selecting a different form may lead to a construction request even after completing both groups. A deck link opens the numbered clip directly; the older decks still use their own progress records.

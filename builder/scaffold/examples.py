@@ -101,4 +101,10 @@ for plan in plans:
         pair=plan['groups'][0]['pairs'][0]
         plan['picturePractice']=dict(phrases=[pair['statement'],pair['variant']], images=[plan['prepPictures']],
             question='Which picture matches the sentence?', labels=['Dot below the board','Dot above the board'])
+for plan,lemma,other,pos,tag,grammar in zip(plans,
+        ('obliecť','pod','otvoriť'),('vyzliecť','nad','zatvoriť'),
+        ('VERB','ADP','VERB'),('VId+','Eu7','VLdpcm+'),
+        ('Perfective infinitive','Static location with instrumental','Perfective past, third person plural, masculine animate'),strict=True):
+    plan['vocabulary']=dict(lemma=lemma,form=plan['form'],sense=plan['meaning'],pos=pos,tag=tag,
+                            grammar=grammar,contrastLemma=other,contrastForm=plan['contrast'])
 (OUT/'sequences.json').write_text(json.dumps(plans,ensure_ascii=False,indent=2))
