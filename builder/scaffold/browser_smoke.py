@@ -29,6 +29,20 @@ def db():return d.execute_script("return JSON.parse(localStorage.getItem('slovak
 try:
     d.get((root/'demo/listening-paths/index.html').as_uri())
     click('Getting dressed')
+    from selenium.webdriver.support.ui import Select
+    voice=Select(d.find_element(By.ID,'voice'))
+    voice.select_by_value('sk_a')
+    d.execute_script("window.__voiceAudio=Audio;window.Audio=function(url){return window.__sample=new window.__voiceAudio(url)}")
+    click('Hear expression')
+    assert '/media/regulus/' in d.execute_script('return window.__sample.src')
+    slow=d.find_element(By.CSS_SELECTOR,'#speeds input[value=slow]')
+    assert slow.is_enabled()
+    slow.click()
+    expected=d.execute_script("return LESSONS.audio.voices.sk_a.speeds.slow.assets[LESSONS.plans[0].form]")
+    assert d.execute_script("return window.__sample.src").endswith(expected)
+    voice.select_by_value('lili')
+    d.find_element(By.CSS_SELECTOR,'#speeds input[value=normal]').click()
+    d.execute_script("window.Audio=window.__voiceAudio")
     d.execute_script("window.__nativeAudio=Audio;window.Audio=function(url){return window.__clip=new window.__nativeAudio(url)}")
     def check_clip(side):
         matched=d.execute_script("""

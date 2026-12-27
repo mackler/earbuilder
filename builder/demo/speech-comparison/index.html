@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slovak voice comparison</title>
+<style>
+:root{font:17px/1.5 system-ui;color:#203837;background:#f5f5ed}main{max-width:58rem;margin:2rem auto;padding:0 1rem}h1,h2{font-family:Georgia,serif}section{background:white;border-radius:.6rem;padding:1rem;margin:1rem 0}h2{margin:0 0 .5rem}button,select,input{font:inherit;margin:.2rem;padding:.4rem}button{cursor:pointer}label{display:block}audio{max-width:100%;vertical-align:middle}footer{margin:2rem 0}
+</style>
+<main><h1>Slovak voice comparison</h1><p>Listen to both versions of the same words. Voice order varies by expression. Rate each voice separately. Switch delivery to compare the same expression at the same requested pace.</p>
+<label>Delivery <select id="delivery"><option value="normal">Normal</option><option value="slow">Slow</option><option value="words">Slow with pauses</option></select></label><label><input id="reveal" type="checkbox"> Reveal voice names</label><div id="rows"></div>
+<button id="download">Download my listening notes</button>
+<footer><a href="../listening-paths/index.html">Open the listening player</a></footer></main>
+<script src="clips.js"></script>
+<script>
+'use strict';
+const {samples,records,baseline}=window.AUDITION;
+const key='slovak-voice-audition-ratings-v2';
+let notes={};
+try{
+ const old=window.AUDITION.previousNotesKey||'slovak-voice-audition-'+Object.keys(records)[0];
+ notes=JSON.parse(localStorage.getItem(key)||(old && localStorage.getItem(old))||'{}');
+}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(notes))}catch{}}
+function el(tag,parent,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;parent.append(e);return e}
+const rows=document.getElementById('rows');
+function clip(parent,file,label,identity){const row=el('p',parent);el('strong',row,label+' ');if(identity){const name=el('span',row,identity+' ');name.className='identity';name.hidden=true}
+ const a=el('audio',row);a.controls=true;a.preload='none';a.src=file;a.onplay=()=>document.querySelectorAll('audio').forEach(other=>{if(other!==a)other.pause()})}
+function render(){
+ const mode=document.getElementById('delivery').value;
+ document.querySelectorAll('audio').forEach(a=>a.pause());rows.replaceChildren();
+ for(const [index,text] of samples.entries()){
+   const section=el('section',rows);el('h2',section,text).lang='sk';
+   const alternatives=Object.values(records).filter(r=>r.text===text);
+   const candidate=alternatives.find(r=>r.config.mode===mode);
+   const base=baseline[text],media='../listening-paths/media/';
+   const pair=[[media+base[mode==='words'?'careful':mode],'Piper Lili'],
+               [candidate?media+'regulus/'+candidate.file:null,'Regulus sk_a']];
+   if(index%3!==1)pair.reverse();
+   const entry=notes[text]||={};
+   entry.voices=pair.map(x=>x[1]);
+   const ratings=entry.ratings||={};
+   function ratingControls(parent,name,delivery,file,letter){
+     const byVoice=ratings[name]||={};
+     const previous=byVoice[delivery];
+     if(previous && previous.recording!==file && Object.keys(previous).length){
+       (entry.earlierRatings||=[]).push({voice:name,delivery,...previous});
+     }
+     const rating=previous?.recording===file?previous:(byVoice[delivery]={recording:file});
+     for(const [field,caption,choices] of [
+       ['learning','Usefulness for learning',['1 · Very difficult to use','2 · Difficult','3 · Usable with effort','4 · Helpful','5 · Easy to learn from']],
+       ['clarity','Pronunciation clarity',['1 · Very unclear','2','3 · Mixed','4','5 · Very clear']],
+       ['naturalness','Naturalness',['1 · Very mechanical','2','3 · Mixed','4','5 · Very natural']],
+       ['volume','Volume',['Much too quiet','A little quiet','Comfortable','A little loud','Much too loud']]]){
+       const label=el('label',parent,letter+' · '+caption+' '),sel=el('select',label);
+       const empty=el('option',sel,'Unrated');empty.value='';
+       for(const value of choices)el('option',sel,value);
+       sel.value=rating[field]||'';sel.onchange=()=>{rating[field]=sel.value;save()};
+     }
+   }
+   for(const [i,[file,name]] of pair.entries()){
+     const letter=i?'B':'A';
+     if(file){clip(section,file,letter,name);ratingControls(section,name,mode,file,letter)}
+     else el('p',section,letter+' · Recording pending');
+   }
+   const extras=alternatives.filter(r=>['moderate','very slow','phrases'].includes(r.config.mode));
+   if(extras.length){
+     const practice=el('details',section);el('summary',practice,'Other Regulus deliveries');
+     for(const r of extras){
+       const file=media+'regulus/'+r.file;
+       const delivery=r.config.mode+(r.config.seed===7?' · retake':'');
+       clip(practice,file,delivery);ratingControls(practice,'Regulus sk_a',r.config.mode,file,delivery);
+     }
+   }
+   const comment=el('input',section);comment.placeholder='Word, crackle, or other detail';comment.setAttribute('aria-label','Listening notes for '+text);
+   comment.value=entry.comment||'';comment.oninput=()=>{entry.comment=comment.value;save()};
+ }
+ document.querySelectorAll('.identity').forEach(n=>n.hidden=!document.getElementById('reveal').checked);
+}
+document.getElementById('delivery').onchange=render;
+document.getElementById('reveal').onchange=e=>document.querySelectorAll('.identity').forEach(n=>n.hidden=!e.target.checked);
+render();
+document.getElementById('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(notes,null,2)],{type:'application/json'}));a.download='slovak-listening-notes.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+</script></html>

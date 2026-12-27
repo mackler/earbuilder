@@ -23,7 +23,8 @@ def render(plans,out,python,voice):
     careful=Path(__file__).with_name('careful_speech.py')
     isolated=dict(config,length_scale=1.55)
     connected=dict(isolated,adapter=digest(careful),method='aligned connected utterance')
-    separated=dict(connected,method='same connected utterance with word breaks',gap_ms=90)
+    boundaries=Path(__file__).with_name('piper_boundaries.py')
+    separated=dict(isolated,adapter=digest(boundaries),method='in-model phrase boundaries')
     def profile(provenance):
         assets={}
         for text in phrases:
@@ -41,7 +42,7 @@ def render(plans,out,python,voice):
                            input='\n'.join(missing)+'\n',text=True,check=True)
             def encode(job):
                 index,text,name=job
-                stem=f'{index}-{name}' if len(names)>1 else str(index)
+                stem=f'{index}-{name}' if engine==careful else str(index)
                 target=out/profiles[name]['assets'][text]
                 path=Path(tmp)/target.name
                 subprocess.run(['ffmpeg','-nostdin','-loglevel','error','-threads','1','-i',str(Path(tmp)/(stem+'.wav')),
@@ -51,7 +52,9 @@ def render(plans,out,python,voice):
                 list(workers.map(encode,[(i,t,n) for i,t in enumerate(missing) for n in names]))
     batch(adapter,1,['normal'],phrases)
     batch(adapter,1.55,['slow'],[s for s in phrases if len(s.split())==1])
-    batch(careful,1.55,['slow','careful'],[s for s in phrases if len(s.split())>1])
+    multi=[s for s in phrases if len(s.split())>1]
+    batch(careful,1.55,['slow'],multi)
+    batch(boundaries,1.55,['careful'],multi)
     return dict(**profiles['normal'],speeds=profiles)
 if __name__=='__main__':
     bundle=Path(sys.argv[1])
