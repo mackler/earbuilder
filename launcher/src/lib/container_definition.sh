@@ -3,13 +3,18 @@
 
 CONTAINER_NAME=interloq-earbuilder
 
+## Earbuilder's own image: a local tag made by earbuilder build from
+## container/Dockerfile, never pushed.
+IMAGE_NAME=interloq-earbuilder
+
 ## container_definition CHECKOUT HOME: every argument after 'docker run', each
 ## followed by a NUL; read them with mapfile -d '' -t.
 ##
-## Transcribed from the user's own docker run command (27 Dec 2026), with three
+## Transcribed from the user's own docker run command (27 Dec 2026), with four
 ## deliberate differences: --rm is dropped, so a stopped container can be resumed
 ## rather than recreated; --detach is added, so start runs it in the background;
-## src="$PWD" becomes the resolved checkout. -it is kept, because the container's
+## src="$PWD" becomes the resolved checkout; the image is Earbuilder's own
+## ($IMAGE_NAME) instead of claude-code-base. -it is kept, because the container's
 ## main process is bash, which would exit at once without a terminal and input.
 ## The tracker token is passed by name only; its value is never written here.
 container_definition() {
@@ -29,5 +34,5 @@ container_definition() {
     --mount "type=bind,src=$home/.config/agent-guidance/programming.md,dst=/home/node/.claude/CLAUDE.md,readonly" \
     --mount "type=bind,src=$home/.config/agent-guidance/programming.md,dst=/home/node/.codex/AGENTS.md,readonly" \
     --env INTERLOQ_GITHUB_TOKEN \
-    claude-code-base bash
+    "$IMAGE_NAME" bash
 }

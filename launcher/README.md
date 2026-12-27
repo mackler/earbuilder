@@ -13,11 +13,11 @@ earbuilder
 
   Host-side launcher for the Earbuilder container interloq-earbuilder.
   
-  Every command first makes sure the container is running: a running container
-  is reused as it is, a stopped one is started, not recreated, and a missing one
-  is created from the definition this launcher holds. If the container mounts a
-  different checkout at /workspace, the launcher names both paths and does
-  nothing.
+  Every command except build first makes sure the container is running: a
+  running container is reused as it is, a stopped one is started, not recreated,
+  and a missing one is created from the definition this launcher holds. If the
+  container mounts a different checkout at /workspace, the launcher names both
+  paths and does nothing.
 
 Usage:
   earbuilder COMMAND
@@ -25,6 +25,7 @@ Usage:
   earbuilder --version | -v
 
 Commands:
+  build   Build Earbuilder's image from container/Dockerfile
   start   Start or resume the container in the background
   shell   Open Bash in /workspace
   run     Run Claude Code in /workspace
@@ -39,6 +40,10 @@ Options:
 
 ```
 
+- `build` runs `docker build --tag interloq-earbuilder container/` on the
+  checkout's `container/` directory, from any directory, without `--pull`.
+  Docker's output and exit status pass through unchanged. It never touches
+  the container.
 - `start` makes sure the container is running and returns.
 - `shell` makes sure the container is running, then opens interactive Bash
   in `/workspace`.
@@ -62,7 +67,45 @@ gives Claude Code the words `-- --help`, which it reads as text, not as a
 flag. To see Claude Code's or Codex's own help, run `claude --help` or
 `codex --help` from `earbuilder shell`.
 
-Status messages (`Created`, `Started`, `already running`) go to stderr.
+Status messages (`Created`, `Started`, `already running`) and the two image
+warnings (see [Earbuilder's image](#earbuilders-image)) go to stderr.
+
+## Earbuilder's image
+
+`build` makes the image `interloq-earbuilder` from `container/Dockerfile`. The
+tag is local and never pushed. The image is built `FROM claude-code-base`,
+which is shared with Interloq's own development container and is not changed
+here. `build` runs only when asked for; no other command builds the image.
+
+With no container and no image, the launcher refuses to create a container:
+it prints `run earbuilder build first`, does nothing and exits with status 1,
+instead of letting `docker run` try to pull a tag that is never published.
+
+When the container already exists and the launcher goes on to use it, it
+compares the container's image ID (`{{.Image}}`) with the ID of the image now
+tagged `interloq-earbuilder`:
+
+- If they differ, it warns that the container was created from another image,
+  naming both images and their IDs.
+- If no image is tagged `interloq-earbuilder`, it warns that Earbuilder's image
+  has not been built yet, and puts `earbuilder build` first in the steps.
+
+Either way the requested command then continues. The warning repeats on every
+command until the container is replaced. To apply the new image, once no agent
+is working in the container, run:
+
+```
+docker stop interloq-earbuilder
+docker rm interloq-earbuilder
+earbuilder start
+```
+
+A container that was started by hand with `--rm` is already gone after
+`docker stop`, so skip its `docker rm`. Stopping the container also stops the
+web server and any agent in it, which is why the launcher never does it.
+
+A mismatched `/workspace` mount still stops the launcher with status 1, with
+no image warning.
 
 ## Installation
 
@@ -93,11 +136,13 @@ is created. Its value is never written into the launcher.
   with no `/workspace` mount is a mismatch.
 - A container that is `paused`, `restarting`, `removing` or `dead` is
   reported, and nothing is done.
+- It never stops or removes a container because of its image, and never
+  builds the image unasked.
 
 ## The container definition
 
 `src/lib/container_definition.sh` holds the full definition. It is the
-user's own `docker run` command, with three deliberate differences:
+user's own `docker run` command, with four deliberate differences:
 
 - `--rm` is dropped, so a stopped container can be resumed rather than
   recreated. A container the launcher creates therefore survives being
@@ -106,8 +151,10 @@ user's own `docker run` command, with three deliberate differences:
   `-it` is kept, because the container's main process is `bash`, which would
   exit at once without a terminal and an open input.
 - `src="$PWD"` becomes the resolved checkout.
+- The image is Earbuilder's own, `interloq-earbuilder`, instead of
+  `claude-code-base`.
 
-Everything else is kept verbatim: the image `claude-code-base`, `--init`,
+Everything else is kept verbatim: `--init`,
 `--user node`, `--workdir /workspace`, the port `127.0.0.1:8091:8090`, the
 project mount, the read-only Interloq installation at `/opt/interloq`, the
 volumes `plan-review-dev_claude-config` and `iou-notes-codex_codex-config`
@@ -166,7 +213,9 @@ make -C launcher test
 
 The tests use bats and need neither Docker nor Bashly. They run the
 committed `earbuilder` against `test/bin/docker`, a fake that records each
-call with its arguments in brackets and reports scripted container state.
+call with its arguments in brackets and reports scripted container state:
+the container's status and mount, its image, the ID of the image tagged
+`interloq-earbuilder` (or no image), and the build's exit status.
 The project suite, `make -C builder test`, runs them too. The `--tty` branch
 is not covered, because bats has no terminal.
 
@@ -175,6 +224,9 @@ is not covered, because bats has no terminal.
 This check is not automated, because Docker is not available inside the
 container. Rename or remove an existing `interloq-earbuilder` only if you
 mean to.
+
+Run `launcher/earbuilder build` first; without the image, `start` with no
+container refuses to create one.
 
 1. With no container, run `launcher/earbuilder start`. Confirm that
    `docker inspect interloq-earbuilder` shows the expected mounts and the

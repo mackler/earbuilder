@@ -8,6 +8,49 @@ container_status() {
     "$CONTAINER_NAME" 2>/dev/null
 }
 
+## built_image_id: the ID of the image tagged $IMAGE_NAME, or nothing (and a
+## non-zero exit) when it has not been built.
+built_image_id() {
+  docker image inspect --format '{{.Id}}' "$IMAGE_NAME" 2>/dev/null
+}
+
+## image_warning CONTAINER_IMAGE_REF CONTAINER_IMAGE_ID BUILT_IMAGE_ID: the
+## warning about a container whose image is not the one build last made, or
+## nothing when the IDs are equal. An empty BUILT_IMAGE_ID means the image has
+## not been built. Decides from its arguments alone and always succeeds.
+image_warning() {
+  local ref=$1 cid=$2 bid=$3
+  if [[ $cid == "$bid" ]]; then
+    return 0
+  fi
+  if [[ -z $bid ]]; then
+    printf '%s\n' \
+      "Earbuilder's image $IMAGE_NAME has not been built yet; $CONTAINER_NAME was created from $ref ($cid)." \
+      "To apply it, run earbuilder build, then, once no agent is working in the container:"
+  else
+    printf '%s\n' \
+      "$CONTAINER_NAME was created from $ref ($cid), not from Earbuilder's image $IMAGE_NAME ($bid)." \
+      "To apply the new image, once no agent is working in the container, run:"
+  fi
+  printf '  %s\n' "docker stop $CONTAINER_NAME" "docker rm $CONTAINER_NAME" "earbuilder start"
+}
+
+## container_image: "<image ID> <image reference>" the container was created
+## from, or nothing (and a non-zero exit) when it does not exist.
+container_image() {
+  docker container inspect --format '{{.Image}} {{.Config.Image}}' "$CONTAINER_NAME" 2>/dev/null
+}
+
+## report_image: warns on stderr when the existing container was not created
+## from the image build last made. It never stops or removes the container.
+report_image() {
+  local line cid ref bid
+  line=$(container_image) || return 0
+  read -r cid ref <<< "$line"
+  bid=$(built_image_id) || true
+  image_warning "$ref" "$cid" "$bid" >&2
+}
+
 ## next_action STATUS SOURCE CHECKOUT: what to do about a container in STATUS
 ## whose /workspace comes from SOURCE: create, start, none, mismatch or
 ## unsupported. An empty STATUS means there is no container. SOURCE must
@@ -49,6 +92,12 @@ ensure_container_running() {
   physical=$(physical_path "$source")
   case $(next_action "$status" "$physical" "$CHECKOUT") in
     create)
+      ## Without this check docker run would try to pull a tag that is never
+      ## published; the image is built only when asked for.
+      if ! built_image_id >/dev/null; then
+        echo "Earbuilder's image $IMAGE_NAME has not been built; run earbuilder build first. Nothing was done." >&2
+        exit 1
+      fi
       mapfile -d '' -t definition < <(container_definition "$CHECKOUT" "$HOME")
       docker run "${definition[@]}" >/dev/null
       echo "Created $CONTAINER_NAME" >&2
@@ -56,9 +105,11 @@ ensure_container_running() {
     start)
       docker start "$CONTAINER_NAME" >/dev/null
       echo "Started $CONTAINER_NAME" >&2
+      report_image
       ;;
     none)
       echo "$CONTAINER_NAME is already running" >&2
+      report_image
       ;;
     mismatch)
       echo "$CONTAINER_NAME mounts $source at /workspace, but this launcher belongs to $CHECKOUT; nothing was done." >&2

@@ -4,6 +4,8 @@ load helper
 @test "--help names every command with its one-line help" {
   run "$LAUNCHER" --help
   [ "$status" -eq 0 ]
+  local build_re="build[[:space:]]+Build Earbuilder's image from container/Dockerfile"
+  [[ $output =~ $build_re ]]
   [[ $output =~ start[[:space:]]+Start\ or\ resume\ the\ container\ in\ the\ background ]]
   [[ $output =~ shell[[:space:]]+Open\ Bash\ in\ /workspace ]]
   [[ $output =~ run[[:space:]]+Run\ Claude\ Code\ in\ /workspace ]]
@@ -32,4 +34,14 @@ load helper
   text="$(tr -s '[:space:]' ' ' <<< "$output")"
   [[ $text == *"running container is reused"* ]]
   [[ $text == *"stopped one is started, not recreated"* ]]
+}
+
+@test "build --help says it never touches the container" {
+  run "$LAUNCHER" build --help
+  [ "$status" -eq 0 ]
+  local text
+  text="$(tr -s '[:space:]' ' ' <<< "$output")"
+  [[ $text == *"docker build"* ]]
+  [[ $text == *"container/Dockerfile"* ]]
+  [[ $text == *"never touches the container"* ]]
 }

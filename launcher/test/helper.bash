@@ -12,10 +12,12 @@ setup() {
   mkdir -p "$HOME"
   export PATH HOME
   export INTERLOQ_GITHUB_TOKEN=test-token-value-not-for-files
-  unset FAKE_DOCKER_STATE FAKE_DOCKER_WORKSPACE_SOURCE FAKE_DOCKER_EXEC_STATUS
+  unset FAKE_DOCKER_STATE FAKE_DOCKER_WORKSPACE_SOURCE FAKE_DOCKER_EXEC_STATUS FAKE_DOCKER_IMAGE_ID \
+    FAKE_DOCKER_CONTAINER_IMAGE_ID FAKE_DOCKER_CONTAINER_IMAGE_REF FAKE_DOCKER_BUILD_STATUS
 }
 
-# The recorded docker calls other than the state inspection.
+# The recorded docker calls other than the read-only container and image
+# inspections.
 actions() {
-  grep -v '^docker \[container\] \[inspect\]' "$FAKE_DOCKER_LOG" || true
+  grep -v -e '^docker \[container\] \[inspect\]' -e '^docker \[image\] \[inspect\]' "$FAKE_DOCKER_LOG" || true
 }

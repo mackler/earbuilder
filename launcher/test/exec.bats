@@ -99,3 +99,20 @@ running_here() {
   run "$LAUNCHER" codex exec -- '-prompt'
   [ "$(last_action)" = "$EXEC_PREFIX [codex] [exec] [--] [-prompt]" ]
 }
+
+@test "with the image not built, the requested command still runs" {
+  running_here
+  export FAKE_DOCKER_IMAGE_ID=absent
+  run "$LAUNCHER" shell
+  [ "$status" -eq 0 ]
+  [ "$(last_action)" = "$EXEC_PREFIX [bash]" ]
+  [[ $output == *"earbuilder build"* ]]
+}
+
+@test "the image warning keeps run's stdout clean" {
+  running_here
+  export FAKE_DOCKER_CONTAINER_IMAGE_ID=sha256:base
+  run --separate-stderr "$LAUNCHER" run -p hi
+  [ -z "$output" ]
+  [[ $stderr == *"docker rm interloq-earbuilder"* ]]
+}

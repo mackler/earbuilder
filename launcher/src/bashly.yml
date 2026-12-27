@@ -3,9 +3,14 @@ version: 0.1.0
 help: |-
   Host-side launcher for the Earbuilder container interloq-earbuilder.
 
-  Every command first makes sure the container is running: a running container is reused as it is, a stopped one is started, not recreated, and a missing one is created from the definition this launcher holds. If the container mounts a different checkout at /workspace, the launcher names both paths and does nothing.
+  Every command except build first makes sure the container is running: a running container is reused as it is, a stopped one is started, not recreated, and a missing one is created from the definition this launcher holds. If the container mounts a different checkout at /workspace, the launcher names both paths and does nothing.
 
 commands:
+- name: build
+  help: |-
+    Build Earbuilder's image from container/Dockerfile
+    Runs docker build --tag interloq-earbuilder on container/ in this checkout, from any directory, with Docker's output and exit status unchanged. It never touches the container or the web server: an existing container keeps the image it was created from until it is removed and started again.
+
 - name: start
   help: |-
     Start or resume the container in the background

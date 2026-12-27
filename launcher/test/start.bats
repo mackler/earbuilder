@@ -16,7 +16,7 @@ expected_run_line() {
     " [--mount] [type=bind,src=$HOME/.config/agent-guidance/programming.md,dst=/home/node/.claude/CLAUDE.md,readonly]" \
     " [--mount] [type=bind,src=$HOME/.config/agent-guidance/programming.md,dst=/home/node/.codex/AGENTS.md,readonly]" \
     " [--env] [INTERLOQ_GITHUB_TOKEN]" \
-    " [claude-code-base] [bash]"
+    " [interloq-earbuilder] [bash]"
 }
 
 @test "first start creates the container from the user's definition" {
@@ -27,6 +27,14 @@ expected_run_line() {
   [[ $(actions) != *"[--rm]"* ]]
   run ! grep -q test-token-value-not-for-files "$FAKE_DOCKER_LOG"
   run ! grep -q test-token-value-not-for-files "$LAUNCHER"
+}
+
+@test "with the image not built, a missing container is not created" {
+  export FAKE_DOCKER_STATE=absent FAKE_DOCKER_IMAGE_ID=absent
+  run "$LAUNCHER" start
+  [ "$status" -eq 1 ]
+  [[ $output == *"earbuilder build"* ]]
+  [ -z "$(actions)" ]
 }
 
 @test "a stopped container is started, not recreated" {
@@ -92,4 +100,59 @@ expected_run_line() {
   [ "$status" -eq 1 ]
   [[ $output == *"$REPO_ROOT"* ]]
   [ -z "$(actions)" ]
+}
+
+from_base_image() {
+  export FAKE_DOCKER_WORKSPACE_SOURCE="$REPO_ROOT" \
+    FAKE_DOCKER_CONTAINER_IMAGE_ID=sha256:base FAKE_DOCKER_CONTAINER_IMAGE_REF=claude-code-base
+}
+
+@test "a container from another image is reported and left alone" {
+  from_base_image
+  for state in running exited; do
+    : > "$FAKE_DOCKER_LOG"
+    FAKE_DOCKER_STATE=$state run "$LAUNCHER" start
+    [ "$status" -eq 0 ]
+    [[ $output == *claude-code-base* ]]
+    [[ $output == *sha256:base* ]]
+    [[ $output == *sha256:earbuilder* ]]
+    [[ $output == *"docker rm interloq-earbuilder"* ]]
+    run ! grep -q -e '\[stop\]' -e '\[rm\]' "$FAKE_DOCKER_LOG"
+  done
+  grep -q '^docker \[start\] \[interloq-earbuilder\]$' "$FAKE_DOCKER_LOG"
+}
+
+@test "the image warning repeats on every command" {
+  from_base_image
+  export FAKE_DOCKER_STATE=running
+  run "$LAUNCHER" start
+  [[ $output == *"docker rm interloq-earbuilder"* ]]
+  run "$LAUNCHER" start
+  [[ $output == *"docker rm interloq-earbuilder"* ]]
+}
+
+@test "an existing container with the image not built gets the build-first warning" {
+  from_base_image
+  export FAKE_DOCKER_STATE=running FAKE_DOCKER_IMAGE_ID=absent
+  run "$LAUNCHER" start
+  [ "$status" -eq 0 ]
+  [[ $output == *"has not been built yet"* ]]
+  [[ $output == *"earbuilder build"* ]]
+  run ! grep -q -e '\[stop\]' -e '\[rm\]' "$FAKE_DOCKER_LOG"
+}
+
+@test "a mismatched mount still stops the launcher, with no image warning" {
+  export FAKE_DOCKER_STATE=running FAKE_DOCKER_WORKSPACE_SOURCE=/elsewhere \
+    FAKE_DOCKER_CONTAINER_IMAGE_ID=sha256:base
+  run "$LAUNCHER" start
+  [ "$status" -eq 1 ]
+  [[ $output != *"docker rm"* ]]
+  [ -z "$(actions)" ]
+}
+
+@test "a current image gives no warning" {
+  export FAKE_DOCKER_STATE=running FAKE_DOCKER_WORKSPACE_SOURCE="$REPO_ROOT"
+  run "$LAUNCHER" start
+  [ "$status" -eq 0 ]
+  [[ $output != *"docker rm"* ]]
 }

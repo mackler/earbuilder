@@ -4,6 +4,12 @@
 #   FAKE_DOCKER_STATE             absent (default), running, exited, created, ...
 #   FAKE_DOCKER_WORKSPACE_SOURCE  host source of the container's /workspace mount
 #   FAKE_DOCKER_EXEC_STATUS       exit status of an exec (default 0)
+#   FAKE_DOCKER_IMAGE_ID          ID of the image tagged interloq-earbuilder
+#                                 (default sha256:earbuilder; absent: no image)
+#   FAKE_DOCKER_CONTAINER_IMAGE_ID   ID of the container's image (default sha256:earbuilder)
+#   FAKE_DOCKER_CONTAINER_IMAGE_REF  name the container was created with
+#                                    (default interloq-earbuilder)
+#   FAKE_DOCKER_BUILD_STATUS      exit status of a build (default 0)
 { printf 'docker'; printf ' [%s]' "$@"; printf '\n'; } >> "${FAKE_DOCKER_LOG:?}"
 
 case "${1:-} ${2:-}" in
@@ -12,8 +18,23 @@ case "${1:-} ${2:-}" in
       echo 'Error: No such object: interloq-earbuilder' >&2
       exit 1
     fi
+    if [[ $* == *'{{.Image}}'* ]]; then
+      printf '%s\n' "${FAKE_DOCKER_CONTAINER_IMAGE_ID:-sha256:earbuilder} ${FAKE_DOCKER_CONTAINER_IMAGE_REF:-interloq-earbuilder}"
+      exit 0
+    fi
     printf '%s\n' "$FAKE_DOCKER_STATE ${FAKE_DOCKER_WORKSPACE_SOURCE:-}"
     exit 0
+    ;;
+  "image inspect")
+    if [[ ${FAKE_DOCKER_IMAGE_ID:-sha256:earbuilder} == absent ]]; then
+      echo 'Error: No such image: interloq-earbuilder' >&2
+      exit 1
+    fi
+    printf '%s\n' "${FAKE_DOCKER_IMAGE_ID:-sha256:earbuilder}"
+    exit 0
+    ;;
+  build\ *)
+    exit "${FAKE_DOCKER_BUILD_STATUS:-0}"
     ;;
   exec\ *)
     exit "${FAKE_DOCKER_EXEC_STATUS:-0}"
