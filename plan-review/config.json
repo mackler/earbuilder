@@ -1,0 +1,15 @@
+{
+  "suiteCommand": "make -C builder test",
+  "tracker": {
+    "kind": "github",
+    "owner": "mackler",
+    "repo": "earbuilder",
+    "labels": {
+      "unrefined": "unrefined",
+      "refined": "refined",
+      "implementing": "implementing",
+      "implemented": "implemented",
+      "deployed": "deployed"
+    }
+  }
+}
