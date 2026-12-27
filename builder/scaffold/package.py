@@ -69,7 +69,7 @@ def validate(p):
         family=dict(source='src',placement='Statement',alternative=p['contrast'],distinction=p['meaning'],
                     derivation=g['derivation'],modality=modality,pairs=pairs)
         proposal=dict(version='1',request='sequence',generator='sequence author',strategy='S2' if modality=='Picture' else 'S3',
-            competence='Lexical',justification='',families=[family],controls=[dict(exercise=exercise(c),purpose='Test a fixed colour answer' if p['visual']=='coat' else 'General unrelated control') for c in controls])
+            competence='Lexical',justification='',families=[family],controls=[dict(exercise=exercise(c),purpose='Test a fixed colour answer' if p['visual']=='coat' else g.get('controlPurpose','General unrelated control')) for c in controls])
         diagnostics=assess(proposal,dict(lemma=form,form=form,sense=p['meaning'],pos='lexical',features='as published',inventory=[form]),
             dict(pictures={f:True for f in refs(p)},sources={'src':dict(edition=src['edition'],locator=src['locator'],text=src['text'],usage=src['edition'])}))
         require(not diagnostics['errors'],str(diagnostics['errors']))
@@ -88,7 +88,7 @@ def validate(p):
                                     panels='both',time='simultaneous',evidence='board colour' if filler else 'dot above or below board')
             if 'grounding' in r:
                 require(r['grounding']['task'] in VISUAL_TASKS and bool(r['image']),'Visual task requires a referenced scene')
-            if filler:r['role']='targeted colour counterexample' if p['visual']=='coat' else 'general filler'
+            if filler:r['role']='targeted colour counterexample' if p['visual']=='coat' else g.get('controlPurpose','general filler')
         if p['visual']=='coat':
             require(len({c['answer'] for c in controls})==2,'Colour controls need both answers')
             expected_scenes={f for row in p['pictures'] for f in row}

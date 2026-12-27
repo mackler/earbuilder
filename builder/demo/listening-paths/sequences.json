@@ -95,6 +95,7 @@
     ],
     "groups": [
       {
+        "controlPurpose": "Target-free colour judgment across coat directions and colours.",
         "direction": "Listen for what the person is supposed to do with clothing. Read the pictures from left to right. Does the change match that clothing action?",
         "questionPreparation": [
           {
@@ -238,6 +239,7 @@
         }
       },
       {
+        "controlPurpose": "Target-free colour judgment across coat directions and colours.",
         "direction": "Listen for what the person is supposed to do with clothing. Read the pictures from left to right. Does the change match that clothing action?",
         "questionPreparation": [
           {
@@ -381,6 +383,7 @@
         }
       },
       {
+        "controlPurpose": "Target-free colour judgment across coat directions and colours.",
         "direction": "Listen for what the person is supposed to do with clothing. Read the pictures from left to right. Does the change match that clothing action?",
         "questionPreparation": [
           {
@@ -649,6 +652,7 @@
     ],
     "groups": [
       {
+        "controlPurpose": "Target-free board-property check; the constant colour is a shortcut.",
         "direction": "Match position only. The dot stands for the thing being located, and the board stands for the casing or water surface.",
         "questionPreparation": [
           {
@@ -728,6 +732,7 @@
         }
       },
       {
+        "controlPurpose": "Target-free board-property check; the constant colour is a shortcut.",
         "direction": "Match position only. The dot stands for the thing being located, and the board stands for the casing or water surface.",
         "questionPreparation": [
           {
@@ -807,6 +812,7 @@
         }
       },
       {
+        "controlPurpose": "Target-free board-property check; the constant colour is a shortcut.",
         "direction": "Match position only. The dot stands for the thing being located, and the board stands for the casing or water surface.",
         "questionPreparation": [
           {
@@ -986,6 +992,7 @@
     ],
     "groups": [
       {
+        "controlPurpose": "Contextual work-participant contrast: spolu entails they did not work individually. Tests listening beyond opening/closing; both answers occur elsewhere. A separate situation, with no inference that the brothers are the published relatives.",
         "direction": "",
         "questionPreparation": [
           {
@@ -1065,6 +1072,7 @@
         }
       },
       {
+        "controlPurpose": "Contextual work-participant contrast: spolu entails they did not work individually. Tests listening beyond opening/closing; both answers occur elsewhere. A separate situation, with no inference that the brothers are the published relatives.",
         "direction": "",
         "questionPreparation": [
           {

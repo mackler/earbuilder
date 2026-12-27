@@ -32,3 +32,10 @@ assert.equal(typedResult('Nie',{answer:'Áno.'}),'Miss');
 assert.equal(typedResult('Pravý obrázok.',{answer:'Pravý.'}),'Good');
 assert.equal(typedResult('nie je červený',{answer:'Áno.'}),'Uncertain');
 assert.equal(typedResult('Áno, je.',{answer:'Áno.',counterexample:{alternatives:['Áno, je.']}}),'Good');
+const {coverage, cueFor}=require('../scaffold/player.js');
+const history=[
+  {type:'presented',item:'0a'}, {type:'result',item:'0a',result:'Good',evidence:'Assisted'},
+  {type:'presented',item:'0a'}, {type:'result',item:'0a',result:'Good',evidence:'Unaided'},
+  {type:'presented',item:'0b'}, {type:'result',item:'0b',result:'Miss',evidence:'Unaided'}];
+assert.deepEqual(coverage(group,history),{total:group.items.length,seen:2,correct:1,unaided:1,remaining:group.items.length-2,attempts:3});
+assert.deepEqual(['Good','Miss','Uncertain'].map(cueFor),['bell','buzz',undefined]);

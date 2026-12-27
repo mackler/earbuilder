@@ -48,7 +48,10 @@ def create(name,form,other,meaning,contrast_meaning,anchor,short,steps,kind,tran
         direction={'coat':'Listen for what the person is supposed to do with clothing. Read the pictures from left to right. Does the change match that clothing action?',
                    'layers':'Match position only. The dot stands for the thing being located, and the board stands for the casing or water surface.',
                    None:''}[kind]
-        return dict(direction=direction,questionPreparation=[dict(text=t,meaning=m) for t,m in chunks],
+        control_purpose={'coat':'Target-free colour judgment across coat directions and colours.',
+                         'layers':'Target-free board-property check; the constant colour is a shortcut.',
+                         None:'Contextual work-participant contrast: spolu entails they did not work individually. Tests listening beyond opening/closing; both answers occur elsewhere. A separate situation, with no inference that the brothers are the published relatives.'}[kind]
+        return dict(controlPurpose=control_purpose,direction=direction,questionPreparation=[dict(text=t,meaning=m) for t,m in chunks],
                     tasks={'coat':[ACTION,PROPERTY],'layers':[COMPARE],None:[CONFIRM]}[kind],
                     otherControls=[dict(statement=control[0],question=control[1],answer=('Nie.' if palette else 'Áno.'),image=pictures[palette][order])
                                    for palette,order in [(0,1),(1,0),(1,1)]] if kind=='coat' else [],
