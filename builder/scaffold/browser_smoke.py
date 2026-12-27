@@ -24,7 +24,32 @@ def play_prompt():
 def db():return d.execute_script("return JSON.parse(localStorage.getItem('slovak-paths-'+window.LESSONS.version))")
 try:
     d.get((root/'demo/listening-paths/index.html').as_uri())
-    click('Getting dressed');click('Hear expression');click('Show meaning');click('Expand expression');click('Try short group')
+    click('Getting dressed')
+    d.execute_script("window.__nativeAudio=Audio;window.Audio=function(url){return window.__clip=new window.__nativeAudio(url)}")
+    def check_clip(side):
+        matched=d.execute_script("""
+          const data=window.LESSONS,state=JSON.parse(localStorage.getItem('slovak-paths-'+data.version));
+          const step=data.plans[state.active.pi].steps[state.active.step];
+          const expected=step[arguments[0]];
+          return [window.__clip.src.endsWith('/'+data.audio.speeds[state.speed].assets[expected]),
+                  window.__clip.playbackRate,expected];
+        """,side)
+        assert matched[:2]==[True,1],matched
+        return matched[2]
+    click('Hear expression')
+    for speed in ['slow','fast','normal']:
+        d.find_element(By.CSS_SELECTOR,f'#speeds input[value="{speed}"]').click()
+        check_clip('text')
+    click('Show meaning');click('Hide meaning')
+    click('Show Slovak')
+    for _ in range(3):
+        click('Expand expression');click('Hear expression')
+        assert d.find_element(By.ID,'study-transcript').text==check_clip('text')
+    click('Hear contrast')
+    assert d.find_element(By.ID,'study-transcript').text==check_clip('contrast')
+    click('Hide Slovak')
+    assert not d.find_element(By.ID,'study-transcript').is_displayed()
+    click('Try short group')
     assert d.find_element(By.ID,'notice').text==''
     play_prompt();d.find_element(By.TAG_NAME,'summary').click()
     click('Focus phrase');click('Save response and hear answer');click('Correct')

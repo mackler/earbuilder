@@ -6,6 +6,25 @@ from scaffold.package import validate,import_history
 class LearningPaths(unittest.TestCase):
     def setUp(self):
         self.paths=json.loads((ROOT/'demo/listening-paths/sequences.json').read_text())
+    def test_small_auditory_steps_in_shipped_paths(self):
+        for plan in self.paths:
+            lengths=[len(st['text'].split()) for st in plan['steps']]
+            for before,after in zip(lengths,lengths[1:]):
+                self.assertLessEqual(after-before,3,plan['name'])
+                self.assertGreaterEqual(after,before,plan['name'])
+    def test_reject_oversized_expansion(self):
+        plan=self.paths[0]
+        plan['steps']=[*plan['steps'][:3],plan['steps'][-1]]
+        with self.assertRaisesRegex(ValueError,'increment'):validate(plan)
+    def test_recordings_for_each_speed(self):
+        media=ROOT/'demo/listening-paths'
+        data=json.loads((media/'audio.json').read_text())
+        for speed in ('slow','normal','fast'):
+            profile=data['speeds'][speed]
+            self.assertEqual(set(profile['assets']),set(data['assets']))
+            self.assertTrue(all((media/'media'/f).is_file() for f in profile['assets'].values()))
+        for text in data['assets']:
+            self.assertEqual(len({v['assets'][text] for v in data['speeds'].values()}),3)
     def test_paths(self):
         for p in self.paths:
             validate(p)

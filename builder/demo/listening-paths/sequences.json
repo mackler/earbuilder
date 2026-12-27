@@ -51,14 +51,34 @@
         "derivation": "Isolated sound; garment understood."
       },
       {
-        "text": "obliecť si kabát",
-        "contrast": "vyzliecť si kabát",
-        "derivation": "Adapted reflexive phrase with explicit object."
+        "text": "obliecť si",
+        "contrast": "vyzliecť si",
+        "derivation": "Add the reflexive pronoun."
+      },
+      {
+        "text": "čo si obliecť",
+        "contrast": "čo si vyzliecť",
+        "derivation": "Introduce the choice of garment."
       },
       {
         "text": "čo si máš obliecť",
         "contrast": "čo si máš vyzliecť",
         "derivation": "Embedded question extracted from source."
+      },
+      {
+        "text": "Hovorili by ti, čo si máš obliecť.",
+        "contrast": "Hovorili by ti, čo si máš vyzliecť.",
+        "derivation": "Introduce reported advice."
+      },
+      {
+        "text": "Stále by ti hovorili, čo si máš obliecť.",
+        "contrast": "Stále by ti hovorili, čo si máš vyzliecť.",
+        "derivation": "Restore the frequency adverb."
+      },
+      {
+        "text": "Stále by ti hovorili, kam ísť a čo si máš obliecť.",
+        "contrast": "Stále by ti hovorili, kam ísť a čo si máš vyzliecť.",
+        "derivation": "Coordinate the two choices."
       },
       {
         "text": "Stále by ti hovorili, kam máš ísť a čo si máš obliecť.",
@@ -255,9 +275,34 @@
         "derivation": "Source phrase with adjective restored."
       },
       {
+        "text": "Prach je pod železobetónovým obalom.",
+        "contrast": "Prach je nad železobetónovým obalom.",
+        "derivation": "Add the located material and copula."
+      },
+      {
+        "text": "Rádioaktívny prach sa nachádza pod železobetónovým obalom.",
+        "contrast": "Rádioaktívny prach sa nachádza nad železobetónovým obalom.",
+        "derivation": "Name the material precisely and use the published predicate."
+      },
+      {
+        "text": "Podľa odhadov sa pod železobetónovým obalom nachádza rádioaktívny prach.",
+        "contrast": "Podľa odhadov sa nad železobetónovým obalom nachádza rádioaktívny prach.",
+        "derivation": "Introduce the estimate and restore source word order."
+      },
+      {
+        "text": "Podľa odhadov sa pod železobetónovým obalom nachádzajú tony rádioaktívneho prachu.",
+        "contrast": "Podľa odhadov sa nad železobetónovým obalom nachádzajú tony rádioaktívneho prachu.",
+        "derivation": "Introduce the unit and its genitive complement."
+      },
+      {
+        "text": "Podľa odhadov sa pod železobetónovým obalom nachádzajú 4 tony rádioaktívneho prachu.",
+        "contrast": "Podľa odhadov sa nad železobetónovým obalom nachádzajú 4 tony rádioaktívneho prachu.",
+        "derivation": "Add the amount."
+      },
+      {
         "text": "Podľa triezvych odhadov sa pod železobetónovým obalom nachádzajú najmenej 4 tony rádioaktívneho prachu.",
         "contrast": "Podľa triezvych odhadov sa nad železobetónovým obalom nachádzajú najmenej 4 tony rádioaktívneho prachu.",
-        "derivation": "Full source."
+        "derivation": "Restore the two qualifications of estimate and amount."
       }
     ],
     "groups": [
@@ -432,14 +477,34 @@
         "derivation": "Published predicate and its object."
       },
       {
-        "text": "jeho otec a jeho strýko otvorili vlastnú továreň",
-        "contrast": "jeho otec a jeho strýko zatvorili vlastnú továreň",
-        "derivation": "Source clause."
+        "text": "Otec a strýko otvorili vlastnú továreň.",
+        "contrast": "Otec a strýko zatvorili vlastnú továreň.",
+        "derivation": "Introduce both agents."
+      },
+      {
+        "text": "Jeho otec a jeho strýko otvorili vlastnú továreň.",
+        "contrast": "Jeho otec a jeho strýko zatvorili vlastnú továreň.",
+        "derivation": "Identify whose relatives are meant."
+      },
+      {
+        "text": "V Mníchove jeho otec a jeho strýko otvorili vlastnú továreň.",
+        "contrast": "V Mníchove jeho otec a jeho strýko zatvorili vlastnú továreň.",
+        "derivation": "Add the location."
+      },
+      {
+        "text": "Presťahovali sa do Mníchova, kde jeho otec a jeho strýko otvorili vlastnú továreň.",
+        "contrast": "Presťahovali sa do Mníchova, kde jeho otec a jeho strýko zatvorili vlastnú továreň.",
+        "derivation": "Introduce the move and link its destination to the factory."
+      },
+      {
+        "text": "Jeho rodina sa presťahovala do Mníchova, kde jeho otec a jeho strýko otvorili vlastnú továreň.",
+        "contrast": "Jeho rodina sa presťahovala do Mníchova, kde jeho otec a jeho strýko zatvorili vlastnú továreň.",
+        "derivation": "Identify the moving family explicitly."
       },
       {
         "text": "Jeho rodina sa v roku 1880 presťahovala do Mníchova, kde jeho otec a jeho strýko otvorili vlastnú továreň.",
         "contrast": "Jeho rodina sa v roku 1880 presťahovala do Mníchova, kde jeho otec a jeho strýko zatvorili vlastnú továreň.",
-        "derivation": "Complete historical source."
+        "derivation": "Restore the date of the move."
       }
     ],
     "groups": [

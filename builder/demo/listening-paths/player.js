@@ -25,17 +25,17 @@ if (typeof window !== 'undefined') start(window.LESSONS);
 function start(data) {
   const {plans,policy}=data, storage='slovak-paths-'+data.version;
   const $=id=>document.getElementById(id), view=$('view'), notice=$('notice');
-  const init={events:[], rounds:{}, active:null, assisted:[], speed:1,pause:data.pause,threshold:2,seenSources:[]};
+  const init={events:[], rounds:{}, active:null, assisted:[], speed:'normal',pause:data.pause,threshold:2,seenSources:[]};
   let db;
   try { db=JSON.parse(localStorage.getItem(storage)) || init; }
   catch(e){notice.textContent='Browser history is unavailable. Export your history before closing.';db=init;}
-  let sound=null, playback=0;
+  let sound=null, playback=0, replayStudy=null;
   function save(){try{localStorage.setItem(storage,JSON.stringify(db));}catch(e){notice.textContent='History could not be saved. Use Export learning history.';}}
   function log(type,extra={}){db.events.push({type,time:new Date().toISOString(),...db.active,...extra});save();}
   function stop(){playback++;if(sound){sound.pause();sound=null;}}
   function play(text,slow=false,next=null,complete=false){
-    stop();const name=complete?text:data.audio.assets[text];sound=new Audio('media/'+name);
-    sound.playbackRate=slow?Math.min(.8,db.speed*.8):db.speed;
+    stop();const profile=data.audio.speeds[slow?'slow':db.speed];
+    const name=complete?text:profile.assets[text];sound=new Audio('media/'+name);
     if(next)sound.onended=next;
     sound.play().catch(()=>{notice.textContent='Playback could not start. Check the media files and press Play again.';});
   }
@@ -60,7 +60,7 @@ function start(data) {
       },parent);
     }
   }
-  function clear(){stop();view.replaceChildren();notice.textContent="";}
+  function clear(){stop();replayStudy=null;view.replaceChildren();notice.textContent="";}
   function shuffled(ids){const result=ids.slice();for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}return result;}
   function study(pi,step=0,reason=''){
     for(const [id,attempt] of Object.entries(db.attempts||{})){
@@ -129,13 +129,40 @@ function start(data) {
       const st=p.steps[a.step],last=a.step===p.steps.length-1;
       node('h2',p.name);node('p','Preparation · expression '+(a.step+1)+' of '+p.steps.length);
       const card=node('section');
-      function hear(contrast){if(last)markSource(p.source);log('study-play',{contrast});play(contrast?st.contrast:st.text);
-        const pic=p.prepPictures?.[Number(contrast)];scene.replaceChildren();picture(pic,scene);}
+      let contrastSelected=false;
+      function hear(contrast){
+        contrastSelected=contrast;
+        if(last)markSource(p.source);
+        log('study-play',{contrast,speed:db.speed});play(contrast?st.contrast:st.text);
+        refreshDisclosures();
+        const pic=p.prepPictures?.[Number(contrast)];scene.replaceChildren();picture(pic,scene);
+      }
+      replayStudy=()=>hear(contrastSelected);
       button('Hear expression',()=>hear(false),card,true);button('Hear contrast',()=>hear(true),card);
       const scene=node('div',undefined,card);
       if(p.visual==='layers'){node('p','Look at the dot’s position relative to the bar.',card);}
-      button('Show meaning',()=>{log('study-help',{action:'meaning'});notice.textContent=p.meaning+' / '+p.contrastMeaning;},card);
-      button('Show Slovak',()=>{if(last)markSource(p.source);log('study-help',{action:'transcript'});notice.textContent=st.text+' / '+st.contrast;},card);
+      // These disclosures belong to the study card. Assessment builds a fresh view.
+      function disclosure(label,action,getText){
+        const toggle=button('',()=>{
+          db[action]=!db[action];
+          if(db[action])log('study-help',{action});else save();
+          update();
+        },card);
+        const panel=node('p',undefined,card);panel.id='study-'+action;
+        if(action==='transcript')panel.lang='sk';
+        toggle.setAttribute('aria-controls',panel.id);
+        function update(){
+          const open=Boolean(db[action]);
+          if(open && last && action==='transcript')markSource(p.source);
+          toggle.textContent=(open?'Hide ':'Show ')+label;
+          toggle.setAttribute('aria-expanded',String(open));
+          panel.hidden=!open;panel.textContent=open?getText():'';
+        }
+        update();return update;
+      }
+      const meaning=disclosure('meaning','meaning',()=>contrastSelected?p.contrastMeaning:p.meaning);
+      const transcript=disclosure('Slovak','transcript',()=>contrastSelected?st.contrast:st.text);
+      function refreshDisclosures(){meaning();transcript();}
       if(a.step>0)button('Shorter expression',()=>study(a.pi,a.step-1));
       if(!last)button('Expand expression',()=>study(a.pi,a.step+1));
       p.groups.forEach((g,gi)=>button('Try '+g.level+' group',()=>openGroup(a.pi,gi)));
@@ -155,7 +182,7 @@ function start(data) {
         const fresh=a.item!=='control' && markSource(g.source);
         checkpoint({heard:true,firstSource:fresh});
         log('presented',{rate:db.speed,interval:db.pause});
-        if(db.speed<1)aid('reduced rate');
+        if(db.speed==='slow')aid('reduced rate');
       }
       play(e.statement,slow,()=>play(e.question,slow,()=>{
         checkpoint({completePrompt:true});log('prompt-complete');
@@ -213,7 +240,14 @@ function start(data) {
     const [mode,step,reason]=moves[decision];log('decision',{decision,threshold:db.threshold,complete,enough,reason});
     db.active={pi:a.pi,mode:'decision',nextMode:mode,nextStep:step,reason,nextLabel:mode==='study'?'Hear shorter material':'Continue practice'};save();draw();
   }
-  for(const [field,id,min,max] of [['speed','speed',.5,1.5],['pause','pause',.25,60],['threshold','threshold',2,4]]){
+  for(const option of document.querySelectorAll('#speeds input')){
+    option.checked=option.value===db.speed;
+    option.onchange=()=>{
+      db.speed=option.value;log('setting',{field:'speed',value:db.speed});
+      if(replayStudy)replayStudy();
+    };
+  }
+  for(const [field,id,min,max] of [['pause','pause',.25,60],['threshold','threshold',2,4]]){
     $(id).value=db[field];$(id).onchange=()=>{const n=Number($(id).value);if(Number.isFinite(n)&&n>=min&&n<=max){db[field]=n;log('setting',{field,value:n});}else $(id).value=db[field];};
   }
   $('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:data.version,...db},null,2)],{type:'application/json'}));a.download='listening-history.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};

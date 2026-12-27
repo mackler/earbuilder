@@ -59,12 +59,22 @@ def create(name,form,other,meaning,contrast_meaning,anchor,short,steps,kind,tran
                 visual=kind or 'none',pictures=pictures,prepPictures=prep,visualSequences=motions,steps=stages,groups=groups)
 plans=[
 create('Getting dressed','obliecť','vyzliecť','put on (clothing)','take off (clothing)',coat,'Máš si obliecť kabát.',[
- ('obliecť','Isolated sound; garment understood.'),('obliecť si kabát','Adapted reflexive phrase with explicit object.'),
- ('čo si máš obliecť','Embedded question extracted from source.'),('Stále by ti hovorili, kam máš ísť a čo si máš obliecť.','Complete published speech, quotation delimiters removed.')],'coat',coat_new),
+ ('obliecť','Isolated sound; garment understood.'),('obliecť si','Add the reflexive pronoun.'),('čo si obliecť','Introduce the choice of garment.'),
+ ('čo si máš obliecť','Embedded question extracted from source.'),('Hovorili by ti, čo si máš obliecť.','Introduce reported advice.'),('Stále by ti hovorili, čo si máš obliecť.','Restore the frequency adverb.'),('Stále by ti hovorili, kam ísť a čo si máš obliecť.','Coordinate the two choices.'),('Stále by ti hovorili, kam máš ísť a čo si máš obliecť.','Complete published speech, quotation delimiters removed.')],'coat',coat_new),
 create('Relative position','pod','nad','under (static position)','above (static position)',dust,'Bodka je pod doskou.',[
  ('pod','Isolated preposition; hear the following phrase for the case frame.'),('pod obalom','Shortened instrumental complement.'),
- ('pod železobetónovým obalom','Source phrase with adjective restored.'),(dust['text'],'Full source.')],'layers',water),
+ ('pod železobetónovým obalom','Source phrase with adjective restored.'),('Prach je pod železobetónovým obalom.','Add the located material and copula.'),
+ ('Rádioaktívny prach sa nachádza pod železobetónovým obalom.','Name the material precisely and use the published predicate.'),
+ ('Podľa odhadov sa pod železobetónovým obalom nachádza rádioaktívny prach.','Introduce the estimate and restore source word order.'),
+ ('Podľa odhadov sa pod železobetónovým obalom nachádzajú tony rádioaktívneho prachu.','Introduce the unit and its genitive complement.'),
+ ('Podľa odhadov sa pod železobetónovým obalom nachádzajú 4 tony rádioaktívneho prachu.','Add the amount.'),
+ (dust['text'],'Restore the two qualifications of estimate and amount.')],'layers',water),
 create('Starting operations','otvorili','zatvorili','they opened (started operating a business)','they closed (stopped operating a business)',plant,'Muži otvorili vlastnú továreň.',[
  ('otvorili','Sound of the past form; institutional sense requires the next phrase.'),('otvorili vlastnú továreň','Published predicate and its object.'),
- ('jeho otec a jeho strýko otvorili vlastnú továreň','Source clause.'),(plant['text'],'Complete historical source.')],None)]
+ ('Otec a strýko otvorili vlastnú továreň.','Introduce both agents.'),
+ ('Jeho otec a jeho strýko otvorili vlastnú továreň.','Identify whose relatives are meant.'),
+ ('V Mníchove jeho otec a jeho strýko otvorili vlastnú továreň.','Add the location.'),
+ ('Presťahovali sa do Mníchova, kde jeho otec a jeho strýko otvorili vlastnú továreň.','Introduce the move and link its destination to the factory.'),
+ ('Jeho rodina sa presťahovala do Mníchova, kde jeho otec a jeho strýko otvorili vlastnú továreň.','Identify the moving family explicitly.'),
+ (plant['text'],'Restore the date of the move.')],None)]
 (OUT/'sequences.json').write_text(json.dumps(plans,ensure_ascii=False,indent=2))

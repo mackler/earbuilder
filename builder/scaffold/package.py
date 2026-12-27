@@ -27,6 +27,10 @@ def validate(p):
     for st in steps:
         require(st['derivation'].strip() and re.search(pattern,st['text']),'Missing exact form or derivation')
         require((st.get('alternative',p['contrast'])==p['contrast'] or bool(st.get('contrastChange'))) and re.sub(pattern,st.get('alternative',p['contrast']),st['text'],count=1)==st['contrast'],'Incorrect preparatory contrast')
+    for number,(before,after) in enumerate(zip(steps,steps[1:]),start=2):
+        for side in ('text','contrast'):
+            growth=len(after[side].split())-len(before[side].split())
+            require(0<=growth<=3,f'Step {number} ({side}) must be incremental: add at most three words in length')
     levels=[g['level'] for g in p['groups']]
     require(levels in (['short','authentic'],['short','authentic','transfer']),'Expected short, authentic, then optional transfer')
     def occurrence(source):return 'PublishedOccurrence '+json.dumps(source['edition']+' '+source['locator'],ensure_ascii=False)
@@ -120,7 +124,8 @@ def build(args):
                 (media/f).write_bytes(image)
         cache=args.home.resolve()/'scaffold-audio'
         audio=render(plans,cache,args.piper_python,args.voice)
-        for name in set(audio['assets'].values()):shutil.copyfile(cache/name,media/name)
+        for profile in audio['speeds'].values():
+            for name in profile['assets'].values():shutil.copyfile(cache/name,media/name)
         review_file=src.with_name('reviews.json')
         reviews=json.loads(review_file.read_text()) if review_file.exists() else {}
         ver=finish(plans,dest,audio,args.pause,reviews)
