@@ -97,7 +97,8 @@ for(const tag of verbs){
   if(tag.startsWith('VKj'))assert.ok(words.includes('present or future meaning, depending on the verb') && !words.split(' · ').includes('present tense'),tag);
 }
 const nominal=each([...'SAPN'],[...'SAFU'],genders,numbers,cases,degrees);
+const suffixed=nominal.filter(t=>t.startsWith('S')).flatMap(t=>[':r',':q',':rq'].map(s=>t+s));
 for(const tag of [...nominal,...each(['G'],['k','t'],genders,numbers,cases,degrees),
   ...each(['P'],[...'SAFU'],genders,numbers,cases.slice(1),['g']),'O','OY','T','TY',
-  ...each(['SS'],genders.slice(1),numbers.slice(1),cases.slice(1),[':r',':q',':rq'])])described(tag);
-console.log('Tag descriptions passed for '+verbs.length+' verbal and '+nominal.length+' nominal tags.');
+  ...suffixed])described(tag);
+console.log('Tag descriptions passed for '+verbs.length+' verbal and '+nominal.length+' nominal tags, and '+suffixed.length+' suffixed noun tags.');
