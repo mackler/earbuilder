@@ -89,13 +89,17 @@ class Unreadable:
 
 def file_sha256(path:Path)->str|None|Unreadable:
     """The digest of an existing file, None when there is none, Unreadable when it cannot be read; never raises."""
-    digest=hashlib.sha256()
     try:
-        if not stat.S_ISREG(path.stat().st_mode):return None
-        with path.open('rb') as handle:
-            for chunk in iter(lambda:handle.read(CHUNK),b''):digest.update(chunk)
+        mode=path.stat().st_mode
     except (FileNotFoundError,NotADirectoryError):
         return None
+    except OSError as error:
+        return Unreadable(str(error))
+    if not stat.S_ISREG(mode):return None
+    digest=hashlib.sha256()
+    try:
+        with path.open('rb') as handle:
+            for chunk in iter(lambda:handle.read(CHUNK),b''):digest.update(chunk)
     except OSError as error:
         return Unreadable(str(error))
     return digest.hexdigest()

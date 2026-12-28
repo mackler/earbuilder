@@ -1,4 +1,4 @@
-import hashlib,io,json,os,subprocess,sys,tempfile,threading,unittest
+import contextlib,hashlib,io,json,os,subprocess,sys,tempfile,threading,unittest,unittest.mock
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import source_data as sd
@@ -280,6 +280,62 @@ class Failures(unittest.TestCase):
         result,lines=self.run_cli(m,'list')
         self.check(result,lines,0,[('a','unreadable'),('b','missing')])
         self.assertTrue(lines[0]['detail'])
+
+def failing_open(test,target,make_error,on='open'):
+    """Patch Path.open so that opening (on='open') or reading (on='read') target raises make_error(); other paths are real."""
+    real=Path.open
+    class Failing(io.BytesIO):
+        def read(self,*a):raise make_error()
+    def fake(self,*a,**k):
+        if self!=target:return real(self,*a,**k)
+        if on=='open':raise make_error()
+        return Failing(b'')
+    patcher=unittest.mock.patch.object(Path,'open',fake)
+    patcher.start();test.addCleanup(patcher.stop)
+    return patcher
+
+class OpeningRace(unittest.TestCase):
+    """Only a failed stat means absent; opening or reading after a successful stat is Unreadable (W3-R1-5-1)."""
+    setUp=Cli.setUp;origin=Cli.origin;write_manifest=Cli.write_manifest;manifest_with=Failures.manifest_with
+    def file(self):
+        p=self.dir/'p.bin';p.write_bytes(b'P');return p
+    def check_unreadable(self,p):
+        got=no_raise(self,sd.file_sha256,p)
+        self.assertIsInstance(got,sd.Unreadable);self.assertTrue(got.reason)
+    def test_open_file_not_found(self):
+        p=self.file();failing_open(self,p,lambda:FileNotFoundError(2,'vanished',str(p)))
+        self.check_unreadable(p)
+    def test_open_not_a_directory(self):
+        p=self.file();failing_open(self,p,lambda:NotADirectoryError(20,'not a directory',str(p)))
+        self.check_unreadable(p)
+    def test_read_file_not_found(self):
+        p=self.file();failing_open(self,p,lambda:FileNotFoundError(2,'vanished',str(p)),on='read')
+        self.check_unreadable(p)
+    def race(self):
+        m=self.manifest_with('a/a.bin')
+        target=self.data/'a/a.bin';target.parent.mkdir(parents=True);target.write_bytes(b'OLD')
+        return m,target,failing_open(self,target,lambda:FileNotFoundError(2,'vanished',str(target)))
+    def run_main(self,m,command):
+        out=io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code=no_raise(self,sd.main,['--manifest',str(m),command],{'EARBUILDER_DATA':str(self.data)})
+        return code,[json.loads(l) for l in out.getvalue().splitlines() if l.startswith('{')]
+    def test_main_fetch(self):
+        m,target,patcher=self.race()
+        code,lines=self.run_main(m,'fetch')
+        patcher.stop()
+        self.assertEqual(code,1)
+        self.assertEqual([(l['id'],l['status']) for l in lines],[('a','failed'),('b','fetched')])
+        self.assertIn('cannot read existing file',lines[0]['detail'])
+        self.assertTrue((self.data/'b/b.bin').exists())
+        self.assertEqual(target.read_bytes(),b'OLD')
+        self.assertFalse((self.data/'a/a.bin.part').exists())
+    def test_main_list(self):
+        m,_,_=self.race()
+        code,lines=self.run_main(m,'list')
+        self.assertEqual(code,0)
+        self.assertEqual([(l['id'],l['status']) for l in lines],[('a','unreadable'),('b','missing')])
+        self.assertTrue(lines[0].get('detail'))
 
 class RealManifest(unittest.TestCase):
     def test_real_manifest(self):
