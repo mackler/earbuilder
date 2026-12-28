@@ -82,16 +82,31 @@ class Outcome:
 
 CHUNK=1<<20
 
-def file_sha256(path:Path)->str|None:
-    """The digest of an existing file, or None when there is none."""
+@dataclass(frozen=True)
+class Unreadable:
+    reason:str
+
+def file_sha256(path:Path)->str|None|Unreadable:
+    """The digest of an existing file, None when there is none, Unreadable when it cannot be read; never raises."""
     if not path.is_file():return None
     digest=hashlib.sha256()
-    with path.open('rb') as handle:
-        for chunk in iter(lambda:handle.read(CHUNK),b''):digest.update(chunk)
+    try:
+        with path.open('rb') as handle:
+            for chunk in iter(lambda:handle.read(CHUNK),b''):digest.update(chunk)
+    except OSError as error:
+        return Unreadable(str(error))
     return digest.hexdigest()
 
+def _discard(part:Path)->str:
+    """Remove a partial download; a failure is reported, never raised."""
+    try:part.unlink(missing_ok=True)
+    except OSError as error:return f'; cleanup of {part} failed: {error}'
+    return ''
+
 def fetch(source:Source,root:Path,opener=urllib.request.urlopen)->Outcome:
-    """Download into <path>.part, then replace the target only when the digest matches the manifest."""
+    """Download into <path>.part, then replace the target only when the digest matches the manifest.
+
+    Every filesystem or network failure is the outcome 'failed'; an existing target is left untouched."""
     target=root/source.path
     part=target.with_name(target.name+'.part')
     try:
@@ -100,15 +115,14 @@ def fetch(source:Source,root:Path,opener=urllib.request.urlopen)->Outcome:
         with opener(source.url) as response,part.open('wb') as handle:
             for chunk in iter(lambda:response.read(CHUNK),b''):
                 digest.update(chunk);handle.write(chunk)
+        actual=digest.hexdigest()
+        if actual!=source.sha256:
+            return Outcome(source.id,'mismatch',str(target),actual,
+                           f'expected {source.sha256}, received {actual}; the manifest is not updated automatically'
+                           +_discard(part))
+        part.replace(target)
     except (OSError,urllib.error.URLError) as error:
-        part.unlink(missing_ok=True)
-        return Outcome(source.id,'failed',str(target),'',str(error))
-    actual=digest.hexdigest()
-    if actual!=source.sha256:
-        part.unlink(missing_ok=True)
-        return Outcome(source.id,'mismatch',str(target),actual,
-                       f'expected {source.sha256}, received {actual}; the manifest is not updated automatically')
-    part.replace(target)
+        return Outcome(source.id,'failed',str(target),'',str(error)+_discard(part))
     return Outcome(source.id,'fetched',str(target),actual,'')
 
 def _emit(record:dict)->None:
@@ -119,6 +133,12 @@ def _select(sources:tuple[Source,...],ids:list[str])->tuple[Source,...]|str:
     unknown=[i for i in ids if i not in known]
     if unknown:return f'unknown source id: {", ".join(unknown)}'
     return tuple(s for s in sources if not ids or s.id in ids)
+
+def _state(source:Source,digest:str|None|Unreadable)->tuple[Literal['missing','present','mismatch','unreadable'],str]:
+    """The status of a cached file, with the reason when it cannot be read."""
+    if isinstance(digest,Unreadable):return 'unreadable',digest.reason
+    if digest is None:return 'missing',''
+    return ('present' if decide(source,digest)=='present' else 'mismatch'),''
 
 def main(argv:list[str],environ:Mapping[str,str])->int:
     parser=argparse.ArgumentParser(prog='source_data.py',description=__doc__)
@@ -145,15 +165,17 @@ def main(argv:list[str],environ:Mapping[str,str])->int:
         print(root/chosen[0].path);return 0
     if args.command=='list':
         for s in sources:
-            digest=file_sha256(root/s.path)
-            status='missing' if digest is None else decide(s,digest).replace('download','mismatch')
-            _emit({'id':s.id,'path':str(root/s.path),'status':status,'version':s.version,'licence':s.licence})
+            state=_state(s,file_sha256(root/s.path))
+            _emit({'id':s.id,'path':str(root/s.path),'status':state[0],'version':s.version,'licence':s.licence,
+                   **({'detail':state[1]} if state[1] else {})})
         return 0
     chosen=_select(sources,args.ids)
     if isinstance(chosen,str):return fail(chosen)
     def one(s:Source)->Outcome:
         target=root/s.path
-        if decide(s,file_sha256(target))=='present':return Outcome(s.id,'present',str(target),s.sha256,'')
+        status,reason=_state(s,file_sha256(target))
+        if status=='present':return Outcome(s.id,'present',str(target),s.sha256,'')
+        if status=='unreadable':return Outcome(s.id,'failed',str(target),'',f'cannot read existing file: {reason}')
         return fetch(s,root)
     statuses=[]
     for s in chosen:

@@ -61,6 +61,8 @@ installed by hand. No paid dependency or new external service is allowed.
 - **Regulus (planning):** `builder/scaffold/fetch_regulus.py` fetches into
   `data/regulus/` and writes a completion marker recording every installed
   file's digest, since only the four graph files have upstream fingerprints.
+  The marker is checked against a file inventory pinned in the code for the
+  revision, so the skip stays network-free.
 - **Toolchain check (planning):** `builder/scaffold/check_toolchain.py`
   confirms the tools after a rebuild and never skips. It stays outside the
   suite, because Interloq runs the suite in a container that is not rebuilt

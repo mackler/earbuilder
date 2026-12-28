@@ -174,6 +174,63 @@ class Cli(unittest.TestCase):
         result,_=self.run_cli(real,'path','nope')
         self.assertEqual(result.returncode,2)
 
+def no_raise(test,fn,*args):
+    try:return fn(*args)
+    except Exception as e:test.fail(f'raised {e!r}')
+
+def unreadable(test,path):
+    """Make path mode 0o000 for the test; restored in cleanup so removal still works."""
+    path.chmod(0o000);test.addCleanup(lambda:path.exists() and path.chmod(0o600))
+    test.assertFalse(os.access(path,os.R_OK),'the test must not run as root')
+
+class Failures(unittest.TestCase):
+    """Filesystem failures are per-source outcomes, never tracebacks (W1-R1-1-2)."""
+    setUp=Cli.setUp;origin=Cli.origin;write_manifest=Cli.write_manifest;run_cli=Cli.run_cli
+    def manifest_with(self,a_path):
+        oa,ob=self.origin('a',b'A'),self.origin('b',b'B')
+        return self.write_manifest([entry(id='a',path=a_path,url=oa.as_uri(),sha256=sha(b'A')),
+                                    entry(id='b',path='b/b.bin',url=ob.as_uri(),sha256=sha(b'B'))])
+    def check(self,result,lines,code,statuses):
+        self.assertNotIn('Traceback',result.stderr)
+        self.assertEqual(result.returncode,code)
+        self.assertEqual([(l['id'],l['status']) for l in lines],statuses)
+    def test_unreadable_cached_file(self):
+        m=self.manifest_with('a/a.bin')
+        target=self.data/'a/a.bin';target.parent.mkdir(parents=True);target.write_bytes(b'old')
+        unreadable(self,target)
+        result,lines=self.run_cli(m,'fetch')
+        target.chmod(0o600)
+        self.check(result,lines,1,[('a','failed'),('b','fetched')])
+        self.assertTrue(lines[0]['detail'])
+        self.assertEqual(target.read_bytes(),b'old')
+    def test_list_unreadable(self):
+        m=self.manifest_with('a/a.bin')
+        target=self.data/'a/a.bin';target.parent.mkdir(parents=True);target.write_bytes(b'old')
+        unreadable(self,target)
+        result,lines=self.run_cli(m,'list')
+        self.check(result,lines,0,[('a','unreadable'),('b','missing')])
+        self.assertTrue(lines[0]['detail'])
+    def test_parent_is_a_file(self):
+        m=self.manifest_with('blocker/a.bin')
+        self.data.mkdir();blocker=self.data/'blocker';blocker.write_bytes(b'keep')
+        result,lines=self.run_cli(m,'fetch')
+        self.check(result,lines,1,[('a','failed'),('b','fetched')])
+        self.assertTrue(lines[0]['detail'])
+        self.assertEqual(blocker.read_bytes(),b'keep')
+    def test_failed_replacement(self):
+        m=self.manifest_with('a/a.bin')
+        target=self.data/'a/a.bin';target.mkdir(parents=True);(target/'keep').write_bytes(b'keep')
+        result,lines=self.run_cli(m,'fetch')
+        self.check(result,lines,1,[('a','failed'),('b','fetched')])
+        self.assertFalse((self.data/'a/a.bin.part').exists())
+        self.assertEqual(sorted(p.name for p in target.iterdir()),['keep'])
+        self.assertEqual((target/'keep').read_bytes(),b'keep')
+    def test_file_sha256_unreadable(self):
+        path=self.dir/'locked';path.write_bytes(b'x');unreadable(self,path)
+        self.assertIsInstance(no_raise(self,sd.file_sha256,path),sd.Unreadable)
+    def test_file_sha256_missing(self):
+        self.assertIsNone(sd.file_sha256(self.dir/'absent'))
+
 class RealManifest(unittest.TestCase):
     def test_real_manifest(self):
         parsed=parse_manifest(json.loads((SCRIPT.parent/'source-data.json').read_text(encoding='utf-8')))
@@ -194,6 +251,7 @@ LOADER=b'class X:\n    def load(self):\n        opts = ort.SessionOptions()\n   
 FAKE={'web/text.onnx':b'text','web/decoder.onnx':b'decoder','web/regulus5.onnx':b'vocoder','web/voices.json':b'{}',
       'README.md':b'readme','tts_slovak/__init__.py':LOADER,'tts_slovak/frontend.py':b'frontend'}
 FAKE_PRINTS={n.split('/',1)[1]:sha(FAKE[n]) for n in FAKE if n.startswith('web/')}
+FAKE_INVENTORY=tuple(sorted(FAKE))
 def fake_list():return [*FAKE,'other/unrelated.bin']
 def refuse(*args):raise AssertionError('no network access expected')
 
@@ -206,7 +264,7 @@ class Regulus(unittest.TestCase):
         path.parent.mkdir(parents=True,exist_ok=True)
         path.write_bytes((override or {}).get(name,FAKE[name]))
     def first(self):
-        return fr.fetch_into(self.root,fake_list,self.download,FAKE_PRINTS)
+        return fr.fetch_into(self.root,fake_list,self.download,FAKE_PRINTS,FAKE_INVENTORY)
     def test_default_root(self):
         self.assertEqual(fr.default_root({'EARBUILDER_DATA':'/d'}),Path('/d/regulus'))
         self.assertEqual(fr.default_root({}),sd.REPO/'data/regulus')
@@ -236,7 +294,7 @@ class Regulus(unittest.TestCase):
         self.assertEqual(marker['files']['tts_slovak/__init__.py'],sha(loader.read_bytes()))
     def test_repeat_is_skipped(self):
         self.first()
-        self.assertEqual(fr.fetch_into(self.root,refuse,refuse,FAKE_PRINTS),'present')
+        self.assertEqual(fr.fetch_into(self.root,refuse,refuse,FAKE_PRINTS,FAKE_INVENTORY),'present')
     def test_tampered_graph_downloads_again(self):
         self.assertEqual(self.first(),'fetched');(self.root/'web/text.onnx').write_bytes(b'tampered')
         self.assertEqual(self.first(),'fetched')
@@ -249,9 +307,78 @@ class Regulus(unittest.TestCase):
         with (self.root/'tts_slovak/__init__.py').open('a') as f:f.write('# edited\n')
         self.assertEqual(self.first(),'fetched')
     def test_wrong_upstream_bytes(self):
-        out=fr.fetch_into(self.root,fake_list,lambda n,p:self.download(n,p,{'web/decoder.onnx':b'other'}),FAKE_PRINTS)
+        out=fr.fetch_into(self.root,fake_list,lambda n,p:self.download(n,p,{'web/decoder.onnx':b'other'}),FAKE_PRINTS,FAKE_INVENTORY)
         self.assertEqual(out,'mismatch')
+        self.assertEqual(sorted(self.downloaded),sorted(FAKE))
         self.assertFalse((self.root/'.fetched.json').exists())
+    # W1-R1-1-1: the marker is validated against the pinned inventory; an incomplete fetch is never recorded.
+    def fetch(self,list_files=fake_list,download=None):
+        return no_raise(self,fr.fetch_into,self.root,list_files,download or self.download,FAKE_PRINTS,FAKE_INVENTORY)
+    def marker(self):return self.root/'.fetched.json'
+    def rewrite_marker(self,change):
+        value=json.loads(self.marker().read_text());self.marker().write_text(json.dumps(change(value)))
+    def no_marker(self):self.assertFalse(self.marker().exists())
+    def test_real_inventory(self):
+        self.assertEqual(list(fr.INVENTORY),sorted(fr.INVENTORY))
+        self.assertEqual(fr.INVENTORY,tuple(sorted(fr.required(list(fr.INVENTORY)))))
+        self.assertTrue({*fr.GRAPHS,'README.md','tts_slovak/__init__.py'}<=set(fr.INVENTORY))
+    def test_marker_omitting_an_entry(self):
+        self.assertEqual(self.first(),'fetched')
+        self.rewrite_marker(lambda m:{**m,'files':{k:v for k,v in m['files'].items() if k!='tts_slovak/frontend.py'}})
+        self.assertEqual(self.fetch(),'fetched')
+    def test_null_digest_with_file_absent(self):
+        self.assertEqual(self.first(),'fetched')
+        self.rewrite_marker(lambda m:{**m,'files':{**m['files'],'tts_slovak/frontend.py':None}})
+        (self.root/'tts_slovak/frontend.py').unlink()
+        self.assertEqual(self.fetch(),'fetched')
+        self.assertTrue((self.root/'tts_slovak/frontend.py').exists())
+    def test_marker_not_an_object(self):
+        for value in ([],None):
+            with self.subTest(value):
+                self.marker().unlink(missing_ok=True)
+                self.assertEqual(self.fetch(),'fetched')
+                self.marker().write_text(json.dumps(value))
+                self.assertEqual(self.fetch(),'fetched')
+    def test_files_not_a_mapping(self):
+        self.assertEqual(self.first(),'fetched')
+        self.marker().write_text(json.dumps({'revision':fr.REVISION,'files':[]}))
+        self.assertEqual(self.fetch(),'fetched')
+    def test_unreadable_installed_file(self):
+        self.assertEqual(self.first(),'fetched')
+        unreadable(self,self.root/'tts_slovak/frontend.py')
+        self.assertFalse(no_raise(self,fr.is_complete,self.root,FAKE_PRINTS,FAKE_INVENTORY))
+    def test_unreadable_loader(self):
+        self.assertEqual(self.first(),'fetched')
+        unreadable(self,self.root/'tts_slovak/__init__.py')
+        self.assertFalse(no_raise(self,fr.is_complete,self.root,FAKE_PRINTS,FAKE_INVENTORY))
+    def test_listing_differs_from_inventory(self):
+        out=self.fetch(lambda:[n for n in fake_list() if n!='tts_slovak/frontend.py'])
+        self.assertEqual(out,'mismatch');self.assertEqual(self.downloaded,[]);self.no_marker()
+    def skipping(self,skipped):
+        def download(name,path):
+            if name!=skipped:self.download(name,path)
+        return download
+    def test_download_leaves_a_file_missing(self):
+        self.assertEqual(self.fetch(download=self.skipping('tts_slovak/frontend.py')),'failed');self.no_marker()
+    def test_download_leaves_the_loader_missing(self):
+        self.assertEqual(self.fetch(download=self.skipping('tts_slovak/__init__.py')),'failed');self.no_marker()
+    def test_read_only_loader(self):
+        loader=self.root/'tts_slovak/__init__.py'
+        def download(name,path):
+            self.download(name,path)
+            if name=='tts_slovak/__init__.py':
+                path.chmod(0o444);self.addCleanup(lambda:path.exists() and path.chmod(0o600))
+        out=self.fetch(download=download)
+        self.assertFalse(os.access(loader,os.W_OK),'the test must not run as root')
+        self.assertEqual(out,'failed');self.no_marker()
+    def test_loader_not_utf8(self):
+        def download(name,path):
+            self.download(name,path,{'tts_slovak/__init__.py':b'\xff\xfe opts = ort.SessionOptions()\n'})
+        self.assertEqual(self.fetch(download=download),'failed');self.no_marker()
+    def test_cli_failed(self):
+        err=io.StringIO()
+        self.assertEqual(fr.cli([],{'EARBUILDER_DATA':'/d'},lambda r:'failed',err),1)
+        self.assertTrue(err.getvalue().strip())
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'demo'))
 import prepare
