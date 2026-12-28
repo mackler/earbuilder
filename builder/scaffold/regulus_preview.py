@@ -10,6 +10,10 @@ from pathlib import Path
 from synthesize import collect
 
 REVISION='c0f0aadf7f67f6dc06e784477dabe6b566d8b0aa'
+FINGERPRINTS={'voices.json':'4dec459dd60cc4b6eb119fb21349ded6d658168303148dd8aa0dd29cb3334907',
+              'text.onnx':'9707f00634269e68d58bc200c5e0b78bb484fc257ecdafff7a38c0e375b205de',
+              'decoder.onnx':'d4e84fa8edc5162519e05d43c8b23a36022f59f568e039b5e0bbfd961303bf32',
+              'regulus5.onnx':'963ddf11b5ffe2561c6b353d4dc62f51915147f0343de51df3f3c3da7b2b9109'}
 # Seed-zero takes identified in the owner's listening notes.
 RETAKES={('obliecť','moderate'):7,('obliecť','very slow'):7}
 ROOT=Path(__file__).resolve().parents[1]
@@ -23,11 +27,7 @@ def main():
     sys.path.insert(0,str(args.model.resolve()))
     import numpy as np
     from tts_slovak import SlovakTTS, SAMPLE_RATE
-    fingerprints={'voices.json':'4dec459dd60cc4b6eb119fb21349ded6d658168303148dd8aa0dd29cb3334907',
-                  'text.onnx':'9707f00634269e68d58bc200c5e0b78bb484fc257ecdafff7a38c0e375b205de',
-                  'decoder.onnx':'d4e84fa8edc5162519e05d43c8b23a36022f59f568e039b5e0bbfd961303bf32',
-                  'regulus5.onnx':'963ddf11b5ffe2561c6b353d4dc62f51915147f0343de51df3f3c3da7b2b9109'}
-    for name,expected in fingerprints.items():
+    for name,expected in FINGERPRINTS.items():
         with (args.model/'web'/name).open('rb') as model_file:
             if hashlib.file_digest(model_file,'sha256').hexdigest()!=expected:
                 raise ValueError(f'{name} differs from the pinned Regulus revision')
