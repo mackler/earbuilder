@@ -31,7 +31,7 @@ with webdriver.Chrome(options=options,service=Service('/usr/bin/chromedriver')) 
         assert 'unavailable' in browser.find_element(By.ID,'notice').text
         voice.select_by_value('lili');browser.refresh()
         assert Select(browser.find_element(By.ID,'voice')).first_selected_option.get_attribute('value')=='lili'
-        click('My vocabulary');click('otvoriť');click('Start learning');click('Practice with short sentences')
+        click('otvoriť');click('Start learning');click('Practice with short sentences')
         while browser.find_elements(By.XPATH,"//button[.='Next phrase']"):click('Next phrase')
         click('Start assessment')
         control_audio_clock()
@@ -62,10 +62,10 @@ with webdriver.Chrome(options=options,service=Service('/usr/bin/chromedriver')) 
                 if index!=4:assert js('return tones.at(-1)')==('sine' if index%2==0 else 'triangle')
             assert before==location(control)
             assert 'Unaided 0/5' in browser.find_element(By.CSS_SELECTOR,'.coverage').text
-            browser.refresh()
-            assert 'Your answer:' in browser.find_element(By.ID,'view').text
             if index<4:
-                click('Attempt the next exercise')
+                browser.refresh()
+                assert 'Your answer:' not in browser.find_element(By.ID,'view').text
+                browser.find_element(By.CSS_SELECTOR,'button[aria-label="Continue learning: otvoriť"]').click()
                 control_audio_clock()
         assert len(ids)==5 and 'control' in ids
         assert 'Attempts 5' in browser.find_element(By.CSS_SELECTOR,'.coverage').text

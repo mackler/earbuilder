@@ -1,0 +1,151 @@
+'use strict';
+// Loads the built listening page into a minimal simulated browser and drives it
+// through its buttons, as a learner opening index.html would.
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const page=path.join(__dirname,'../demo/listening-paths');
+const sources=['bundle.js','player.js'].map(name=>fs.readFileSync(path.join(page,name),'utf8'));
+
+function element(tag){
+  const attributes=new Map();
+  const el={tagName:tag.toUpperCase(),children:[],ownText:'',value:'',isConnected:true,className:'',hidden:false,disabled:false,
+    append(...nodes){el.children.push(...nodes);},
+    replaceChildren(...nodes){el.children=[...nodes];el.ownText='';},
+    setAttribute(name,value){attributes.set(name,String(value));},
+    getAttribute(name){return attributes.has(name)?attributes.get(name):null;},
+    querySelector(selector){return descendants(el).find(matcher(selector))||null;},
+    querySelectorAll(selector){return descendants(el).filter(matcher(selector));},
+    replaceWith(){},
+    click(){}};
+  Object.defineProperty(el,'textContent',{
+    get(){return el.ownText+el.children.map(child=>child.textContent).join('');},
+    set(text){el.ownText=String(text);el.children=[];}});
+  return el;
+}
+function descendants(el){return el.children.flatMap(child=>[child,...descendants(child)]);}
+function matcher(selector){
+  const alternatives=selector.split(',').map(s=>s.trim());
+  return el=>alternatives.some(s=>s.startsWith('.')?el.className.split(' ').includes(s.slice(1)):el.tagName===s.toUpperCase());
+}
+function storage(items){
+  const store={};
+  Object.defineProperties(store,{
+    getItem:{value:key=>Object.hasOwn(store,key)?store[key]:null},
+    setItem:{value:(key,value)=>{store[key]=String(value);}},
+    removeItem:{value:key=>{delete store[key];}},
+    clear:{value:()=>{for(const key of Object.keys(store))delete store[key];}}});
+  Object.assign(store,items);
+  return store;
+}
+// Opens the page with the given progress already stored, as on a later visit.
+function open({progress,protocol='file:',fetch}={}){
+  const elements=new Map();
+  const document={
+    getElementById(id){if(!elements.has(id))elements.set(id,element('div'));return elements.get(id);},
+    createElement:element,
+    querySelectorAll(){return [];}};
+  const env={document,location:{protocol},window:{},setTimeout,console,URL,Blob,fetch};
+  vm.runInNewContext(sources[0],env);
+  const data=env.window.LESSONS,key='slovak-paths-'+data.progressVersion;
+  env.localStorage=storage(progress?{[key]:JSON.stringify(progress)}:{});
+  vm.runInNewContext(sources[1],env);
+  const view=document.getElementById('view');
+  const buttons=()=>descendants(view).filter(el=>el.tagName==='BUTTON');
+  return {data,view,
+    text:()=>view.textContent,
+    heading:()=>descendants(view).find(el=>el.tagName==='H2')?.textContent,
+    stored:()=>JSON.parse(env.localStorage.getItem(key)),
+    find:label=>buttons().find(b=>b.getAttribute('aria-label')===label||b.textContent===label),
+    click(label){const b=this.find(label);assert.ok(b,'button '+label);return b.onclick();},
+    input:()=>descendants(view).find(el=>el.tagName==='INPUT'),
+    buttons};
+}
+const env0={window:{}};vm.runInNewContext(sources[0],env0);
+const {plans}=env0.window.LESSONS;
+const indexOf=lemma=>plans.findIndex(p=>p.vocabulary?.lemma===lemma);
+const otvorit=indexOf('otvoriť'),obliect=indexOf('obliecť');
+assert.ok(otvorit>=0 && obliect>=0);
+const base={events:[],rounds:{},assisted:[],speed:'normal',pause:3,threshold:2,seenSources:[]};
+
+// (a) A decision answered in an earlier session.
+const items=plans[otvorit].groups[0].items.map(x=>x.id);
+const stale={...base,rounds:{[otvorit+'/0']:{number:1,remaining:items.slice(1)}},
+  active:{pi:otvorit,gi:0,item:items[0],mode:'decision',answer:'Áno.',result:'Good',feedback:'Correct. Your answer: Áno. · Model answer: Áno.',
+    nextMode:'group',nextStep:0,reason:'Continue the shuffled group.',nextLabel:'Attempt the next exercise'}};
+{
+  const p=open({progress:stale});
+  assert.equal(p.heading(),'Vocabulary');
+  assert.ok(!p.text().includes('✓ Correct') && !p.text().includes('Your answer:'));
+  assert.ok(p.find('Continue learning: otvoriť'));
+  assert.equal(p.stored().active,null);
+  assert.ok(p.stored().bookmarks[otvorit]);
+  p.click('Continue learning: otvoriť');
+  assert.match(p.text(),/Listening assessment|Prepare the assessment question/);
+  assert.ok(!p.text().includes('✓ Correct') && !p.text().includes('Your answer:'));
+  assert.notEqual(p.stored().active.mode,'decision');
+}
+// (b) A preparation step.
+{
+  const p=open({progress:{...base,active:{pi:obliect,mode:'study',step:1}}});
+  assert.equal(p.heading(),'Vocabulary');
+  p.click('Continue learning: obliecť');
+  assert.ok(p.text().includes('Preparation · expression 2 of'));
+}
+// (c) An answered picture-practice example.
+{
+  const order=plans[obliect].matching.map((_,i)=>i);
+  const answered=index=>({...base,active:{pi:obliect,mode:'matching',order,index,options:[0,1],heard:true,choice:0}});
+  const first=open({progress:answered(0)});
+  assert.equal(first.heading(),'Vocabulary');
+  first.click('Continue learning: obliecť');
+  assert.ok(first.text().includes('Example 2 of'));
+  assert.ok(!first.text().includes('Your choice'));
+  const last=open({progress:answered(order.length-1)});
+  assert.equal(last.heading(),'Vocabulary');
+  last.click('Continue learning: obliecť');
+  assert.ok(last.text().includes('Preparation · expression 1 of'));
+}
+// (d) Continue learning on the word page.
+{
+  const p=open({progress:stale});
+  p.click('otvoriť');
+  p.click('Continue learning');
+  assert.ok(!p.text().includes('✓ Correct'));
+}
+// (e) A first visit.
+{
+  const p=open();
+  assert.equal(p.heading(),'Vocabulary');
+  assert.ok(!p.buttons().some(b=>b.textContent==='Continue learning'));
+}
+console.log('Opening on My vocabulary and continuing cases passed.');
+
+// Analyses are described in plain English, from the bundled sample and the full database.
+const lookup=async(p,word)=>{p.input().value=word;await p.click('Look up word');};
+(async()=>{
+  {
+    const p=open();
+    await lookup(p,'otvorili');
+    assert.ok(p.text().includes('Choose the intended analysis for otvorili.'));
+    const choices=p.buttons().filter(b=>b.textContent.startsWith('otvoriť · '));
+    assert.equal(choices.length,7);
+    for(const b of choices)assert.match(b.textContent,/^otvoriť · Verb · past tense · .+ \(VLdp[a-z]{2}\+\)$/);
+    const third='otvoriť · Verb · past tense · third person · plural · masculine animate · perfective (VLdpcm+)';
+    assert.ok(choices.some(b=>b.textContent===third));
+    p.click(third);
+    assert.ok(p.text().includes('Selected form: otvorili · Verb · past tense · third person · plural · masculine animate · perfective (VLdpcm+)'));
+  }
+  {
+    const found={aby:{aby:['OY']},by:{by:['TY']},on:{naň:['PFms4g']},Nitra:{nitre:['SSfs3:rq']}};
+    const fetch=async url=>{assert.ok(url.startsWith('/api/analysis?word='));return {ok:true,json:async()=>found};};
+    const p=open({protocol:'http:',fetch});
+    await lookup(p,'naň');
+    assert.ok(p.text().includes('Selected form: naň · Pronoun · singular · masculine animate · accusative case · fused with a preposition (PFms4g)'),p.text());
+    assert.ok(!p.text().includes('not described'));
+    p.click('My vocabulary');
+    await lookup(p,'Nitre');
+    assert.ok(p.text().includes('Selected form: nitre · Noun · singular · feminine · dative case · proper name · spelling or conversion error in the source (SSfs3:rq)'),p.text());
+    assert.ok(!p.text().includes('not described'));
+  }
+  console.log('Plain-English analyses from the bundled sample and the database passed.');
+})().catch(error=>{console.error(error);process.exitCode=1;});

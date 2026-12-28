@@ -10,6 +10,8 @@ options=webdriver.ChromeOptions()
 for arg in ['--headless','--no-sandbox','--disable-dev-shm-usage','--autoplay-policy=no-user-gesture-required']:options.add_argument(arg)
 d=webdriver.Chrome(options=options,service=Service('/usr/bin/chromedriver'))
 def click(label):d.find_element(By.XPATH,f"//button[normalize-space(.)='{label}']").click()
+def resume(lemma):d.find_element(By.CSS_SELECTOR,f'button[aria-label="Continue learning: {lemma}"]').click()
+def view():return d.find_element(By.ID,'view').text
 def play_prompt():
     # Simulated listener seeks through actual MP3s; the browser must still
     # dispatch both native ended events before the app accepts a response.
@@ -42,6 +44,7 @@ try:
     assert d.execute_script("return window.__sample.src").endswith(expected)
     voice.select_by_value('lili')
     d.refresh();assert Select(d.find_element(By.ID,'voice')).first_selected_option.get_attribute('value')=='lili'
+    resume('obliecť')
     d.find_element(By.CSS_SELECTOR,'#speeds input[value=normal]').click()
     d.execute_script("if(window.__voiceAudio)window.Audio=window.__voiceAudio")
     d.execute_script("window.__nativeAudio=Audio;window.Audio=function(url){return window.__clip=new window.__nativeAudio(url)}")
@@ -73,10 +76,11 @@ try:
         d.find_elements(By.CSS_SELECTOR,'button:has(img)')[0].click()
         feedback=d.find_element(By.ID,'view').text
         assert 'Correct answer:' in feedback and 'Your answer:' in feedback
-        d.refresh()
-        assert feedback==d.find_element(By.ID,'view').text,(feedback,d.find_element(By.ID,'view').text)
         if d.find_elements(By.XPATH,"//button[.='Next example']"):click('Next example')
     assert 'Picture practice complete.' in d.find_element(By.ID,'view').text
+    d.refresh();assert 'Your choice' not in view()
+    resume('obliecť')
+    assert 'Preparation · expression 1 of' in view() and 'Your choice' not in view()
     d.execute_script("localStorage.clear()");d.refresh();click('obliecť');click('Start learning')
     d.execute_script("window.__nativeAudio=Audio;window.Audio=function(url){return window.__clip=new window.__nativeAudio(url)}")
     Select(d.find_element(By.ID,'voice')).select_by_value('lili')
@@ -96,13 +100,13 @@ try:
     click(expected)
     assert db()['active']['feedback'].startswith('Correct.')
     d.refresh()
-    assert 'Your answer: '+expected in d.find_element(By.ID,'view').text
-    click('Attempt the next exercise')
+    assert 'Your answer: '+expected not in view()
+    resume('otvoriť')
     play_prompt()
     d.find_element(By.CSS_SELECTOR,'input[aria-label="Your Slovak answer"]').send_keys('moja odpoveď\n')
     assert 'moja odpoveď' in d.find_element(By.ID,'view').text
     d.refresh()
-    assert 'moja odpoveď' in d.find_element(By.ID,'view').text
+    assert 'moja odpoveď' not in view()
     d.get((root/'demo/mixed-deck/index.html').as_uri())
     driver=d.find_element(By.CSS_SELECTOR,'[data-question^="Ktorý muž"]')
     driver.find_element(By.CSS_SELECTOR,'button').click()

@@ -43,7 +43,98 @@ function coverage(group,events){
     remaining:ids.size-seen,attempts:results.length};
 }
 function cueFor(result){return {Good:'bell',Miss:'buzz'}[result];}
-if (typeof module !== 'undefined') module.exports = {assessRound,seenCounterexamples,typedResult,coverage,cueFor};
+// What Continue learning opens for a bookmarked exercise. An answered exercise
+// moves on to its next action, so an earlier result is never shown as new.
+function resumption(saved){
+  const pi=saved.pi;
+  if(saved.mode==='decision'){
+    const step=saved.nextStep;
+    switch(saved.nextMode){
+      case 'task':return {kind:'task',pi,gi:step,id:saved.taskId};
+      case 'question':return {kind:'question',pi,gi:step};
+      case 'study':return {kind:'study',pi,step};
+      default:return {kind:'group',pi,gi:step};
+    }
+  }
+  if(saved.mode==='matching' && Number.isInteger(saved.choice))
+    return saved.index+1<saved.order.length?{kind:'matching',pi,order:saved.order,index:saved.index+1}:{kind:'study',pi,step:0};
+  return {kind:'restore',active:saved};
+}
+// The bookmarked sequence among ids with the most recent event, as [] or [pi].
+function latestBookmark(ids,bookmarks,events){
+  const last=i=>events.findLastIndex(e=>e.pi===i);
+  const marked=ids.filter(i=>Object.hasOwn(bookmarks,i));
+  return marked.length?[marked.reduce((best,i)=>last(i)>last(best)?i:best)]:[];
+}
+// Slovak National Corpus (SNK) morphological tags in plain English, with the code
+// secondary. Meanings follow the publisher's tag tables,
+// https://korpus.sk/wp-content/uploads/uploaded/documents/databases/morfologicka_databaza/tagset-www.pdf,
+// and the tagset specification,
+// https://korpus.juls.savba.sk/attachments/publications/slovak_morpho_2012.pdf (sections 4.1, 5.3, 6.3, 6.5, 6.6).
+const caseNames=['nominative','genitive','dative','accusative','vocative','locative','instrumental'];
+const tagNames={
+  person:{a:'first person',b:'second person',c:'third person'},
+  number:{s:'singular',p:'plural'},
+  gender:{m:'masculine animate',i:'masculine inanimate',f:'feminine',n:'neuter',h:'any gender',o:'gender not specified (may include mixed groups)'},
+  case:Object.fromEntries(caseNames.map((name,i)=>[String(i+1),name+' case'])),
+  governed:Object.fromEntries(caseNames.map((name,i)=>[String(i+1),'governs the '+name+' case'])),
+  degree:{x:'positive degree',y:'comparative',z:'superlative'},
+  aspect:{d:'perfective',e:'imperfective',j:'perfective or imperfective'},
+  negation:{'+':'','-':'negative'},
+  form:{I:'infinitive',K:'',M:'imperative',H:'adverbial participle',L:'past tense',B:'future tense'},
+  variant:{u:'',v:'form with a final vowel'},
+  conditional:{Y:'conditional form'},
+  fused:{g:'fused with a preposition'},
+};
+// The indicative present form means present or future time depending on aspect.
+const presentForms={d:'present form with future meaning',e:'present tense',j:'present or future meaning, depending on the verb'};
+const wordClasses={S:'Noun',A:'Adjective',P:'Pronoun',N:'Numeral',V:'Verb',D:'Adverb',E:'Preposition',O:'Conjunction',T:'Particle',
+  J:'Interjection',R:'Reflexive pronoun (sa, si)',Y:'Conditional particle (by)',W:'Abbreviation',Z:'Punctuation',Q:'Unidentified word',
+  '#':'Non-word element','%':'Foreign-language citation','0':'Number written in digits'};
+const participles={k:'Active participle',t:'Passive participle'};
+const tagSuffixes={r:'proper name',q:'spelling or conversion error in the source'};
+// Reads each optional position in turn; returns the letters found and what is left.
+function readPositions(text,names){
+  return names.reduce(({letters,rest},name)=>Object.hasOwn(tagNames[name],rest.charAt(0))?
+    {letters:{...letters,[name]:rest.charAt(0)},rest:rest.slice(1)}:{letters,rest},{letters:{},rest:text});
+}
+const shown=(letters,names)=>names.map(name=>Object.hasOwn(letters,name)?tagNames[name][letters[name]]:'').filter(Boolean);
+const nominalOrder=['number','gender','case','degree'];
+// A reader for tags whose positions are shown in the order they are written.
+const inOrder=names=>rest=>{const read=readPositions(rest,names);return {parts:shown(read.letters,names),rest:read.rest};};
+const tagReaders={
+  nominal(rest,pos){
+    const paradigm=/^[A-Z]/.test(rest)?rest.charAt(0):'';
+    const read=readPositions(rest.slice(paradigm.length),['gender','number','case','degree',...(pos==='P'?['fused']:[])]);
+    return {parts:[...(paradigm==='D' && (pos==='P'||pos==='N')?['adverbial']:[]),...shown(read.letters,[...nominalOrder,'fused'])],rest:read.rest};
+  },
+  participle(rest){
+    const read=readPositions(rest,['gender','number','case','degree']);
+    return {parts:shown(read.letters,nominalOrder),rest:read.rest};
+  },
+  verb(rest){
+    const read=readPositions(rest,['form','aspect','number','person','gender','negation']);
+    const form=read.letters.form==='K'?[presentForms[read.letters.aspect]||'present form']:[];
+    return {parts:[...shown(read.letters,['form']),...form,...shown(read.letters,['person','number','gender','aspect','negation'])],rest:read.rest};
+  },
+  adverb:inOrder(['degree']),
+  preposition:inOrder(['variant','governed']),
+  conditional:inOrder(['conditional']),
+  none:inOrder([]),
+};
+const readerOf={S:'nominal',A:'nominal',P:'nominal',N:'nominal',G:'participle',V:'verb',D:'adverb',E:'preposition',O:'conditional',T:'conditional'};
+function describeTag(tag){
+  if(typeof tag!=='string' || !tag)return 'Analysis unverified';
+  const colon=tag.indexOf(':'),body=colon<0?tag:tag.slice(0,colon),suffix=colon<0?'':tag.slice(colon+1);
+  const pos=body.charAt(0),participle=pos==='G';
+  const name=participle?participles[body.charAt(1)]:wordClasses[pos];
+  if(!name)return 'Analysis not described ('+tag+')';
+  const read=tagReaders[readerOf[pos]||'none'](body.slice(participle?2:1),pos);
+  const parts=[name,...read.parts,...(read.rest?['other features not described']:[]),
+    ...[...suffix].map(letter=>tagSuffixes[letter]||'other features not described')];
+  return parts.join(' · ')+' ('+tag+')';
+}
+if (typeof module !== 'undefined') module.exports = {assessRound,seenCounterexamples,typedResult,coverage,cueFor,resumption,latestBookmark,describeTag};
 if (typeof window !== 'undefined') start(window.LESSONS);
 function start(data) {
   const {plans,policy}=data, storage='slovak-paths-'+(data.progressVersion||data.version);
@@ -199,6 +290,20 @@ function start(data) {
       db.bookmarks={...db.bookmarks,[a.pi]:{...a}};
     }
   }
+  function resume(i){
+    const saved=db.bookmarks?.[i];
+    if(!saved||!voiceAvailable(i))return;
+    const next=resumption(saved);
+    switch(next.kind){
+      case 'study':study(next.pi,next.step,'resumed');return;
+      case 'group':openGroup(next.pi,next.gi,'resumed');return;
+      case 'question':db.active={pi:next.pi,gi:next.gi,mode:'question-study',part:0};save();draw();return;
+      case 'task':taskStudy(next.pi,next.gi,next.id);return;
+      // Randomness stays here, outside the pure resumption.
+      case 'matching':db.active={pi:next.pi,mode:'matching',order:next.order,index:next.index,options:shuffled([0,1])};save();draw();return;
+      case 'restore':db.active={...next.active};save();draw();return;
+    }
+  }
   function wordState(lemma,ids=sequences(lemma)){
     const events=db.events.filter(e=>ids.includes(e.pi));
     if(events.some(e=>e.type==='decision' && e.decision==='Advance' && plans[e.pi].groups[e.gi]?.level==='transfer'))return 'Transfer assessment completed on available material';
@@ -239,7 +344,7 @@ function start(data) {
       if(analyses.length===1){select(analyses[0].lemma,analyses[0].tag);return;}
       if(!analyses.length){select(spelling,'');return;}
       node('p','Choose the intended analysis for '+spelling+'.',choices);
-      for(const {lemma,tag} of analyses)button(lemma+' · '+features(tag),()=>select(lemma,tag),choices);
+      for(const {lemma,tag} of analyses)button(lemma+' · '+describeTag(tag),()=>select(lemma,tag),choices);
     });
     input.onkeydown=e=>{if(e.key==='Enter')open.click();};
     const choices=node('div'),list=node('section');
@@ -250,19 +355,13 @@ function start(data) {
         if(!lemma.includes(q) && !Object.keys(lexicon()[lemma]||{}).some(f=>f.includes(q)))continue;
         const entry=(db.entries||[]).filter(e=>e.lemma===lemma).at(-1);
         button(lemma,()=>overview(lemma,entry?.form,entry?.tag),list);
-        node('span',wordState(lemma),list);node('br',undefined,list);
+        node('span',wordState(lemma),list);
+        for(const i of latestBookmark(sequences(lemma),db.bookmarks||{},db.events))
+          button('Continue learning',()=>resume(i),list,true).setAttribute('aria-label','Continue learning: '+lemma);
+        node('br',undefined,list);
       }
     }
     input.oninput=()=>{choices.replaceChildren();filter();};filter();button('Inspect progress',history);
-  }
-  function features(tag){
-    const names={'VId+':'Perfective infinitive',Eu7:'Preposition · instrumental',Eu4:'Preposition · accusative',
-      SSfs4:'Noun · feminine singular accusative',SSfp7:'Noun · feminine plural instrumental',
-      'VKdpa+':'Perfective verb · first person plural', 'VLdpcm+':'Past · third person plural masculine animate'};
-    const participle=/^VLdp([abc])([hmifno])\+$/.exec(tag);
-    if(participle)names[tag]='Past · '+({a:'first',b:'second',c:'third'}[participle[1]])+' person plural'+
-      ({m:' · masculine animate',i:' · masculine inanimate',f:' · feminine',n:' · neuter'}[participle[2]]||'');
-    return (names[tag]?names[tag]+' · ':'')+(tag||'Analysis unverified');
   }
   function overview(lemma,form,tag){
     remember();db.active={mode:'overview',lemma,form:form||'',tag:tag||''};save();draw();
@@ -284,7 +383,7 @@ function start(data) {
     const deckMatches=decks.filter(d=>d.form===form && (!raw||d.features===raw));
     for(const d of deckMatches){
       node('p',d.source.text);node('small',d.source.edition+' · '+d.source.locator);
-      node('p',d.form+' · '+d.features+' · contrast: '+d.contrast);
+      node('p',d.form+' · '+describeTag(d.features)+' · contrast: '+d.contrast);
       const clips=node('details');node('summary','Practise this deck group · '+d.numbers.length+' clips',clips);
       for(const n of d.numbers){const link=node('a','Clip '+n,clips);link.href='../'+d.deck+'/index.html#clip-'+n;node('span',' ',clips);}
     }
@@ -293,16 +392,16 @@ function start(data) {
     if(!cells.some(([f,t])=>f===form && (!raw||t===raw)))cells.unshift([form,raw]);
     for(const [f,t] of cells){
       const available=ids.some(i=>targets[i].form===f && targets[i].tag===t)||decks.some(d=>d.form===f && d.features===t);
-      const option=node('option',f+' · '+features(t)+' · '+(available?'learning material':'identified · awaiting exercises'),picker);
+      const option=node('option',f+' · '+describeTag(t)+' · '+(available?'learning material':'identified · awaiting exercises'),picker);
       option.value=JSON.stringify([f,t]);
       if(f===form && (t===raw||(!raw && t===(entry?.tag||decks[0]?.features))))option.selected=true;
     }
     picker.onchange=()=>overview(lemma,...JSON.parse(picker.value));
-    node('small',data.inventory?.edition||'Source not recorded');node('p','Selected form: '+form+' · '+features(raw||matching.map(i=>targets[i].tag)[0]||deckMatches[0]?.features));
+    node('small',data.inventory?.edition||'Source not recorded');node('p','Selected form: '+form+' · '+describeTag(raw||matching.map(i=>targets[i].tag)[0]||deckMatches[0]?.features));
     for(const i of matching){
       const p=plans[i],saved=db.bookmarks?.[i];
       node('h3',p.name);node('p',wordState(lemma,[i]));
-      if(saved)button('Continue learning',()=>{if(voiceAvailable(i)){db.active={...saved};save();draw();}},view,true);
+      if(saved)button('Continue learning',()=>resume(i),view,true);
       button('Start learning',()=>study(i),view,!saved);
       if(!p.groups.length)node('p','Picture practice is available. Reviewed comprehension assessment is awaiting material.');
       const completed=new Set(db.events.filter(e=>e.type==='decision' && e.pi===i && e.decision==='Advance').map(e=>e.gi));
@@ -645,5 +744,6 @@ function start(data) {
     $(id).value=db[field];$(id).onchange=()=>{const n=Number($(id).value);if(Number.isFinite(n)&&n>=min&&n<=max){db[field]=n;log('setting',{field,value:n});}else $(id).value=db[field];};
   }
   $('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:data.version,...db},null,2)],{type:'application/json'}));a.download='listening-history.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
-  draw();
+  // Always open on My vocabulary; home() keeps any unfinished exercise as a bookmark.
+  home();
 }

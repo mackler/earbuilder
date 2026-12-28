@@ -18,7 +18,7 @@ with tempfile.TemporaryDirectory() as tmp:
             field=d.find_element(By.CSS_SELECTOR,'input[lang=sk]');field.send_keys(text+'\n')
         def view():return d.find_element(By.ID,'view').text
         d.get((root/'demo/listening-paths/index.html').as_uri())
-        enter('rukami');assert 'ruka' in view() and 'SSfp7' in view()
+        enter('rukami');assert 'ruka' in view() and 'SSfp7' in view() and 'instrumental case' in view()
         click('My vocabulary');enter('otvoríme');assert 'No exercise sequence' in view()
         click('Request learning material')
         path=Path(tmp)/'word-request.json'
@@ -29,7 +29,7 @@ with tempfile.TemporaryDirectory() as tmp:
         assert json.loads(subprocess.check_output(cmd))['id']==packet['id']
         click('My vocabulary');enter('otvorili')
         assert 'Choose the intended analysis' in view()
-        d.find_element(By.XPATH,"//button[contains(.,'VLdpcm+')]").click()
+        d.find_element(By.XPATH,"//button[contains(.,'third person · plural · masculine animate')]").click()
         click('Start learning');click('Expand expression');click('Word overview');click('Continue learning')
         assert 'expression 2 of' in view()
         click('Practice with short sentences')
@@ -45,6 +45,7 @@ with tempfile.TemporaryDirectory() as tmp:
         assert 'Level completed' in view()
         click('Continue to a more difficult level');assert 'Prepare the assessment question' in view() or 'Listening assessment' in view()
         click('Word overview');assert 'level completed' in view()
-        d.refresh();assert 'level completed' in view()
+        d.refresh();assert 'Look up word' in view()
+        click('otvoriť');assert 'level completed' in view()
         click('My vocabulary');assert 'ruka' in view()
         print('Form lookup, ambiguity, construction import, resume, five-permutation advancement and persisted coverage passed.')
