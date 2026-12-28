@@ -1,0 +1,4 @@
+# piper-tts: Piper speech synthesis and its piper command; source PyPI; licence GPL-3.0-or-later (PyPI metadata).
+piper-tts==1.9.2
+# onnxruntime: CPU inference for Piper and Regulus; source PyPI; licence MIT License (PyPI metadata).
+onnxruntime==1.32.0

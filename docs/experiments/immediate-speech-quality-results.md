@@ -24,6 +24,21 @@ make -C builder build
 VOCAB_CORE="$PWD/builder/.build/vocab-core" PYTHONPATH=builder python3 builder/scaffold/install_voice.py
 ```
 
+**Update 2026-12-28: current commands.** The image now carries Piper, ONNX Runtime, NumPy and SciPy in its system Python, and the models live in the checkout's gitignored `data/` directory (see [Source data, models and voices](../../builder/README.md#source-data-models-and-voices)). Run from the repository root:
+
+```sh
+python3 builder/source_data.py fetch lili-model lili-config
+python3 builder/scaffold/fetch_regulus.py
+OPENBLAS_NUM_THREADS=1 python3 builder/scaffold/regulus_preview.py "$(python3 builder/source_data.py path regulus)"
+OPENBLAS_NUM_THREADS=1 python3 builder/scaffold/regulus_delivery.py "$(python3 builder/source_data.py path regulus)" slow
+OPENBLAS_NUM_THREADS=1 python3 builder/scaffold/regulus_delivery.py "$(python3 builder/source_data.py path regulus)" words
+python3 builder/scaffold/master_preview.py
+make -C builder build
+VOCAB_CORE="$PWD/builder/.build/vocab-core" PYTHONPATH=builder python3 builder/scaffold/install_voice.py
+```
+
+To regenerate the Lili recordings too, run `python3 builder/scaffold/synthesize.py builder/demo/listening-paths python3 "$(python3 builder/source_data.py path lili-model)"` before mastering and installing Regulus. The text above records the commands as they were run.
+
 After listening approval, passing `--all` to the renderers extends coverage to the remaining paths. Re-run the installer to expose newly complete paths.
 
 ## Remote and additional local options

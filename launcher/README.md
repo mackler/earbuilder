@@ -88,6 +88,12 @@ tag is local and never pushed. The image is built `FROM claude-code-base`,
 which is shared with Interloq's own development container and is not changed
 here. `build` runs only when asked for; no other command builds the image.
 
+Besides GHC and Pillow for the suite, the image carries the media tools
+(ffmpeg, NumPy, SciPy, SoundFile, ONNX and the Piper and ONNX Runtime pins in
+`container/python-requirements.txt`) and the hand-run browser checks'
+Chromium, chromedriver and Selenium; see
+[Rebuilding the image](../builder/README.md#rebuilding-the-image-on-the-host).
+
 With no container and no image, the launcher refuses to create a container:
 it prints `run earbuilder build first`, does nothing and exits with status 1,
 instead of letting `docker run` try to pull a tag that is never published.

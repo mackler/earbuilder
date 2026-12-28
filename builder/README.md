@@ -21,16 +21,97 @@ The initialization result lists the deck IDs. Each numbered exercise in the loca
 "$app" --home "$store" progress DECK_ID
 ```
 
+## Source data, models and voices
+
+Downloaded source data, models and voices live in `data/` at the checkout root. The directory is gitignored and, unlike `/tmp`, survives a container recreate. Set `EARBUILDER_DATA` to an absolute path to use another directory; a relative value is refused. Each source has its own subdirectory: `morphology/`, `kaikki/`, `ud-slovak-snk-r2.15/`, `piper/` and `regulus/`.
+
+```sh
+python3 builder/source_data.py fetch
+python3 builder/source_data.py list
+python3 builder/source_data.py path ud-snk-dev
+```
+
+`fetch` downloads every source, or only the IDs given after it, and prints one JSON line per source. A file whose SHA-256 already matches is skipped without network access. A download whose checksum differs is reported as `mismatch`, leaves any existing file untouched and exits 1; the manifest is never re-pinned automatically, because accepting a new upstream snapshot (for example Kaikki's unversioned extract) is the owner's provenance decision. `list` shows whether each file is present, missing or mismatched, without network access. `path ID` prints a source's absolute path; `path regulus` prints the Regulus directory.
+
+[source-data.json](source-data.json) is the record of each source's URL, version, checksum, licence and provenance:
+
+| ID | File | Version | Licence | Provenance |
+|---|---|---|---|---|
+| `morphology` | `morphology/ma-2015-02-05.txt.xz` | download of 2015-02-05 | The publisher states research use only and lists AGPLv3, CC BY-SA 4.0 and GFDL 1.3; this tension awaits clarification. | [JÚĽŠ SAV](https://korpus.sk/en/corpora-and-databases/databases/morphology-database/) |
+| `kaikki` | `kaikki/kaikki.org-dictionary-Slovak.jsonl` | postprocessed extract from the enwiktionary dump of 2026-10-01 (unversioned URL) | Wiktionary entries CC BY-SA/GFDL; embedded quotations may have other terms. | [Kaikki](https://kaikki.org/dictionary/Slovak/index.html) |
+| `ud-snk-dev`, `ud-snk-test`, `ud-snk-train` | `ud-slovak-snk-r2.15/sk_snk-ud-{dev,test,train}.conllu` | r2.15 | CC BY-SA 4.0; Gajdošová, Šimková et al.; UD conversion Daniel Zeman. | [UD Slovak-SNK](https://github.com/UniversalDependencies/UD_Slovak-SNK/tree/r2.15) |
+| `lili-model`, `lili-config` | `piper/sk_SK-lili-medium.onnx` and its `.json` configuration | piper-voices revision `6f75de497640247e030d7607ac2a5fe335b6f8e9` | The model card identifies a CC0 dataset and an English base-model lineage; verify the terms independently before distribution. | [Model card](https://huggingface.co/rhasspy/piper-voices/blob/6f75de497640247e030d7607ac2a5fe335b6f8e9/sk/sk_SK/lili/medium/MODEL_CARD) |
+
+The Regulus voice (v5.2, revision `c0f0aadf7f67f6dc06e784477dabe6b566d8b0aa`, by mmmhusto, CC BY-SA 4.0, about 115 MiB) is fetched separately into `data/regulus/`:
+
+```sh
+python3 builder/scaffold/fetch_regulus.py
+```
+
+It writes a completion marker recording every installed file's digest and skips the download when the marker, the four pinned graph fingerprints and every recorded digest still match. A directory argument overrides the default. The renderers take the directory as their first argument, for example `python3 builder/scaffold/regulus_preview.py "$(python3 builder/source_data.py path regulus)"`.
+
+Piper (`piper-tts`) and ONNX Runtime are pinned in [container/python-requirements.txt](../container/python-requirements.txt) and installed into the image's system Python, together with Debian's ffmpeg, NumPy, SciPy, SoundFile and ONNX. The separate Piper environment under `/tmp` is retired; `--piper-python /usr/bin/python3` and plain `python3` replace it.
+
+### Rebuilding the image (on the host)
+
+The image is built from `container/Dockerfile` on the host, not inside the container. After a change to it, the owner runs on the host:
+
+```sh
+earbuilder build
+```
+
+Then, once no agent is working in the container:
+
+```sh
+docker stop interloq-earbuilder
+docker rm interloq-earbuilder
+earbuilder start
+```
+
+Then, in the new container, before running the suite:
+
+```sh
+python3 builder/scaffold/check_toolchain.py
+python3 builder/source_data.py fetch
+python3 builder/scaffold/fetch_regulus.py
+make -C builder test
+```
+
+`check_toolchain.py` prints `toolchain ok`, or lists each missing tool, module or pinned version and exits 1. It is run by hand and is not part of `make -C builder test`.
+
+### Replaying older experiments
+
+The experiment programs and write-ups under `experiments/` and `docs/` are frozen research records and still name their inputs under `/tmp`. After each container recreate, and before replaying one of them, run this from anywhere inside the checkout. It fetches or verifies the data, then links the historical `/tmp` names to the files under `data/` and the retired Piper environment to the image's Python and `piper` command:
+
+```sh
+set -e
+sd="$(git rev-parse --show-toplevel)/builder/source_data.py"
+python3 "$sd" fetch
+ln -sfn "$(python3 "$sd" path morphology)" /tmp/vocab-ma.xz
+ln -sfn "$(python3 "$sd" path ud-snk-dev)" /tmp/vocab-ud215.conllu
+ln -sfn "$(python3 "$sd" path ud-snk-dev)" /tmp/strategy-dev.conllu
+ln -sfn "$(python3 "$sd" path ud-snk-test)" /tmp/vocab-ud215-test.conllu
+ln -sfn "$(python3 "$sd" path ud-snk-train)" /tmp/vocab-ud215-train.conllu
+ln -sfn "$(python3 "$sd" path kaikki)" /tmp/vocab-kaikki.jsonl
+ln -sfn "$(python3 "$sd" path lili-model)" /tmp/sk_SK-lili-medium.onnx
+ln -sfn "$(python3 "$sd" path lili-config)" /tmp/sk_SK-lili-medium.onnx.json
+mkdir -p /tmp/vocab-piper-env/bin
+ln -sfn /usr/bin/python3 /tmp/vocab-piper-env/bin/python
+ln -sfn "$(command -v piper)" /tmp/vocab-piper-env/bin/piper
+```
+
+The links are lost on a recreate; re-running the snippet restores them in seconds, because the fetch skips files whose checksum matches. Slovak WordNet, Tatoeba, the UDPipe model and the dramatic PDFs are not in the manifest; fetch them as their write-ups describe. Never download to a linked name: a `curl -o` to one of these names writes through the link into `data/` and replaces the checksum-verified file with an unverified download, and `uv venv` or `uv pip install` for `/tmp/vocab-piper-env` would rebuild the retired environment by hand instead of using the image's pinned tools.
+
 ## Enter a new word with an intelligent agent
 
-1. Load the local Slovak Morphological Database for your lemma. Inspect the spellings and original tags. Optionally run `senses noha /tmp/vocab-kaikki.jsonl` for published sense IDs, glosses and dictionary example fragments. Use these fragments in a subsequent source search. Select the sense yourself or ask your agent to propose senses with dictionary evidence. The application does not invent a sense inventory. You may create a request without the data file and label an unknown feature explicitly.
+1. Load the local Slovak Morphological Database for your lemma. Inspect the spellings and original tags. Optionally run `senses noha "$(python3 builder/source_data.py path kaikki)"` for published sense IDs, glosses and dictionary example fragments. Use these fragments in a subsequent source search. Select the sense yourself or ask your agent to propose senses with dictionary evidence. The application does not invent a sense inventory. You may create a request without the data file and label an unknown feature explicitly.
 2. Retrieve occurrences from local Slovak CoNLL-U or enter authorized published material. Use edition, locator, original wording and usage basis. For a screenplay, distinguish an original Slovak script from dubbing and captions. Only approved source categories are accepted. For ordinary text, import one complete utterance at a time. The fragment search finds query words in order, including intervening words.
 3. Create a request. The output supplies the selected target, source IDs and texts, picture IDs, repair budget and proposal schema. `packet REQUEST_ID` refreshes source choices after additional retrieval. A default request permits four distinct submissions. `stop REQUEST_ID REASON` records an abstention. An infeasible target stays visible in coverage.
 4. Give the packet to your local Codex session, together with the strategy and failure catalogues. Ask it to return a single proposal file. Give it only material authorized for that model context. Offline file interchange has no provider or API-key dependency.
 
 ```sh
-"$app" --home "$store" inventory noha /tmp/vocab-ma.xz
-"$app" --home "$store" retrieve /tmp/strategy-dev.conllu 'UD Slovak-SNK r2.15 dev' 'CC BY-SA 4.0; Gajdošová, Šimková et al.; UD conversion Daniel Zeman' noha nôh
+"$app" --home "$store" inventory noha "$(python3 builder/source_data.py path morphology)"
+"$app" --home "$store" retrieve "$(python3 builder/source_data.py path ud-snk-dev)" 'UD Slovak-SNK r2.15 dev' 'CC BY-SA 4.0; Gajdošová, Šimková et al.; UD conversion Daniel Zeman' noha nôh
 "$app" --home "$store" search 'upchatie cievy'
 "$app" --home "$store" request noha nôh 'dolná končatina človeka' NOUN SSfp2 > request.json
 "$app" --home "$store" submit proposal.json
@@ -63,10 +144,10 @@ The answer file is an object mapping each blind ID to a string. The judgment con
 
 ## Render and practice
 
-Use a new output directory. Supply one or more reviewed revision IDs. Local Piper requires a Slovak model and its adjacent JSON configuration. The previously tested adapter runs one inference thread. With its isolated Python installed under /tmp, invoke the application using system Python (which supplies Pillow) and let the adapter find the Piper interpreter on PATH.
+Use a new output directory. Supply one or more reviewed revision IDs. Local Piper requires a Slovak model and its adjacent JSON configuration. The previously tested adapter runs one inference thread. Piper and ONNX Runtime are installed in the image's system Python, which also supplies Pillow, so the adapter runs with the same `python3`. Fetch the Lili voice first (see [Source data, models and voices](#source-data-models-and-voices)).
 
 ```sh
-PATH="/tmp/vocab-piper-env/bin:$PATH" /usr/bin/python3 builder/vocab --home "$store" deck my-listening REVISION --pause 4 --piper experiments/slice/piper_cpu.py --voice /tmp/sk_SK-lili-medium.onnx
+builder/vocab --home "$store" deck my-listening REVISION --pause 4 --piper experiments/slice/piper_cpu.py --voice "$(python3 builder/source_data.py path lili-model)"
 xdg-open my-listening/index.html
 ```
 
@@ -74,7 +155,7 @@ The deck output contains individual MP3s, anonymous images and a static shuffled
 
 ## Developer verification and design
 
-GNU/Linux, GHC 9.4.8 with bundled packages, system Python 3 with Pillow and Mutagen (audio regression tests), GNU Make and FFmpeg were used. Synthesis also needs Piper 1.9.2, ONNX Runtime and local voice assets. See the [offline asset instructions](../docs/feasibility/offline.md) and [treebank source](https://github.com/UniversalDependencies/UD_Slovak-SNK/tree/r2.15). Existing decks require only an MP3-capable browser.
+GNU/Linux, GHC 9.4.8 with bundled packages, system Python 3 with Pillow and Mutagen (audio regression tests), GNU Make and FFmpeg were used. Synthesis also needs Piper 1.9.2, ONNX Runtime and local voice assets; the image provides the first two and [Source data, models and voices](#source-data-models-and-voices) fetches the assets. The [offline feasibility pilot](../docs/feasibility/offline.md) remains the historical record. See also the [treebank source](https://github.com/UniversalDependencies/UD_Slovak-SNK/tree/r2.15). Existing decks require only an MP3-capable browser.
 
 ```sh
 make -C builder test
@@ -82,7 +163,7 @@ export VOCAB_CORE="$PWD/builder/.build/vocab-core"
 python3 builder/demo/prepare.py /tmp/fresh-builder-store /tmp/fresh-builder-materials
 ```
 
-The preparation script uses the real CLI with fresh requests and revisions. It needs the two local input files shown above or VOCAB_MORPH and VOCAB_UD overrides. It stops at blind packets. Historical model verdicts are preserved in the example store. They are never silently copied into a fresh evaluation. The vehicle repair script expects the rejected first visual proposal and creates a new frozen revision for another independent evaluation.
+The preparation script uses the real CLI with fresh requests and revisions. By default it reads the morphology database and the UD dev split from the data directory (`python3 builder/source_data.py fetch morphology ud-snk-dev`); VOCAB_MORPH and VOCAB_UD each override one of the two paths. It stops at blind packets. Historical model verdicts are preserved in the example store. They are never silently copied into a fresh evaluation. The vehicle repair script expects the rejected first visual proposal and creates a new frozen revision for another independent evaluation.
 
 Core.hs defines and checks target, exercise, family, control, group and partial solvers. Lifecycle.hs adjudicates typed review evidence; Main.hs exposes the Haskell core. interchange.py validates versioned JSON and transports typed values; source and media adapters isolate external I/O. The vocab shell locks and atomically updates one local manifest. The optional compiled core avoids launching runghc repeatedly. proposal-v1.schema.json is emitted by the same definition used to validate input. Tests exercise the public CLI and pure gates. [Architecture decision](../docs/decisions/ADR-004-experimental-authoring.md) · [Milestone evidence and limitations](../docs/experiments/experimental-vocabulary-builder-results.md)
 
@@ -90,7 +171,7 @@ Core.hs defines and checks target, exercise, family, control, group and partial 
 
 Open the [progressive listening player](demo/listening-paths/index.html) in a local browser. Choose **Getting dressed**, **Relative position** or **Starting operations**. Click **Hear expression**, then **Hear contrast**. Continue to a longer expression when ready. Read the coat panels from left to right as the start and end of one action. The authentic coat group introduces its question in spoken chunks with English meanings before the trials. The **Practice with short sentences** button starts twelve shuffled trials for clothing and five for the other paths. You can go straight to an authentic group or return to a shorter expression.
 
-In preparation, **Show Slovak** reveals the complete expression or contrast currently selected. Click **Hide Slovak** to conceal it. Meaning toggles the English translation of the whole selected expression. **Slow with pauses** asks the voice to phrase the words distinctly during synthesis at its Slow rate. A single word uses the identical Slow file. For new exports, install Piper’s alignment support in the Piper interpreter (ONNX 1.18.0 was tested). The shipped deck needs only a browser. The downloadable complete exercise uses normal speed. Adjacent preparation steps may grow by up to three words in length.
+In preparation, **Show Slovak** reveals the complete expression or contrast currently selected. Click **Hide Slovak** to conceal it. Meaning toggles the English translation of the whole selected expression. **Slow with pauses** asks the voice to phrase the words distinctly during synthesis at its Slow rate. A single word uses the identical Slow file. For new exports, Piper’s alignment support needs ONNX, which the image installs from Debian (1.17.0; 1.18.0 was tested). The shipped deck needs only a browser. The downloadable complete exercise uses normal speed. Adjacent preparation steps may grow by up to three words in length.
 
 Use **Speaking voice** to choose Regulus or Piper Lili for any of the three listening paths. The selected voice supplies the statements, questions, answers and downloadable exercises. An unavailable voice or rate is identified in the player. The [speech comparison](demo/speech-comparison/index.html) lets you hear the same words in two voices and rate clarity, naturalness and volume separately for each voice and delivery. [Listening results and regeneration instructions](../docs/experiments/immediate-speech-quality-results.md)
 
@@ -107,12 +188,12 @@ Keep content-addressed PNGs in a sibling media directory (first 20 hexadecimal c
 ```sh
 make -C builder test
 export VOCAB_CORE="$PWD/builder/.build/vocab-core"
-builder/vocab --home "$store" sequence-build builder/demo/listening-paths/sequences.json my-paths --piper-python /tmp/vocab-piper-env/bin/python --voice /tmp/sk_SK-lili-medium.onnx --pause 4
+builder/vocab --home "$store" sequence-build builder/demo/listening-paths/sequences.json my-paths --piper-python /usr/bin/python3 --voice "$(python3 builder/source_data.py path lili-model)" --pause 4
 xdg-open my-paths/index.html
 builder/vocab --home "$store" sequence-history ~/Downloads/listening-history.json
 ```
 
-The new release suite requires Node.js for the portable policy regressions. The optional real-browser simulation uses system Python with Selenium, Chromium and chromedriver: `python3 builder/scaffold/browser_smoke.py`. It uses a temporary browser profile and simulated responses. [Evidence and limits](../docs/experiments/progressive-auditory-results.md)
+The new release suite requires Node.js for the portable policy regressions. The optional real-browser simulations use system Python with Selenium, Chromium and chromedriver, which the image provides: `python3 builder/scaffold/browser_smoke.py`, `interface_smoke.py`, `word_smoke.py` and `audition_smoke.py` in the same directory. Run them by hand in the container; they stay outside `make -C builder test`. They use a temporary browser profile and simulated responses. [Evidence and limits](../docs/experiments/progressive-auditory-results.md)
 
 ### Release a sequence for assessment
 
@@ -126,6 +207,6 @@ After an answer, the result badge, submitted answer and model answer stay availa
 
 Open [My Slovak vocabulary](demo/listening-paths/index.html). Enter *otvorili*, select the third-person plural masculine animate reading, then choose **Start learning**. **Word overview** returns to the form inventory and **Continue learning** restores your place. For a missing form such as *otvoríme*, choose **Request learning material**. Import the downloaded JSON with `builder/vocab request-file word-request.json`. The CLI returns the normal authoring packet or records a pending linguistic investigation. Existing submit, review and stop commands still handle proposals, revisions and abstentions.
 
-The file player bundles a research extract for nine headwords. For lookup beyond that sample, run `python3 builder/word_catalog.py /path/to/ma-2015-02-05.txt.xz` and open the localhost address it prints. That mode searches the full local Slovak Morphological Database for both lemmas and encountered spellings. No audio rendering is required. Browser storage is local to the player address; use the same address to resume.
+The file player bundles a research extract for nine headwords. For lookup beyond that sample, run `python3 builder/word_catalog.py "$(python3 builder/source_data.py path morphology)"` and open the localhost address it prints. That mode searches the full local Slovak Morphological Database for both lemmas and encountered spellings. No audio rendering is required. Browser storage is local to the player address; use the same address to resume.
 
 Coverage belongs to a particular sense and form. The factory example has reviewed groups at two levels. Its final group has no unfamiliar-sentence assessment. Selecting a different form may lead to a construction request even after completing both groups. A deck link opens the numbered clip directly; the older decks still use their own progress records.
