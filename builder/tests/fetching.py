@@ -1,4 +1,4 @@
-import hashlib,io,json,os,subprocess,sys,tempfile,unittest
+import hashlib,io,json,os,subprocess,sys,tempfile,threading,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import source_data as sd
@@ -183,6 +183,11 @@ def unreadable(test,path):
     path.chmod(0o000);test.addCleanup(lambda:path.exists() and path.chmod(0o600))
     test.assertFalse(os.access(path,os.R_OK),'the test must not run as root')
 
+def unsearchable(test,directory,inside):
+    """Make directory mode 0o600 (readable, not searchable) for the test; restored to 0o700 in cleanup."""
+    directory.chmod(0o600);test.addCleanup(lambda:directory.exists() and directory.chmod(0o700))
+    test.assertFalse(os.access(inside,os.R_OK),'the test must not run as root')
+
 class Failures(unittest.TestCase):
     """Filesystem failures are per-source outcomes, never tracebacks (W1-R1-1-2)."""
     setUp=Cli.setUp;origin=Cli.origin;write_manifest=Cli.write_manifest;run_cli=Cli.run_cli
@@ -230,6 +235,51 @@ class Failures(unittest.TestCase):
         self.assertIsInstance(no_raise(self,sd.file_sha256,path),sd.Unreadable)
     def test_file_sha256_missing(self):
         self.assertIsNone(sd.file_sha256(self.dir/'absent'))
+    def test_file_sha256_unsearchable_directory(self):
+        path=self.dir/'locked/a.bin';path.parent.mkdir();path.write_bytes(b'A')
+        unsearchable(self,path.parent,path)
+        self.assertIsInstance(no_raise(self,sd.file_sha256,path),sd.Unreadable)
+    def test_file_sha256_link_loop(self):
+        path=self.dir/'loop.bin';os.symlink('loop.bin',path)
+        self.assertIsInstance(no_raise(self,sd.file_sha256,path),sd.Unreadable)
+    def test_file_sha256_under_a_file(self):
+        (self.dir/'blocker').write_bytes(b'x')
+        self.assertIsNone(sd.file_sha256(self.dir/'blocker/x'))
+    def test_file_sha256_directory(self):
+        self.assertIsNone(sd.file_sha256(self.dir))
+    def locked(self):
+        m=self.manifest_with('locked/a.bin')
+        target=self.data/'locked/a.bin';target.parent.mkdir(parents=True);target.write_bytes(b'A')
+        unsearchable(self,target.parent,target)
+        return m,target
+    def test_fetch_unsearchable_directory(self):
+        m,target=self.locked()
+        result,lines=self.run_cli(m,'fetch')
+        target.parent.chmod(0o700)
+        self.check(result,lines,1,[('a','failed'),('b','fetched')])
+        self.assertTrue(lines[0]['detail'])
+        self.assertTrue((self.data/'b/b.bin').exists())
+        self.assertEqual(target.read_bytes(),b'A')
+    def test_list_unsearchable_directory(self):
+        m,_=self.locked()
+        result,lines=self.run_cli(m,'list')
+        self.check(result,lines,0,[('a','unreadable'),('b','missing')])
+        self.assertTrue(lines[0]['detail'])
+    def loop(self):
+        m=self.manifest_with('loop.bin')
+        self.data.mkdir();target=self.data/'loop.bin';os.symlink('loop.bin',target)
+        return m,target
+    def test_fetch_link_loop(self):
+        m,target=self.loop()
+        result,lines=self.run_cli(m,'fetch')
+        self.check(result,lines,1,[('a','failed'),('b','fetched')])
+        self.assertTrue(lines[0]['detail'])
+        self.assertTrue(target.is_symlink());self.assertEqual(os.readlink(target),'loop.bin')
+    def test_list_link_loop(self):
+        m,_=self.loop()
+        result,lines=self.run_cli(m,'list')
+        self.check(result,lines,0,[('a','unreadable'),('b','missing')])
+        self.assertTrue(lines[0]['detail'])
 
 class RealManifest(unittest.TestCase):
     def test_real_manifest(self):
@@ -351,6 +401,26 @@ class Regulus(unittest.TestCase):
         self.assertEqual(self.first(),'fetched')
         unreadable(self,self.root/'tts_slovak/__init__.py')
         self.assertFalse(no_raise(self,fr.is_complete,self.root,FAKE_PRINTS,FAKE_INVENTORY))
+    def test_unsearchable_web(self):
+        self.assertEqual(self.first(),'fetched')
+        unsearchable(self,self.root/'web',self.root/'web/text.onnx')
+        self.assertFalse(no_raise(self,fr.is_complete,self.root,FAKE_PRINTS,FAKE_INVENTORY))
+    def test_unsearchable_loader_directory(self):
+        self.assertEqual(self.first(),'fetched')
+        unsearchable(self,self.root/'tts_slovak',self.root/'tts_slovak/__init__.py')
+        self.assertFalse(no_raise(self,fr.is_complete,self.root,FAKE_PRINTS,FAKE_INVENTORY))
+    def test_fetch_leaves_a_file_in_an_unsearchable_directory(self):
+        lock=threading.Lock();count=[0];loader_dir=self.root/'tts_slovak'
+        def download(name,path):
+            self.download(name,path)
+            with lock:
+                count[0]+=1
+                if count[0]==len(FAKE_INVENTORY):
+                    loader_dir.chmod(0o600);self.addCleanup(lambda:loader_dir.exists() and loader_dir.chmod(0o700))
+        out=self.fetch(download=download)
+        self.assertFalse(os.access(loader_dir/'__init__.py',os.R_OK),'the test must not run as root')
+        loader_dir.chmod(0o700)
+        self.assertEqual(out,'failed');self.no_marker()
     def test_listing_differs_from_inventory(self):
         out=self.fetch(lambda:[n for n in fake_list() if n!='tts_slovak/frontend.py'])
         self.assertEqual(out,'mismatch');self.assertEqual(self.downloaded,[]);self.no_marker()
