@@ -1,5 +1,6 @@
 """Blind Claude Code assessments through the fake agent. Synthetic fixtures only."""
 import copy,json,os,sys,tempfile,unittest
+from unittest import mock
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent));sys.path.insert(0,str(HERE))
@@ -22,7 +23,7 @@ class Assessments(unittest.TestCase):
         self.fixture=self.root/'fixture.json';self.fixture.write_text('{}')
         self.env=dict(os.environ)
         os.environ.update(VOCAB_CLAUDE=str(HERE/'fixtures/fake_claude.py'),FAKE_AGENT_LOG=str(self.log),FAKE_AGENT_FIXTURE=str(self.fixture))
-        for k in ('FAKE_AGENT_EXIT','FAKE_AGENT_EXIT_PURPOSE'):os.environ.pop(k,None)
+        for k in ('FAKE_AGENT_EXIT','FAKE_AGENT_EXIT_PURPOSE','FAKE_AGENT_SESSION'):os.environ.pop(k,None)
         self.plan=synthetic_plan()
     def tearDown(self):
         os.environ.clear();os.environ.update(self.env);self.tmp.cleanup()
@@ -50,6 +51,14 @@ class Assessments(unittest.TestCase):
         self.assertEqual(len(record['evidence']),2)
         for path in record['evidence']:self.assertTrue(Path(path).is_file())
         self.assertEqual(record['assessmentId'],a.assessment_id(self.plan,self.plan['groups'][0]))
+
+    def test_blank_session_never_judged(self):
+        os.environ['FAKE_AGENT_SESSION']=''
+        r=self.review()
+        self.assertEqual(r.disposition,'awaiting-review')
+        self.assertEqual(a.receipt(r),())
+        self.assertEqual([l['header'].get('purpose') for l in self.lines()],['blind'])
+        self.assertNotIn('checkpoint',self.records_by_assessor()[1])
 
     def test_first_fail_stops(self):
         self.fix({'judgment píše short 1':{'fakeJudgment':{'items':'fail','reason':'the key is wrong'}}})
@@ -181,5 +190,62 @@ class Assessments(unittest.TestCase):
         self.review();count=len(self.lines())
         self.review(purpose)
         self.assertGreater(len(self.lines()),count)
+
+    def test_stop_between_cache_and_checkpoint(self):
+        original=a.update_record
+        def stop_at_checkpoint(path,record):
+            if 'checkpoint' in record:raise RuntimeError('stopped')
+            return original(path,record)
+        with mock.patch.object(a,'update_record',stop_at_checkpoint):
+            with self.assertRaises(RuntimeError):a.blind_turn(self.plan,0,1,self.records,self.cache)
+        r=self.review()
+        self.assertEqual(len(self.of('blind',1)),1)
+        aid=a.assessment_id(self.plan,self.plan['groups'][0])
+        first=(self.records/'sessions'/('%s-1-1'%aid)).resolve()
+        self.assertEqual(Path(self.of('blind',1)[0]['cwd']).resolve(),first)
+        self.assertEqual(Path(self.of('judgment',1)[0]['cwd']).resolve(),first)
+        rec=self.records_by_assessor()[1]
+        self.assertEqual(rec['attempts'],1)
+        self.assertEqual(Path(rec['sessionDir']).resolve(),first)
+        self.assertNotIn('pending',rec)
+        self.assertEqual(r.disposition,'reviewed')
+
+    def test_attempt_limit_after_stop(self):
+        os.environ.update(FAKE_AGENT_EXIT='1',FAKE_AGENT_EXIT_PURPOSE='blind')
+        a.blind_turn(self.plan,0,1,self.records,self.cache)
+        self.assertEqual(self.records_by_assessor()[1]['attempts'],1)
+        with mock.patch.object(a.agents,'claude',side_effect=RuntimeError('stopped')):
+            with self.assertRaises(RuntimeError):a.blind_turn(self.plan,0,1,self.records,self.cache)
+        for k in ('FAKE_AGENT_EXIT','FAKE_AGENT_EXIT_PURPOSE'):os.environ.pop(k)
+        count=len(self.lines())
+        got=a.blind_turn(self.plan,0,1,self.records,self.cache)
+        self.assertEqual(got.status,'abandoned')
+        self.assertIn('attempt limit',got.reason)
+        self.assertEqual(len(self.lines()),count)
+
+    def test_malformed_blind_keeps_call(self):
+        self.fix({'blind píše short 1':'I will not answer.'})
+        self.review()
+        rec=self.records_by_assessor()[1]
+        self.assertIn('abandoned',rec)
+        self.assertEqual(rec['calls'],[{'provider':'claude','purpose':'blind','unit':'píše'}])
+
+    def test_malformed_judgment_keeps_calls(self):
+        self.fix({'judgment píše short 1':'not json'})
+        self.review()
+        rec=self.records_by_assessor()[1]
+        self.assertIn('abandoned',rec)
+        self.assertEqual([c['purpose'] for c in rec['calls']],['blind','judgment'])
+
+    def test_abandoned_replay_reuses(self):
+        self.fix({'blind píše short 1':'I will not answer.'})
+        first=self.review();before=self.snapshot();count=len(self.lines())
+        self.assertEqual(first.disposition,'reviewed')
+        second=self.review()
+        self.assertEqual(len(self.lines()),count)
+        self.assertEqual(self.snapshot(),before)
+        mine=[x for x in second.assessments if x.assessor==1][0]
+        self.assertEqual(len(mine.calls),1)
+        self.assertTrue(mine.calls[0].cached)
 
 if __name__=='__main__':unittest.main()

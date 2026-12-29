@@ -1,5 +1,5 @@
 """Shared behaviour of the fake Codex and Claude Code executables (test fixtures)."""
-import json, os, re, sys
+import json, os, re, sys, time
 from pathlib import Path
 
 def parse_header(prompt):
@@ -63,8 +63,20 @@ def fixture_response(h, prompt):
             return as_text(expand(next_of(key, table[key]), prompt))
     return None
 
+def preamble():
+    """FAKE_AGENT_STDERR / _STDERR_BYTES write stderr first; FAKE_AGENT_SLEEP then waits."""
+    if 'FAKE_AGENT_STDERR' in os.environ:
+        sys.stderr.write(os.environ['FAKE_AGENT_STDERR'] + '\n')
+        sys.stderr.flush()
+    if os.environ.get('FAKE_AGENT_STDERR_BYTES'):
+        sys.stderr.buffer.write(b'\xff\xfe diagnostic\n')
+        sys.stderr.buffer.flush()
+    if os.environ.get('FAKE_AGENT_SLEEP'):
+        time.sleep(float(os.environ['FAKE_AGENT_SLEEP']))
+
 def run(default):
     prompt = sys.stdin.read()
+    preamble()
     h = parse_header(prompt)
     log({'argv': sys.argv[1:], 'header': h, 'stdin': prompt, 'cwd': os.getcwd()})
     code = int(os.environ.get('FAKE_AGENT_EXIT', '0'))

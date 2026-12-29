@@ -10,4 +10,9 @@ def default(h, prompt):
 
 args = sys.argv[1:]
 text = fake_agent.run(default)
-Path(args[args.index('--output-last-message') + 1]).write_text(text, encoding='utf-8')
+import os
+last = Path(args[args.index('--output-last-message') + 1])
+if os.environ.get('FAKE_AGENT_INVALID_UTF8'):
+    last.write_bytes(b'\xff\xfe')
+else:
+    last.write_text(text, encoding='utf-8')

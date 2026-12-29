@@ -177,7 +177,7 @@ def update_record(path, record):
 
 
 def stored_calls(record):
-    return tuple(agents.Call(c['provider'], c['purpose'], c['unit'], True) for c in record.get('calls', []))
+    return tuple(agents.Call(c['provider'], c['purpose'], c['unit'], True, False) for c in record.get('calls', []))
 
 
 def call_identity(call):
@@ -193,7 +193,7 @@ def outcome(record, path, status, calls, reason=''):
 def stored_state(record, path):
     """The Assessment of a judged or abandoned record, returned with no request."""
     if 'abandoned' in record:
-        return outcome(record, path, 'abandoned', (), record['abandoned'])
+        return outcome(record, path, 'abandoned', stored_calls(record), record['abandoned'])
     if 'judgment' in record:
         return outcome(record, path, 'complete', stored_calls(record), '; '.join(judgment_reasons(record['judgment'])))
     return None
@@ -222,29 +222,73 @@ def blind_turn(plan, gi, assessor, record_dir, cache_dir):
         mapping, _ = blind_rows(group, aliases)
         record = create_record(path, dict(assessment_id=aid, review_id=review_id(plan, group), assessor=assessor,
                                           aliases=aliases, mapping=mapping, attempts=0, calls=[]))
-    done = stored_state(record, path)
-    if done:
-        return done
-    if 'checkpoint' in record:
-        return outcome(record, path, 'checkpointed', stored_calls(record))
-    attempt = record['attempts'] + 1
-    session_dir = Path(record_dir) / 'sessions' / ('%s-%d-%d' % (aid, assessor, attempt))
-    record = update_record(path, dict(record, attempts=attempt))
-    session_dir.mkdir(parents=True, exist_ok=True)
     mapping, rows = blind_rows(group, record['aliases'])
     header = agents.header('blind', unit_of(plan), group['level'], assessor)
-    reply = agents.claude(blind_prompt(header, rows), 'blind', unit_of(plan), cache_dir, session_dir)
-    if isinstance(reply, agents.Failure):
-        reason = 'assessor %d blind turn failed: %s' % (assessor, reply.reason)
-        if attempt >= MAX_BLIND_ATTEMPTS:
-            return abandon(path, record, reason, (reply.call,))
-        return outcome(record, path, 'incomplete', (reply.call,), reason)
+    prompt = blind_prompt(header, rows)
+    cached = agents.lookup('claude', prompt, 'blind', unit_of(plan), cache_dir) if 'pending' in record else None
+    action = blind_action(record, cached)
+    if isinstance(action, Return):
+        return stored_state(record, path) or outcome(record, path, 'checkpointed', stored_calls(record))
+    if isinstance(action, Abandon):
+        return abandon(path, without_pending(record), 'assessor %d %s' % (assessor, action.reason), ())
+    if isinstance(action, Recover):
+        reply, session_dir = action.reply, action.session_dir
+    else:
+        session_dir = Path(record_dir) / 'sessions' / ('%s-%d-%d' % (aid, assessor, action.attempt))
+        record = update_record(path, dict(record, attempts=action.attempt,
+                                          pending=dict(attempt=action.attempt, sessionDir=str(session_dir))))
+        session_dir.mkdir(parents=True, exist_ok=True)
+        reply = agents.claude(prompt, 'blind', unit_of(plan), cache_dir, session_dir)
+        if isinstance(reply, agents.Failure):
+            record = update_record(path, without_pending(record))
+            reason = 'assessor %d blind turn failed: %s' % (assessor, reply.reason)
+            if action.attempt >= MAX_BLIND_ATTEMPTS:
+                return abandon(path, record, reason, (reply.call,))
+            return outcome(record, path, 'incomplete', (reply.call,), reason)
+    record = without_pending(record)
     answers = parse_answers(reply.text, mapping)
     if isinstance(answers, Incomplete):
-        return abandon(path, record, 'assessor %d: %s' % (assessor, answers.reason), (reply.call,))
+        return abandon(path, dict(record, calls=[call_identity(reply.call)]),
+                       'assessor %d: %s' % (assessor, answers.reason), (reply.call,))
     record = update_record(path, dict(record, session=reply.session, sessionDir=str(session_dir), answers=answers,
                                       checkpoint=now(), calls=[call_identity(reply.call)]))
     return outcome(record, path, 'checkpointed', (reply.call,))
+
+
+@dataclass(frozen=True)
+class Return:
+    """The record is judged, abandoned or checkpointed: nothing to send."""
+
+
+@dataclass(frozen=True)
+class Recover:
+    """An interrupted attempt whose reply was cached: process it in that attempt's directory."""
+    reply: object
+    session_dir: Path
+
+
+@dataclass(frozen=True)
+class Start:
+    attempt: int
+
+
+@dataclass(frozen=True)
+class Abandon:
+    reason: str
+
+
+def blind_action(record, cached):
+    """The next blind-turn action, from the stored record and the cached reply of a pending attempt."""
+    if 'abandoned' in record or 'judgment' in record or 'checkpoint' in record:
+        return Return()
+    if 'pending' in record and cached is not None:
+        return Recover(cached, Path(record['pending']['sessionDir']))
+    attempt = record['attempts'] + 1
+    return Abandon('blind attempt limit reached') if attempt > MAX_BLIND_ATTEMPTS else Start(attempt)
+
+
+def without_pending(record):
+    return {k: v for k, v in record.items() if k != 'pending'}
 
 
 def assess(plan, gi, assessor, record_dir, cache_dir):
@@ -262,7 +306,8 @@ def assess(plan, gi, assessor, record_dir, cache_dir):
         return abandon(path, record, 'assessor %d judgment turn failed: %s' % (assessor, reply.reason), calls)
     judgment = parse_judgment(reply.text, record['mapping'])
     if isinstance(judgment, Incomplete):
-        return abandon(path, record, 'assessor %d: %s' % (assessor, judgment.reason), calls)
+        return abandon(path, dict(record, calls=record['calls'] + [call_identity(reply.call)]),
+                       'assessor %d: %s' % (assessor, judgment.reason), calls)
     record = update_record(path, dict(record, judgment=judgment, judged=now(),
                                       calls=record['calls'] + [call_identity(reply.call)]))
     return outcome(record, path, 'complete', calls, '; '.join(judgment_reasons(judgment)))

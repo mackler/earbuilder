@@ -4,6 +4,7 @@ WebCache is the only I/O boundary for the sites. Every other function here is
 pure. Cached text lives under the store, never in the repository.
 """
 import datetime
+import http.client
 import json
 import os
 import re
@@ -115,6 +116,25 @@ def robots_url(url):
     return parts.scheme + '://' + parts.netloc + '/robots.txt'
 
 
+ROBOTS_DISALLOW_ALL = 'User-agent: *\nDisallow: /\n'
+
+
+def http_error_outcome(code, missing_ok):
+    """What an HTTP error status means: 'redirect', 'allowing robots', 'disallowing robots' or 'unavailable'.
+
+    Redirects are never followed, because their target's terms and robots.txt
+    were not checked. For robots.txt (missing_ok) RFC 9309 applies: 401/403
+    disallow everything, another 4xx means no rules, and 5xx is unreachable.
+    """
+    if 300 <= code < 400:
+        return 'redirect'
+    if missing_ok and code in (401, 403):
+        return 'disallowing robots'
+    if missing_ok and 400 <= code < 500:
+        return 'allowing robots'
+    return 'unavailable'
+
+
 def fixture_name(url):
     return sha256(url.encode()).hexdigest()[:24]
 
@@ -162,11 +182,14 @@ class WebCache:
             with self.opener(urllib.request.Request(url, headers={'User-Agent': USER_AGENT}), timeout=60) as response:
                 body = response.read().decode('utf-8', errors='replace')
         except urllib.error.HTTPError as error:
-            if not missing_ok:
+            outcome = http_error_outcome(error.code, missing_ok)
+            if outcome == 'redirect':
+                location = error.headers.get('Location') if error.headers is not None else None
+                return Unavailable(url, 'redirect to ' + (location or 'an unnamed location') + ' not followed')
+            if outcome == 'unavailable':
                 return Unavailable(url, 'HTTP error: ' + str(error))
-            # robots.txt semantics: 401/403 disallow everything, other errors allow everything.
-            body = 'User-agent: *\nDisallow: /\n' if error.code in (401, 403) else ''
-        except (urllib.error.URLError, OSError, ValueError) as error:
+            body = ROBOTS_DISALLOW_ALL if outcome == 'disallowing robots' else ''
+        except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError) as error:
             return Unavailable(url, 'network error: ' + str(error))
         retrieved = datetime.datetime.fromtimestamp(self.clock(), datetime.timezone.utc).date().isoformat()
         record = dict(url=url, retrieved=retrieved, terms=dict(url=policy.terms_url, summary=policy.summary),
@@ -217,9 +240,20 @@ def fixture_opener(directory):
     return opener
 
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Never follow a redirect: its target's terms and robots.txt were not checked."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def default_opener(*handlers):
+    return urllib.request.build_opener(NoRedirect, *handlers).open
+
+
 def opener_from_environment(environ=os.environ):
     directory = environ.get('VOCAB_WEB_FIXTURES')
-    return fixture_opener(directory) if directory else urllib.request.urlopen
+    return fixture_opener(directory) if directory else default_opener()
 
 
 def automation_from_environment(environ=os.environ):
@@ -244,6 +278,14 @@ def _text(value, path):
     return (value, None) if isinstance(value, str) and value.strip() else (None, path + ' must be a non-empty string')
 
 
+def _calendar_date(text):
+    try:
+        datetime.date.fromisoformat(text)
+        return True
+    except ValueError:
+        return False
+
+
 def _manual_problem(value):
     if not isinstance(value, dict):
         return '$ must be an object'
@@ -251,7 +293,7 @@ def _manual_problem(value):
         _, fault = _text(value.get(field), '$.' + field)
         if fault:
             return fault
-    if not ISO_DATE.fullmatch(value['retrieved']):
+    if not ISO_DATE.fullmatch(value['retrieved']) or not _calendar_date(value['retrieved']):
         return '$.retrieved must be an ISO date (YYYY-MM-DD)'
     senses = value.get('senses')
     if not isinstance(senses, list) or not senses:

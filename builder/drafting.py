@@ -85,13 +85,21 @@ def prompt_data(paradigm, unit, sense, pool, previous):
                 candidates=[dict(source_id=c.sentence.id, closeness=c.closeness, category=c.sentence.category,
                                  text=c.sentence.text, edition=c.sentence.edition, locator=c.sentence.locator)
                             for c in pool])
-    if previous is not None:
+    if isinstance(previous, str):
+        data['previousReply'] = previous[-4000:]
+    elif previous is not None:
         data['previousDraft'] = dict(sequence=previous.sequence, contrastLemma=previous.contrast_lemma, basis=previous.basis)
     return data
 
 
+def prompt_purpose(previous, feedback):
+    """'repair' when there is a previous reply (a Draft or its raw text) or feedback on it, else 'draft'."""
+    return 'draft' if previous is None and not feedback else 'repair'
+
+
 def draft_prompt(paradigm, unit, sense, pool, previous, feedback):
-    purpose = 'draft' if previous is None else 'repair'
+    """previous: None, the Draft to repair, or the raw text of a reply that could not be parsed."""
+    purpose = prompt_purpose(previous, feedback)
     notes = ('' if not feedback else
              '\nRepair the previous draft (in the data block). Faults found in it:\n' +
              ''.join('- ' + ' '.join(f.split()) + '\n' for f in feedback))
@@ -138,10 +146,26 @@ def check_list(value, path):
         fault(path, 'must be a list')
 
 
+def check_paired(value, path, first, second):
+    """Two optional keys that are present together or not at all."""
+    for present, absent in ((first, second), (second, first)):
+        if present in value and absent not in value:
+            fault(path + '.' + absent, 'missing: %s and %s come together' % (first, second))
+
+
+def check_replacement(text, path):
+    """A string package.validate uses as a re.sub replacement, so a backslash is never let through."""
+    if '\\' in text:
+        fault(path, 'must not contain a backslash')
+
+
 def check_step(step, path):
     keys = ('text', 'contrast', 'derivation', 'meaning', 'contrastMeaning')
     check_object(step, path, keys, ('alternative', 'contrastChange'))
     check_strings(step, path, keys + ('alternative', 'contrastChange'))
+    check_paired(step, path, 'alternative', 'contrastChange')
+    if 'alternative' in step:
+        check_replacement(step['alternative'], path + '.alternative')
 
 
 def check_pair(pair, path):
@@ -175,6 +199,7 @@ def check_sequence(seq, path='$.sequence'):
     names = ('name', 'form', 'contrast', 'meaning', 'contrastMeaning')
     check_object(seq, path, names + ('steps', 'groups'), ('version', 'statementMeanings'))
     check_strings(seq, path, names)
+    check_replacement(seq['contrast'], path + '.contrast')
     if 'version' in seq and (seq['version'] != 1 or isinstance(seq['version'], bool)):
         fault(path + '.version', 'must be 1 if present')
     if 'statementMeanings' in seq:
@@ -368,6 +393,6 @@ def validated(plan):
     copied = copy.deepcopy(plan)
     try:
         validate(copied)
-    except (ValueError, KeyError, TypeError) as error:
+    except (ValueError, KeyError, TypeError, IndexError, re.error) as error:
         return None, (type(error).__name__ + ': ' + str(error),)
     return copied, ()

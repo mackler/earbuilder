@@ -1,7 +1,8 @@
 """Draft reply shape, mechanical gates and plan completion. All sentences are synthetic test fixtures."""
-import copy,json,sys,unittest
+import copy,json,re,sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+import agents
 import drafting as d
 from paradigm import Unit,paradigm
 from web_sources import Sense,source_sentence
@@ -49,6 +50,21 @@ def reply(seq=None,basis=None,**extra):
     value=dict(status='draft',sequence=seq or sequence(),contrastLemma='čítať',basis=basis or verbatim(),**extra)
     return 'Here is the draft.\n```json\n'+json.dumps(value,ensure_ascii=False)+'\n```\n'
 POOL=(d.Candidate(MAMA,0),)
+
+def outcome_of(thunk):
+    """The result of thunk, or the exception it raised, so an escape fails an assertion."""
+    try:return thunk()
+    except Exception as e:return e
+
+def pipeline(text):
+    """parse_reply, then the gates, to_plan and validated, as the authoring run applies them."""
+    dr=d.parse_reply(text)
+    if not isinstance(dr,d.Draft):return dr
+    errors=d.gates(dr,PISE,POOL,P,CONTRAST)
+    return errors or d.validated(d.to_plan(dr,P,PISE,SENSE,POOL))
+
+def last_json(text):
+    return json.loads(text.rsplit('```json\n',1)[1].split('\n```',1)[0])
 
 class DraftGates(unittest.TestCase):
     def test_valid_verbatim(self):
@@ -107,10 +123,60 @@ class DraftGates(unittest.TestCase):
     def test_pool_order(self):
         other=sent('Dnes prší.','corpus','syn-rain')
         wrong_sense=sent('Pero dobre píše.','dictionary','kssj4 písať 2/1','manual:písať:2')
-        got=d.candidate_pool(P,PISE,SENSE,(other,OTEC,wrong_sense,PISALA,PERO,MAMA))
-        self.assertEqual([(c.sentence.text,c.closeness) for c in got],
-            [('Pero dobre píše.',0),('Mama píše list.',0),('Mama písala list.',1),('Otec písal list.',1),('Dnes prší.',3)])
+        no_form=sent('Na liste je adresa.','dictionary','kssj4 písať 1/3','manual:písať:1')
+        collocate=sent('Na stole leží list.','corpus','syn-table')
+        got=d.candidate_pool(P,PISE,SENSE,(other,OTEC,wrong_sense,PISALA,PERO,MAMA,no_form,collocate))
         self.assertNotIn(wrong_sense.id,[c.sentence.id for c in got])
+        closeness={c.sentence.id:c.closeness for c in got}
+        self.assertEqual((closeness[no_form.id],closeness[collocate.id]),(2,2))
+        order=[c.sentence.id for c in got]
+        for two in (no_form.id,collocate.id):
+            self.assertTrue(all(order.index(two)>order.index(c.sentence.id) for c in got if c.closeness==1))
+            self.assertTrue(all(order.index(two)<order.index(c.sentence.id) for c in got if c.closeness==3))
+        self.assertEqual([(c.sentence.text,c.closeness) for c in got if c.closeness!=2],
+            [('Pero dobre píše.',0),('Mama píše list.',0),('Mama písala list.',1),('Otec písal list.',1),('Dnes prší.',3)])
+
+    def test_unpaired_alternative(self):
+        only_alt=sequence();only_alt['steps'][1]['alternative']='číta'
+        got=d.parse_reply(reply(only_alt))
+        self.assertIsInstance(got,d.DraftError)
+        self.assertIn('$.sequence.steps[1].contrastChange',got.reason)
+        only_change=sequence();only_change['steps'][1]['contrastChange']='another verb'
+        got=d.parse_reply(reply(only_change))
+        self.assertIsInstance(got,d.DraftError)
+        self.assertIn('$.sequence.steps[1].alternative',got.reason)
+
+    def test_backslash_replacements(self):
+        for alternative in ('\\','\\1','\\g<x>'):
+            seq=sequence();seq['steps'][1].update(alternative=alternative,contrastChange='a different verb')
+            got=outcome_of(lambda:pipeline(reply(seq)))
+            self.assertIsInstance(got,d.DraftError,alternative)
+            self.assertIn('$.sequence.steps[1].alternative',got.reason)
+        seq=sequence();seq['contrast']='číta\\'
+        got=outcome_of(lambda:pipeline(reply(seq)))
+        self.assertIsInstance(got,d.DraftError)
+        self.assertIn('$.sequence.contrast',got.reason)
+
+    def test_validated_catches_regex_error(self):
+        for alternative,prefix in (('\\g<x>','IndexError: '),('\\1',re.error.__name__+': ')):
+            plan=d.to_plan(draft(),P,PISE,SENSE,POOL)
+            plan['steps'][1].update(alternative=alternative,contrastChange='a different verb')
+            got=outcome_of(lambda:d.validated(plan))
+            self.assertIsInstance(got,tuple,alternative)
+            self.assertIsNone(got[0])
+            self.assertEqual(len(got[1]),1)
+            self.assertTrue(got[1][0].startswith(prefix),got[1])
+
+    def test_repair_after_parse_failure(self):
+        got=outcome_of(lambda:d.draft_prompt(P,PISE,SENSE,POOL,'not json {',('$.sequence.steps[1].text: missing',)))
+        self.assertIsInstance(got,str)
+        self.assertEqual(agents.parse_header(got)['purpose'],'repair')
+        self.assertIn('$.sequence.steps[1].text: missing',got)
+        self.assertEqual(last_json(got)['previousReply'],'not json {')
+
+    def test_repair_purpose_from_feedback(self):
+        self.assertEqual(agents.parse_header(d.draft_prompt(P,PISE,SENSE,POOL,None,('gate error',)))['purpose'],'repair')
+        self.assertEqual(agents.parse_header(d.draft_prompt(P,PISE,SENSE,POOL,None,()))['purpose'],'draft')
 
     def test_abstention_and_fence(self):
         got=d.parse_reply('```json\n{"status":"abstain","reason":"no sentence carries the meaning"}\n```')

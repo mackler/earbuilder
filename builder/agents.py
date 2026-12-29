@@ -30,6 +30,12 @@ class Call:
     purpose: str
     unit: str
     cached: bool
+    started: bool = True
+
+
+@dataclass(frozen=True)
+class NotStarted:
+    reason: str
 
 
 @dataclass(frozen=True)
@@ -66,45 +72,90 @@ def cache_key(provider, prompt, resume_key):
     return sha256(json.dumps([provider, prompt, resume_key], ensure_ascii=False).encode()).hexdigest()
 
 
-def _cached(cache_dir, key):
+def stderr_tail(value):
+    """The last 500 characters of a process's stderr, bytes decoded leniently."""
+    if value is None:
+        return ''
+    text = value.decode('utf-8', errors='replace') if isinstance(value, bytes) else value
+    return text[-500:]
+
+
+def _valid_entry(provider, value):
+    """A reply's shape: non-empty text, and a non-blank session for Claude or None for Codex."""
+    if not isinstance(value, dict) or not isinstance(value.get('text'), str) or not value['text']:
+        return False
+    session = value.get('session')
+    return session is None if provider == 'codex' else isinstance(session, str) and bool(session.strip())
+
+
+def _cached(provider, cache_dir, key):
     path = Path(cache_dir) / (key + '.json')
-    return json.loads(path.read_text(encoding='utf-8')) if path.is_file() else None
+    try:
+        value = json.loads(path.read_bytes().decode('utf-8')) if path.is_file() else None
+    except (OSError, UnicodeDecodeError, ValueError):
+        return None
+    return value if _valid_entry(provider, value) else None
 
 
 def _store(cache_dir, key, text, session):
-    directory = Path(cache_dir)
-    directory.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile('w', encoding='utf-8', dir=directory, delete=False, suffix='.part') as out:
-        json.dump({'text': text, 'session': session}, out, ensure_ascii=False)
-    os.replace(out.name, directory / (key + '.json'))
+    """Cache a reply atomically; a failure is its reason, never an exception."""
+    part = None
+    try:
+        directory = Path(cache_dir)
+        directory.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile('w', encoding='utf-8', dir=directory, delete=False, suffix='.part') as out:
+            part = out.name
+            json.dump({'text': text, 'session': session}, out, ensure_ascii=False)
+        os.replace(part, directory / (key + '.json'))
+        return None
+    except OSError as error:
+        if part:
+            Path(part).unlink(missing_ok=True)
+        return 'could not cache reply: ' + str(error)
 
 
-def _request(provider, prompt, purpose, unit, cache_dir, resume_key, start):
-    """Answer from the reply cache, or run start() -> (text, session) | failure reason, and cache it."""
-    key = cache_key(provider, prompt, resume_key)
-    hit = _cached(cache_dir, key)
+def _resume_key(resume):
+    return resume.key if isinstance(resume, Reply) else resume
+
+
+def lookup(provider, prompt, purpose, unit, cache_dir, resume=None):
+    """The cached reply for this request, or None; never starts a process."""
+    key = cache_key(provider, prompt, _resume_key(resume))
+    hit = _cached(provider, cache_dir, key)
+    return None if hit is None else Reply(hit['text'], hit['session'], Call(provider, purpose, unit, True, False), key)
+
+
+def _request(provider, prompt, purpose, unit, cache_dir, resume, start):
+    """Answer from the reply cache, or run start() -> (text, session) | reason | NotStarted, and cache it."""
+    hit = lookup(provider, prompt, purpose, unit, cache_dir, resume)
     if hit is not None:
-        return Reply(hit['text'], hit['session'], Call(provider, purpose, unit, True), key)
-    call = Call(provider, purpose, unit, False)
+        return hit
     outcome = start()
+    if isinstance(outcome, NotStarted):
+        return Failure(outcome.reason, Call(provider, purpose, unit, False, False))
+    call = Call(provider, purpose, unit, False)
     if isinstance(outcome, str):
         return Failure(outcome, call)
     text, session = outcome
-    _store(cache_dir, key, text, session)
-    return Reply(text, session, call, key)
+    key = cache_key(provider, prompt, _resume_key(resume))
+    stored = _store(cache_dir, key, text, session)
+    return Failure(stored, call) if stored else Reply(text, session, call, key)
 
 
 def _run(argv, prompt, cwd):
-    """Run an agent process; a failure is its reason, never an exception."""
+    """Run an agent process: (stdout text, stderr bytes), NotStarted, or a failure reason; never an exception."""
     try:
-        result = subprocess.run(argv, input=prompt, text=True, capture_output=True, cwd=cwd, timeout=TIMEOUT)
+        result = subprocess.run(argv, input=prompt.encode('utf-8'), capture_output=True, cwd=cwd, timeout=TIMEOUT)
     except subprocess.TimeoutExpired as error:
-        return 'timed out after %d s: %s' % (TIMEOUT, (error.stderr or '')[-500:] if isinstance(error.stderr, str) else '')
+        return 'timed out after %d s: %s' % (TIMEOUT, stderr_tail(error.stderr))
     except OSError as error:
-        return 'could not start %s: %s' % (argv[0], error)
+        return NotStarted('could not start %s: %s' % (argv[0], error))
     if result.returncode:
-        return 'exit %d: %s' % (result.returncode, result.stderr[-500:])
-    return result
+        return 'exit %d: %s' % (result.returncode, stderr_tail(result.stderr))
+    try:
+        return result.stdout.decode('utf-8'), result.stderr
+    except UnicodeDecodeError as error:
+        return 'undecodable output: %s; stderr: %s' % (error, stderr_tail(result.stderr))
 
 
 def codex(prompt, purpose, unit, cache_dir):
@@ -114,36 +165,41 @@ def codex(prompt, purpose, unit, cache_dir):
             result = _run([os.environ.get('VOCAB_CODEX', 'codex'), 'exec', '--sandbox', 'read-only',
                            '--skip-git-repo-check', '-C', work, '--output-last-message', str(last), '-'],
                           prompt, work)
-            if isinstance(result, str):
+            if not isinstance(result, tuple):
                 return result
-            text = last.read_text(encoding='utf-8') if last.is_file() else ''
-            return (text, None) if text.strip() else 'no last message: ' + result.stderr[-500:]
+            _, stderr = result
+            try:
+                text = last.read_bytes().decode('utf-8') if last.is_file() else ''
+            except (OSError, UnicodeDecodeError) as error:
+                return 'could not read last message: ' + str(error)
+            return (text, None) if text.strip() else 'no last message: ' + stderr_tail(stderr)
     return _request('codex', prompt, purpose, unit, cache_dir, None, start)
 
 
 def claude(prompt, purpose, unit, cache_dir, workdir, resume=None):
     session = resume.session if isinstance(resume, Reply) else resume
-    resume_key = resume.key if isinstance(resume, Reply) else resume
 
     def start():
         argv = [os.environ.get('VOCAB_CLAUDE', 'claude'), '-p', '--output-format', 'json', '--tools', '']
         result = _run(argv + (['--resume', session] if session else []), prompt, str(workdir))
-        if isinstance(result, str):
+        if not isinstance(result, tuple):
             return result
+        stdout, stderr = result
         try:
-            value = json.loads(result.stdout)
+            value = json.loads(stdout)
         except ValueError:
-            return 'unparsable output: ' + result.stdout[-500:]
-        if not isinstance(value, dict) or not isinstance(value.get('result'), str) or not isinstance(value.get('session_id'), str):
-            return 'output lacks result or session_id: ' + result.stdout[-500:]
-        return value['result'], value['session_id']
-    return _request('claude', prompt, purpose, unit, cache_dir, resume_key, start)
+            return 'unparsable output: %s; stderr: %s' % (stdout[-500:], stderr_tail(stderr))
+        entry = {'text': value.get('result'), 'session': value.get('session_id')} if isinstance(value, dict) else None
+        if not _valid_entry('claude', entry):
+            return 'output lacks result or session_id: %s; stderr: %s' % (stdout[-500:], stderr_tail(stderr))
+        return entry['text'], entry['session']
+    return _request('claude', prompt, purpose, unit, cache_dir, resume, start)
 
 
 def ledger(calls):
     """Provider requests actually started, and reuse events, in total and per form."""
     def count(selected):
-        started = [c for c in selected if not c.cached]
+        started = [c for c in selected if c.started and not c.cached]
         return {'codex': sum(c.provider == 'codex' for c in started),
                 'claude': sum(c.provider == 'claude' for c in started),
                 'reused': sum(c.cached for c in selected)}
