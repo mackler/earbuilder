@@ -64,6 +64,7 @@ provisional choice is not an approved requirement.
 | --- | --- |
 | Q-04, Q-14 | **Resolved** by [ADR-008](decisions/ADR-008-modified-published-sentences.md): prefer a published full sentence; otherwise minimally modify the closest similar published sentence, keeping the original and its edits. |
 | Q-06 | [ADR-004](decisions/ADR-004-experimental-authoring.md): only unanimously passing independent assessments admit a revision to the experimental deck; model review is provisional. Who the independent Slovak reviewer is remains open. |
+| Q-06, Q-19, Q-21 | [ADR-011](decisions/ADR-011-authoring-and-assessment-agents.md): Codex drafts and two fresh Claude Code sessions assess each group; model admission stays provisional, and who the independent Slovak reviewer is remains open. |
 | Q-08 | [ADR-009](decisions/ADR-009-web-sources-for-authoring.md): the authoring agent may query the priority web sources within their terms, for personal use. [ADR-002](decisions/ADR-002-source-validation.md) remains proposed. The builder uses the 2015-02-05 Slovak Morphological Database under its research-use terms ([results](experiments/word-centred-progression-results.md)). Citation granularity and per-source terms remain open. |
 | Q-12 | The vocabulary home accepts a lemma or an encountered form and asks the learner to choose among analyses rather than guess ([results](experiments/word-centred-progression-results.md)). Idioms and multiword expressions remain open. |
 | Q-15 | The player has a configurable response interval (provisional). |

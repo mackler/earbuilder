@@ -6,5 +6,7 @@ accepted, rejected, superseded). Do not retroactively rewrite the rationale
 of an accepted decision; supersede it with a new linked record if needed.
 
 Use [template.md](template.md). ADR-004 and ADR-005 are adopted for the
-personal experimental builder only, ADR-006 to ADR-010 are accepted, and
-ADR-001–003 remain proposed. No paid provider has been selected; ADR-009 permits querying published Slovak web sources for authoring.
+personal experimental builder only, ADR-006 to ADR-011 are accepted, and
+ADR-001–003 remain proposed. ADR-011 approves Codex as the drafting agent and
+Claude Code as the assessing agent, both run under the owner's existing plans;
+ADR-009 permits querying published Slovak web sources for authoring.

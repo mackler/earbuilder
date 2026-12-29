@@ -19,6 +19,9 @@ main = do
                                   in mapM_ (putStrLn . unwords) [seen,pending]
       Nothing -> die "Invalid learning deck or observation"
     ["adjudicate"] -> maybe (die "Invalid evaluation record") (print . adjudicate) (readMaybe input)
+    ["admit", n] -> case (readMaybe n :: Maybe Int, readMaybe input) of
+      (Just required, Just evaluations) -> print (admit required evaluations)
+      _ -> die "Invalid evaluation record"
     [] -> checkGroup input
     _ -> die "Unknown core operation"
 

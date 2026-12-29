@@ -21,13 +21,11 @@ def publish(state,kind,edition,locator,text,usage):
     ident=key(r);state['sources'].setdefault(ident,r)
     return ident
 def retrieve(state,path,edition,usage,lemma,form):
+    from web_sources import conllu_blocks
     hits=[]
-    for block in Path(path).read_text().strip().split('\n\n'):
-        lines=block.splitlines()
-        tokens=[l.split('\t') for l in lines if not l.startswith('#')]
+    for meta,tokens in conllu_blocks(Path(path).read_text()):
         matches=[t[:6] for t in tokens if len(t)>=6 and t[2]==lemma and t[1]==form]
         if matches:
-            meta=dict(l[2:].split(' = ',1) for l in lines if l.startswith('# ') and ' = ' in l)
             ident=publish(state,'corpus',edition,meta['sent_id'],meta['text'],usage)
             state['sources'][ident]['tokens']=matches+[
                 t for t in state['sources'][ident].get('tokens',[]) if t not in matches]

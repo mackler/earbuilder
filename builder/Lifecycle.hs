@@ -7,8 +7,15 @@ data Disposition = AwaitingReview | Reviewed | NeedsRepair deriving (Eq,Read,Sho
 
 -- Preserve dissent. A group-level counterexample cannot excuse an invalid item.
 adjudicate :: [Evaluation] -> Disposition
-adjudicate [] = AwaitingReview
-adjudicate reviews
-  | all passes reviews = Reviewed
-  | otherwise = NeedsRepair
-  where passes (Independent _ group items) = group == Passed && not (null items) && all (== Passed) items
+adjudicate = admit 1
+
+passes :: Evaluation -> Bool
+passes (Independent _ group items) = group == Passed && not (null items) && all (== Passed) items
+
+-- | Admit only when at least the required number of completed independent
+-- evaluations all pass; any failing or uncertain evaluation needs repair.
+admit :: Int -> [Evaluation] -> Disposition
+admit required reviews
+  | any (not . passes) reviews = NeedsRepair
+  | length reviews < max 1 required = AwaitingReview
+  | otherwise = Reviewed
