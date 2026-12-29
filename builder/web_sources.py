@@ -9,6 +9,7 @@ import json
 import os
 import re
 import tempfile
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -385,12 +386,30 @@ def paradigm_spellings(paradigm):
     return frozenset(u.spelling for u in paradigm.units) | frozenset(o.form for o in paradigm.out_of_scope)
 
 
+def nfc(text):
+    """The composed (NFC) spelling: letters composed, every diacritic kept."""
+    return unicodedata.normalize('NFC', text)
+
+
+def same_spelling(a, b):
+    """Linguistic identity of two spellings, whatever their Unicode composition."""
+    return nfc(a) == nfc(b)
+
+
+# A word token: a word character with any combining marks (U+0300-U+036F) after it, so that a
+# decomposed spelling stays whole; Python's \w does not match combining marks.
+WORD_TOKEN = r'(?:\w[\u0300-\u036f]*)+'
+
+
 def collocates(sense, paradigm):
-    """Tokens of the sense's phrases as written there: surface forms, never guessed lemmas."""
-    excluded = paradigm_spellings(paradigm) | {paradigm.lemma}
-    tokens = (t for phrase in sense.phrases for t in re.findall(r'\w+', phrase))
-    unique = tuple(dict.fromkeys(t for t in tokens if len(t) > 2 and t not in excluded))
-    return unique[:MAX_COLLOCATES]
+    """Tokens of the sense's phrases as written there: surface forms, never guessed lemmas.
+
+    Each token is kept as written; its NFC spelling is what is filtered, excluded and deduplicated."""
+    excluded = {nfc(s) for s in paradigm_spellings(paradigm) | {paradigm.lemma}}
+    tokens = tuple((nfc(t), t) for phrase in sense.phrases for t in re.findall(WORD_TOKEN, phrase))
+    eligible = tuple((key, t) for key, t in tokens if len(key) > 2 and key not in excluded)
+    first = tuple(t for i, (key, t) in enumerate(eligible) if key not in {k for k, _ in eligible[:i]})
+    return first[:MAX_COLLOCATES]
 
 
 def search_patterns(sense, spelling, paradigm):

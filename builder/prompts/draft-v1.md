@@ -26,6 +26,8 @@ Choosing the source sentence (ADR-008):
 - Only when no closeness-0 candidate carries the meaning, minimally modify the closest other candidate, in order of
   closeness (1: another form of the word; 2: a dictionary phrase of the meaning; 3: a comparable sentence).
   List each edit as {"from", "to", "reason"}, applied in order to the original; each `from` occurs exactly once.
+  List every change to the original as an edit, punctuation and quotation marks included: the edits applied in
+  order must give the final step text exactly.
 - If nothing suitable exists, abstain.
 
 Reply with exactly one JSON object in a ```json fence, either

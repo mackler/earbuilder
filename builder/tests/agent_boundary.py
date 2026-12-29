@@ -1,4 +1,5 @@
 import json,os,sys,tempfile,unittest
+from unittest import mock
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import agents
@@ -182,5 +183,58 @@ class AgentBoundary(unittest.TestCase):
         got=outcome_of(lambda:agents.claude(self.prompt('blind'),'blind','píše',self.cache,self.work))
         self.assertIsInstance(got,Reply)
         self.assertIn('"answers"',got.text)
+
+    def test_cache_entry_without_session(self):
+        prompt=self.prompt();self.cache.mkdir()
+        entry=self.cache/(agents.cache_key('codex',prompt,None)+'.json')
+        entry.write_text(json.dumps({'text':'cached draft'}))
+        self.assertIsNone(outcome_of(lambda:agents.lookup('codex',prompt,'draft','píše',self.cache)))
+        got=outcome_of(lambda:agents.codex(prompt,'draft','píše',self.cache))
+        self.assertIsInstance(got,Reply)
+        self.assertFalse(got.call.cached)
+        self.assertEqual(len(self.lines()),1)
+        self.assertEqual(json.loads(entry.read_text()),{'text':got.text,'session':None})
+        claude_prompt=self.prompt('blind')
+        (self.cache/(agents.cache_key('claude',claude_prompt,None)+'.json')).write_text(json.dumps({'text':'x'}))
+        self.assertIsNone(outcome_of(lambda:agents.lookup('claude',claude_prompt,'blind','píše',self.cache)))
+
+    def test_workdir_setup_failure(self):
+        with mock.patch('tempfile.mkdtemp',side_effect=OSError('no temporary space')):
+            got=outcome_of(lambda:agents.codex(self.prompt(),'draft','píše',self.cache))
+        self.assertIsInstance(got,Failure)
+        self.assertIn('no temporary space',got.reason)
+        self.assertFalse(got.call.started)
+        tally=agents.ledger([got.call])
+        self.assertEqual((tally['total'],tally['codex']),(0,0))
+        self.assertEqual(self.lines(),[])
+
+    def test_workdir_cleanup_failure(self):
+        with mock.patch('shutil.rmtree',side_effect=OSError('directory busy')):
+            got=outcome_of(lambda:agents.codex(self.prompt(),'draft','píše',self.cache))
+        self.assertIsInstance(got,Failure)
+        for part in ('could not remove the working directory','directory busy','discarded'):
+            self.assertIn(part,got.reason)
+        self.assertEqual(len(self.lines()),1)
+        self.assertEqual(agents.ledger([got.call])['codex'],1)
+        self.assertIsNone(agents.lookup('codex',self.prompt(),'draft','píše',self.cache))
+        os.environ['FAKE_AGENT_EXIT']='1'
+        with mock.patch('shutil.rmtree',side_effect=OSError('directory busy')):
+            failed=outcome_of(lambda:agents.codex(self.prompt(),'draft','píše',self.cache))
+        self.assertIsInstance(failed,Failure)
+        self.assertIn('exit 1',failed.reason);self.assertIn('directory busy',failed.reason)
+        self.assertTrue(failed.call.started)
+
+    def test_cache_cleanup_failure_both_providers(self):
+        calls=(('codex',lambda:agents.codex(self.prompt(),'draft','píše',self.cache)),
+               ('claude',lambda:agents.claude(self.prompt('blind'),'blind','píše',self.cache,self.work)))
+        for provider,call in calls:
+            with mock.patch.object(agents.os,'replace',side_effect=PermissionError('replace denied')), \
+                 mock.patch.object(agents.Path,'unlink',side_effect=PermissionError('unlink denied')):
+                got=outcome_of(call)
+            self.assertIsInstance(got,Failure,(provider,got))
+            self.assertTrue(got.reason.startswith('could not cache reply: '),got.reason)
+            self.assertLess(got.reason.index('replace denied'),got.reason.index('unlink denied'))
+            tally=agents.ledger([got.call])
+            self.assertEqual((tally[provider],tally['total']),(1,1))
 
 if __name__=='__main__':unittest.main()

@@ -1,10 +1,10 @@
 """Draft reply shape, mechanical gates and plan completion. All sentences are synthetic test fixtures."""
-import copy,json,re,sys,unittest
+import copy,json,re,sys,unicodedata,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import agents
 import drafting as d
-from paradigm import Unit,paradigm
+from paradigm import OutOfScope,Paradigm,Unit,paradigm
 from web_sources import Sense,source_sentence
 
 ROWS=(('písať','píše','VKesc+'),('písať','písal','VLesam+'),('písať','písal','VLesai+'),('písať','písala','VLesaf+'),
@@ -50,6 +50,10 @@ def reply(seq=None,basis=None,**extra):
     value=dict(status='draft',sequence=seq or sequence(),contrastLemma='čítať',basis=basis or verbatim(),**extra)
     return 'Here is the draft.\n```json\n'+json.dumps(value,ensure_ascii=False)+'\n```\n'
 POOL=(d.Candidate(MAMA,0),)
+def nfd(text):return unicodedata.normalize('NFD',text)
+P_NFD=Paradigm(P.lemma,tuple(Unit(nfd(u.spelling),u.tags) for u in P.units),
+               tuple(OutOfScope(nfd(o.form),o.tag,o.headword,o.reason) for o in P.out_of_scope),P.notes)
+PISE_NFD=next(u for u in P_NFD.units if unicodedata.normalize('NFC',u.spelling)=='píše')
 
 def outcome_of(thunk):
     """The result of thunk, or the exception it raised, so an escape fails an assertion."""
@@ -236,5 +240,63 @@ class DraftGates(unittest.TestCase):
         self.assertEqual(b['setAside'],[dict(source_id=PERO.id,reason='different meaning: the pen writes well',text='Pero dobre píše.',
                                              edition=PERO.edition,locator='syn-pero',category='corpus')])
         self.assertEqual(plan['name'],'písať · písal · 1')
+
+    def test_modified_edits_reproduce_exactly(self):
+        pool=(d.Candidate(PISALA,1),)
+        for final in ('Mama píše list','“Mama píše list.”'):
+            errors=d.gates(draft(sequence(final=final),modified()),PISE,pool,P,CONTRAST)
+            self.assertTrue(any('edits' in e for e in errors),(final,errors))
+
+    def test_dropped_stop_through_pipeline(self):
+        pool=(d.Candidate(PISALA,1),)
+        dr=d.parse_reply(reply(sequence(final='Mama píše list'),modified()))
+        self.assertIsInstance(dr,d.Draft,dr)
+        errors=d.gates(dr,PISE,pool,P,CONTRAST)
+        self.assertTrue(any('edits' in e for e in errors),errors)
+
+    def test_explicit_punctuation_edit(self):
+        pool=(d.Candidate(PISALA,1),)
+        basis=modified(edits=(('písala','píše','present tense of the same verb'),('list.','list','drop the full stop')))
+        dr=draft(sequence(final='Mama píše list'),basis)
+        self.assertEqual(d.gates(dr,PISE,pool,P,CONTRAST),())
+        plan=d.to_plan(dr,P,PISE,SENSE,pool)
+        self.assertEqual([(e['from'],e['to']) for e in plan['source']['basis']['edits']],[('písala','píše'),('list.','list')])
+        self.assertEqual(plan['source']['text'],'Mama píše list')
+
+    def test_prompt_requires_exact_edits(self):
+        text=d.draft_prompt(P,PISE,SENSE,POOL,None,())
+        self.assertIn('punctuation and quotation marks',text)
+
+    def test_nfd_fixture(self):
+        self.assertNotEqual(PISE_NFD.spelling,'píše')
+        self.assertTrue(any(o.form==nfd('nepíše')!='nepíše' for o in P_NFD.out_of_scope))
+
+    def test_nfd_unit_exact(self):
+        pool=d.candidate_pool(P_NFD,PISE_NFD,SENSE,(MAMA,PISALA))
+        got={c.sentence.id:c for c in pool}[MAMA.id]
+        self.assertEqual(got.closeness,0)
+        self.assertEqual(got.sentence.text,MAMA.text)
+
+    def test_nfd_exact_accounting(self):
+        pool=d.candidate_pool(P_NFD,PISE_NFD,SENSE,(MAMA,PISALA))
+        errors=d.gates(draft(basis=modified()),PISE_NFD,pool,P_NFD,CONTRAST)
+        self.assertTrue(any('setAside' in e for e in errors),errors)
+
+    def test_nfd_other_spelling(self):
+        self.assertEqual(d.closeness(P_NFD,PISE_NFD,SENSE,OTEC),1)
+
+    def test_nfd_control_excluded(self):
+        def with_control(text):
+            seq=sequence();seq['groups'][0]['control']['statement']=text
+            return draft(seq)
+        self.assertNotEqual(nfd('nepíše'),'nepíše')
+        errors=d.gates(with_control('Otec nepíše list.'),PISE_NFD,POOL,P_NFD,CONTRAST)
+        self.assertTrue(any('control' in e for e in errors),errors)
+        errors=d.gates(with_control(nfd('Otec nepíše list.')),PISE,POOL,P,CONTRAST)
+        self.assertTrue(any('control' in e for e in errors),errors)
+
+    def test_nfd_sequence_form(self):
+        errors=d.gates(draft(),PISE_NFD,POOL,P_NFD,CONTRAST)
+        self.assertFalse(any(e.startswith('the sequence form must be') for e in errors),errors)
 
 if __name__=='__main__':unittest.main()

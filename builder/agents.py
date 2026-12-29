@@ -15,6 +15,7 @@ claude. Cost fields in Claude Code's output are ignored and never recorded.
 """
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 from dataclasses import dataclass
@@ -81,10 +82,12 @@ def stderr_tail(value):
 
 
 def _valid_entry(provider, value):
-    """A reply's shape: non-empty text, and a non-blank session for Claude or None for Codex."""
+    """A reply's shape: non-empty text, and a session key: non-blank for Claude, None for Codex."""
     if not isinstance(value, dict) or not isinstance(value.get('text'), str) or not value['text']:
         return False
-    session = value.get('session')
+    if 'session' not in value:
+        return False
+    session = value['session']
     return session is None if provider == 'codex' else isinstance(session, str) and bool(session.strip())
 
 
@@ -109,9 +112,17 @@ def _store(cache_dir, key, text, session):
         os.replace(part, directory / (key + '.json'))
         return None
     except OSError as error:
-        if part:
-            Path(part).unlink(missing_ok=True)
-        return 'could not cache reply: ' + str(error)
+        reason = 'could not cache reply: ' + str(error)
+        return reason + (_remove_part(part) if part else '')
+
+
+def _remove_part(part):
+    """Remove a partial cache file: '' when done, else the text to append to the cache error."""
+    try:
+        Path(part).unlink(missing_ok=True)
+        return ''
+    except OSError as error:
+        return '; could not remove the partial file %s: %s' % (part, error)
 
 
 def _resume_key(resume):
@@ -158,21 +169,65 @@ def _run(argv, prompt, cwd):
         return 'undecodable output: %s; stderr: %s' % (error, stderr_tail(result.stderr))
 
 
+def _make_workdir():
+    """A fresh directory with work/ and out/ inside, or NotStarted; never an exception."""
+    try:
+        root = Path(tempfile.mkdtemp(prefix='earbuilder-codex-'))
+    except OSError as error:
+        return NotStarted('could not create a working directory: ' + str(error))
+    try:
+        (root / 'work').mkdir()
+        (root / 'out').mkdir()
+        return root
+    except OSError as error:
+        problem = _remove(root)
+        return NotStarted('could not create a working directory: ' + str(error) +
+                          ('' if problem is None else '; could not remove the working directory: ' + problem))
+
+
+def _remove(path):
+    """Remove a directory tree: None, or the reason it could not be removed."""
+    try:
+        shutil.rmtree(path)
+        return None
+    except OSError as error:
+        return str(error)
+
+
+def _after_cleanup(outcome, problem):
+    """Combine a process outcome with a failure to remove its working directory; a reply is then discarded."""
+    if problem is None:
+        return outcome
+    note = 'could not remove the working directory: ' + problem
+    if isinstance(outcome, NotStarted):
+        return NotStarted(outcome.reason + '; ' + note)
+    if isinstance(outcome, str):
+        return outcome + '; ' + note
+    return note + '; a reply was received and discarded'
+
+
+def _run_codex(prompt, root):
+    work, last = root / 'work', root / 'out' / 'last-message.txt'
+    result = _run([os.environ.get('VOCAB_CODEX', 'codex'), 'exec', '--sandbox', 'read-only',
+                   '--skip-git-repo-check', '-C', str(work), '--output-last-message', str(last), '-'],
+                  prompt, str(work))
+    if not isinstance(result, tuple):
+        return result
+    _, stderr = result
+    try:
+        text = last.read_bytes().decode('utf-8') if last.is_file() else ''
+    except (OSError, UnicodeDecodeError) as error:
+        return 'could not read last message: ' + str(error)
+    return (text, None) if text.strip() else 'no last message: ' + stderr_tail(stderr)
+
+
 def codex(prompt, purpose, unit, cache_dir):
     def start():
-        with tempfile.TemporaryDirectory() as work, tempfile.TemporaryDirectory() as out:
-            last = Path(out) / 'last-message.txt'
-            result = _run([os.environ.get('VOCAB_CODEX', 'codex'), 'exec', '--sandbox', 'read-only',
-                           '--skip-git-repo-check', '-C', work, '--output-last-message', str(last), '-'],
-                          prompt, work)
-            if not isinstance(result, tuple):
-                return result
-            _, stderr = result
-            try:
-                text = last.read_bytes().decode('utf-8') if last.is_file() else ''
-            except (OSError, UnicodeDecodeError) as error:
-                return 'could not read last message: ' + str(error)
-            return (text, None) if text.strip() else 'no last message: ' + stderr_tail(stderr)
+        root = _make_workdir()
+        if isinstance(root, NotStarted):
+            return root
+        outcome = _run_codex(prompt, root)
+        return _after_cleanup(outcome, _remove(root))
     return _request('codex', prompt, purpose, unit, cache_dir, None, start)
 
 

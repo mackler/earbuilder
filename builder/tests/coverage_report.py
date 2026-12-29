@@ -71,12 +71,14 @@ class CoverageReport(unittest.TestCase):
 
     def test_single_line_reasons(self):
         r=fc.report(P,(S1,),self.outcomes({(S1.id,'píšu'):fc.Uncovered('first line\nsecond line')}),EDITION)
+        self.assertEqual(len(rows(r,'píšu')),1)
         self.assertEqual(rows(r,'píšu')[0]['reason'],'first line second line')
 
     def test_provenance_of_unadmitted(self):
         r=fc.report(P,(S1,),self.outcomes({
             (S1.id,'píše'):fc.AwaitingReview('písať · píše · 1','modified','corpus',(),'assessment session limit reached'),
             (S1.id,'písal'):fc.NotAdmitted('písať · písal · 1','modified','treebank',('short',),('a\nb','c'))}),EDITION)
+        self.assertEqual((len(rows(r,'píše')),len(rows(r,'písal'))),(1,2))
         pise=rows(r,'píše')[0];pisal=rows(r,'písal')[0]
         self.assertEqual((pise['status'],pise['basis'],pise['category'],pise['admittedLevels'],pise['reason']),
                          ('awaiting-review','modified','corpus',[],'assessment session limit reached'))

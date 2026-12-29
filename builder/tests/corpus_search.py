@@ -1,4 +1,4 @@
-import sys,unittest,tempfile
+import sys,unittest,tempfile,unicodedata
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import sources,source_data,json
@@ -89,5 +89,16 @@ class CorpusSearch(unittest.TestCase):
         self.assertIsInstance(got,w.Unavailable)
         self.assertIn('robots.txt',got.reason)
         self.assertEqual(calls,[])
+
+    def test_collocates_nfd_excluded(self):
+        word=unicodedata.normalize('NFD','písal');self.assertNotEqual(word,'písal')
+        got=w.search_patterns(sense(word+' list'),'píše',P)
+        self.assertEqual(tuple((q.spelling,q.collocate) for q in got),(('píše','list'),('píše',None)))
+
+    def test_collocates_nfd_kept_whole(self):
+        word=unicodedata.normalize('NFD','úlohu');self.assertNotEqual(word,'úlohu')
+        first=w.search_patterns(sense('písať '+word),'píše',P)[0]
+        self.assertEqual(first.collocate,word)
+        self.assertIn('[word="'+word,first.cql)
 
 if __name__=='__main__':unittest.main()

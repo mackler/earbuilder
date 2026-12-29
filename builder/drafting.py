@@ -6,7 +6,6 @@ used, and the plan the player receives is completed deterministically.
 import copy
 import json
 import re
-import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -42,12 +41,16 @@ class DraftError:
     reason: str
 
 
+nfc = web_sources.nfc
+same_spelling = web_sources.same_spelling
+
+
 def words(text):
-    return re.findall(r'\w+', unicodedata.normalize('NFC', text))
+    return re.findall(r'\w+', nfc(text))
 
 
 def has_word(text, spelling):
-    return unicodedata.normalize('NFC', spelling) in words(text)
+    return nfc(spelling) in words(text)
 
 
 def lemma_spellings(paradigm):
@@ -58,13 +61,14 @@ def lemma_spellings(paradigm):
 
 def closeness(paradigm, unit, sense, sentence):
     tokens = set(words(sentence.text))
-    others = {u.spelling for u in paradigm.units} - {unit.spelling}
-    if unit.spelling in tokens:
+    target = nfc(unit.spelling)
+    others = {nfc(u.spelling) for u in paradigm.units} - {target}
+    if target in tokens:
         return 0
     if tokens & others:
         return 1
     if (sentence.category == 'dictionary' and sentence.sense_id == sense.id) or \
-            tokens & set(web_sources.collocates(sense, paradigm)):
+            tokens & {nfc(c) for c in web_sources.collocates(sense, paradigm)}:
         return 2
     return 3
 
@@ -306,6 +310,16 @@ def gate_exact_spelling(draft, pool):
                  for c in pool if c.closeness == 0 and c.sentence.id not in accounted)
 
 
+def verbatim_matches(original, final):
+    """A verbatim final step equals its source up to surrounding quotation marks and the full stop."""
+    return bare(final) == bare(original)
+
+
+def edits_reproduce(original, edits, final):
+    """The recorded edits, applied in order to the original, give the final step text exactly (ADR-008)."""
+    return apply_edits(original, edits) == final
+
+
 def gate_final_text(draft, unit, pool):
     candidate = pool_by_id(pool).get(draft.basis['source_id'])
     if candidate is None:
@@ -314,10 +328,9 @@ def gate_final_text(draft, unit, pool):
     original = candidate.sentence.text
     errors = () if has_word(final, unit.spelling) else ('the final step lacks the target spelling ' + unit.spelling,)
     if draft.basis['kind'] == 'verbatim':
-        return errors + (() if bare(final) == bare(original) else ('a verbatim final step must equal the source sentence',))
-    edited = apply_edits(original, draft.basis['edits'])
+        return errors + (() if verbatim_matches(original, final) else ('a verbatim final step must equal the source sentence',))
     return errors + (
-        (() if edited is not None and bare(edited) == bare(final) else
+        (() if edits_reproduce(original, draft.basis['edits'], final) else
          ('the edits applied in order to the original do not give the final step text',)) +
         (('the original already contains the target spelling; use it verbatim',) if has_word(original, unit.spelling) else ()) +
         (() if draft.basis['closeness'] == candidate.closeness else
@@ -325,7 +338,7 @@ def gate_final_text(draft, unit, pool):
 
 
 def gate_form(draft, unit):
-    return () if draft.sequence['form'] == unit.spelling else ('the sequence form must be ' + unit.spelling,)
+    return () if same_spelling(draft.sequence['form'], unit.spelling) else ('the sequence form must be ' + unit.spelling,)
 
 
 def gate_contrast(draft, unit, paradigm, contrast_rows):
@@ -337,7 +350,7 @@ def gate_contrast(draft, unit, paradigm, contrast_rows):
 
 
 def gate_controls(draft, paradigm):
-    spellings = {s.casefold() for s in lemma_spellings(paradigm)}
+    spellings = {nfc(s).casefold() for s in lemma_spellings(paradigm)}
     def mentions(text):
         return any(w.casefold() in spellings for w in words(text))
     return tuple('the %s group control contains a form of %s' % (g['level'], paradigm.lemma)
