@@ -1,0 +1,307 @@
+"""Two blind Claude Code assessments per exercise group (ADR-004, ADR-011).
+
+Each assessment is a fresh session in its own empty directory: it first
+answers the group's questions without the key, and the answers are
+checkpointed in the store before a second turn shows it the key. Records are
+kept, never replaced once judged, and replayed without new requests.
+"""
+import datetime
+import json
+import os
+import re
+import secrets
+import tempfile
+from dataclasses import dataclass
+from functools import reduce
+from hashlib import sha256
+from pathlib import Path
+
+import agents
+from interchange import check, obj, enum, TEXT, run_core
+
+PROMPTS = Path(__file__).resolve().parent / 'prompts'
+REQUIRED = 2
+MAX_ASSESSORS = 3
+MAX_BLIND_ATTEMPTS = 2
+RATING = obj(verdict=enum('pass', 'fail', 'uncertain'), reason=TEXT)
+DECISIONS = {'pass': 'Passed', 'fail': 'Failed', 'uncertain': 'Unsure'}
+DISPOSITIONS = {'Reviewed': 'reviewed', 'NeedsRepair': 'needs-repair', 'AwaitingReview': 'awaiting-review'}
+
+
+@dataclass(frozen=True)
+class Incomplete:
+    reason: str
+
+
+@dataclass(frozen=True)
+class Assessment:
+    assessment_id: str
+    assessor: int
+    status: str
+    evaluation: object
+    reason: str
+    calls: tuple
+    record: str = ''
+    session: str = ''
+
+
+@dataclass(frozen=True)
+class GroupReview:
+    review_id: str
+    assessment_id: str
+    disposition: str
+    reasons: tuple
+    assessments: tuple
+    calls: tuple
+
+
+def assessment_id(plan, group):
+    """Identity of what an assessor judges: more than the receipt key review_id covers."""
+    from scaffold.package import review_id
+    material = [review_id(plan, group), group['controlPurpose'], plan['vocabulary'], plan['source'].get('basis')]
+    return sha256(json.dumps(material, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def blind_rows(group, aliases):
+    """aliases maps item id to alias; the rows carry no answers, roles or source metadata."""
+    mapping = {aliases[item['id']]: item['id'] for item in group['items']}
+    by_id = {item['id']: item for item in group['items']}
+    rows = [dict(id=alias, statement=by_id[mapping[alias]]['statement'], question=by_id[mapping[alias]]['question'])
+            for alias in sorted(mapping)]
+    return mapping, rows
+
+
+def fill(template, header, data):
+    text = (PROMPTS / template).read_text(encoding='utf-8')
+    return text.replace('{{header}}', header).replace('{{data}}', json.dumps(data, ensure_ascii=False, indent=1))
+
+
+def blind_prompt(header, rows):
+    return fill('blind-v1.md', header, rows)
+
+
+def role(item_id, group):
+    if item_id.startswith('control'):
+        return 'control (target-free distractor); its stated purpose: ' + group['controlPurpose']
+    return 'pair original, with the target form' if item_id.endswith('a') else 'pair variant, with the contrast form'
+
+
+def judgment_prompt(header, plan, group, mapping, answers):
+    by_id = {item['id']: item for item in group['items']}
+    data = dict(
+        meaning=dict(lemma=plan['vocabulary']['lemma'], form=plan['form'], tags=[plan['vocabulary']['tag']] + plan['vocabulary']['sharedTags'],
+                     sense=plan['meaning'], senseGloss=plan['vocabulary'].get('senseGloss', ''),
+                     contrast=plan['contrast'], contrastMeaning=plan['contrastMeaning']),
+        level=group['level'], controlPurpose=group['controlPurpose'],
+        items=[dict(id=alias, statement=by_id[mapping[alias]]['statement'], question=by_id[mapping[alias]]['question'],
+                    answer=by_id[mapping[alias]]['answer'], role=role(mapping[alias], group),
+                    yourAnswer=answers[alias])
+               for alias in sorted(mapping)],
+        source=plan['source'], setAside=plan['source'].get('basis', {}).get('setAside', []),
+        steps=[st['text'] for st in plan['steps']])
+    return fill('judge-v1.md', header, data)
+
+
+def reply_value(text):
+    fences = re.findall(r'```json[ \t]*\n(.*?)```', text, re.S)
+    try:
+        return json.loads(fences[-1] if fences else text)
+    except ValueError:
+        return None
+
+
+def parse_answers(text, mapping):
+    value = reply_value(text)
+    answers = value.get('answers') if isinstance(value, dict) else None
+    if not isinstance(answers, dict) or set(answers) != set(mapping):
+        return Incomplete('the blind reply does not answer exactly every id')
+    if not all(isinstance(x, str) and x.strip() for x in answers.values()):
+        return Incomplete('the blind reply has an empty answer')
+    return answers
+
+
+def parse_judgment(text, mapping):
+    value = reply_value(text)
+    if not isinstance(value, dict) or set(value) != {'items', 'group'} or not isinstance(value['items'], dict) \
+            or set(value['items']) != set(mapping):
+        return Incomplete('the judgment does not judge exactly every id and the group')
+    try:
+        for rating in [value['group'], *value['items'].values()]:
+            check(rating, RATING)
+    except ValueError as error:
+        return Incomplete('malformed judgment: ' + str(error))
+    return value
+
+
+def evaluation(judgment):
+    items = ','.join(DECISIONS[judgment['items'][alias]['verdict']] for alias in sorted(judgment['items']))
+    return 'Independent Model %s [%s]' % (DECISIONS[judgment['group']['verdict']], items)
+
+
+def judgment_reasons(judgment):
+    return tuple(('group' if alias is None else 'item') + ' ' + r['verdict'] + ': ' + r['reason']
+                 for alias, r in [(None, judgment['group'])] + sorted(judgment['items'].items())
+                 if r['verdict'] != 'pass')
+
+
+# The record store ------------------------------------------------------------
+
+def now():
+    return datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.%fZ')
+
+
+def record_path(record_dir, aid, assessor):
+    return Path(record_dir) / ('%s-%d.json' % (aid, assessor))
+
+
+def load_record(path):
+    return json.loads(path.read_text(encoding='utf-8')) if path.is_file() else None
+
+
+def create_record(path, record):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, 'x', encoding='utf-8') as out:
+        json.dump(record, out, ensure_ascii=False, indent=1)
+    return record
+
+
+def update_record(path, record):
+    """Atomic replace, allowed only while the stored record lacks a judgment and is not abandoned."""
+    stored = load_record(path)
+    if stored is not None and ('judgment' in stored or 'abandoned' in stored):
+        raise ValueError('a judged or abandoned assessment record is never rewritten: ' + str(path))
+    with tempfile.NamedTemporaryFile('w', encoding='utf-8', dir=path.parent, delete=False, suffix='.part') as out:
+        json.dump(record, out, ensure_ascii=False, indent=1)
+    os.replace(out.name, path)
+    return record
+
+
+def stored_calls(record):
+    return tuple(agents.Call(c['provider'], c['purpose'], c['unit'], True) for c in record.get('calls', []))
+
+
+def call_identity(call):
+    return dict(provider=call.provider, purpose=call.purpose, unit=call.unit)
+
+
+def outcome(record, path, status, calls, reason=''):
+    return Assessment(record['assessment_id'], record['assessor'], status,
+                      evaluation(record['judgment']) if status == 'complete' else None,
+                      reason, tuple(calls), str(path), record.get('session', ''))
+
+
+def stored_state(record, path):
+    """The Assessment of a judged or abandoned record, returned with no request."""
+    if 'abandoned' in record:
+        return outcome(record, path, 'abandoned', (), record['abandoned'])
+    if 'judgment' in record:
+        return outcome(record, path, 'complete', stored_calls(record), '; '.join(judgment_reasons(record['judgment'])))
+    return None
+
+
+def abandon(path, record, reason, calls):
+    stored = update_record(path, dict(record, abandoned=reason))
+    return outcome(stored, path, 'abandoned', calls, reason)
+
+
+# Turns -----------------------------------------------------------------------
+
+def unit_of(plan):
+    return plan['vocabulary']['form']
+
+
+def blind_turn(plan, gi, assessor, record_dir, cache_dir):
+    """Create the record if needed and send turn 1, stopping after the checkpoint."""
+    group = plan['groups'][gi]
+    aid = assessment_id(plan, group)
+    path = record_path(record_dir, aid, assessor)
+    record = load_record(path)
+    if record is None:
+        from scaffold.package import review_id
+        aliases = {item['id']: secrets.token_hex(6) for item in group['items']}
+        mapping, _ = blind_rows(group, aliases)
+        record = create_record(path, dict(assessment_id=aid, review_id=review_id(plan, group), assessor=assessor,
+                                          aliases=aliases, mapping=mapping, attempts=0, calls=[]))
+    done = stored_state(record, path)
+    if done:
+        return done
+    if 'checkpoint' in record:
+        return outcome(record, path, 'checkpointed', stored_calls(record))
+    attempt = record['attempts'] + 1
+    session_dir = Path(record_dir) / 'sessions' / ('%s-%d-%d' % (aid, assessor, attempt))
+    record = update_record(path, dict(record, attempts=attempt))
+    session_dir.mkdir(parents=True, exist_ok=True)
+    mapping, rows = blind_rows(group, record['aliases'])
+    header = agents.header('blind', unit_of(plan), group['level'], assessor)
+    reply = agents.claude(blind_prompt(header, rows), 'blind', unit_of(plan), cache_dir, session_dir)
+    if isinstance(reply, agents.Failure):
+        reason = 'assessor %d blind turn failed: %s' % (assessor, reply.reason)
+        if attempt >= MAX_BLIND_ATTEMPTS:
+            return abandon(path, record, reason, (reply.call,))
+        return outcome(record, path, 'incomplete', (reply.call,), reason)
+    answers = parse_answers(reply.text, mapping)
+    if isinstance(answers, Incomplete):
+        return abandon(path, record, 'assessor %d: %s' % (assessor, answers.reason), (reply.call,))
+    record = update_record(path, dict(record, session=reply.session, sessionDir=str(session_dir), answers=answers,
+                                      checkpoint=now(), calls=[call_identity(reply.call)]))
+    return outcome(record, path, 'checkpointed', (reply.call,))
+
+
+def assess(plan, gi, assessor, record_dir, cache_dir):
+    first = blind_turn(plan, gi, assessor, record_dir, cache_dir)
+    if first.status != 'checkpointed':
+        return first
+    group = plan['groups'][gi]
+    path = Path(first.record)
+    record = load_record(path)
+    header = agents.header('judgment', unit_of(plan), group['level'], assessor)
+    prompt = judgment_prompt(header, plan, group, record['mapping'], record['answers'])
+    reply = agents.claude(prompt, 'judgment', unit_of(plan), cache_dir, record['sessionDir'], resume=record['session'])
+    calls = first.calls + ((reply.call,) if hasattr(reply, 'call') else ())
+    if isinstance(reply, agents.Failure):
+        return abandon(path, record, 'assessor %d judgment turn failed: %s' % (assessor, reply.reason), calls)
+    judgment = parse_judgment(reply.text, record['mapping'])
+    if isinstance(judgment, Incomplete):
+        return abandon(path, record, 'assessor %d: %s' % (assessor, judgment.reason), calls)
+    record = update_record(path, dict(record, judgment=judgment, judged=now(),
+                                      calls=record['calls'] + [call_identity(reply.call)]))
+    return outcome(record, path, 'complete', calls, '; '.join(judgment_reasons(judgment)))
+
+
+def passing(assessment):
+    return run_core('[' + assessment.evaluation + ']', 'admit', '1').strip() == 'Reviewed'
+
+
+def review_group(plan, gi, record_dir, cache_dir):
+    """Assessors in order until two are complete, one complete assessment fails, or the limit is reached."""
+    from scaffold.package import review_id
+    group = plan['groups'][gi]
+    aid = assessment_id(plan, group)
+
+    def step(state, assessor):
+        done, stopped = state
+        if stopped or sum(x.status == 'complete' for x in done) >= REQUIRED:
+            return state
+        result = assess(plan, gi, assessor, record_dir, cache_dir)
+        halt = result.status == 'incomplete' or (result.status == 'complete' and not passing(result))
+        return done + (result,), halt
+
+    assessments, stopped = reduce(step, range(1, MAX_ASSESSORS + 1), ((), False))
+    complete = tuple(x for x in assessments if x.status == 'complete')
+    evaluations = ','.join(x.evaluation for x in complete)
+    disposition = DISPOSITIONS[run_core('[' + evaluations + ']', 'admit', str(REQUIRED)).strip()]
+    limit = (('assessment session limit reached',)
+             if disposition == 'awaiting-review' and not stopped and len(assessments) == MAX_ASSESSORS else ())
+    reasons = tuple(x.reason for x in assessments if x.reason) + limit
+    calls = tuple(c for x in assessments for c in x.calls)
+    return GroupReview(review_id(plan, group), aid, disposition, reasons, assessments, calls)
+
+
+def receipt(review):
+    """The reviews.json receipt of a reviewed group, as a one-element tuple; () otherwise."""
+    if review.disposition != 'reviewed':
+        return ()
+    complete = [x for x in review.assessments if x.status == 'complete']
+    sessions = ', '.join(x.session for x in complete)
+    return ((review.review_id, dict(verdict='pass', reviewer='Claude Code sessions %s (model, provisional)' % sessions,
+                                    evidence=[x.record for x in complete], assessmentId=review.assessment_id)),)
