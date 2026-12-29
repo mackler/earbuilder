@@ -14,5 +14,6 @@
       "implemented": "implemented",
       "deployed": "deployed"
     }
-  }
+  },
+  "answerTimeoutSeconds": 86400
 }
