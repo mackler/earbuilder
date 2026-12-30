@@ -126,6 +126,15 @@ def review_id(plan,group):
     if group.get('direction'):material.append(group['direction'])
     if group.get('otherControls'):material.append(group['otherControls'])
     return hashlib.sha256(json.dumps(material,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+def assessment_id(plan,group):
+    """Identity of what an assessor judges: more than the receipt key review_id covers."""
+    material=[review_id(plan,group),group['controlPurpose'],plan['vocabulary'],plan['source'].get('basis'),
+              [st['text'] for st in plan['steps']]]
+    return hashlib.sha256(json.dumps(material,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+def receipt_admits(plan,group,record):
+    """Whether a reviews.json receipt admits the group as it now stands."""
+    passed=bool(record.get('verdict')=='pass' and record.get('reviewer') and record.get('evidence'))
+    return passed and ('assessmentId' not in record or record['assessmentId']==assessment_id(plan,group))
 def published_player_plan(plan):
     """Retire the pilot's visually ungrounded groups; retain their source listening."""
     practice=plan.get('picturePractice')

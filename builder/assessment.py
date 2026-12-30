@@ -13,7 +13,6 @@ import secrets
 import tempfile
 from dataclasses import dataclass
 from functools import reduce
-from hashlib import sha256
 from pathlib import Path
 
 import agents
@@ -58,9 +57,8 @@ class GroupReview:
 
 def assessment_id(plan, group):
     """Identity of what an assessor judges: more than the receipt key review_id covers."""
-    from scaffold.package import review_id
-    material = [review_id(plan, group), group['controlPurpose'], plan['vocabulary'], plan['source'].get('basis')]
-    return sha256(json.dumps(material, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    from scaffold.package import assessment_id as package_assessment_id
+    return package_assessment_id(plan, group)
 
 
 def blind_rows(group, aliases):

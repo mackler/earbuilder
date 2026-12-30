@@ -57,6 +57,17 @@ class Assessments(unittest.TestCase):
         for path in record['evidence']:self.assertTrue(Path(path).is_file())
         self.assertEqual(record['assessmentId'],a.assessment_id(self.plan,self.plan['groups'][0]))
 
+    def test_review_after_preparation_change(self):
+        from receipt_identity import preparation_change
+        self.assertEqual(self.review().disposition,'reviewed')
+        before=len(self.lines());ids={json.loads(f.read_text())['assessment_id'] for f in self.record_files()}
+        changed,errors=preparation_change()
+        self.assertEqual(errors,())
+        self.review(changed)
+        self.assertGreater(len(self.of('blind')),2)
+        self.assertGreater(len(self.lines()),before)
+        self.assertNotIn(a.assessment_id(changed,changed['groups'][0]),ids)
+
     def test_blank_session_never_judged(self):
         os.environ['FAKE_AGENT_SESSION']=''
         r=self.review()
