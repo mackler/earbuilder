@@ -60,13 +60,29 @@ class Assessments(unittest.TestCase):
     def test_review_after_preparation_change(self):
         from receipt_identity import preparation_change
         self.assertEqual(self.review().disposition,'reviewed')
-        before=len(self.lines());ids={json.loads(f.read_text())['assessment_id'] for f in self.record_files()}
+        before=len(self.lines())
+        originals={f:f.read_bytes() for f in self.record_files()}
+        ids={json.loads(b)['assessment_id'] for b in originals.values()}
         changed,errors=preparation_change()
         self.assertEqual(errors,())
-        self.review(changed)
-        self.assertGreater(len(self.of('blind')),2)
-        self.assertGreater(len(self.lines()),before)
-        self.assertNotIn(a.assessment_id(changed,changed['groups'][0]),ids)
+        second=self.review(changed)
+        self.assertEqual(second.disposition,'reviewed')
+        added=self.lines()[before:]
+        self.assertEqual(sorted((l['header'].get('purpose'),l['header'].get('assessor')) for l in added),
+                         [('blind','1'),('blind','2'),('judgment','1'),('judgment','2')])
+        new_aid=a.assessment_id(changed,changed['groups'][0])
+        self.assertNotIn(new_aid,ids)
+        for n in (1,2):
+            path=a.record_path(self.records,new_aid,n)
+            self.assertTrue(path.is_file(),path)
+            record=json.loads(path.read_text())
+            self.assertEqual(record['assessment_id'],new_aid)
+            self.assertEqual(record['assessor'],n)
+            self.assertIn('judgment',record)
+            self.assertIn('checkpoint',record)
+        for f,b in originals.items():
+            self.assertTrue(f.is_file(),f)
+            self.assertEqual(f.read_bytes(),b,f)
 
     def test_blank_session_never_judged(self):
         os.environ['FAKE_AGENT_SESSION']=''
