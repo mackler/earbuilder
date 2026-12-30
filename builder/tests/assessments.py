@@ -41,7 +41,7 @@ class Assessments(unittest.TestCase):
         return {json.loads(f.read_text())['assessor']:json.loads(f.read_text()) for f in self.record_files()}
     def snapshot(self):return {f.name:f.read_bytes() for f in self.record_files()}
     def of(self,purpose,assessor=None):
-        return [l for l in self.lines() if l['header'].get('purpose')==purpose and (assessor is None or l['header'].get('assessor')==str(assessor))]
+        return [l for l in self.lines() if (purpose is None or l['header'].get('purpose')==purpose) and (assessor is None or l['header'].get('assessor')==str(assessor))]
 
     def test_two_passes(self):
         r=self.review()
@@ -332,6 +332,13 @@ class Assessments(unittest.TestCase):
         def unknown_item(v):v['mapping'][sorted(v['mapping'])[0]]='no-such-item'
         def empty_aliases(v):v['aliases']={};v['mapping']={}
         def unusable_reason(v):v['abandoned']='x'+chr(0xD800)
+        aid=self.aid()
+        def other_session_dir(v):v['sessionDir']=str(Path(v['sessionDir']).with_name('%s-2-1'%aid))
+        def no_checkpoint(v):
+            for k in ('checkpoint','session','sessionDir','answers'):v.pop(k)
+        def alias_of_unknown_item(v):
+            item=sorted(v['aliases'])[0];alias=v['aliases'].pop(item)
+            v['aliases']['no-such-item']=alias;v['mapping'][alias]='no-such-item'
         contents={'undecodable':b'\xff\xfe','truncated':b'{"assessment_id": ','list':b'[]',
                   'wrong shape':b'{"assessment_id": "x"}',
                   'judgment empty':altered(judged,lambda v:v.update(judgment={})),
@@ -341,7 +348,15 @@ class Assessments(unittest.TestCase):
                   'answers lack an alias':altered(judged,drop_answer),
                   'aliases empty':altered(checkpointed,empty_aliases),
                   'mapping to unknown item':altered(checkpointed,unknown_item),
-                  'unusable abandoned reason':altered(abandoned,unusable_reason)}
+                  'unusable abandoned reason':altered(abandoned,unusable_reason),
+                  'alias of an unknown item':altered(checkpointed,alias_of_unknown_item),
+                  'assessment_id of another assessment':altered(judged,lambda v:v.update(assessment_id='0'*64)),
+                  'review_id of another group':altered(judged,lambda v:v.update(review_id='other')),
+                  'record of another assessor':altered(judged,lambda v:v.update(assessor=2)),
+                  'session directory of another assessor':altered(judged,other_session_dir),
+                  'judgment without checkpoint':altered(judged,no_checkpoint),
+                  'judgment without its turns':altered(judged,lambda v:v.update(calls=[])),
+                  'blank session':altered(judged,lambda v:v.update(session='  '))}
         for name,content in contents.items():
             with self.subTest(content=name):
                 self.records.mkdir(parents=True,exist_ok=True)
@@ -357,6 +372,27 @@ class Assessments(unittest.TestCase):
                 json.dumps(r.reasons,ensure_ascii=False).encode('utf-8')
                 self.assertEqual(path.read_bytes(),content)
                 self.assertEqual(len(self.lines()),count)
+                if name=='alias of an unknown item':
+                    self.assertIn('aliases do not fit the items of the assessed group',mine.reason)
+
+    def test_duplicated_evidence_refused(self):
+        judged=self.elsewhere('judged',lambda r,c:a.review_group(self.plan,0,r,c))
+        content=json.dumps(judged).encode()
+        one,two=a.record_path(self.records,self.aid(),1),a.record_path(self.records,self.aid(),2)
+        self.records.mkdir(parents=True,exist_ok=True)
+        one.write_bytes(content);two.write_bytes(content)
+        count=len(self.lines())
+        r=outcome_of(lambda:self.review())
+        self.assertIsInstance(r,a.GroupReview)
+        self.assertEqual(r.disposition,'awaiting-review')
+        first,second=self.assessor(r,1),self.assessor(r,2)
+        self.assertEqual(first.status,'complete')
+        self.assertFalse([c for c in first.calls if c.started])
+        self.assertEqual(second.status,'incomplete')
+        self.assertIn(str(two),second.reason);self.assertIn('assessor does not match',second.reason)
+        self.assertEqual(a.receipt(r),())
+        self.assertEqual(len(self.lines()),count)
+        self.assertEqual((one.read_bytes(),two.read_bytes()),(content,content))
 
     def test_record_directory_unusable(self):
         self.records.write_text('a file, not a directory')
@@ -376,6 +412,36 @@ class Assessments(unittest.TestCase):
         self.assertIn('link denied',mine.reason)
         self.assertFalse(self.main_path().exists())
         self.assertEqual(list(self.records.glob('*.part')),[])
+        self.assertEqual(self.lines(),[])
+
+    def test_creation_cleanup_failure_after_link(self):
+        with mock.patch.object(a.Path,'unlink',side_effect=PermissionError('unlink denied')):
+            r=outcome_of(lambda:self.review())
+        self.assertIsInstance(r,a.GroupReview)
+        self.assertEqual(r.disposition,'awaiting-review')
+        mine=self.assessor(r,1)
+        self.assertEqual(mine.status,'incomplete')
+        self.assertEqual(mine.calls,())
+        self.assertIn(str(self.main_path()),mine.reason);self.assertIn('unlink denied',mine.reason)
+        self.assertTrue(self.main_path().exists())
+        rec=json.loads(self.main_path().read_text(encoding='utf-8'))
+        self.assertEqual((rec['assessor'],rec['attempts']),(1,0))
+        self.assertEqual(len(list(self.records.glob('*.part'))),1)
+        self.assertEqual(self.lines(),[])
+        again=self.review()
+        self.assertEqual(again.disposition,'reviewed')
+        self.assertEqual(self.records_by_assessor()[1]['aliases'],rec['aliases'])
+
+    def test_creation_link_and_cleanup_failure(self):
+        with mock.patch.object(a.os,'link',side_effect=OSError('link denied')), \
+             mock.patch.object(a.Path,'unlink',side_effect=PermissionError('unlink denied')):
+            r=outcome_of(lambda:self.review())
+        self.assertIsInstance(r,a.GroupReview)
+        mine=self.assessor(r,1)
+        self.assertEqual(mine.status,'incomplete')
+        self.assertIn('link denied',mine.reason);self.assertIn('unlink denied',mine.reason)
+        self.assertLess(mine.reason.index('link denied'),mine.reason.index('unlink denied'))
+        self.assertFalse(self.main_path().exists())
         self.assertEqual(self.lines(),[])
 
     def test_pending_write_failure(self):
@@ -419,9 +485,10 @@ class Assessments(unittest.TestCase):
         self.assertEqual([(c.purpose,c.started,c.cached) for c in mine.calls],[('blind',True,False),('judgment',True,False)])
         rec=self.records_by_assessor()[1]
         self.assertIn('checkpoint',rec);self.assertNotIn('judgment',rec)
-        count=len(self.of(None,1))
+        self.assertEqual([l['header']['purpose'] for l in self.of(None,1)],['blind','judgment'])
         again=self.review()
-        self.assertEqual(len(self.of(None,1)),count)
+        self.assertEqual([l['header']['purpose'] for l in self.of(None,1)],['blind','judgment'])
+        self.assertEqual([(c.purpose,c.started,c.cached) for c in self.assessor(again,1).calls],[('blind',False,True),('judgment',False,True)])
         self.assertEqual(again.disposition,'reviewed')
 
     def test_abandon_write_failure_keeps_call(self):

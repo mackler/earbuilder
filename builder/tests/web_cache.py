@@ -108,6 +108,49 @@ class WebCacheTest(unittest.TestCase):
                     record=json.loads(c.record_path(bad).read_text(encoding='utf-8'))
                     self.assertEqual(record['body'],ALLOW if case=='robots' else 'served a')
 
+    def test_cached_unusable_text_is_miss(self):
+        S=chr(0xD800)
+        def record(url,body):
+            return {'url':url,'retrieved':'2026-12-28','terms':{'url':HOST+'/terms','summary':'personal use permitted'},
+                    'sha256':'0'*64,'body':body}
+        cases={'robots.txt body':None,'page body':('body',),'url':('url',),'retrieved':('retrieved',),
+               'terms.url':('terms','url'),'terms.summary':('terms','summary')}
+        for name,field in cases.items():
+            with self.subTest(case=name), tempfile.TemporaryDirectory() as d:
+                o=FakeOpener({HOST+'/robots.txt':ALLOW,HOST+'/a':'served a',HOST+'/b':'served b'})
+                c=w.WebCache(Path(d),o,self.clock,self.clock.sleep,automation=PERMIT)
+                page=HOST+'/a'
+                if field is None:
+                    bad=HOST+'/robots.txt'
+                    value=record(bad,'User-agent: *\nDisallow: /p'+S)
+                    expected=[bad,page];kept=ALLOW
+                else:
+                    self.assertIsInstance(c.get(HOST+'/b'),w.Fetched)
+                    bad=page;value=record(page,'old a')
+                    target=value
+                    for k in field[:-1]:target=target[k]
+                    target[field[-1]]='pí'+S+'še'
+                    expected=[HOST+'/robots.txt',HOST+'/b',page];kept='served a'
+                c.record_path(bad).write_bytes(json.dumps(value).encode('ascii'))
+                got=outcome_of(lambda:c.get(page))
+                self.assertIsInstance(got,w.Fetched)
+                self.assertEqual(got.body,'served a')
+                self.assertEqual(o.calls,expected)
+                stored=json.loads(c.record_path(bad).read_bytes().decode('utf-8',errors='strict'))
+                self.assertEqual(stored['body'],kept)
+
+    def test_cached_slovak_record_kept(self):
+        o=FakeOpener({})
+        c=self.cache(o)
+        page=HOST+'/a'
+        value={'url':page,'retrieved':'2026-12-28','terms':{'url':HOST+'/terms','summary':'osobné použitie povolené'},
+               'sha256':'0'*64,'body':'Mama píše list. Čítať úlohu.'}
+        c.record_path(page).write_bytes(json.dumps(value).encode('ascii'))
+        got=c.get(page)
+        self.assertIsInstance(got,w.Fetched)
+        self.assertEqual(got.body,'Mama píše list. Čítať úlohu.')
+        self.assertEqual(o.calls,[])
+
     def test_unwritable_cache_directory(self):
         blocked=self.dir/'blocked';blocked.write_text('a file')
         o=FakeOpener({HOST+'/robots.txt':ALLOW,HOST+'/a':'x'})

@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
 
-from utf8_text import encodable
+from utf8_text import encodable, unencodable_path
 
 import sources
 
@@ -143,8 +143,9 @@ def fixture_name(url):
 
 
 def record_fetched(value):
-    """The Fetched a cached record holds, or None when its shape is not a record's."""
-    if not isinstance(value, dict):
+    """The Fetched a cached record holds, or None when its shape is not a record's
+    or any of its text cannot be encoded as UTF-8."""
+    if not isinstance(value, dict) or unencodable_path(value) is not None:
         return None
     terms = value.get('terms')
     if not all(isinstance(value.get(k), str) for k in ('url', 'body', 'retrieved')) or not isinstance(terms, dict) \

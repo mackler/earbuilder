@@ -202,13 +202,21 @@ def record_problem(record):
     if 'pending' in record and not (_strings(record['pending'], 'sessionDir')
                                     and _is_int(record['pending'].get('attempt'))):
         return 'pending must hold an integer attempt and a sessionDir'
+    purposes = [c['purpose'] for c in calls]
+    if 'judgment' in record and 'checkpoint' not in record:
+        return 'a judgment needs the checkpoint of its blind answers'
     if 'checkpoint' in record:
         if not _strings(record, 'checkpoint', 'session', 'sessionDir'):
             return 'a checkpoint needs string checkpoint, session and sessionDir'
+        if not record['session'].strip() or purposes not in (['blind'], ['blind', 'judgment']) \
+                or any(c['provider'] != 'claude' for c in calls):
+            return 'a checkpoint needs a session and its blind turn in calls'
         answers = record.get('answers')
         if not _string_map(answers) or set(answers) != set(mapping):
             return 'answers must answer exactly the aliases with strings'
     if 'judgment' in record:
+        if purposes != ['blind', 'judgment']:
+            return 'a judgment needs its blind and judgment turns in calls'
         if not isinstance(record.get('judged'), str):
             return 'judged must be a string'
         problem = judgment_problem(record['judgment'], mapping)
@@ -219,16 +227,45 @@ def record_problem(record):
     return None
 
 
-def record_fits(record, item_ids):
-    """Why a well-formed record does not belong to the group with these item ids, or None."""
-    return None if set(record['aliases']) == set(item_ids) else 'aliases do not fit the items of the assessed group'
+@dataclass(frozen=True)
+class Expected:
+    """The identity of the assessment a record path was built for."""
+    assessment_id: str
+    review_id: str
+    assessor: int
+    item_ids: tuple
+
+
+def expected_of(plan, group, assessor):
+    from scaffold.package import review_id
+    return Expected(assessment_id(plan, group), review_id(plan, group), assessor, tuple(item_ids(group)))
+
+
+def _own_session_dir(record, expected):
+    names = {'%s-%d-%d' % (expected.assessment_id, expected.assessor, n) for n in range(1, record['attempts'] + 1)}
+    return Path(record['sessionDir']).name in names
+
+
+def record_fits(record, expected):
+    """Why a well-formed record does not belong to the expected assessment, or None."""
+    if record['assessment_id'] != expected.assessment_id:
+        return 'assessment_id does not match the requested assessment'
+    if record['review_id'] != expected.review_id:
+        return 'review_id does not match the requested group'
+    if record['assessor'] != expected.assessor:
+        return 'assessor does not match the requested assessor'
+    if set(record['aliases']) != set(expected.item_ids):
+        return 'aliases do not fit the items of the assessed group'
+    if 'checkpoint' in record and not _own_session_dir(record, expected):
+        return 'sessionDir does not belong to this assessor'
+    return None
 
 
 def _unusable(path, reason):
     return Incomplete('unusable assessment record %s: %s' % (path, reason))
 
 
-def load_record(path, item_ids):
+def load_record(path, expected):
     """The stored record, None when there is no file, or Incomplete for one that cannot be used."""
     try:
         data = path.read_bytes()
@@ -243,7 +280,7 @@ def load_record(path, item_ids):
     unusable = unencodable_path(value)
     if unusable:
         return _unusable(path, unusable + ' must be valid UTF-8 text')
-    problem = record_problem(value) or record_fits(value, item_ids)
+    problem = record_problem(value) or record_fits(value, expected)
     return _unusable(path, problem) if problem else value
 
 
@@ -269,13 +306,14 @@ def create_record(path, record):
         os.link(part, path)
     except STORAGE_ERRORS as error:
         return Incomplete('could not create the assessment record %s: %s%s' % (path, error, _remove_part(part)))
-    _remove_part(part)
-    return record
+    leftover = _remove_part(part)
+    return Incomplete('created the assessment record %s%s' % (path, leftover)) if leftover else record
 
 
 def update_record(path, record):
     """Atomic replace, allowed only while the stored record lacks a judgment and is not abandoned."""
-    stored = load_record(path, list(record.get('aliases', {})))
+    stored = load_record(path, Expected(record['assessment_id'], record['review_id'], record['assessor'],
+                                        tuple(record['aliases'])))
     if isinstance(stored, Incomplete):
         return stored
     if stored is not None and ('judgment' in stored or 'abandoned' in stored):
@@ -338,7 +376,7 @@ def blind_turn(plan, gi, assessor, record_dir, cache_dir):
     group = plan['groups'][gi]
     aid = assessment_id(plan, group)
     path = record_path(record_dir, aid, assessor)
-    record = load_record(path, item_ids(group))
+    record = load_record(path, expected_of(plan, group, assessor))
     if record is None:
         from scaffold.package import review_id
         aliases = {item['id']: secrets.token_hex(6) for item in group['items']}
@@ -436,7 +474,7 @@ def assess(plan, gi, assessor, record_dir, cache_dir):
         return first
     group = plan['groups'][gi]
     path = Path(first.record)
-    record = load_record(path, item_ids(group))
+    record = load_record(path, expected_of(plan, group, assessor))
     if not isinstance(record, dict):
         reason = record.reason if isinstance(record, Incomplete) else 'the checkpointed record %s is missing' % path
         return storage_failure(first.assessment_id, assessor, path, reason, first.calls)
