@@ -191,6 +191,8 @@ def record_problem(record):
         return 'assessment_id and review_id must be strings'
     if not (_is_int(record.get('assessor')) and _is_int(record.get('attempts'))):
         return 'assessor and attempts must be integers'
+    if not 0 <= record['attempts'] <= MAX_BLIND_ATTEMPTS:
+        return 'attempts must be from 0 to %d' % MAX_BLIND_ATTEMPTS
     aliases, mapping = record.get('aliases'), record.get('mapping')
     if not _string_map(aliases) or len(set(aliases.values())) != len(aliases):
         return 'aliases must be an object of distinct strings'
@@ -200,8 +202,9 @@ def record_problem(record):
     if not isinstance(calls, list) or not all(_strings(c, 'provider', 'purpose', 'unit') for c in calls):
         return 'calls must be a list of objects with provider, purpose and unit'
     if 'pending' in record and not (_strings(record['pending'], 'sessionDir')
-                                    and _is_int(record['pending'].get('attempt'))):
-        return 'pending must hold an integer attempt and a sessionDir'
+                                    and _is_int(record['pending'].get('attempt'))
+                                    and 1 <= record['pending']['attempt'] <= MAX_BLIND_ATTEMPTS):
+        return 'pending must hold an attempt from 1 to %d and a sessionDir' % MAX_BLIND_ATTEMPTS
     purposes = [c['purpose'] for c in calls]
     if 'judgment' in record and 'checkpoint' not in record:
         return 'a judgment needs the checkpoint of its blind answers'
@@ -241,9 +244,15 @@ def expected_of(plan, group, assessor):
     return Expected(assessment_id(plan, group), review_id(plan, group), assessor, tuple(item_ids(group)))
 
 
+def _session_dir_pattern(expected):
+    """The session-directory names of the expected assessor: '<assessment>-<assessor>-<attempt>', attempt as '%d' writes it."""
+    return re.escape('%s-%d-' % (expected.assessment_id, expected.assessor)) + '([1-9][0-9]*)'
+
+
 def _own_session_dir(record, expected):
-    names = {'%s-%d-%d' % (expected.assessment_id, expected.assessor, n) for n in range(1, record['attempts'] + 1)}
-    return Path(record['sessionDir']).name in names
+    """Whether sessionDir names one of the record's attempts, matched directly rather than enumerated."""
+    m = re.fullmatch(_session_dir_pattern(expected), Path(record['sessionDir']).name)
+    return bool(m) and len(m.group(1)) <= len(str(record['attempts'])) and int(m.group(1)) <= record['attempts']
 
 
 def record_fits(record, expected):

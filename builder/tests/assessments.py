@@ -356,7 +356,13 @@ class Assessments(unittest.TestCase):
                   'session directory of another assessor':altered(judged,other_session_dir),
                   'judgment without checkpoint':altered(judged,no_checkpoint),
                   'judgment without its turns':altered(judged,lambda v:v.update(calls=[])),
-                  'blank session':altered(judged,lambda v:v.update(session='  '))}
+                  'blank session':altered(judged,lambda v:v.update(session='  ')),
+                  'attempts above the limit':altered(checkpointed,lambda v:v.update(attempts=a.MAX_BLIND_ATTEMPTS+1)),
+                  'negative attempts':altered(unchecked,lambda v:v.update(attempts=-1)),
+                  'pending attempt above the limit':altered(unchecked,lambda v:v.update(pending={'attempt':a.MAX_BLIND_ATTEMPTS+1,
+                      'sessionDir':str(self.records/'sessions'/('%s-1-%d'%(aid,a.MAX_BLIND_ATTEMPTS+1)))})),
+                  'pending attempt zero':altered(unchecked,lambda v:v.update(pending={'attempt':0,
+                      'sessionDir':str(self.records/'sessions'/('%s-1-0'%aid))}))}
         for name,content in contents.items():
             with self.subTest(content=name):
                 self.records.mkdir(parents=True,exist_ok=True)
@@ -374,6 +380,51 @@ class Assessments(unittest.TestCase):
                 self.assertEqual(len(self.lines()),count)
                 if name=='alias of an unknown item':
                     self.assertIn('aliases do not fit the items of the assessed group',mine.reason)
+                if name=='attempts above the limit':
+                    self.assertIn('attempts must be from 0 to',mine.reason)
+
+    def test_session_dir_check_is_bounded(self):
+        child='''
+import json,resource,sys,tempfile
+from pathlib import Path
+resource.setrlimit(resource.RLIMIT_AS,(256*2**20,256*2**20))
+sys.path.insert(0,%r)
+import assessment
+aid='a'*64
+record={'assessment_id':aid,'review_id':'r','assessor':1,'attempts':10**12,'aliases':{'i':'x'},
+        'mapping':{'x':'i'},'calls':[],'checkpoint':'t','session':'s','sessionDir':'/s/'+aid+'-1-1'}
+expected=assessment.Expected(aid,'r',1,('i',))
+fits=assessment.record_fits(record,expected)
+with tempfile.TemporaryDirectory() as t:
+    path=Path(t)/'r.json';path.write_text(json.dumps(record))
+    loaded=assessment.load_record(path,expected)
+print(json.dumps([fits,getattr(loaded,'reason',repr(loaded))]))
+'''%str(HERE.parent)
+        import subprocess
+        try:
+            done=subprocess.run([sys.executable,'-c',child],capture_output=True,text=True,timeout=60)
+        except subprocess.TimeoutExpired:
+            self.fail('the session-directory check did not finish within 60 seconds')
+        self.assertEqual(done.returncode,0,done.stderr)
+        fits,reason=json.loads(done.stdout.splitlines()[-1])
+        self.assertIsNone(fits)
+        self.assertIn('attempts must be from 0 to 2',reason)
+
+    def test_session_dir_names_as_before(self):
+        aid='b'*64;other='c'*64
+        suffixes=[str(n) for n in range(0,5)]+['01','+1',' 1','\u0661','1x','','9'*5000]
+        names=['%s-1-%s'%(aid,x) for x in suffixes]+['%s-2-1'%aid,'%s-1-1'%other]
+        expected=a.Expected(aid,'r',1,('i',))
+        wrong=[]
+        for attempts in (0,1,2):
+            old={'%s-%d-%d'%(aid,1,n) for n in range(1,attempts+1)}
+            for name in names:
+                record={'assessment_id':aid,'review_id':'r','assessor':1,'attempts':attempts,'aliases':{'i':'x'},
+                        'mapping':{'x':'i'},'calls':[],'checkpoint':'t','session':'s','sessionDir':'/s/'+name}
+                want=None if name in old else 'sessionDir does not belong to this assessor'
+                got=a.record_fits(record,expected)
+                if got!=want:wrong.append((attempts,name[64:80],got,want))
+        self.assertEqual(wrong,[])
 
     def test_duplicated_evidence_refused(self):
         judged=self.elsewhere('judged',lambda r,c:a.review_group(self.plan,0,r,c))
