@@ -1,4 +1,4 @@
-"""Confirm, after rebuilding Earbuilder's image, that every media and browser tool can be found and imported.
+"""Confirm, after rebuilding Earbuilder's image, that every media, browser and agent tool can be found and imported.
 
 Run by hand; it is not part of make -C builder test. It never skips: it exits 1 and lists what is missing."""
 from __future__ import annotations
@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Callable, Mapping
 
 REPO=Path(__file__).resolve().parents[2]
-EXECUTABLES=('ffmpeg','piper','chromium','/usr/bin/chromedriver')
+EXECUTABLES=('ffmpeg','piper','chromium','/usr/bin/chromedriver','codex')
 MODULES=('numpy','scipy.signal','soundfile','onnx','onnxruntime','piper_tts.voice',
          'piper_tts.patch_voice_with_alignment','piper_tts.config','selenium.webdriver','PIL')
 

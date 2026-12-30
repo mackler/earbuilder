@@ -93,6 +93,10 @@ Besides GHC and Pillow for the suite, the image carries the media tools
 `container/python-requirements.txt`) and the hand-run browser checks'
 Chromium, chromedriver and Selenium; see
 [Rebuilding the image](../builder/README.md#rebuilding-the-image-on-the-host).
+It also carries Codex (`@openai/codex` 0.155.1 from npm, pinned in
+`container/Dockerfile`), which `earbuilder codex` runs and `builder/agents.py`
+uses for `codex exec`. The Codex login stays on the `~/.codex` volume, so a
+rebuilt image needs no new login.
 
 With no container and no image, the launcher refuses to create a container:
 it prints `run earbuilder build first`, does nothing and exits with status 1,

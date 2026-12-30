@@ -6,9 +6,14 @@ DOCKERFILE=(REPO/'container/Dockerfile').read_text(encoding='utf-8')
 REQUIREMENTS=(REPO/'container/python-requirements.txt').read_text(encoding='utf-8')
 
 def joined(text):return re.sub(r'\\\n',' ',text)
+def instruction_lines():
+    """The Dockerfile's non-comment lines, continuations joined, stripped and with whitespace collapsed."""
+    return [re.sub(r'\s+',' ',l.strip()) for l in joined(DOCKERFILE).splitlines() if not l.strip().startswith('#')]
 def apt_packages():
     found=re.search(r'apt-get install -y --no-install-recommends((?:\s+[a-z0-9.+-]+|\s+#[^\n]*)*)',joined(DOCKERFILE))
     return set(found.group(1).split()) if found else set()
+INSTALL='RUN npm install -g --no-fund --no-audit @openai/codex@0.155.1 && npm cache clean --force'
+VERIFY='RUN command -v codex && codex --version'
 def pins():
     return [l for l in REQUIREMENTS.splitlines() if l.strip() and not l.lstrip().startswith('#')]
 
@@ -33,5 +38,16 @@ class Image(unittest.TestCase):
                             for l in joined(DOCKERFILE).splitlines()))
         self.assertTrue(any(l.startswith('RUN') and 'command -v piper' in l for l in joined(DOCKERFILE).splitlines()))
         self.assertEqual(re.findall(r'^USER\s+(\S+)',DOCKERFILE,re.M)[-1],'node')
+    def test_codex_lines_closed(self):
+        lines=instruction_lines()
+        self.assertEqual([l for l in lines if 'codex' in l],[INSTALL,VERIFY])
+    def test_codex_order(self):
+        lines=instruction_lines()
+        self.assertIn(INSTALL,lines)
+        i=lines.index(INSTALL);u=max(k for k,l in enumerate(lines) if l=='USER node')
+        self.assertLess(i,u)
+        users=[k for k,l in enumerate(lines[:i]) if l.startswith('USER')]
+        self.assertTrue(users and lines[users[-1]]=='USER root')
+        self.assertEqual(lines[-1],VERIFY);self.assertGreater(len(lines)-1,u)
 
 if __name__=='__main__':unittest.main()

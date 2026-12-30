@@ -46,6 +46,10 @@ class Observe(unittest.TestCase):
         self.assertIs(obs.executables.get('ffmpeg'),False)
         self.assertIn('onnxruntime',obs.versions)
         self.assertIsNone(obs.versions['onnxruntime'])
+    def test_codex_required(self):
+        obs=ct.observe(PINS,*environment(missing_exe=('codex',)))
+        self.assertIs(obs.executables.get('codex'),False)
+        self.assertIn('executable not found: codex',ct.problems(PINS,obs))
 
 class Problems(unittest.TestCase):
     def named(self,obs,*words):

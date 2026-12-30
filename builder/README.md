@@ -77,7 +77,7 @@ python3 builder/scaffold/fetch_regulus.py
 make -C builder test
 ```
 
-`check_toolchain.py` prints `toolchain ok`, or lists each missing tool, module or pinned version and exits 1. It is run by hand and is not part of `make -C builder test`.
+`check_toolchain.py` prints `toolchain ok`, or lists each missing tool (`codex` among them), module or pinned version and exits 1. It is run by hand and is not part of `make -C builder test`.
 
 ### Replaying older experiments
 
