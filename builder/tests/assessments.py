@@ -16,6 +16,11 @@ def synthetic_plan():
     assert not errors,errors
     return plan
 
+def outcome_of(thunk):
+    """The result of thunk, or the exception it raised, so an escape fails an assertion."""
+    try:return thunk()
+    except Exception as e:return e
+
 class Assessments(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name)
@@ -247,5 +252,187 @@ class Assessments(unittest.TestCase):
         mine=[x for x in second.assessments if x.assessor==1][0]
         self.assertEqual(len(mine.calls),1)
         self.assertTrue(mine.calls[0].cached)
+
+    def test_unresumable_stored_session(self):
+        a.blind_turn(self.plan,0,1,self.records,self.cache)
+        path=a.record_path(self.records,a.assessment_id(self.plan,self.plan['groups'][0]),1)
+        rec=json.loads(path.read_text(encoding='utf-8'));rec['session']='a'+chr(0)+'b'
+        path.write_text(json.dumps(rec))
+        r=outcome_of(lambda:self.review())
+        self.assertIsInstance(r,a.GroupReview)
+        mine=[x for x in r.assessments if x.assessor==1][0]
+        self.assertEqual(mine.status,'abandoned')
+        self.assertIn('judgment turn failed',mine.reason)
+        self.assertFalse(self.of('judgment',1))
+        self.assertFalse([c for c in mine.calls if c.purpose=='judgment' and c.started and not c.cached])
+        self.assertEqual([x.status for x in r.assessments if x.assessor>1],['complete','complete'])
+        self.assertEqual(r.disposition,'reviewed')
+
+    def test_unusable_blind_answer_abandons(self):
+        self.fixture.write_text(json.dumps({'blind píše short':{'fakeAnswers':'Áno'+chr(0xD800)}}))
+        r=outcome_of(lambda:self.review())
+        self.assertIsInstance(r,a.GroupReview)
+        self.assertEqual(r.disposition,'awaiting-review')
+        self.assertIn('assessment session limit reached',r.reasons)
+        self.assertEqual([x.status for x in r.assessments],['abandoned']*3)
+        for x in r.assessments:self.assertIn('unusable text at',x.reason)
+        for rec in self.records_by_assessor().values():
+            self.assertEqual([c['purpose'] for c in rec['calls']],['blind'])
+        self.assertEqual(len(self.of('blind')),3);self.assertFalse(self.of('judgment'))
+        before=self.snapshot();count=len(self.lines())
+        self.review()
+        self.assertEqual(len(self.lines()),count);self.assertEqual(self.snapshot(),before)
+
+    def test_unusable_judgment_reason_abandons(self):
+        self.fixture.write_text(json.dumps({'judgment píše short':{'fakeJudgment':{'reason':'ok'+chr(0xD800)}}}))
+        r=outcome_of(lambda:self.review())
+        self.assertIsInstance(r,a.GroupReview)
+        self.assertEqual(r.disposition,'awaiting-review')
+        self.assertEqual([x.status for x in r.assessments],['abandoned']*3)
+        for x in r.assessments:self.assertIn('unusable text at',x.reason)
+        for rec in self.records_by_assessor().values():
+            self.assertIn('checkpoint',rec)
+            self.assertEqual([c['purpose'] for c in rec['calls']],['blind','judgment'])
+        self.assertEqual(len(self.lines()),6)
+        before=self.snapshot()
+        self.review()
+        self.assertEqual(len(self.lines()),6);self.assertEqual(self.snapshot(),before)
+
+    # Storage failures and malformed records (S33) ------------------------------
+    def aid(self):return a.assessment_id(self.plan,self.plan['groups'][0])
+    def main_path(self):return a.record_path(self.records,self.aid(),1)
+    def elsewhere(self,name,run):
+        """Run run(records, cache) in a separate store and return assessor 1's record from it."""
+        records,cache=self.root/(name+'-records'),self.root/(name+'-cache')
+        run(records,cache)
+        return json.loads(a.record_path(records,self.aid(),1).read_text(encoding='utf-8'))
+    def only_on(self,key):
+        """An os.replace that refuses a temporary file whose text holds key, and otherwise replaces."""
+        real=os.replace
+        def replace(src,dst):
+            if key in Path(src).read_text(encoding='utf-8'):raise PermissionError('replace denied')
+            return real(src,dst)
+        return replace
+    def assessor(self,review,n):return [x for x in review.assessments if x.assessor==n][0]
+
+    def test_unusable_record_kept(self):
+        judged=self.elsewhere('judged',lambda r,c:a.review_group(self.plan,0,r,c))
+        os.environ['FAKE_AGENT_EXIT']='1'
+        unchecked=self.elsewhere('failed',lambda r,c:a.blind_turn(self.plan,0,1,r,c))
+        os.environ.pop('FAKE_AGENT_EXIT')
+        checkpointed=self.elsewhere('checkpointed',lambda r,c:a.blind_turn(self.plan,0,1,r,c))
+        self.fix({'blind píše short 1':'not json'})
+        abandoned=self.elsewhere('abandoned',lambda r,c:a.review_group(self.plan,0,r,c))
+        self.fix({})
+        def altered(record,change):
+            value=copy.deepcopy(record);change(value);return json.dumps(value).encode()
+        def swap_mapping(v):
+            keys=sorted(v['mapping']);v['mapping'][keys[0]]=v['mapping'][keys[1]]
+        def drop_answer(v):v['answers'].pop(sorted(v['answers'])[0])
+        def unknown_item(v):v['mapping'][sorted(v['mapping'])[0]]='no-such-item'
+        def empty_aliases(v):v['aliases']={};v['mapping']={}
+        def unusable_reason(v):v['abandoned']='x'+chr(0xD800)
+        contents={'undecodable':b'\xff\xfe','truncated':b'{"assessment_id": ','list':b'[]',
+                  'wrong shape':b'{"assessment_id": "x"}',
+                  'judgment empty':altered(judged,lambda v:v.update(judgment={})),
+                  'calls empty object':altered(judged,lambda v:v.update(calls=[{}])),
+                  'mapping not inverse':altered(judged,swap_mapping),
+                  'pending empty':altered(unchecked,lambda v:v.update(pending={})),
+                  'answers lack an alias':altered(judged,drop_answer),
+                  'aliases empty':altered(checkpointed,empty_aliases),
+                  'mapping to unknown item':altered(checkpointed,unknown_item),
+                  'unusable abandoned reason':altered(abandoned,unusable_reason)}
+        for name,content in contents.items():
+            with self.subTest(content=name):
+                self.records.mkdir(parents=True,exist_ok=True)
+                path=self.main_path();path.write_bytes(content)
+                count=len(self.lines())
+                r=outcome_of(lambda:self.review())
+                self.assertIsInstance(r,a.GroupReview)
+                self.assertEqual(r.disposition,'awaiting-review')
+                mine=self.assessor(r,1)
+                self.assertEqual(mine.status,'incomplete')
+                self.assertIn(str(path),mine.reason)
+                mine.reason.encode('utf-8')
+                json.dumps(r.reasons,ensure_ascii=False).encode('utf-8')
+                self.assertEqual(path.read_bytes(),content)
+                self.assertEqual(len(self.lines()),count)
+
+    def test_record_directory_unusable(self):
+        self.records.write_text('a file, not a directory')
+        r=outcome_of(lambda:self.review())
+        self.assertIsInstance(r,a.GroupReview)
+        mine=self.assessor(r,1)
+        self.assertEqual(mine.status,'incomplete')
+        self.assertEqual(mine.calls,())
+        self.assertEqual(self.lines(),[])
+
+    def test_creation_leaves_no_record(self):
+        with mock.patch.object(a.os,'link',side_effect=OSError('link denied')):
+            r=outcome_of(lambda:self.review())
+        self.assertIsInstance(r,a.GroupReview)
+        mine=self.assessor(r,1)
+        self.assertEqual(mine.status,'incomplete')
+        self.assertIn('link denied',mine.reason)
+        self.assertFalse(self.main_path().exists())
+        self.assertEqual(list(self.records.glob('*.part')),[])
+        self.assertEqual(self.lines(),[])
+
+    def test_pending_write_failure(self):
+        os.environ.update(FAKE_AGENT_EXIT='1',FAKE_AGENT_EXIT_PURPOSE='blind')
+        self.review()
+        self.assertEqual(self.records_by_assessor()[1]['attempts'],1)
+        before=self.main_path().read_bytes();count=len(self.lines())
+        with mock.patch.object(a.os,'replace',side_effect=PermissionError('replace denied')), \
+             mock.patch.object(a.Path,'unlink',side_effect=PermissionError('unlink denied')):
+            r=outcome_of(lambda:self.review())
+        self.assertIsInstance(r,a.GroupReview)
+        mine=self.assessor(r,1)
+        self.assertEqual(mine.status,'incomplete')
+        self.assertIn('replace denied',mine.reason);self.assertIn('unlink denied',mine.reason)
+        self.assertLess(mine.reason.index('replace denied'),mine.reason.index('unlink denied'))
+        self.assertEqual(len(self.lines()),count)
+        self.assertEqual(self.main_path().read_bytes(),before)
+
+    def test_checkpoint_write_failure_recovers(self):
+        with mock.patch.object(a.os,'replace',self.only_on('"checkpoint"')):
+            got=outcome_of(lambda:a.blind_turn(self.plan,0,1,self.records,self.cache))
+        self.assertIsInstance(got,a.Assessment)
+        self.assertEqual(got.status,'incomplete')
+        self.assertEqual([(c.purpose,c.started,c.cached) for c in got.calls],[('blind',True,False)])
+        self.assertEqual(len(self.of('blind',1)),1)
+        rec=self.records_by_assessor()[1]
+        self.assertIn('pending',rec);self.assertNotIn('checkpoint',rec)
+        r=self.review()
+        self.assertEqual(len(self.of('blind',1)),1)
+        first=(self.records/'sessions'/('%s-1-1'%self.aid())).resolve()
+        self.assertEqual(Path(self.of('judgment',1)[0]['cwd']).resolve(),first)
+        self.assertEqual(r.disposition,'reviewed')
+
+    def test_judgment_write_failure_keeps_calls(self):
+        with mock.patch.object(a.os,'replace',self.only_on('"judgment"')):
+            r=outcome_of(lambda:self.review())
+        self.assertIsInstance(r,a.GroupReview)
+        self.assertEqual(r.disposition,'awaiting-review')
+        mine=self.assessor(r,1)
+        self.assertEqual(mine.status,'incomplete')
+        self.assertEqual([(c.purpose,c.started,c.cached) for c in mine.calls],[('blind',True,False),('judgment',True,False)])
+        rec=self.records_by_assessor()[1]
+        self.assertIn('checkpoint',rec);self.assertNotIn('judgment',rec)
+        count=len(self.of(None,1))
+        again=self.review()
+        self.assertEqual(len(self.of(None,1)),count)
+        self.assertEqual(again.disposition,'reviewed')
+
+    def test_abandon_write_failure_keeps_call(self):
+        self.fix({'blind píše short 1':'not json'})
+        with mock.patch.object(a.os,'replace',self.only_on('"abandoned"')):
+            r=outcome_of(lambda:self.review())
+        self.assertIsInstance(r,a.GroupReview)
+        self.assertEqual(r.disposition,'awaiting-review')
+        mine=self.assessor(r,1)
+        self.assertEqual(mine.status,'incomplete')
+        self.assertEqual([(c.purpose,c.started) for c in mine.calls],[('blind',True)])
+        self.assertIn('could not record it',mine.reason);self.assertIn('replace denied',mine.reason)
 
 if __name__=='__main__':unittest.main()

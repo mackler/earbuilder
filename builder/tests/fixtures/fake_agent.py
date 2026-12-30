@@ -35,8 +35,20 @@ def next_of(key, entry):
         positions_path.write_text(json.dumps(positions, ensure_ascii=False))
     return entry[min(index, len(entry) - 1)]
 
+def encodable(text):
+    try:
+        text.encode('utf-8')
+        return True
+    except UnicodeEncodeError:
+        return False
+
+def dumps(value):
+    """JSON as UTF-8 where it encodes; otherwise with ASCII escapes, as a real provider sends a lone surrogate."""
+    text = json.dumps(value, ensure_ascii=False)
+    return text if encodable(text) else json.dumps(value)
+
 def as_text(value):
-    return value if isinstance(value, str) else '```json\n' + json.dumps(value, ensure_ascii=False) + '\n```'
+    return value if isinstance(value, str) else '```json\n' + dumps(value) + '\n```'
 
 def ids(prompt):
     block = last_json_block(prompt)
@@ -44,7 +56,10 @@ def ids(prompt):
     return [r['id'] for r in rows if isinstance(r, dict) and 'id' in r]
 
 def expand(entry, prompt):
-    """{"fakeJudgment": {"items": v, "group": v, "reason": r}} judges every id in the prompt alike."""
+    """{"fakeJudgment": {"items": v, "group": v, "reason": r}} judges every id in the prompt alike;
+    {"fakeAnswers": text} answers every id of a blind prompt with text."""
+    if isinstance(entry, dict) and 'fakeAnswers' in entry:
+        return {'answers': {i: entry['fakeAnswers'] for i in ids(prompt)}}
     if isinstance(entry, dict) and 'fakeJudgment' in entry:
         spec = entry['fakeJudgment']
         reason = spec.get('reason', 'fake verdict')

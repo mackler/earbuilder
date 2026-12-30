@@ -86,6 +86,77 @@ class WebCacheTest(unittest.TestCase):
         self.assertEqual(o.calls,['http://a.test/robots.txt','http://a.test/p1','http://a.test/p2',
                                   'http://b.test/robots.txt','http://b.test/p1'])
 
+    def test_malformed_record_is_miss(self):
+        good={'url':HOST+'/a','body':'old','retrieved':'2026-12-28','terms':{'url':'u','summary':'s'}}
+        contents={'undecodable':b'\xff\xfe','truncated':b'{"url": ','list':b'[]',
+                  'body 1':json.dumps(dict(good,body=1)).encode(),
+                  'no terms':json.dumps({k:v for k,v in good.items() if k!='terms'}).encode()}
+        for case in ('robots','page'):
+            for name,content in contents.items():
+                with self.subTest(case=case,content=name), tempfile.TemporaryDirectory() as d:
+                    o=FakeOpener({HOST+'/robots.txt':ALLOW,HOST+'/a':'served a',HOST+'/b':'served b'})
+                    c=w.WebCache(Path(d),o,self.clock,self.clock.sleep,automation=PERMIT)
+                    if case=='page':
+                        self.assertIsInstance(c.get(HOST+'/b'),w.Fetched)
+                        bad=HOST+'/a'
+                    else:bad=HOST+'/robots.txt'
+                    c.record_path(bad).write_bytes(content)
+                    got=outcome_of(lambda:c.get(HOST+'/a'))
+                    self.assertIsInstance(got,w.Fetched)
+                    self.assertEqual(got.body,'served a')
+                    self.assertIn(bad,o.calls)
+                    record=json.loads(c.record_path(bad).read_text(encoding='utf-8'))
+                    self.assertEqual(record['body'],ALLOW if case=='robots' else 'served a')
+
+    def test_unwritable_cache_directory(self):
+        blocked=self.dir/'blocked';blocked.write_text('a file')
+        o=FakeOpener({HOST+'/robots.txt':ALLOW,HOST+'/a':'x'})
+        c=w.WebCache(blocked,o,self.clock,self.clock.sleep,automation=PERMIT)
+        got=outcome_of(lambda:c.get(HOST+'/a'))
+        self.assertIsInstance(got,w.Unavailable)
+        self.assertTrue(got.reason.startswith('robots.txt could not be read: could not cache the record: '),got.reason)
+        self.assertEqual(o.calls,[HOST+'/robots.txt'])
+
+    def test_failed_replace_removes_partial_file(self):
+        from unittest import mock
+        for case in ('robots','page'):
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as d:
+                o=FakeOpener({HOST+'/robots.txt':ALLOW,HOST+'/a':'served a',HOST+'/b':'served b'})
+                c=w.WebCache(Path(d),o,self.clock,self.clock.sleep,automation=PERMIT)
+                if case=='page':self.assertIsInstance(c.get(HOST+'/b'),w.Fetched)
+                with mock.patch.object(w.os,'replace',side_effect=PermissionError('replace denied')):
+                    got=outcome_of(lambda:c.get(HOST+'/a'))
+                self.assertIsInstance(got,w.Unavailable)
+                self.assertIn('could not cache the record',got.reason)
+                self.assertIn('replace denied',got.reason)
+                self.assertEqual(list(Path(d).glob('*.part')),[])
+                before=len(o.calls)
+                again=c.get(HOST+'/a')
+                self.assertIsInstance(again,w.Fetched)
+                self.assertGreater(len(o.calls),before)
+
+    def test_failed_temporary_file(self):
+        from unittest import mock
+        o=FakeOpener({HOST+'/robots.txt':ALLOW,HOST+'/a':'x'})
+        c=self.cache(o)
+        with mock.patch.object(w.tempfile,'NamedTemporaryFile',side_effect=OSError('no temporary space')):
+            got=outcome_of(lambda:c.get(HOST+'/a'))
+        self.assertIsInstance(got,w.Unavailable)
+        self.assertIn('no temporary space',got.reason)
+
+    def test_failed_cleanup_reported(self):
+        from unittest import mock
+        o=FakeOpener({HOST+'/robots.txt':ALLOW,HOST+'/a':'x',HOST+'/b':'y'})
+        c=self.cache(o)
+        self.assertIsInstance(c.get(HOST+'/b'),w.Fetched)
+        with mock.patch.object(w.os,'replace',side_effect=PermissionError('replace denied')), \
+             mock.patch.object(w.Path,'unlink',side_effect=PermissionError('unlink denied')):
+            got=outcome_of(lambda:c.get(HOST+'/a'))
+        self.assertIsInstance(got,w.Unavailable)
+        self.assertIn('replace denied',got.reason)
+        self.assertIn('unlink denied',got.reason)
+        self.assertLess(got.reason.index('replace denied'),got.reason.index('unlink denied'))
+
     def test_network_error(self):
         o=FakeOpener({HOST+'/robots.txt':ALLOW},errors=[HOST+'/a'])
         got=self.cache(o).get(HOST+'/a')
@@ -122,6 +193,46 @@ class WebCacheTest(unittest.TestCase):
             self.assertIn(path,got.reason)
         v=manual();v['retrieved']='yesterday'
         self.assertIn('$.retrieved',w.parse_manual_senses('písať',v).reason)
+
+    def test_manual_senses_unusable_text(self):
+        S=chr(0xD800)
+        def at(path):
+            def put(v):
+                bad='pí'+S+'še'
+                if path in ('$.url','$.edition','$.terms','$.retrieved'):v[path[2:]]=bad
+                elif path=='$.senses[0].number':v['senses'][0]['number']=bad
+                elif path=='$.senses[0].gloss':v['senses'][0]['gloss']=bad
+                elif path=='$.senses[0].phrases[0]':v['senses'][0]['phrases'][0]=bad
+                elif path=='$.senses[0].examples[0].text':v['senses'][0]['examples'][0]['text']=bad
+                else:v['senses'][0]['examples'][0]['locator']=bad
+                return v
+            return put
+        for path in ('$.url','$.edition','$.terms','$.retrieved','$.senses[0].number','$.senses[0].gloss',
+                     '$.senses[0].phrases[0]','$.senses[0].examples[0].text','$.senses[0].examples[0].locator'):
+            with self.subTest(path=path):
+                v=at(path)(manual())
+                got=outcome_of(lambda:w.parse_manual_senses('písať',v))
+                self.assertIsInstance(got,w.Unavailable)
+                self.assertEqual(got.reason,'invalid senses file: '+path+' must be valid UTF-8 text')
+                got.reason.encode('utf-8');got.url.encode('utf-8')
+
+    def test_manual_senses_unusable_lemma(self):
+        S=chr(0xD800)
+        got=outcome_of(lambda:w.parse_manual_senses('pí'+S+'sať',manual()))
+        self.assertIsInstance(got,w.Unavailable)
+        self.assertEqual(got.reason,'lemma must be valid UTF-8 text')
+
+    def test_manual_senses_keep_slovak_text(self):
+        v=manual()
+        v['senses'][0].update(gloss='kto píše úlohu',phrases=['písať úlohu','čítať a písať'])
+        v['senses'][0]['examples'][0]['text']='Píše úlohu, potom bude čítať.'
+        v['senses'][1].update(gloss='čítať a písať',phrases=['úloha'])
+        got=w.parse_manual_senses('písať',v)
+        self.assertIsInstance(got,tuple)
+        for sense,entry in zip(got,v['senses']):
+            self.assertEqual(sense.gloss,entry['gloss'])
+            self.assertEqual(sense.phrases,tuple(entry['phrases']))
+            self.assertEqual([e.text for e in sense.examples],[e['text'] for e in entry['examples']])
 
     def test_juls_senses_unavailable(self):
         # Case D-B: robots.txt of slovnik.juls.savba.sk disallows every query (Disallow: /*?*).

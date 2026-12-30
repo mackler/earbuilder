@@ -17,6 +17,7 @@ from hashlib import sha256
 from pathlib import Path
 
 import agents
+from utf8_text import unencodable_path
 from interchange import check, obj, enum, TEXT, run_core
 
 PROMPTS = Path(__file__).resolve().parent / 'prompts'
@@ -112,6 +113,9 @@ def reply_value(text):
 
 def parse_answers(text, mapping):
     value = reply_value(text)
+    unusable = unencodable_path(value)
+    if unusable:
+        return Incomplete('the blind reply has unusable text at ' + unusable)
     answers = value.get('answers') if isinstance(value, dict) else None
     if not isinstance(answers, dict) or set(answers) != set(mapping):
         return Incomplete('the blind reply does not answer exactly every id')
@@ -120,17 +124,26 @@ def parse_answers(text, mapping):
     return answers
 
 
-def parse_judgment(text, mapping):
-    value = reply_value(text)
+def judgment_problem(value, mapping):
+    """Why value is not a judgment of exactly the ids of mapping and the group, or None."""
     if not isinstance(value, dict) or set(value) != {'items', 'group'} or not isinstance(value['items'], dict) \
             or set(value['items']) != set(mapping):
-        return Incomplete('the judgment does not judge exactly every id and the group')
+        return 'the judgment does not judge exactly every id and the group'
     try:
         for rating in [value['group'], *value['items'].values()]:
             check(rating, RATING)
     except ValueError as error:
-        return Incomplete('malformed judgment: ' + str(error))
-    return value
+        return 'malformed judgment: ' + str(error)
+    return None
+
+
+def parse_judgment(text, mapping):
+    value = reply_value(text)
+    unusable = unencodable_path(value)
+    if unusable:
+        return Incomplete('the judgment has unusable text at ' + unusable)
+    problem = judgment_problem(value, mapping)
+    return Incomplete(problem) if problem else value
 
 
 def evaluation(judgment):
@@ -154,26 +167,133 @@ def record_path(record_dir, aid, assessor):
     return Path(record_dir) / ('%s-%d.json' % (aid, assessor))
 
 
-def load_record(path):
-    return json.loads(path.read_text(encoding='utf-8')) if path.is_file() else None
+# Ordinary storage failures; a RuntimeError (a stop) is never caught here.
+STORAGE_ERRORS = (OSError, ValueError)
+
+
+def _is_int(value):
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _strings(value, *names):
+    return isinstance(value, dict) and all(isinstance(value.get(n), str) for n in names)
+
+
+def _string_map(value):
+    return isinstance(value, dict) and all(isinstance(k, str) and isinstance(v, str) for k, v in value.items())
+
+
+def record_problem(record):
+    """The first fault of a stored record's fields and their relations, or None."""
+    if not isinstance(record, dict):
+        return 'the record is not an object'
+    if not _strings(record, 'assessment_id', 'review_id'):
+        return 'assessment_id and review_id must be strings'
+    if not (_is_int(record.get('assessor')) and _is_int(record.get('attempts'))):
+        return 'assessor and attempts must be integers'
+    aliases, mapping = record.get('aliases'), record.get('mapping')
+    if not _string_map(aliases) or len(set(aliases.values())) != len(aliases):
+        return 'aliases must be an object of distinct strings'
+    if not _string_map(mapping) or mapping != {alias: item for item, alias in aliases.items()}:
+        return 'mapping must be the inverse of aliases'
+    calls = record.get('calls')
+    if not isinstance(calls, list) or not all(_strings(c, 'provider', 'purpose', 'unit') for c in calls):
+        return 'calls must be a list of objects with provider, purpose and unit'
+    if 'pending' in record and not (_strings(record['pending'], 'sessionDir')
+                                    and _is_int(record['pending'].get('attempt'))):
+        return 'pending must hold an integer attempt and a sessionDir'
+    if 'checkpoint' in record:
+        if not _strings(record, 'checkpoint', 'session', 'sessionDir'):
+            return 'a checkpoint needs string checkpoint, session and sessionDir'
+        answers = record.get('answers')
+        if not _string_map(answers) or set(answers) != set(mapping):
+            return 'answers must answer exactly the aliases with strings'
+    if 'judgment' in record:
+        if not isinstance(record.get('judged'), str):
+            return 'judged must be a string'
+        problem = judgment_problem(record['judgment'], mapping)
+        if problem:
+            return problem
+    if 'abandoned' in record and not isinstance(record['abandoned'], str):
+        return 'abandoned must be a string'
+    return None
+
+
+def record_fits(record, item_ids):
+    """Why a well-formed record does not belong to the group with these item ids, or None."""
+    return None if set(record['aliases']) == set(item_ids) else 'aliases do not fit the items of the assessed group'
+
+
+def _unusable(path, reason):
+    return Incomplete('unusable assessment record %s: %s' % (path, reason))
+
+
+def load_record(path, item_ids):
+    """The stored record, None when there is no file, or Incomplete for one that cannot be used."""
+    try:
+        data = path.read_bytes()
+    except FileNotFoundError:
+        return None
+    except OSError as error:
+        return _unusable(path, 'could not read it: ' + str(error))
+    try:
+        value = json.loads(data.decode('utf-8'))
+    except ValueError as error:
+        return _unusable(path, str(error))
+    unusable = unencodable_path(value)
+    if unusable:
+        return _unusable(path, unusable + ' must be valid UTF-8 text')
+    problem = record_problem(value) or record_fits(value, item_ids)
+    return _unusable(path, problem) if problem else value
+
+
+def _remove_part(part):
+    """Remove a temporary file that was created: '', or the text to append to the failure."""
+    if part is None:
+        return ''
+    try:
+        Path(part).unlink(missing_ok=True)
+        return ''
+    except OSError as error:
+        return '; could not remove the partial file %s: %s' % (part, error)
 
 
 def create_record(path, record):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, 'x', encoding='utf-8') as out:
-        json.dump(record, out, ensure_ascii=False, indent=1)
+    """Create the record; os.link refuses an existing destination and never overwrites it."""
+    part = None
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile('w', encoding='utf-8', dir=path.parent, delete=False, suffix='.part') as out:
+            part = out.name
+            json.dump(record, out, ensure_ascii=False, indent=1)
+        os.link(part, path)
+    except STORAGE_ERRORS as error:
+        return Incomplete('could not create the assessment record %s: %s%s' % (path, error, _remove_part(part)))
+    _remove_part(part)
     return record
 
 
 def update_record(path, record):
     """Atomic replace, allowed only while the stored record lacks a judgment and is not abandoned."""
-    stored = load_record(path)
+    stored = load_record(path, list(record.get('aliases', {})))
+    if isinstance(stored, Incomplete):
+        return stored
     if stored is not None and ('judgment' in stored or 'abandoned' in stored):
         raise ValueError('a judged or abandoned assessment record is never rewritten: ' + str(path))
-    with tempfile.NamedTemporaryFile('w', encoding='utf-8', dir=path.parent, delete=False, suffix='.part') as out:
-        json.dump(record, out, ensure_ascii=False, indent=1)
-    os.replace(out.name, path)
-    return record
+    part = None
+    try:
+        with tempfile.NamedTemporaryFile('w', encoding='utf-8', dir=path.parent, delete=False, suffix='.part') as out:
+            part = out.name
+            json.dump(record, out, ensure_ascii=False, indent=1)
+        os.replace(part, path)
+        return record
+    except STORAGE_ERRORS as error:
+        return Incomplete('could not write the assessment record %s: %s%s' % (path, error, _remove_part(part)))
+
+
+def storage_failure(aid, assessor, path, reason, calls):
+    """An incomplete assessment that keeps the calls incurred so far."""
+    return Assessment(aid, assessor, 'incomplete', None, reason, tuple(calls), str(path))
 
 
 def stored_calls(record):
@@ -201,6 +321,9 @@ def stored_state(record, path):
 
 def abandon(path, record, reason, calls):
     stored = update_record(path, dict(record, abandoned=reason))
+    if isinstance(stored, Incomplete):
+        return storage_failure(record['assessment_id'], record['assessor'], path,
+                               reason + '; could not record it: ' + stored.reason, calls)
     return outcome(stored, path, 'abandoned', calls, reason)
 
 
@@ -215,13 +338,15 @@ def blind_turn(plan, gi, assessor, record_dir, cache_dir):
     group = plan['groups'][gi]
     aid = assessment_id(plan, group)
     path = record_path(record_dir, aid, assessor)
-    record = load_record(path)
+    record = load_record(path, item_ids(group))
     if record is None:
         from scaffold.package import review_id
         aliases = {item['id']: secrets.token_hex(6) for item in group['items']}
         mapping, _ = blind_rows(group, aliases)
         record = create_record(path, dict(assessment_id=aid, review_id=review_id(plan, group), assessor=assessor,
                                           aliases=aliases, mapping=mapping, attempts=0, calls=[]))
+    if isinstance(record, Incomplete):
+        return storage_failure(aid, assessor, path, record.reason, ())
     mapping, rows = blind_rows(group, record['aliases'])
     header = agents.header('blind', unit_of(plan), group['level'], assessor)
     prompt = blind_prompt(header, rows)
@@ -235,13 +360,21 @@ def blind_turn(plan, gi, assessor, record_dir, cache_dir):
         reply, session_dir = action.reply, action.session_dir
     else:
         session_dir = Path(record_dir) / 'sessions' / ('%s-%d-%d' % (aid, assessor, action.attempt))
+        try:
+            session_dir.mkdir(parents=True, exist_ok=True)
+        except OSError as error:
+            return storage_failure(aid, assessor, path, 'could not create the session directory %s: %s'
+                                   % (session_dir, error), ())
         record = update_record(path, dict(record, attempts=action.attempt,
                                           pending=dict(attempt=action.attempt, sessionDir=str(session_dir))))
-        session_dir.mkdir(parents=True, exist_ok=True)
+        if isinstance(record, Incomplete):
+            return storage_failure(aid, assessor, path, record.reason, ())
         reply = agents.claude(prompt, 'blind', unit_of(plan), cache_dir, session_dir)
         if isinstance(reply, agents.Failure):
-            record = update_record(path, without_pending(record))
             reason = 'assessor %d blind turn failed: %s' % (assessor, reply.reason)
+            record = update_record(path, without_pending(record))
+            if isinstance(record, Incomplete):
+                return storage_failure(aid, assessor, path, reason + '; ' + record.reason, (reply.call,))
             if action.attempt >= MAX_BLIND_ATTEMPTS:
                 return abandon(path, record, reason, (reply.call,))
             return outcome(record, path, 'incomplete', (reply.call,), reason)
@@ -252,7 +385,13 @@ def blind_turn(plan, gi, assessor, record_dir, cache_dir):
                        'assessor %d: %s' % (assessor, answers.reason), (reply.call,))
     record = update_record(path, dict(record, session=reply.session, sessionDir=str(session_dir), answers=answers,
                                       checkpoint=now(), calls=[call_identity(reply.call)]))
+    if isinstance(record, Incomplete):
+        return storage_failure(aid, assessor, path, record.reason, (reply.call,))
     return outcome(record, path, 'checkpointed', (reply.call,))
+
+
+def item_ids(group):
+    return [item['id'] for item in group['items']]
 
 
 @dataclass(frozen=True)
@@ -297,7 +436,10 @@ def assess(plan, gi, assessor, record_dir, cache_dir):
         return first
     group = plan['groups'][gi]
     path = Path(first.record)
-    record = load_record(path)
+    record = load_record(path, item_ids(group))
+    if not isinstance(record, dict):
+        reason = record.reason if isinstance(record, Incomplete) else 'the checkpointed record %s is missing' % path
+        return storage_failure(first.assessment_id, assessor, path, reason, first.calls)
     header = agents.header('judgment', unit_of(plan), group['level'], assessor)
     prompt = judgment_prompt(header, plan, group, record['mapping'], record['answers'])
     reply = agents.claude(prompt, 'judgment', unit_of(plan), cache_dir, record['sessionDir'], resume=record['session'])
@@ -308,8 +450,11 @@ def assess(plan, gi, assessor, record_dir, cache_dir):
     if isinstance(judgment, Incomplete):
         return abandon(path, dict(record, calls=record['calls'] + [call_identity(reply.call)]),
                        'assessor %d: %s' % (assessor, judgment.reason), calls)
-    record = update_record(path, dict(record, judgment=judgment, judged=now(),
+    stored = update_record(path, dict(record, judgment=judgment, judged=now(),
                                       calls=record['calls'] + [call_identity(reply.call)]))
+    if isinstance(stored, Incomplete):
+        return storage_failure(first.assessment_id, assessor, path, stored.reason, calls)
+    record = stored
     return outcome(record, path, 'complete', calls, '; '.join(judgment_reasons(judgment)))
 
 

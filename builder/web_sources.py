@@ -18,6 +18,8 @@ from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
 
+from utf8_text import encodable
+
 import sources
 
 USER_AGENT = 'earbuilder personal authoring (non-commercial, single user)'
@@ -140,6 +142,35 @@ def fixture_name(url):
     return sha256(url.encode()).hexdigest()[:24]
 
 
+def record_fetched(value):
+    """The Fetched a cached record holds, or None when its shape is not a record's."""
+    if not isinstance(value, dict):
+        return None
+    terms = value.get('terms')
+    if not all(isinstance(value.get(k), str) for k in ('url', 'body', 'retrieved')) or not isinstance(terms, dict) \
+            or not all(isinstance(terms.get(k), str) for k in ('url', 'summary')):
+        return None
+    return Fetched(value['url'], value['body'], value['retrieved'],
+                   terms_text(Permitted(terms['url'], terms['summary'])))
+
+
+def fetched_record(url, body, retrieved, policy):
+    """The record kept for a fetched body, with its provenance."""
+    return dict(url=url, retrieved=retrieved, terms=dict(url=policy.terms_url, summary=policy.summary),
+                sha256=sha256(body.encode()).hexdigest(), body=body)
+
+
+def _remove_partial(part):
+    """Remove a temporary file that was created; the reason suffix if that fails, else ''."""
+    if part is None:
+        return ''
+    try:
+        Path(part).unlink(missing_ok=True)
+        return ''
+    except OSError as error:
+        return '; could not remove the partial file ' + part + ': ' + str(error)
+
+
 class WebCache:
     """The single I/O boundary for the web sources.
 
@@ -163,12 +194,27 @@ class WebCache:
         return self.directory / (fixture_name(url) + '.json')
 
     def cached(self, url):
+        """The cached record of url, or None for a miss; an unreadable or malformed record is a miss."""
         path = self.record_path(url)
-        if not path.is_file():
+        try:
+            value = json.loads(path.read_bytes().decode('utf-8'))
+        except (OSError, UnicodeDecodeError, ValueError):
             return None
-        record = json.loads(path.read_text(encoding='utf-8'))
-        return Fetched(record['url'], record['body'], record['retrieved'],
-                       terms_text(Permitted(record['terms']['url'], record['terms']['summary'])))
+        return record_fetched(value)
+
+    def write_record(self, url, record):
+        """Write the record atomically; None on success, or the reason it could not be kept."""
+        part = None
+        try:
+            self.directory.mkdir(parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile('w', encoding='utf-8', dir=self.directory, delete=False,
+                                             suffix='.part') as out:
+                part = out.name
+                json.dump(record, out, ensure_ascii=False)
+            os.replace(part, self.record_path(url))
+            return None
+        except (OSError, ValueError) as error:
+            return 'could not cache the record: ' + str(error) + _remove_partial(part)
 
     def wait(self, host):
         if host in self.last:
@@ -193,12 +239,9 @@ class WebCache:
         except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError) as error:
             return Unavailable(url, 'network error: ' + str(error))
         retrieved = datetime.datetime.fromtimestamp(self.clock(), datetime.timezone.utc).date().isoformat()
-        record = dict(url=url, retrieved=retrieved, terms=dict(url=policy.terms_url, summary=policy.summary),
-                      sha256=sha256(body.encode()).hexdigest(), body=body)
-        self.directory.mkdir(parents=True, exist_ok=True)
-        with tempfile.NamedTemporaryFile('w', encoding='utf-8', dir=self.directory, delete=False, suffix='.part') as out:
-            json.dump(record, out, ensure_ascii=False)
-        os.replace(out.name, self.record_path(url))
+        failure = self.write_record(url, fetched_record(url, body, retrieved, policy))
+        if failure:
+            return Unavailable(url, failure)
         return Fetched(url, body, retrieved, terms_text(policy))
 
     def get(self, url):
@@ -275,8 +318,12 @@ ISO_DATE = re.compile(r'\d{4}-\d{2}-\d{2}')
 
 
 def _text(value, path):
-    """The non-empty string at path, or the fault naming it."""
-    return (value, None) if isinstance(value, str) and value.strip() else (None, path + ' must be a non-empty string')
+    """The non-empty, encodable string at path, or the fault naming it."""
+    if not isinstance(value, str) or not value.strip():
+        return None, path + ' must be a non-empty string'
+    if not encodable(value):
+        return None, path + ' must be valid UTF-8 text'
+    return value, None
 
 
 def _calendar_date(text):
@@ -333,9 +380,12 @@ def _manual_problem(value):
 
 def parse_manual_senses(lemma, value):
     """Meanings the owner copied by hand from the dictionary, with full provenance."""
-    url = value.get('url', '') if isinstance(value, dict) and isinstance(value.get('url'), str) else ''
+    given = value.get('url') if isinstance(value, dict) else None
+    url = given if isinstance(given, str) and encodable(given) else ''
     if not isinstance(lemma, str) or not lemma.strip():
         return Unavailable(url, 'lemma must be non-empty')
+    if not encodable(lemma):
+        return Unavailable(url, 'lemma must be valid UTF-8 text')
     fault = _manual_problem(value)
     if fault:
         return Unavailable(url, 'invalid senses file: ' + fault)

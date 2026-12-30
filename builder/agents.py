@@ -18,9 +18,12 @@ import os
 import shutil
 import subprocess
 import tempfile
+import unicodedata
 from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
+
+from utf8_text import encodable
 
 TIMEOUT = 1200
 
@@ -81,14 +84,30 @@ def stderr_tail(value):
     return text[-500:]
 
 
+def usable_session(value):
+    """A session id that can be stored and passed to --resume: non-blank, encodable, no control character."""
+    return (isinstance(value, str) and bool(value.strip()) and encodable(value)
+            and not any(unicodedata.category(ch) == 'Cc' for ch in value))
+
+
 def _valid_entry(provider, value):
-    """A reply's shape: non-empty text, and a session key: non-blank for Claude, None for Codex."""
-    if not isinstance(value, dict) or not isinstance(value.get('text'), str) or not value['text']:
+    """A reply's shape: non-empty encodable text, and a session key: usable for Claude, None for Codex."""
+    if not isinstance(value, dict) or not isinstance(value.get('text'), str) or not value['text'] \
+            or not encodable(value['text']):
         return False
     if 'session' not in value:
         return False
     session = value['session']
-    return session is None if provider == 'codex' else isinstance(session, str) and bool(session.strip())
+    return session is None if provider == 'codex' else usable_session(session)
+
+
+def _refusal(prompt, resume):
+    """Why a request may not start (unusable prompt or stored session id), or None."""
+    if not isinstance(prompt, str) or not encodable(prompt):
+        return 'unusable prompt text'
+    if isinstance(resume, str) and not usable_session(resume):
+        return 'unusable stored session id'
+    return None
 
 
 def _cached(provider, cache_dir, key):
@@ -111,7 +130,7 @@ def _store(cache_dir, key, text, session):
             json.dump({'text': text, 'session': session}, out, ensure_ascii=False)
         os.replace(part, directory / (key + '.json'))
         return None
-    except OSError as error:
+    except (OSError, ValueError) as error:
         reason = 'could not cache reply: ' + str(error)
         return reason + (_remove_part(part) if part else '')
 
@@ -131,6 +150,8 @@ def _resume_key(resume):
 
 def lookup(provider, prompt, purpose, unit, cache_dir, resume=None):
     """The cached reply for this request, or None; never starts a process."""
+    if _refusal(prompt, resume):
+        return None
     key = cache_key(provider, prompt, _resume_key(resume))
     hit = _cached(provider, cache_dir, key)
     return None if hit is None else Reply(hit['text'], hit['session'], Call(provider, purpose, unit, True, False), key)
@@ -138,6 +159,9 @@ def lookup(provider, prompt, purpose, unit, cache_dir, resume=None):
 
 def _request(provider, prompt, purpose, unit, cache_dir, resume, start):
     """Answer from the reply cache, or run start() -> (text, session) | reason | NotStarted, and cache it."""
+    refusal = _refusal(prompt, resume)
+    if refusal:
+        return Failure(refusal, Call(provider, purpose, unit, False, False))
     hit = lookup(provider, prompt, purpose, unit, cache_dir, resume)
     if hit is not None:
         return hit
@@ -159,7 +183,7 @@ def _run(argv, prompt, cwd):
         result = subprocess.run(argv, input=prompt.encode('utf-8'), capture_output=True, cwd=cwd, timeout=TIMEOUT)
     except subprocess.TimeoutExpired as error:
         return 'timed out after %d s: %s' % (TIMEOUT, stderr_tail(error.stderr))
-    except OSError as error:
+    except (OSError, ValueError) as error:
         return NotStarted('could not start %s: %s' % (argv[0], error))
     if result.returncode:
         return 'exit %d: %s' % (result.returncode, stderr_tail(result.stderr))

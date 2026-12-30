@@ -22,4 +22,4 @@ if os.environ.get('FAKE_AGENT_STDOUT_BYTES'):
 elif 'FAKE_AGENT_STDOUT' in os.environ:
     print(os.environ['FAKE_AGENT_STDOUT'])
 else:
-    print(json.dumps({'type': 'result', 'result': text, 'session_id': session, 'total_cost_usd': 0}, ensure_ascii=False))
+    print(fake_agent.dumps({'type': 'result', 'result': text, 'session_id': session, 'total_cost_usd': 0}))

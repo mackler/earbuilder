@@ -237,4 +237,64 @@ class AgentBoundary(unittest.TestCase):
             tally=agents.ledger([got.call])
             self.assertEqual((tally[provider],tally['total']),(1,1))
 
+    def parts(self):return list(self.cache.glob('*.part')) if self.cache.is_dir() else []
+
+    def test_fresh_envelope_unusable_strings(self):
+        S=chr(0xD800)
+        for field,value in (('result',S),('session_id','s'+S),('session_id','a'+chr(0)+'b')):
+            with self.subTest(field=field,value=ascii(value)):
+                envelope={'type':'result','result':'ok','session_id':'s1'};envelope[field]=value
+                os.environ['FAKE_AGENT_STDOUT']=json.dumps(envelope)
+                prompt=self.prompt('blind')+' '+field+ascii(value)
+                before=len(self.lines())
+                got=outcome_of(lambda:agents.claude(prompt,'blind','píše',self.cache,self.work))
+                self.assertIsInstance(got,Failure)
+                self.assertEqual(self.counts(got.call),(1,0,1,0))
+                self.assertEqual(len(self.lines()),before+1)
+                self.assertIsNone(agents.lookup('claude',prompt,'blind','píše',self.cache))
+                self.assertEqual(self.parts(),[])
+
+    def test_cached_unusable_entry_is_miss(self):
+        S=chr(0xD800);self.cache.mkdir()
+        cases=(('codex',self.prompt(),{'text':S,'session':None},lambda p:agents.codex(p,'draft','píše',self.cache)),
+               ('claude',self.prompt('blind'),{'text':'x','session':'a'+chr(0)+'b'},
+                lambda p:agents.claude(p,'blind','píše',self.cache,self.work)))
+        for provider,prompt,entry,call in cases:
+            with self.subTest(provider=provider):
+                path=self.cache/(agents.cache_key(provider,prompt,None)+'.json')
+                path.write_text(json.dumps(entry))
+                self.assertIsNone(outcome_of(lambda:agents.lookup(provider,prompt,'x','píše',self.cache)))
+                before=len(self.lines())
+                got=outcome_of(lambda:call(prompt))
+                self.assertIsInstance(got,Reply)
+                self.assertFalse(got.call.cached)
+                self.assertEqual(len(self.lines()),before+1)
+                self.assertEqual(json.loads(path.read_text(encoding='utf-8'))['text'],got.text)
+
+    def test_store_unusable_text(self):
+        got=outcome_of(lambda:agents._store(self.cache,'k',chr(0xD800),None))
+        self.assertIsInstance(got,str)
+        self.assertTrue(got.startswith('could not cache reply: '),got)
+        self.assertEqual(self.parts(),[])
+
+    def test_unusable_prompt_not_started(self):
+        prompt=self.prompt()+'pí'+chr(0xD800)
+        for call in (lambda:agents.codex(prompt,'draft','píše',self.cache),
+                     lambda:agents.claude(prompt,'blind','píše',self.cache,self.work)):
+            got=outcome_of(call)
+            self.assertIsInstance(got,Failure)
+            self.assertFalse(got.call.started)
+            self.assertEqual(agents.ledger([got.call])['total'],0)
+            self.assertIsNone(outcome_of(lambda:agents.lookup('codex',prompt,'draft','píše',self.cache)))
+        self.assertEqual(self.lines(),[])
+
+    def test_unusable_resume_not_started(self):
+        for session in ('a'+chr(0)+'b','s'+chr(0xD800)):
+            with self.subTest(session=ascii(session)):
+                got=outcome_of(lambda:agents.claude(self.prompt('judgment'),'judgment','píše',self.cache,self.work,resume=session))
+                self.assertIsInstance(got,Failure)
+                self.assertFalse(got.call.started)
+                self.assertIsNone(outcome_of(lambda:agents.lookup('claude',self.prompt('judgment'),'judgment','píše',self.cache,session)))
+        self.assertEqual(self.lines(),[])
+
 if __name__=='__main__':unittest.main()

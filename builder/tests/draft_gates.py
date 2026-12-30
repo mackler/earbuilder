@@ -124,6 +124,37 @@ class DraftGates(unittest.TestCase):
         errors=d.gates(draft(sequence(contrast='čítajú')),PISE,POOL,P,CONTRAST)
         self.assertTrue(any('contrast' in e for e in errors),errors)
 
+    def contrast_errors(self,errors):return [e for e in errors if e.startswith('contrast form')]
+
+    def test_nfd_contrast_form(self):
+        self.assertNotEqual(nfd('číta'),'číta')
+        errors=d.gates(draft(sequence(contrast=nfd('číta'))),PISE,POOL,P,CONTRAST)
+        self.assertEqual(self.contrast_errors(errors),[])
+
+    def test_nfd_contrast_keys(self):
+        self.assertNotEqual(nfd('čítajú'),'čítajú')
+        decomposed={nfd(k):v for k,v in CONTRAST.items()}
+        self.assertEqual(self.contrast_errors(d.gates(draft(),PISE,POOL,P,decomposed)),[])
+
+    def test_equivalent_keys_keep_all_tags(self):
+        self.assertNotEqual(nfd('číta'),'číta')
+        rows={'číta':['VKepc+'],nfd('číta'):['VKesc+']}
+        self.assertEqual(self.contrast_errors(d.gates(draft(),PISE,POOL,P,rows)),[])
+
+    def test_equivalent_lemma_rejected(self):
+        self.assertNotEqual(nfd('písať'),'písať')
+        errors=d.gates(draft(lemma=nfd('písať')),PISE,POOL,P,CONTRAST)
+        self.assertIn('contrastLemma must be another word than '+P.lemma,errors)
+        import dataclasses
+        decomposed=dataclasses.replace(P,lemma=nfd('písať'))
+        errors=d.gates(draft(lemma='písať'),PISE,POOL,decomposed,CONTRAST)
+        self.assertIn('contrastLemma must be another word than '+decomposed.lemma,errors)
+
+    def test_nfd_contrast_through_reply(self):
+        dr=d.parse_reply(reply(sequence(contrast=nfd('číta'))))
+        self.assertIsInstance(dr,d.Draft)
+        self.assertEqual(self.contrast_errors(d.gates(dr,PISE,POOL,P,CONTRAST)),[])
+
     def test_pool_order(self):
         other=sent('Dnes prší.','corpus','syn-rain')
         wrong_sense=sent('Pero dobre píše.','dictionary','kssj4 písať 2/1','manual:písať:2')
@@ -201,6 +232,32 @@ class DraftGates(unittest.TestCase):
             got=d.parse_reply(text)
             self.assertIsInstance(got,d.DraftError,path)
             self.assertIn(path,got.reason)
+
+    def test_unusable_text_in_reply(self):
+        S=chr(0xD800)
+        def ascii_reply(value):return 'Here is the draft.\n```json\n'+json.dumps(value)+'\n```\n'
+        def as_draft(seq=None,basis=None):
+            return dict(status='draft',sequence=seq or sequence(),contrastLemma='čítať',basis=basis or verbatim())
+        steps_bad=sequence();steps_bad['steps'][1]['text']='píše '+S
+        meanings_bad=sequence();meanings_bad['statementMeanings']={S:'x'}
+        cases=(('$.basis.setAside[0].reason',as_draft(basis=modified(set_aside=((PERO,'x'+S),)))),
+               ('$.sequence.steps[1].text',as_draft(seq=steps_bad)),
+               ('$.basis.edits[0].to',as_draft(basis=modified(edits=(('písala','pí'+S,'r'),)))),
+               ('$.reason',dict(status='abstain',reason='x'+S)),
+               ('$.sequence.statementMeanings.'+ascii(S),as_draft(seq=meanings_bad)))
+        for path,value in cases:
+            with self.subTest(path=path):
+                got=outcome_of(lambda:pipeline(ascii_reply(value)))
+                self.assertIsInstance(got,d.DraftError)
+                self.assertTrue(got.reason.startswith(path),got.reason)
+                self.assertIn('must be valid UTF-8 text',got.reason)
+                got.reason.encode('utf-8')
+
+    def test_slovak_reply_round_trip(self):
+        value=dict(status='draft',sequence=sequence(),contrastLemma='čítať',basis=verbatim())
+        got=d.parse_reply('```json\n'+json.dumps(value)+'\n```')
+        self.assertIsInstance(got,d.Draft)
+        self.assertEqual([st['text'] for st in got.sequence['steps']],[st['text'] for st in sequence()['steps']])
 
     def test_too_few_steps(self):
         for steps in ([],sequence()['steps'][:1]):

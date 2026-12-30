@@ -11,6 +11,7 @@ from pathlib import Path
 
 import agents
 import web_sources
+from utf8_text import unencodable_path
 
 PROMPTS = Path(__file__).resolve().parent / 'prompts'
 QUOTES = ' “”.«»'
@@ -260,6 +261,9 @@ def reply_json(text):
 def parse_reply(text):
     try:
         value = reply_json(text)
+        unusable = unencodable_path(value)
+        if unusable:
+            fault(unusable, 'must be valid UTF-8 text')
         if isinstance(value, dict) and value.get('status') == 'abstain':
             check_object(value, '$', ('status', 'reason'))
             check_string(value['reason'], '$.reason')
@@ -341,11 +345,20 @@ def gate_form(draft, unit):
     return () if same_spelling(draft.sequence['form'], unit.spelling) else ('the sequence form must be ' + unit.spelling,)
 
 
+def nfc_index(rows):
+    """rows keyed by NFC spelling; canonically equivalent keys keep all their tags, first seen first."""
+    index = {}
+    for key, tags in rows.items():
+        known = index.get(nfc(key), ())
+        index = {**index, nfc(key): known + tuple(t for t in dict.fromkeys(tags) if t not in known)}
+    return index
+
+
 def gate_contrast(draft, unit, paradigm, contrast_rows):
-    if draft.contrast_lemma == paradigm.lemma:
+    if same_spelling(draft.contrast_lemma, paradigm.lemma):
         return ('contrastLemma must be another word than ' + paradigm.lemma,)
     form = draft.sequence['contrast']
-    return () if unit.tags[0] in contrast_rows.get(form, ()) else (
+    return () if unit.tags[0] in nfc_index(contrast_rows).get(nfc(form), ()) else (
         'contrast form %s lacks the tag %s under %s' % (form, unit.tags[0], draft.contrast_lemma),)
 
 
