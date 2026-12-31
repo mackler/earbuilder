@@ -216,6 +216,68 @@
         "Ev7"
       ]
     },
+    "písať": {
+      "písať": [
+        "VIe+"
+      ],
+      "píšem": [
+        "VKesa+"
+      ],
+      "píšeš": [
+        "VKesb+"
+      ],
+      "píše": [
+        "VKesc+"
+      ],
+      "píšeme": [
+        "VKepa+"
+      ],
+      "píšete": [
+        "VKepb+"
+      ],
+      "píšu": [
+        "VKepc+"
+      ],
+      "píš": [
+        "VMesb+"
+      ],
+      "píšme": [
+        "VMepa+"
+      ],
+      "píšte": [
+        "VMepb+"
+      ],
+      "píšuc": [
+        "VHe+"
+      ],
+      "písal": [
+        "VLesam+",
+        "VLesai+",
+        "VLesbm+",
+        "VLesbi+",
+        "VLescm+",
+        "VLesci+"
+      ],
+      "písala": [
+        "VLesaf+",
+        "VLesbf+",
+        "VLescf+"
+      ],
+      "písalo": [
+        "VLesan+",
+        "VLesbn+",
+        "VLescn+"
+      ],
+      "písali": [
+        "VLepah+",
+        "VLepbh+",
+        "VLepcm+",
+        "VLepci+",
+        "VLepcf+",
+        "VLepcn+",
+        "VLepco+"
+      ]
+    },
     "ruka": {
       "ruka": [
         "SSfs1",

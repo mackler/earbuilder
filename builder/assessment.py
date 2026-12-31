@@ -378,7 +378,7 @@ def unit_of(plan):
     return plan['vocabulary']['form']
 
 
-def blind_turn(plan, gi, assessor, record_dir, cache_dir):
+def blind_turn(plan, gi, assessor, record_dir, cache_dir, budget=agents.UNLIMITED):
     """Create the record if needed and send turn 1, stopping after the checkpoint."""
     group = plan['groups'][gi]
     aid = assessment_id(plan, group)
@@ -403,6 +403,8 @@ def blind_turn(plan, gi, assessor, record_dir, cache_dir):
         return abandon(path, without_pending(record), 'assessor %d %s' % (assessor, action.reason), ())
     if isinstance(action, Recover):
         reply, session_dir = action.reply, action.session_dir
+    elif agents.deferred(budget, None):
+        return outcome(record, path, 'incomplete', (), agents.DEFERRED)
     else:
         session_dir = Path(record_dir) / 'sessions' / ('%s-%d-%d' % (aid, assessor, action.attempt))
         try:
@@ -414,7 +416,7 @@ def blind_turn(plan, gi, assessor, record_dir, cache_dir):
                                           pending=dict(attempt=action.attempt, sessionDir=str(session_dir))))
         if isinstance(record, Incomplete):
             return storage_failure(aid, assessor, path, record.reason, ())
-        reply = agents.claude(prompt, 'blind', unit_of(plan), cache_dir, session_dir)
+        reply = agents.claude(prompt, 'blind', unit_of(plan), cache_dir, session_dir, timeout=budget.request_timeout)
         if isinstance(reply, agents.Failure):
             reason = 'assessor %d blind turn failed: %s' % (assessor, reply.reason)
             record = update_record(path, without_pending(record))
@@ -475,8 +477,8 @@ def without_pending(record):
     return {k: v for k, v in record.items() if k != 'pending'}
 
 
-def assess(plan, gi, assessor, record_dir, cache_dir):
-    first = blind_turn(plan, gi, assessor, record_dir, cache_dir)
+def assess(plan, gi, assessor, record_dir, cache_dir, budget=agents.UNLIMITED):
+    first = blind_turn(plan, gi, assessor, record_dir, cache_dir, budget)
     if first.status != 'checkpointed':
         return first
     group = plan['groups'][gi]
@@ -487,7 +489,11 @@ def assess(plan, gi, assessor, record_dir, cache_dir):
         return storage_failure(first.assessment_id, assessor, path, reason, first.calls)
     header = agents.header('judgment', unit_of(plan), group['level'], assessor)
     prompt = judgment_prompt(header, plan, group, record['mapping'], record['answers'])
-    reply = agents.claude(prompt, 'judgment', unit_of(plan), cache_dir, record['sessionDir'], resume=record['session'])
+    cached = agents.lookup('claude', prompt, 'judgment', unit_of(plan), cache_dir, record['session'])
+    if agents.deferred(budget, cached):
+        return outcome(record, path, 'incomplete', first.calls, agents.DEFERRED)
+    reply = agents.claude(prompt, 'judgment', unit_of(plan), cache_dir, record['sessionDir'], resume=record['session'],
+                          timeout=budget.request_timeout)
     calls = first.calls + ((reply.call,) if hasattr(reply, 'call') else ())
     if isinstance(reply, agents.Failure):
         return abandon(path, record, 'assessor %d judgment turn failed: %s' % (assessor, reply.reason), calls)
@@ -507,7 +513,7 @@ def passing(assessment):
     return run_core('[' + assessment.evaluation + ']', 'admit', '1').strip() == 'Reviewed'
 
 
-def review_group(plan, gi, record_dir, cache_dir):
+def review_group(plan, gi, record_dir, cache_dir, budget=agents.UNLIMITED):
     """Assessors in order until two are complete, one complete assessment fails, or the limit is reached."""
     from scaffold.package import review_id
     group = plan['groups'][gi]
@@ -517,7 +523,7 @@ def review_group(plan, gi, record_dir, cache_dir):
         done, stopped = state
         if stopped or sum(x.status == 'complete' for x in done) >= REQUIRED:
             return state
-        result = assess(plan, gi, assessor, record_dir, cache_dir)
+        result = assess(plan, gi, assessor, record_dir, cache_dir, budget)
         halt = result.status == 'incomplete' or (result.status == 'complete' and not passing(result))
         return done + (result,), halt
 

@@ -1,0 +1,24 @@
+{
+  "url": "https://example.test/synthetic/písať",
+  "edition": "synthetic test fixture, not a published source",
+  "terms": "invented for the tests; no published text",
+  "retrieved": "2026-12-31",
+  "senses": [
+    {"number": "1", "gloss": "syntetický význam jeden: robiť písmená",
+     "phrases": ["písať perom"],
+     "examples": [{"text": "Deti sa učia písať perom.", "locator": "synthetic 1/1"},
+                  {"text": "Babka píše pomaly.", "locator": "synthetic 1/2"}]},
+    {"number": "2", "gloss": "syntetický význam dva: vyhotovovať úlohu",
+     "phrases": ["písať úlohu"],
+     "examples": [{"text": "Brat píše úlohu.", "locator": "synthetic 2/1"}]},
+    {"number": "3", "gloss": "syntetický význam tri: posielať správy",
+     "phrases": ["písať niekomu"],
+     "examples": [{"text": "Prestal mi písať.", "locator": "synthetic 3/1"}]},
+    {"number": "4", "gloss": "syntetický význam štyri: byť autorom",
+     "phrases": ["písať romány"],
+     "examples": [{"text": "Začala písať romány.", "locator": "synthetic 4/1"}]},
+    {"number": "5", "gloss": "syntetický význam päť: oznamovať v tlači",
+     "phrases": ["písať o voľbách"],
+     "examples": [{"text": "Noviny píšu o voľbách.", "locator": "synthetic 5/1"}]}
+  ]
+}

@@ -6,6 +6,8 @@ command gathers the outcomes and this module only reports them.
 """
 from dataclasses import dataclass
 
+import assessment
+
 
 @dataclass(frozen=True)
 class Admitted:
@@ -34,11 +36,22 @@ class NotAdmitted:
 
 
 @dataclass(frozen=True)
+class Exhausted:
+    """Every assessor slot was used without the two required passes (owner decision, 31 Dec 2026)."""
+    plan_name: str
+    basis_kind: str
+    category: str
+    admitted_levels: tuple
+    reasons: tuple
+
+
+@dataclass(frozen=True)
 class Uncovered:
     reason: str
 
 
-STATUS = {Admitted: 'admitted', AwaitingReview: 'awaiting-review', NotAdmitted: 'not-admitted', Uncovered: 'uncovered'}
+STATUS = {Admitted: 'admitted', AwaitingReview: 'awaiting-review', NotAdmitted: 'not-admitted', Exhausted: 'exhausted',
+          Uncovered: 'uncovered'}
 NOT_ATTEMPTED = Uncovered('not attempted')
 
 
@@ -49,7 +62,7 @@ def one_line(reasons):
 def reasons_of(outcome):
     if isinstance(outcome, Admitted):
         return ()
-    if isinstance(outcome, NotAdmitted):
+    if isinstance(outcome, (NotAdmitted, Exhausted)):
         return outcome.reasons
     return (outcome.reason,)
 
@@ -77,3 +90,57 @@ def report(paradigm, senses, outcomes, edition):
                       for sense in senses for unit in paradigm.units for tag in unit.tags],
                 outOfScope=[dict(form=o.form, tag=o.tag, headword=o.headword, reason=o.reason)
                             for o in paradigm.out_of_scope])
+
+
+# Review outcomes of a plan's groups -------------------------------------------
+
+@dataclass(frozen=True)
+class GroupStatus:
+    review_id: str
+    level: str
+    status: str
+    reasons: tuple
+
+
+def assessor_reason(x):
+    """An assessment's reason as 'assessor N: ...'; a complete assessment without faults is 'pass'."""
+    own = 'assessor %d' % x.assessor
+    text = x.reason[len(own):].lstrip(': ') if x.reason.startswith(own) else x.reason
+    return '%s: %s' % (own, text or ('pass' if x.status == 'complete' else x.status))
+
+
+def is_exhausted(review):
+    """Every assessor slot used, each assessment finished (complete or abandoned), without admission."""
+    return (review.disposition != 'reviewed' and len(review.assessments) == assessment.MAX_ASSESSORS
+            and all(x.status in ('complete', 'abandoned') for x in review.assessments))
+
+
+def group_status(level, review):
+    """The status of one group's review: admitted, exhausted, not-admitted or awaiting-review, in that order."""
+    if review.disposition == 'reviewed':
+        return GroupStatus(review.review_id, level, 'admitted', ())
+    reasons = tuple(assessor_reason(x) for x in review.assessments)
+    if is_exhausted(review):
+        status = 'exhausted'
+    elif review.disposition == 'needs-repair':
+        status = 'not-admitted'
+    else:
+        status = 'awaiting-review'
+    return GroupStatus(review.review_id, level, status, reasons)
+
+
+def outcome_of(plan, statuses):
+    """One per-form outcome from a plan's group statuses: exhausted, then not-admitted, then awaiting, else admitted."""
+    basis = plan['source']['basis']
+    fields = (plan['name'], basis['kind'], basis['category'],
+              tuple(g.level for g in statuses if g.status == 'admitted'))
+
+    def reasons(status):
+        return tuple(g.level + ': ' + r for g in statuses if g.status == status for r in g.reasons)
+    if any(g.status == 'exhausted' for g in statuses):
+        return Exhausted(*fields, reasons('exhausted'))
+    if any(g.status == 'not-admitted' for g in statuses):
+        return NotAdmitted(*fields, reasons('not-admitted'))
+    if any(g.status == 'awaiting-review' for g in statuses):
+        return AwaitingReview(*fields, one_line(reasons('awaiting-review')) or 'awaiting review')
+    return Admitted(*fields)

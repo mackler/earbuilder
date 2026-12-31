@@ -102,3 +102,15 @@ for(const tag of [...nominal,...each(['G'],['k','t'],genders,numbers,cases,degre
   ...each(['P'],[...'SAFU'],genders,numbers,cases.slice(1),['g']),'O','OY','T','TY',
   ...suffixed])described(tag);
 console.log('Tag descriptions passed for '+verbs.length+' verbal and '+nominal.length+' nominal tags, and '+suffixed.length+' suffixed noun tags.');
+
+// The word overview's line for one meaning of a form, from its coverage row.
+{
+  const {coverageLine}=require('../scaffold/player.js');
+  const line=(status,basis,reason='why')=>coverageLine({status,basis,reason});
+  assert.deepEqual(line('admitted','verbatim'),{label:'Admitted · ready to practise',reason:'',basis:'published sentence'});
+  assert.deepEqual(line('awaiting-review','modified'),{label:'Awaiting review',reason:'why',basis:'modified published sentence'});
+  assert.deepEqual(line('exhausted','verbatim'),{label:'Review exhausted: three assessors without two passes',reason:'why',basis:'published sentence'});
+  assert.deepEqual(line('not-admitted','modified'),{label:'Not admitted by review',reason:'why',basis:'modified published sentence'});
+  assert.deepEqual(line('uncovered',null),{label:'Not produced',reason:'why',basis:''});
+  console.log('Coverage lines of the word overview passed.');
+}

@@ -181,6 +181,35 @@ class Assessments(unittest.TestCase):
         self.assertEqual(self.snapshot(),before)
         self.assertEqual(again.disposition,'awaiting-review')
 
+    def test_exhausted_budget_defers_without_attempts(self):
+        import agents,form_coverage as fc
+        spent=agents.RequestBudget(deadline=0,request_timeout=10,clock=lambda:5)
+        r=a.review_group(self.plan,0,self.records,self.cache,spent)
+        self.assertEqual(self.lines(),[])
+        for rec in self.records_by_assessor().values():self.assertEqual(rec['attempts'],0)
+        self.assertEqual(fc.group_status('short',r).status,'awaiting-review')
+        self.assertTrue(any('deferred: request budget' in x for x in r.reasons),r.reasons)
+        again=a.review_group(self.plan,0,self.records,self.cache,agents.UNLIMITED)
+        self.assertEqual(again.disposition,'reviewed')
+        self.assertEqual(sum(x.status=='complete' for x in again.assessments),2)
+
+    def test_budget_for_one_turn_defers_judgment(self):
+        import agents
+        allowed=iter([True])
+        class One:
+            request_timeout=agents.TIMEOUT
+            def allows(self):return next(allowed,False)
+        r=a.review_group(self.plan,0,self.records,self.cache,One())
+        self.assertEqual([l['header']['purpose'] for l in self.lines()],['blind'])
+        rec=self.records_by_assessor()[1]
+        self.assertIn('checkpoint',rec);self.assertNotIn('judgment',rec);self.assertNotIn('abandoned',rec)
+        self.assertEqual(r.disposition,'awaiting-review')
+        count=len(self.lines())
+        a.review_group(self.plan,0,self.records,self.cache,agents.UNLIMITED)
+        judgment=[l for l in self.lines()[count:] if l['header'].get('assessor')=='1']
+        self.assertEqual([l['header']['purpose'] for l in judgment],['judgment'])
+        self.assertEqual(judgment[0]['argv'][judgment[0]['argv'].index('--resume')+1],rec['session'])
+
     def test_resume_in_stored_session(self):
         a.blind_turn(self.plan,0,1,self.records,self.cache)
         rec=self.records_by_assessor().get(1,{})

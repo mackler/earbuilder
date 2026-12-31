@@ -63,3 +63,21 @@ class VoicePreview(unittest.TestCase):
                         for profile in preview['speeds'].values():
                             self.assertTrue((deck/'media'/profile['assets'][trial[field]]).is_file())
                     self.assertTrue((deck/'media'/preview['full'][trial['full']]).is_file())
+
+class InstallKeepsOtherPaths(unittest.TestCase):
+    def test_extra_plan_kept(self):
+        import shutil,sys,tempfile
+        sys.path.insert(0,str(DEMO.parent))
+        from scaffold.install_voice import install
+        with tempfile.TemporaryDirectory() as tmp:
+            deck=Path(tmp)/'listening-paths';shutil.copytree(DEMO/'listening-paths',deck)
+            audio=read(deck/'audio.json');voice=audio['voices']['sk_a']
+            voice['paths'].append('Extra path')
+            for speed in voice['speeds'].values():speed['assets']['Extra text.']='regulus/extra.mp3'
+            voice['full']['extra-baseline.mp3']='extra-regulus.mp3'
+            (deck/'audio.json').write_text(json.dumps(audio,ensure_ascii=False,indent=2))
+            install(deck,DEMO/'speech-comparison/recordings.json')
+            after=read(deck/'audio.json')['voices']['sk_a']
+            self.assertIn('Extra path',after['paths'])
+            for speed in after['speeds'].values():self.assertEqual(speed['assets'].get('Extra text.'),'regulus/extra.mp3')
+            self.assertEqual(after['full'].get('extra-baseline.mp3'),'extra-regulus.mp3')

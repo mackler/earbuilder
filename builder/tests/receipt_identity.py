@@ -69,4 +69,24 @@ class ReceiptIdentity(Fake):
         self.assertEqual(errors,())
         self.assertFalse(receipt_admits(changed,changed['groups'][0],self.record))
 
+class FinishHonoursIdentity(Fake):
+    """finish marks a group reviewed only when its receipt admits the group as it now stands."""
+    def finished(self,record):
+        import shutil,subprocess
+        from scaffold.synthesize import collect
+        out=self.root/'deck';media=out/'media';media.mkdir(parents=True)
+        tone=self.root/'tone.mp3'
+        subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-f','lavfi','-i','sine=f=440:d=0.3',str(tone)],check=True)
+        assets={}
+        for i,text in enumerate(collect([self.plan])):
+            assets[text]='t%d.mp3'%i;shutil.copyfile(tone,media/assets[text])
+        audio=dict(assets=assets,speeds={s:dict(assets=assets) for s in ('normal','slow','careful')})
+        plan=copy.deepcopy(self.plan)
+        package.finish([plan],out,audio,3,{self.key:record})
+        return plan['groups'][0]['reviewed']
+    def test_stale_assessment_id_not_reviewed(self):
+        self.assertFalse(self.finished(dict(self.record,assessmentId='0'*64)))
+    def test_legacy_receipt_reviewed(self):
+        self.assertTrue(self.finished({k:v for k,v in self.record.items() if k!='assessmentId'}))
+
 if __name__=='__main__':unittest.main()

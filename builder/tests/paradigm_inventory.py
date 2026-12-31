@@ -31,6 +31,17 @@ class ParadigmInventory(unittest.TestCase):
                 for row in (('čítať','číta','VKesc+'),)+ROWS+RELATED+(('nepísaný','nepísaný','GtmsS1x'),):
                     out.write('\t'.join(row)+'\n')
             self.assertEqual(read_paradigm('písať',path),Paradigm('písať',UNITS,OUT,(NOTE,)))
+    def test_reads_infinitive_unit(self):
+        rows=(('písať','písať','VIe+'),('písať','nepísať','VIe-'))+ROWS
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'morph.xz'
+            with lzma.open(path,'wt',encoding='utf-8') as out:
+                for row in rows+RELATED:out.write('\t'.join(row)+'\n')
+            got=read_paradigm('písať',path)
+        infinitive=[u for u in got.units if u.spelling=='písať']
+        self.assertEqual(len(infinitive),1,got.units)
+        self.assertIn('VIe+',infinitive[0].tags)
+        self.assertNotIn('nepísať',{u.spelling for u in got.units})
     def test_diacritics_preserved(self):
         spellings={u.spelling for u in self.p.units}
         self.assertIn('písal',spellings)

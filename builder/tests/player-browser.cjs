@@ -3,7 +3,8 @@
 // through its buttons, as a learner opening index.html would.
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const page=path.join(__dirname,'../demo/listening-paths');
+// LISTENING_DECK names another built deck, such as a copy with published material; the shipped deck by default.
+const page=process.env.LISTENING_DECK?path.resolve(process.env.LISTENING_DECK):path.join(__dirname,'../demo/listening-paths');
 const sources=['bundle.js','player.js'].map(name=>fs.readFileSync(path.join(page,name),'utf8'));
 
 function element(tag){
@@ -38,13 +39,17 @@ function storage(items){
   return store;
 }
 // Opens the page with the given progress already stored, as on a later visit.
+// Audio that records each source and ends at once, so chained prompts complete.
+const played=[];
+class Audio{constructor(src){this.src=src;played.push(src);}
+  play(){setTimeout(()=>this.onended&&this.onended(),0);return Promise.resolve();}pause(){}}
 function open({progress,protocol='file:',fetch}={}){
   const elements=new Map();
   const document={
     getElementById(id){if(!elements.has(id))elements.set(id,element('div'));return elements.get(id);},
     createElement:element,
     querySelectorAll(){return [];}};
-  const env={document,location:{protocol},window:{},setTimeout,console,URL,Blob,fetch};
+  const env={document,location:{protocol},window:{},setTimeout,console,URL,Blob,fetch,Audio};
   vm.runInNewContext(sources[0],env);
   const data=env.window.LESSONS,key='slovak-paths-'+data.progressVersion;
   env.localStorage=storage(progress?{[key]:JSON.stringify(progress)}:{});
@@ -53,6 +58,7 @@ function open({progress,protocol='file:',fetch}={}){
   const buttons=()=>descendants(view).filter(el=>el.tagName==='BUTTON');
   return {data,view,
     text:()=>view.textContent,
+    notice:()=>document.getElementById('notice').textContent,
     heading:()=>descendants(view).find(el=>el.tagName==='H2')?.textContent,
     stored:()=>JSON.parse(env.localStorage.getItem(key)),
     find:label=>buttons().find(b=>b.getAttribute('aria-label')===label||b.textContent===label),
@@ -148,4 +154,62 @@ const lookup=async(p,word)=>{p.input().value=word;await p.click('Look up word');
     assert.ok(!p.text().includes('not described'));
   }
   console.log('Plain-English analyses from the bundled sample and the database passed.');
+  await publishedMaterial();
 })().catch(error=>{console.error(error);process.exitCode=1;});
+
+// Against a deck with published písať material (LISTENING_DECK): the producer's output is accepted by the player.
+async function publishedMaterial(){
+  if(!process.env.LISTENING_DECK)return;
+  const ticks=()=>new Promise(resolve=>setTimeout(resolve,5));
+  const pisat=plans.map((p,i)=>[p,i]).filter(([p])=>p.vocabulary?.lemma==='písať');
+  assert.ok(pisat.length,'the deck has no published písať material');
+  const admitted=pisat.find(([p])=>p.groups.length && p.groups.every(g=>g.reviewed));
+  const pending=pisat.find(([p])=>p.groups.some(g=>!g.reviewed));
+  assert.ok(admitted,'no admitted písať plan');assert.ok(pending,'no písať plan awaiting or exhausting review');
+  const levelButton=(p,name,label)=>{
+    const all=descendants(p.view),at=all.findIndex(el=>el.tagName==='H3' && el.textContent===name);
+    assert.ok(at>=0,'no heading '+name);
+    return all.slice(at).find(el=>el.tagName==='BUTTON' && el.textContent===label);
+  };
+  {
+    const p=open();p.click('písať');
+    const g=pending[0].groups.findIndex(x=>!x.reviewed);
+    levelButton(p,pending[0].name,'Practice with '+(pending[0].groups[g].level==='short'?'short sentences':'the published sentence')).onclick();
+    assert.match(p.notice(),/Independent group review is pending/);
+  }
+  {
+    const p=open();p.click('písať');
+    levelButton(p,admitted[0].name,'Practice with short sentences').onclick();
+    assert.equal(p.heading(),'Listening assessment');
+    played.length=0;p.click('Play prompt');
+    for(let i=0;i<4;i++)await ticks();
+    assert.ok(played.length>=2 && played.every(src=>src.startsWith('media/regulus/')),played.join(' '));
+    for(const src of played)assert.ok(fs.existsSync(path.join(page,src)),src);
+    p.click('Hear the model answer');
+    const link=descendants(p.view).find(el=>el.tagName==='A' && el.textContent.startsWith('Download at Normal speed'));
+    assert.ok(link,'no complete-exercise download');
+    assert.ok(fs.existsSync(path.join(page,link.href)),link.href);
+  }
+  {
+    // The infinitive's overview lists every meaning of the report with its status and reason.
+    const reportFile=page+'.store/reports/písať-písať-VIe+.json';
+    const rows=fs.existsSync(reportFile)?JSON.parse(fs.readFileSync(reportFile,'utf8')).coverage.rows:
+      open().data.coverage['písať'].rows;
+    const p=open();p.click('písať');
+    const shown=descendants(p.view).filter(el=>el.getAttribute('data-sense')!==null);
+    assert.equal(shown.length,rows.length);
+    assert.deepEqual(shown.map(el=>el.getAttribute('data-status')),rows.map(r=>r.status));
+    const senses=open().data.coverage['písať'].senses;
+    assert.deepEqual(shown.map(el=>el.getAttribute('data-sense')),rows.map(r=>senses.find(s=>s.id===r.sense).number));
+    rows.forEach((r,i)=>{
+      if(r.status!=='admitted')assert.ok(shown[i].textContent.includes(r.reason),'reason of meaning '+(i+1));
+      if(r.status==='uncovered')assert.ok(!/published sentence/.test(shown[i].textContent),shown[i].textContent);
+    });
+  }
+  {
+    const p=open();p.click('otvoriť');p.click('Start learning');
+    played.length=0;p.click('Hear expression');
+    assert.equal(played.length,1);assert.ok(fs.existsSync(path.join(page,played[0])),played[0]);
+  }
+  console.log('Published písať material in '+page+' passed.');
+}

@@ -422,3 +422,79 @@ def validated(plan):
     except (ValueError, KeyError, TypeError, IndexError, re.error) as error:
         return None, (type(error).__name__ + ': ' + str(error),)
     return copied, ()
+
+
+# Drafting through Codex --------------------------------------------------------
+
+MAX_DRAFTS = 3
+
+
+@dataclass(frozen=True)
+class Drafted:
+    plan: dict
+    calls: tuple
+
+
+@dataclass(frozen=True)
+class Abstained:
+    reason: str
+    calls: tuple
+
+
+@dataclass(frozen=True)
+class GateFailed:
+    errors: tuple
+    calls: tuple
+
+
+@dataclass(frozen=True)
+class NotDrafted:
+    reason: str
+    calls: tuple = ()
+
+
+@dataclass(frozen=True)
+class ProviderUnavailable:
+    reason: str
+    calls: tuple
+
+
+@dataclass(frozen=True)
+class DraftIncomplete:
+    reason: str
+    calls: tuple
+
+
+def draft_for_sense(paradigm, unit, sense, sentences, contrast_rows_of, cache_dir, budget=agents.UNLIMITED):
+    """A plan for one meaning of one form, drafted by Codex and repaired from gate and parse errors.
+
+    At most MAX_DRAFTS requests; only deterministic gate and parse errors are fed back (ADR-011).
+    """
+    pool = candidate_pool(paradigm, unit, sense, sentences)
+    if not pool:
+        return NotDrafted('no published or modifiable sentence carries %s in this meaning' % unit.spelling)
+
+    def attempt(previous, feedback, calls, n):
+        prompt = draft_prompt(paradigm, unit, sense, pool, previous, feedback)
+        purpose = prompt_purpose(previous, feedback)
+        if agents.deferred(budget, agents.lookup('codex', prompt, purpose, unit.spelling, cache_dir)):
+            return DraftIncomplete(agents.DEFERRED, calls)
+        reply = agents.codex(prompt, purpose, unit.spelling, cache_dir, timeout=budget.request_timeout)
+        calls = calls + (reply.call,)
+        if isinstance(reply, agents.Failure):
+            unavailable = not reply.call.started and reply.reason.startswith('could not start')
+            return (ProviderUnavailable if unavailable else DraftIncomplete)(reply.reason, calls)
+        parsed = parse_reply(reply.text)
+        if isinstance(parsed, Abstention):
+            return Abstained(parsed.reason, calls)
+        if isinstance(parsed, DraftError):
+            errors, previous = (parsed.reason,), reply.text
+        else:
+            errors, previous = gates(parsed, unit, pool, paradigm, contrast_rows_of(parsed.contrast_lemma)), parsed
+            if not errors:
+                plan, errors = validated(to_plan(parsed, paradigm, unit, sense, pool))
+                if not errors:
+                    return Drafted(plan, calls)
+        return GateFailed(errors, calls) if n >= MAX_DRAFTS else attempt(previous, errors, calls, n + 1)
+
+    return attempt(None, (), (), 1)

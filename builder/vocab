@@ -59,6 +59,14 @@ def parser():
     c.add_argument('--answer',default='');c.add_argument('--notes',default='')
     c.add_argument('--owner-review',action='store_true')
     command('progress','Show encountered and pending clips and response history','deck')
+    c=command('author-form','Draft, review and report learning material for one form of a word','lemma form tag')
+    c.add_argument('--sense',action='append',default=[],help='a meaning number of the senses file; repeatable')
+    c.add_argument('--senses',type=Path);c.add_argument('--morphology',type=Path)
+    c.add_argument('--treebank',type=Path,action='append',default=[])
+    c.add_argument('--deadline-seconds',type=float);c.add_argument('--request-timeout',type=int)
+    c.add_argument('--replay-only',action='store_true')
+    c.add_argument('--publish',type=Path);c.add_argument('--piper-python');c.add_argument('--lili')
+    command('sequence-refresh','Rebuild a deck\'s bundle.js and player.js from its own files','deck')
     return p
 
 def packet(r,state):
@@ -67,6 +75,15 @@ def packet(r,state):
 
 def handle(a,s,home):
     cmd=a.cmd
+    if cmd=='sequence-refresh':
+        from scaffold.package import finish
+        deck=Path(a.deck)
+        def read(name):return load(deck/name)
+        reviews=read('reviews.json') if (deck/'reviews.json').exists() else {}
+        return dict(deck=str(deck),version=finish(read('sequences.json'),deck,read('audio.json'),3,reviews))
+    if cmd=='author-form':
+        import author_form
+        return author_form.run(a,s,home)
     if cmd=='sequence-build':
         from scaffold.package import build
         result=build(a)
@@ -238,6 +255,9 @@ def main():
         result=handle(a,state,home);save(file,state)
     print(json.dumps(result,ensure_ascii=False,indent=2))
 if __name__=='__main__':
+    from author_form import Stop
     try:main()
+    except Stop as stop:
+        print(json.dumps(stop.value(),ensure_ascii=False),file=sys.stderr);sys.exit(1)
     except (OSError,ValueError,KeyError,TypeError,subprocess.SubprocessError) as error:
         sys.exit(f'vocab: {error}')

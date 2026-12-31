@@ -78,3 +78,39 @@ class LearningPaths(unittest.TestCase):
         state={};r=import_history(record,state);import_history(record,state)
         self.assertEqual(len(state['sequence_histories']),1)
         self.assertEqual(r['by_sequence']['0']['Unaided'],0)
+
+import os,shutil,subprocess,tempfile
+SHIPPED=ROOT/'demo/listening-paths'
+def lessons(deck):
+    return json.loads((deck/'bundle.js').read_text(encoding='utf-8').removeprefix('window.LESSONS=').rstrip(';\n'))
+def refresh(deck):
+    return subprocess.run([sys.executable,str(ROOT/'vocab'),'--home',str(deck.parent/'store'),'sequence-refresh',str(deck)],
+                          capture_output=True,text=True)
+
+class SequenceRefresh(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();self.deck=Path(self.tmp.name)/'listening-paths'
+        shutil.copytree(SHIPPED,self.deck)
+    def tearDown(self):self.tmp.cleanup()
+    def test_without_coverage(self):
+        self.assertFalse((self.deck/'coverage.json').exists())
+        done=refresh(self.deck);self.assertEqual(done.returncode,0,done.stderr)
+        self.assertEqual(lessons(self.deck).get('coverage'),{})
+    def test_refresh_keeps_the_deck(self):
+        from scaffold.package import finish
+        other=Path(self.tmp.name)/'other'/'listening-paths';shutil.copytree(SHIPPED,other)
+        read=lambda name:json.loads((SHIPPED/name).read_text())
+        expected=finish(read('sequences.json'),other,read('audio.json'),3,read('reviews.json'))
+        done=refresh(self.deck);self.assertEqual(done.returncode,0,done.stderr)
+        self.assertEqual(json.loads(done.stdout).get('version'),expected)
+        data=lessons(self.deck)
+        for name in ('sequences.json','reviews.json','audio.json'):
+            self.assertEqual((self.deck/name).read_bytes(),(SHIPPED/name).read_bytes(),name)
+        self.assertEqual(data['audio'],read('audio.json'))
+        self.assertEqual([p['name'] for p in data['plans']],[p['name'] for p in read('sequences.json')])
+        self.assertEqual(data['version'],expected)
+    def test_repeated_refresh(self):
+        self.assertEqual(refresh(self.deck).returncode,0)
+        first={f:f.read_bytes() for f in self.deck.rglob('*') if f.is_file()}
+        self.assertEqual(refresh(self.deck).returncode,0)
+        self.assertEqual({f:f.read_bytes() for f in self.deck.rglob('*') if f.is_file()},first)

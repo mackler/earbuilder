@@ -18,6 +18,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+import time
 import unicodedata
 from dataclasses import dataclass
 from hashlib import sha256
@@ -26,6 +27,7 @@ from pathlib import Path
 from utf8_text import encodable
 
 TIMEOUT = 1200
+clock = time.monotonic
 
 
 @dataclass(frozen=True)
@@ -35,6 +37,30 @@ class Call:
     unit: str
     cached: bool
     started: bool = True
+    seconds: float = 0.0
+
+
+@dataclass(frozen=True)
+class RequestBudget:
+    """A command's deadline (None for none) and the timeout each request is given."""
+    deadline: object
+    request_timeout: int
+    clock: object
+
+    def allows(self):
+        """Whether a request given request_timeout would end by the deadline."""
+        return self.deadline is None or self.clock() + self.request_timeout <= self.deadline
+
+
+UNLIMITED = RequestBudget(None, TIMEOUT, time.monotonic)
+# A deadline no request can meet: every request is refused, cached replies are still used.
+REPLAY_ONLY = RequestBudget(float('-inf'), TIMEOUT, time.monotonic)
+DEFERRED = 'deferred: request budget'
+
+
+def deferred(budget, cached):
+    """Whether a request whose cached reply is `cached` (None for none) is held back by the budget."""
+    return cached is None and not budget.allows()
 
 
 @dataclass(frozen=True)
@@ -165,10 +191,12 @@ def _request(provider, prompt, purpose, unit, cache_dir, resume, start):
     hit = lookup(provider, prompt, purpose, unit, cache_dir, resume)
     if hit is not None:
         return hit
+    began = clock()
     outcome = start()
+    seconds = clock() - began
     if isinstance(outcome, NotStarted):
         return Failure(outcome.reason, Call(provider, purpose, unit, False, False))
-    call = Call(provider, purpose, unit, False)
+    call = Call(provider, purpose, unit, False, True, seconds)
     if isinstance(outcome, str):
         return Failure(outcome, call)
     text, session = outcome
@@ -177,12 +205,13 @@ def _request(provider, prompt, purpose, unit, cache_dir, resume, start):
     return Failure(stored, call) if stored else Reply(text, session, call, key)
 
 
-def _run(argv, prompt, cwd):
+def _run(argv, prompt, cwd, timeout=None):
     """Run an agent process: (stdout text, stderr bytes), NotStarted, or a failure reason; never an exception."""
+    limit = TIMEOUT if timeout is None else timeout
     try:
-        result = subprocess.run(argv, input=prompt.encode('utf-8'), capture_output=True, cwd=cwd, timeout=TIMEOUT)
+        result = subprocess.run(argv, input=prompt.encode('utf-8'), capture_output=True, cwd=cwd, timeout=limit)
     except subprocess.TimeoutExpired as error:
-        return 'timed out after %d s: %s' % (TIMEOUT, stderr_tail(error.stderr))
+        return 'timed out after %d s: %s' % (limit, stderr_tail(error.stderr))
     except (OSError, ValueError) as error:
         return NotStarted('could not start %s: %s' % (argv[0], error))
     if result.returncode:
@@ -230,11 +259,11 @@ def _after_cleanup(outcome, problem):
     return note + '; a reply was received and discarded'
 
 
-def _run_codex(prompt, root):
+def _run_codex(prompt, root, timeout=None):
     work, last = root / 'work', root / 'out' / 'last-message.txt'
     result = _run([os.environ.get('VOCAB_CODEX', 'codex'), 'exec', '--sandbox', 'read-only',
                    '--skip-git-repo-check', '-C', str(work), '--output-last-message', str(last), '-'],
-                  prompt, str(work))
+                  prompt, str(work), timeout)
     if not isinstance(result, tuple):
         return result
     _, stderr = result
@@ -245,22 +274,22 @@ def _run_codex(prompt, root):
     return (text, None) if text.strip() else 'no last message: ' + stderr_tail(stderr)
 
 
-def codex(prompt, purpose, unit, cache_dir):
+def codex(prompt, purpose, unit, cache_dir, timeout=None):
     def start():
         root = _make_workdir()
         if isinstance(root, NotStarted):
             return root
-        outcome = _run_codex(prompt, root)
+        outcome = _run_codex(prompt, root, timeout)
         return _after_cleanup(outcome, _remove(root))
     return _request('codex', prompt, purpose, unit, cache_dir, None, start)
 
 
-def claude(prompt, purpose, unit, cache_dir, workdir, resume=None):
+def claude(prompt, purpose, unit, cache_dir, workdir, resume=None, timeout=None):
     session = resume.session if isinstance(resume, Reply) else resume
 
     def start():
         argv = [os.environ.get('VOCAB_CLAUDE', 'claude'), '-p', '--output-format', 'json', '--tools', '']
-        result = _run(argv + (['--resume', session] if session else []), prompt, str(workdir))
+        result = _run(argv + (['--resume', session] if session else []), prompt, str(workdir), timeout)
         if not isinstance(result, tuple):
             return result
         stdout, stderr = result

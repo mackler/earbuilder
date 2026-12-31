@@ -107,19 +107,24 @@ def validate(p):
         g['items']=rows+controls;g['probes']=diagnostics['probes']
     run_core('LearningSequence ['+','.join(stages)+']','check-sequence')
 def full_audio(plans,media,audio,pause):
-    assets=audio['assets'];done={}
+    """Each item's complete exercise (statement, question, pause, answer), assembled once per distinct key."""
+    from concurrent.futures import ThreadPoolExecutor
+    import os
+    assets=audio['assets'];names={}
     for plan in plans:
         for g in plan['groups']:
             for e in g['items']:
-                parts=[assets[e[k]] for k in ('statement','question','answer')]
-                key=tuple(parts+[pause])
-                name=hashlib.sha256(repr(key).encode()).hexdigest()[:24]+'.mp3'
-                if key not in done and not (media/name).exists():
-                    args=['ffmpeg','-nostdin','-v','error']
-                    for f in parts:args+=['-i',str(media/f)]
-                    filt=f'[0:a]apad=pad_dur=0.25[s];[1:a]apad=pad_dur={pause}[q];[s][q][2:a]concat=n=3:v=0:a=1[out]'
-                    subprocess.run(args+['-filter_complex',filt,'-map','[out]','-codec:a','libmp3lame','-q:a','4',str(media/name)],check=True)
-                done[key]=name;e['full']=name
+                key=tuple([assets[e[k]] for k in ('statement','question','answer')]+[pause])
+                names.setdefault(key,hashlib.sha256(repr(key).encode()).hexdigest()[:24]+'.mp3');e['full']=names[key]
+    def assemble(job):
+        key,name=job;parts=key[:3]
+        args=['ffmpeg','-nostdin','-v','error']
+        for f in parts:args+=['-i',str(media/f)]
+        filt=f'[0:a]apad=pad_dur=0.25[s];[1:a]apad=pad_dur={pause}[q];[s][q][2:a]concat=n=3:v=0:a=1[out]'
+        subprocess.run(args+['-filter_complex',filt,'-map','[out]','-codec:a','libmp3lame','-q:a','4',str(media/name)],check=True)
+    missing=[(key,name) for key,name in names.items() if not (media/name).exists()]
+    with ThreadPoolExecutor(max_workers=min(8,os.cpu_count() or 1)) as workers:
+        list(workers.map(assemble,missing))
 def review_id(plan,group):
     material=[plan['form'],plan['contrast'],plan['meaning'],plan['contrastMeaning'],
               {k:group[k] for k in ('level','source','derivation','pairs','control')}]
@@ -132,7 +137,7 @@ def assessment_id(plan,group):
               [st['text'] for st in plan['steps']]]
     return hashlib.sha256(json.dumps(material,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
 def receipt_admits(plan,group,record):
-    """Whether a reviews.json receipt admits the group as it now stands."""
+    """Whether a reviews.json receipt admits the group as it now stands; a legacy receipt has no assessmentId."""
     passed=bool(record.get('verdict')=='pass' and record.get('reviewer') and record.get('evidence'))
     return passed and ('assessmentId' not in record or record['assessmentId']==assessment_id(plan,group))
 def published_player_plan(plan):
@@ -156,7 +161,7 @@ def finish(plans,out,audio,pause,reviews=None):
         validate(p)
         for group in p['groups']:
             record=(reviews or {}).get(review_id(p,group),{})
-            group['reviewed']=bool(record.get('verdict')=='pass' and record.get('reviewer') and record.get('evidence'))
+            group['reviewed']=receipt_admits(p,group,record)
             group['reviewId']=review_id(p,group)
     full_audio(plans,out/'media',audio,pause)
     plans=[published_player_plan(plan) for plan in plans]
@@ -168,7 +173,9 @@ def finish(plans,out,audio,pause,reviews=None):
     signature=hashlib.sha256(json.dumps([[p['form'],p['source'],p['steps'],p.get('matching'),
         [g['reviewId'] for g in p['groups']]] for p in plans],sort_keys=True).encode()).hexdigest()
     prior_version='3bde05af7eeb964a' if signature=='955f01fadf41ec9b5aeb9a5b6da91926d1bce26851ab104380b3632ec4449baa' else None
-    data=dict(progressVersion=signature,priorVersion=prior_version,legacy=deck_groups(out.parent),inventory=inventory,version=version,plans=plans,audio=audio,pause=pause,policy=policies)
+    coverage_file=out/'coverage.json'
+    coverage=json.loads(coverage_file.read_text(encoding='utf-8')) if coverage_file.is_file() else {}
+    data=dict(progressVersion=signature,priorVersion=prior_version,legacy=deck_groups(out.parent),inventory=inventory,version=version,plans=plans,audio=audio,pause=pause,policy=policies,coverage=coverage)
     (out/'bundle.js').write_text('window.LESSONS='+json.dumps(data,ensure_ascii=False)+';\n')
     for f in ('index.html','player.js'):shutil.copyfile(HERE/f,out/f)
     return version

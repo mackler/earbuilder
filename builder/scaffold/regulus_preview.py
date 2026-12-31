@@ -2,6 +2,8 @@
 import argparse
 import hashlib
 import json
+import os
+import re
 import subprocess
 import sys
 import time
@@ -19,19 +21,34 @@ RETAKES={('obliecť','moderate'):7,('obliecť','very slow'):7}
 ROOT=Path(__file__).resolve().parents[1]
 DECK=ROOT/'demo/listening-paths'
 SCALES={'normal':1.04,'moderate':1.22,'slow':1.45,'very slow':1.7,'words':1.45}
+def load_engine(model,verify=True):
+    """The Regulus engine of an installed model directory and its sample rate; verify checks the pinned graphs."""
+    sys.path.insert(0,str(model.resolve()))
+    from tts_slovak import SlovakTTS, SAMPLE_RATE
+    if verify:
+        for name,expected in FINGERPRINTS.items():
+            with (model/'web'/name).open('rb') as model_file:
+                if hashlib.file_digest(model_file,'sha256').hexdigest()!=expected:
+                    raise ValueError(f'{name} differs from the pinned Regulus revision')
+    return SlovakTTS.from_pretrained(model,vocoder='regulus5'),SAMPLE_RATE
+def spoken(text,mode):
+    # A comma invokes the Slovak frontend's minor phrase-boundary token |2.
+    return re.sub(r'(?<=\w)\s+(?=\w)',', ',text) if mode=='words' else text
+def synthesize_pcm(engine,text,mode,seed=0):
+    """One independent synthesis of text in a mode, as little-endian float32 samples."""
+    return engine(spoken(text,mode),voice='sk_a',seed=seed,length_scale=SCALES[mode]).astype('<f4')
+def write_wav(path,pcm,rate):
+    tmp=Path(path).with_suffix(f'.{os.getpid()}.tmp.wav')
+    subprocess.run(['ffmpeg','-nostdin','-y','-v','error','-f','f32le','-ar',str(rate),'-ac','1',
+                    '-i','pipe:0','-c:a','pcm_f32le',str(tmp)],input=pcm.astype('<f4').tobytes(),check=True)
+    tmp.replace(path)
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('model',type=Path)
     parser.add_argument('--all',action='store_true')
     args=parser.parse_args()
-    sys.path.insert(0,str(args.model.resolve()))
     import numpy as np
-    from tts_slovak import SlovakTTS, SAMPLE_RATE
-    for name,expected in FINGERPRINTS.items():
-        with (args.model/'web'/name).open('rb') as model_file:
-            if hashlib.file_digest(model_file,'sha256').hexdigest()!=expected:
-                raise ValueError(f'{name} differs from the pinned Regulus revision')
-    engine=SlovakTTS.from_pretrained(args.model,vocoder='regulus5')
+    engine,SAMPLE_RATE=load_engine(args.model)
     plans=json.loads((DECK/'sequences.json').read_text())
     samples=['obliecť','vyzliecť','pod','otvorili','obliecť si','čo si máš obliecť','Máš si obliecť kabát.',
              'Robí to človek na obrázku?','Čo bolo najprv?',*[p['steps'][-1]['text'] for p in plans]]
@@ -49,7 +66,7 @@ def main():
         target=media/(key+'.mp3')
         if key in records and target.is_file():return
         start=time.monotonic()
-        pcm=engine(text,voice='sk_a',seed=seed,length_scale=SCALES[mode]).astype('<f4')
+        pcm=synthesize_pcm(engine,text,mode,seed)
         if not len(pcm) or not np.isfinite(pcm).all() or np.max(np.abs(pcm))<.001:raise ValueError(text)
         tmp=target.with_suffix('.tmp.mp3')
         subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SAMPLE_RATE),'-ac','1','-i','pipe:0','-q:a','4',str(tmp)],input=pcm.tobytes(),check=True)

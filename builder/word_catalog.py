@@ -10,7 +10,7 @@ from urllib.parse import parse_qs, urlsplit
 ROOT = Path(__file__).resolve().parent
 CATALOG = ROOT/'scaffold/word-inventory.json'
 EDITION = 'Slovak Morphological Database, Slovak National Corpus, JÚĽŠ SAV, 2015-02-05 (research extract)'
-SEEDS = {'obliecť','vyzliecť','otvoriť','zatvoriť','ruka','pod','nad','noha','auto'}
+SEEDS = {'obliecť','vyzliecť','otvoriť','zatvoriť','ruka','pod','nad','noha','auto','písať'}
 
 def rows(path):
     with lzma.open(path, 'rt', encoding='utf-8') as stream:

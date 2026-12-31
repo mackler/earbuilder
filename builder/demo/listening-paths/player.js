@@ -134,7 +134,14 @@ function describeTag(tag){
     ...[...suffix].map(letter=>tagSuffixes[letter]||'other features not described')];
   return parts.join(' · ')+' ('+tag+')';
 }
-if (typeof module !== 'undefined') module.exports = {assessRound,seenCounterexamples,typedResult,coverage,cueFor,resumption,latestBookmark,describeTag};
+// One meaning's coverage row of a form, as the word overview shows it.
+const coverageLabels={admitted:'Admitted · ready to practise','awaiting-review':'Awaiting review',
+  exhausted:'Review exhausted: three assessors without two passes','not-admitted':'Not admitted by review',uncovered:'Not produced'};
+const basisLabels={verbatim:'published sentence',modified:'modified published sentence'};
+function coverageLine(row){
+  return {label:coverageLabels[row.status]||row.status,reason:row.status==='admitted'?'':row.reason||'',basis:basisLabels[row.basis]||''};
+}
+if (typeof module !== 'undefined') module.exports = {assessRound,seenCounterexamples,typedResult,coverage,coverageLine,cueFor,resumption,latestBookmark,describeTag};
 if (typeof window !== 'undefined') start(window.LESSONS);
 function start(data) {
   const {plans,policy}=data, storage='slovak-paths-'+(data.progressVersion||data.version);
@@ -398,6 +405,17 @@ function start(data) {
     }
     picker.onchange=()=>overview(lemma,...JSON.parse(picker.value));
     node('small',data.inventory?.edition||'Source not recorded');node('p','Selected form: '+form+' · '+describeTag(raw||matching.map(i=>targets[i].tag)[0]||deckMatches[0]?.features));
+    const shownTag=raw||matching.map(i=>targets[i].tag)[0]||'';
+    const meaningRows=(data.coverage?.[lemma]?.rows||[]).filter(r=>r.form===form && r.tag===shownTag);
+    const senseOf=Object.fromEntries((data.coverage?.[lemma]?.senses||[]).map(x=>[x.id,x]));
+    for(const r of meaningRows){
+      const sense=senseOf[r.sense]||{number:'',gloss:''},line=coverageLine(r);
+      const row=node('section');row.className='meaning-coverage';
+      row.setAttribute('data-sense',sense.number);row.setAttribute('data-status',r.status);
+      node('strong',sense.number+'. '+sense.gloss,row);node('p',line.label,row);
+      if(line.reason)node('p',line.reason,row).className='coverage-reason';
+      if(line.basis)node('small',line.basis,row);
+    }
     for(const i of matching){
       const p=plans[i],saved=db.bookmarks?.[i];
       node('h3',p.name);node('p',wordState(lemma,[i]));

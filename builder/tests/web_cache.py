@@ -277,6 +277,27 @@ class WebCacheTest(unittest.TestCase):
             self.assertEqual(sense.phrases,tuple(entry['phrases']))
             self.assertEqual([e.text for e in sense.examples],[e['text'] for e in entry['examples']])
 
+    def test_synthetic_senses_fixture(self):
+        v=json.loads((Path(__file__).parent/'fixtures'/'senses'/'pisat-synthetic.json').read_text(encoding='utf-8'))
+        self.assertEqual(sorted(v),['edition','retrieved','senses','terms','url'])
+        self.assertEqual(v['edition'],'synthetic test fixture, not a published source')
+        got=w.parse_manual_senses('písať',v)
+        self.assertIsInstance(got,tuple,got)
+        self.assertEqual([s.number for s in got],['1','2','3','4','5'])
+        self.assertEqual([s.id for s in got],['manual:písať:%d'%n for n in range(1,6)])
+        for sense,entry in zip(got,v['senses']):
+            self.assertEqual([e.text for e in sense.examples],[e['text'] for e in entry['examples']])
+            self.assertEqual([e.locator for e in sense.examples],[e['locator'] for e in entry['examples']])
+            self.assertEqual({e.edition for e in sense.examples},{v['edition']})
+
+    def test_manual_senses_refusals(self):
+        def no_senses(v):v['senses']=[];return v
+        def no_gloss(v):v['senses'][0].pop('gloss');return v
+        for name,v in (('empty senses',no_senses(manual())),('no gloss',no_gloss(manual())),
+                       ('list',[manual()]),('text','písať'),('number',5)):
+            with self.subTest(name):
+                self.assertIsInstance(outcome_of(lambda:w.parse_manual_senses('písať',v)),w.Unavailable)
+
     def test_juls_senses_unavailable(self):
         # Case D-B: robots.txt of slovnik.juls.savba.sk disallows every query (Disallow: /*?*).
         o=FakeOpener({})

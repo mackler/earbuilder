@@ -356,4 +356,114 @@ class DraftGates(unittest.TestCase):
         errors=d.gates(draft(),PISE_NFD,POOL,P_NFD,CONTRAST)
         self.assertFalse(any(e.startswith('the sequence form must be') for e in errors),errors)
 
+import os,tempfile
+FIX=Path(__file__).resolve().parent/'fixtures'
+
+def broken_sequence(who='Otec'):
+    seq=sequence();seq['groups'][0]['control']['statement']=who+' píše obed.'
+    return seq
+
+class DraftForSense(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();root=Path(self.tmp.name)
+        self.cache=root/'cache';self.log=root/'agent.log';self.fixture=root/'fixture.json'
+        self.env=dict(os.environ)
+        os.environ.update(VOCAB_CODEX=str(FIX/'fake_codex.py'),FAKE_AGENT_LOG=str(self.log),FAKE_AGENT_FIXTURE=str(self.fixture))
+        for k in ('FAKE_AGENT_EXIT','FAKE_AGENT_EXIT_PURPOSE','FAKE_AGENT_SLEEP'):os.environ.pop(k,None)
+    def tearDown(self):
+        os.environ.clear();os.environ.update(self.env);self.tmp.cleanup()
+    def fix(self,table):self.fixture.write_text(json.dumps(table,ensure_ascii=False))
+    def lines(self):
+        return [json.loads(l) for l in self.log.read_text().splitlines()] if self.log.exists() else []
+    def run_draft(self,sentences=(MAMA,),budget=agents.UNLIMITED):
+        return d.draft_for_sense(P,PISE,SENSE,sentences,lambda lemma:CONTRAST,self.cache,budget)
+
+    def test_valid_draft(self):
+        self.fix({'draft píše':reply()})
+        got=self.run_draft()
+        self.assertIsInstance(got,d.Drafted,got)
+        self.assertEqual(got.plan,pipeline(reply())[0])
+        self.assertEqual(len(self.lines()),1)
+        self.assertEqual(agents.ledger(got.calls)['total'],1)
+
+    def test_rerun_reuses(self):
+        self.fix({'draft píše':reply()})
+        self.run_draft()
+        got=self.run_draft()
+        self.assertIsInstance(got,d.Drafted,got)
+        self.assertEqual(len(self.lines()),1)
+        self.assertEqual((agents.ledger(got.calls)['reused'],agents.ledger(got.calls)['total']),(1,0))
+
+    def test_gate_repair(self):
+        self.fix({'draft píše':reply(broken_sequence()),'repair píše':reply()})
+        got=self.run_draft()
+        self.assertIsInstance(got,d.Drafted,got)
+        log=self.lines()
+        self.assertEqual([l['header']['purpose'] for l in log],['draft','repair'])
+        self.assertIn('the short group control contains a form of písať',log[1]['stdin'])
+        self.assertEqual(last_json(log[1]['stdin'])['previousDraft']['sequence'],broken_sequence())
+
+    def test_parse_repair(self):
+        self.fix({'draft píše':'```json\n{not json\n```','repair píše':reply()})
+        got=self.run_draft()
+        self.assertIsInstance(got,d.Drafted,got)
+        log=self.lines()
+        self.assertEqual(log[1]['header']['purpose'],'repair')
+        self.assertIn('previousReply',last_json(log[1]['stdin']))
+
+    def test_three_gate_failures(self):
+        self.fix({'draft píše':reply(broken_sequence()),'repair píše':[reply(broken_sequence('Brat')),reply(broken_sequence('Teta'))]})
+        got=self.run_draft()
+        self.assertIsInstance(got,d.GateFailed,got)
+        self.assertEqual(len(self.lines()),3)
+        self.assertTrue(any('control' in e for e in got.errors),got.errors)
+
+    def test_abstention(self):
+        self.fix({'draft píše':'```json\n{"status":"abstain","reason":"no sentence carries this meaning"}\n```'})
+        got=self.run_draft()
+        self.assertIsInstance(got,d.Abstained,got)
+        self.assertEqual(got.reason,'no sentence carries this meaning')
+
+    def test_provider_unavailable(self):
+        os.environ['VOCAB_CODEX']=str(FIX/'no-such-codex')
+        got=self.run_draft()
+        self.assertIsInstance(got,d.ProviderUnavailable,got)
+        self.assertEqual(agents.ledger(got.calls)['total'],0)
+
+    def test_provider_failure_incomplete(self):
+        os.environ['FAKE_AGENT_EXIT']='1'
+        got=self.run_draft()
+        self.assertIsInstance(got,d.DraftIncomplete,got)
+        self.assertIn('exit 1',got.reason)
+        self.assertEqual(agents.ledger(got.calls)['total'],1)
+        self.run_draft()
+        self.assertEqual(len(self.lines()),2)
+
+    def test_deferred_by_budget(self):
+        spent=agents.RequestBudget(0,10,lambda:5)
+        got=self.run_draft(budget=spent)
+        self.assertEqual(got,d.DraftIncomplete('deferred: request budget',()))
+        self.assertEqual(self.lines(),[])
+
+    def test_prompt_carries_only_authoring_data(self):
+        self.fix({'draft píše':reply()})
+        self.run_draft()
+        self.assertEqual(len(self.lines()),1)
+        data=last_json(self.lines()[0]['stdin'])
+        self.assertEqual(sorted(data),['candidates','forms','lemma','meaning','tags','target'])
+
+    def test_worst_case_pool(self):
+        many=tuple(sent('Veta %d píše niečo.'%i if i<500 else 'Veta %d bez slova.'%i,locator='syn-%d'%i) for i in range(20000))
+        long=sent(' '.join(['slovo']*5000),locator='syn-long')
+        pool=d.candidate_pool(P,PISE,SENSE,many+(long,))
+        self.assertEqual(len(pool),20001)
+        self.assertTrue(all(c.closeness==0 for c in pool[:500]))
+        self.assertTrue(all(c.closeness>0 for c in pool[500:]))
+        self.assertIn(long.id,{c.sentence.id for c in pool})
+
+    def test_no_candidates(self):
+        got=self.run_draft(sentences=())
+        self.assertIsInstance(got,d.NotDrafted)
+        self.assertEqual(self.lines(),[])
+
 if __name__=='__main__':unittest.main()

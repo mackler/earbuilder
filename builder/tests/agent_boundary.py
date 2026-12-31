@@ -144,6 +144,35 @@ class AgentBoundary(unittest.TestCase):
         self.assertIn('timed out',got.reason)
         self.assertIn('important diagnostic',got.reason)
 
+    def test_budget_allows(self):
+        self.assertFalse(agents.RequestBudget(deadline=100,request_timeout=30,clock=lambda:80).allows())
+        self.assertTrue(agents.RequestBudget(deadline=100,request_timeout=30,clock=lambda:70).allows())
+        self.assertTrue(agents.RequestBudget(None,30,lambda:10**9).allows())
+        self.assertFalse(agents.REPLAY_ONLY.allows())
+        self.assertTrue(agents.UNLIMITED.allows())
+
+    def test_timeout_equal_to_deadline_starts_nothing(self):
+        now=[0.0]
+        budget=agents.RequestBudget(deadline=1140,request_timeout=1140,clock=lambda:now[0])
+        self.assertTrue(budget.allows())
+        now[0]=2.0
+        self.assertFalse(budget.allows())
+
+    def test_request_timeout(self):
+        os.environ['FAKE_AGENT_SLEEP']='3'
+        got=outcome_of(lambda:agents.codex(self.prompt(),'draft','píše',self.cache,timeout=1))
+        self.assertIsInstance(got,Failure)
+        self.assertIn('timed out after 1 s',got.reason)
+
+    def test_request_seconds(self):
+        ticks=iter([100.0,105.0])
+        with mock.patch.object(agents,'clock',lambda:next(ticks)):
+            got=agents.codex(self.prompt(),'draft','píše',self.cache)
+        self.assertIsInstance(got,Reply)
+        self.assertEqual(got.call.seconds,5)
+        again=agents.codex(self.prompt(),'draft','píše',self.cache)
+        self.assertEqual(again.call.seconds,0)
+
     def test_malformed_output_keeps_stderr(self):
         os.environ['FAKE_AGENT_STDERR']='important diagnostic'
         for out in ('not json','{"result": "x"}'):

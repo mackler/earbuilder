@@ -1,7 +1,10 @@
 """Per-analysis coverage report. Paradigm literals are synthetic fixtures."""
-import sys,unittest
+import json,os,sys,tempfile,unittest
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE.parent));sys.path.insert(0,str(HERE))
+import agents
+import assessment as a
 import form_coverage as fc
 from paradigm import paradigm
 from web_sources import Sense
@@ -84,5 +87,86 @@ class CoverageReport(unittest.TestCase):
                          ('awaiting-review','modified','corpus',[],'assessment session limit reached'))
         self.assertEqual((pisal['status'],pisal['basis'],pisal['category'],pisal['admittedLevels'],pisal['reason']),
                          ('not-admitted','modified','treebank',['short'],'a b; c'))
+
+def judged(verdict,reason):
+    return dict(group=dict(verdict=verdict,reason=reason),items={'x1':dict(verdict=verdict,reason=reason)})
+def complete(n,verdict,reason='fine'):
+    j=judged(verdict,reason)
+    return a.Assessment('aid',n,'complete',a.evaluation(j),'; '.join(a.judgment_reasons(j)),())
+def abandoned(n,reason=None):
+    return a.Assessment('aid',n,'abandoned',None,reason or 'assessor %d: the judgment does not judge exactly every id and the group'%n,())
+def incomplete(n):
+    return a.Assessment('aid',n,'incomplete',None,'assessor %d blind turn failed: exit 1'%n,())
+def review(disposition,*assessments):
+    return a.GroupReview('rid','aid',disposition,tuple(x.reason for x in assessments if x.reason),assessments,())
+def plan(name='písať · písať · 1'):
+    return {'name':name,'source':{'basis':{'kind':'modified','category':'treebank'}}}
+
+class GroupStatusTest(unittest.TestCase):
+    def test_reviewed_is_admitted(self):
+        got=fc.group_status('short',review('reviewed',complete(1,'pass'),complete(2,'pass')))
+        self.assertEqual(got,fc.GroupStatus('rid','short','admitted',()))
+    def test_one_failure_is_not_admitted(self):
+        got=fc.group_status('short',review('needs-repair',complete(1,'fail','the key is wrong')))
+        self.assertEqual(got.status,'not-admitted')
+        self.assertEqual(got.reasons,('assessor 1: group fail: the key is wrong; item fail: the key is wrong',))
+    def test_three_abandoned_is_exhausted(self):
+        got=fc.group_status('authentic',review('awaiting-review',abandoned(1),abandoned(2),abandoned(3)))
+        self.assertEqual(got.status,'exhausted')
+        self.assertEqual(len(got.reasons),3)
+    def test_pass_and_two_abandoned_is_exhausted(self):
+        got=fc.group_status('authentic',review('awaiting-review',complete(1,'pass'),abandoned(2,'timed out'),abandoned(3,'unparsable')))
+        self.assertEqual(got.status,'exhausted')
+        self.assertEqual(got.reasons,('assessor 1: pass','assessor 2: timed out','assessor 3: unparsable'))
+    def test_two_abandoned_then_failing_third_is_exhausted(self):
+        got=fc.group_status('short',review('needs-repair',abandoned(1),abandoned(2),complete(3,'fail','wrong key')))
+        self.assertEqual(got.status,'exhausted')
+        self.assertTrue(got.reasons[2].startswith('assessor 3: group fail: wrong key'),got.reasons)
+    def test_incomplete_awaits_review(self):
+        got=fc.group_status('short',review('awaiting-review',incomplete(1)))
+        self.assertEqual(got.status,'awaiting-review')
+
+class OutcomeOfTest(unittest.TestCase):
+    STATUSES=(fc.GroupStatus('r1','short','admitted',()),
+              fc.GroupStatus('r2','authentic','exhausted',('assessor 1: x','assessor 2: y','assessor 3: z')))
+    def test_exhausted_outcome(self):
+        got=fc.outcome_of(plan(),self.STATUSES)
+        self.assertEqual(got,fc.Exhausted('písať · písať · 1','modified','treebank',('short',),
+                                          ('authentic: assessor 1: x','authentic: assessor 2: y','authentic: assessor 3: z')))
+    def test_precedence(self):
+        g=lambda level,status,*r:fc.GroupStatus(level,level,status,r)
+        self.assertIsInstance(fc.outcome_of(plan(),(g('short','not-admitted','a'),g('authentic','awaiting-review','b'))),fc.NotAdmitted)
+        self.assertEqual(fc.outcome_of(plan(),(g('short','admitted'),g('authentic','awaiting-review','b'))),
+                         fc.AwaitingReview('písať · písať · 1','modified','treebank',('short',),'authentic: b'))
+        self.assertEqual(fc.outcome_of(plan(),(g('short','admitted'),g('authentic','admitted'))),
+                         fc.Admitted('písať · písať · 1','modified','treebank',('short','authentic')))
+    def test_report_row_of_exhausted(self):
+        PI=paradigm('písať',(('písať','písať','VIe+'),),())
+        r=fc.report(PI,(S1,),{(S1.id,'písať'):fc.outcome_of(plan(),self.STATUSES)},EDITION)
+        self.assertEqual(len(r['rows']),1)
+        x=r['rows'][0]
+        self.assertEqual((x['status'],x['reason'],x['admittedLevels']),
+                         ('exhausted','authentic: assessor 1: x; authentic: assessor 2: y; authentic: assessor 3: z',['short']))
+
+class ExhaustionSurvivesRerun(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();root=Path(self.tmp.name)
+        self.records=root/'records';self.cache=root/'cache';fixture=root/'fixture.json'
+        self.env=dict(os.environ)
+        fixture.write_text(json.dumps({'judgment píše':'not json at all'}))
+        os.environ.update(VOCAB_CLAUDE=str(HERE/'fixtures/fake_claude.py'),FAKE_AGENT_LOG=str(root/'agent.log'),
+                          FAKE_AGENT_FIXTURE=str(fixture))
+        for k in ('FAKE_AGENT_EXIT','FAKE_AGENT_EXIT_PURPOSE','FAKE_AGENT_SESSION'):os.environ.pop(k,None)
+    def tearDown(self):
+        os.environ.clear();os.environ.update(self.env);self.tmp.cleanup()
+    def test_rerun_stays_exhausted_without_requests(self):
+        from draft_gates import pipeline,reply
+        plan,errors=pipeline(reply())
+        self.assertEqual(errors,())
+        first=a.review_group(plan,0,self.records,self.cache)
+        self.assertEqual(fc.group_status('short',first).status,'exhausted')
+        second=a.review_group(plan,0,self.records,self.cache)
+        self.assertEqual(fc.group_status('short',second).status,'exhausted')
+        self.assertEqual(agents.ledger(second.calls)['total'],0)
 
 if __name__=='__main__':unittest.main()
