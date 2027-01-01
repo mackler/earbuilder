@@ -19,7 +19,7 @@ def selected(lexical, name):
     if isinstance(forms, slices.UnknownSlice):
         raise Stop('unknown slice %s; known: %s' % (forms.name, ', '.join(slices.SLICES)))
     if isinstance(forms, slices.NoForms):
-        raise Stop('the morphology has no present-tense forms of %s' % forms.lemma)
+        raise Stop('the morphology has no %s forms of %s' % (slices.DESCRIPTIONS[forms.name], forms.lemma))
     return forms
 
 
@@ -31,7 +31,8 @@ def run(a, state, home, clock=time.monotonic):
     sentences = author_form.sentence_inputs(a, state, lexical)
     agent_budget, render_budget = author_form.budgets(a, start, clock)
     results = reduce(lambda earlier, form: earlier + (author_form.author_unit(
-        lexical, sentences, form[0], form[1], home, agent_budget, tuple(r.calls for r in earlier)),), forms, ())
+        lexical, sentences, form[0], form[1], home, agent_budget, tuple(r.calls for r in earlier),
+        row_tags=slices.slice_tags(form[0], a.slice)),), forms, ())
     render_deferred = publish(a, home, results, render_budget) if a.publish else False
     reports = tuple(author_form.form_report(lexical, r, render_deferred, r.unit.spelling) for r in results)
     for report in reports:

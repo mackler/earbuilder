@@ -8,6 +8,7 @@ import agents
 import author_report
 import authoring_scenario as sc
 import slice_scenario as ss
+import later_slice_scenario as ls
 from form_coverage import GroupStatus
 
 META=dict(url='https://example.test/synthetic/písať',edition='synthetic',retrieved='2026-12-31')
@@ -154,6 +155,74 @@ class SliceAuthoring(unittest.TestCase):
             self.assertEqual(r['requests']['per_form'][f]['codex']+r['requests']['per_form'][f]['claude'],len(mine))
         self.assertEqual(len(r['admitted']),sum(len(rep['admitted']) for rep in reports))
         self.assertEqual(len(r['setAside']),2000)
+
+class LaterSliceAuthoring(unittest.TestCase):
+    """One author-slice run of the past-tense, imperative and transgressive forms for the class: the tests read it."""
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp=tempfile.TemporaryDirectory();cls.root=Path(cls.tmp.name)
+        cls.store=cls.root/'store';cls.inputs=ls.write_inputs(cls.root/'inputs')
+        cls.done=ls.author_slice(cls.store,cls.inputs,'--sense','1')
+    @classmethod
+    def tearDownClass(cls):cls.tmp.cleanup()
+    def report(self):
+        self.assertEqual(self.done.returncode,0,self.done.stderr)
+        return json.loads(self.done.stdout)
+    def lines(self):
+        log=self.inputs['log']
+        return [json.loads(l) for l in log.read_text(encoding='utf-8').splitlines()] if log.exists() else []
+    def other_run(self,name,*args,rows=ls.ROWS):
+        inputs=ls.write_inputs(self.root/name,rows=rows)
+        done=ls.author_slice(self.root/(name+'-store'),inputs,*args,env=ls.environment(inputs))
+        self.assertEqual(done.returncode,1,done.stdout)
+        return json.loads(done.stderr)['problem']
+
+    def test_eight_forms_in_order(self):
+        r=self.report()
+        self.assertEqual([(f['form'],f['tag']) for f in r['forms']],[(s,ls.REPRESENTATIVE[s]) for s in ls.SPELLINGS])
+
+    def test_reports_saved(self):
+        self.report()
+        for s in ls.SPELLINGS:
+            self.assertTrue((self.store/'reports'/('písať-%s-%s.json'%(s,ls.REPRESENTATIVE[s]))).is_file(),s)
+        self.assertTrue((self.store/'reports'/'písať-past-imperative-transgressive.json').is_file())
+
+    def test_each_spelling_drafted_once(self):
+        r=self.report()
+        lines=self.lines()
+        drafted=[l['header'].get('unit') for l in lines if l['header'].get('purpose')=='draft']
+        self.assertEqual(sorted(drafted),sorted(ls.SPELLINGS))
+        self.assertEqual(len(drafted),8)
+        self.assertEqual(r['requests']['total'],len(lines))
+
+    def test_all_admitted(self):
+        r=self.report()
+        self.assertEqual({m['status'] for f in r['forms'] for m in f['meanings']},{'admitted'})
+
+    def test_rows_cover_every_analysis(self):
+        r=self.report()
+        for spelling,tags,_,_ in ls.FORMS:
+            rows=[x for x in r['coverage']['rows'] if x['form']==spelling]
+            self.assertEqual(sorted(x['tag'] for x in rows),sorted(tags),spelling)
+            self.assertEqual(len({x['sense'] for x in rows}),1,spelling)
+            self.assertEqual(len({x['status'] for x in rows}),1,spelling)
+            self.assertEqual(len({x['plan'] for x in rows}),1,spelling)
+            for x in rows:self.assertEqual(sorted(x['sharedWith']),sorted(t for t in tags if t!=x['tag']),spelling)
+            own=json.loads((self.store/'reports'/('písať-%s-%s.json'%(spelling,ls.REPRESENTATIVE[spelling]))).read_text(encoding='utf-8'))
+            self.assertEqual(own['coverage']['rows'],rows,spelling)
+
+    def test_no_forms(self):
+        problem=self.other_run('none','--sense','1',rows=ls.NO_FORMS_ROWS)
+        self.assertIn('the morphology has no past-tense, imperative or transgressive forms of písať',problem)
+
+    def test_unknown_slice_lists_both(self):
+        inputs=ls.write_inputs(self.root/'unknown')
+        argv=[sys.executable,str(sc.BUILDER/'vocab'),'--home',str(self.root/'unknown-store'),'author-slice',ls.LEMMA,'past',
+              '--senses',str(sc.SENSES),'--morphology',str(inputs['morphology']),'--treebank',str(inputs['treebank']),'--sense','1']
+        import subprocess
+        done=subprocess.run(argv,capture_output=True,text=True,env=ls.environment(inputs))
+        self.assertEqual(done.returncode,1,done.stdout)
+        self.assertEqual(json.loads(done.stderr)['problem'],'unknown slice past; known: present, past-imperative-transgressive')
 
 import hashlib,shutil
 import publish_deck as pd

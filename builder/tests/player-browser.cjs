@@ -89,6 +89,32 @@ const {plans}=env0.window.LESSONS;
 const indexOf=lemma=>plans.findIndex(p=>p.vocabulary?.lemma===lemma);
 const otvorit=indexOf('otvoriť'),obliect=indexOf('obliecť');
 assert.ok(otvorit>=0 && obliect>=0);
+// The present-tense forms of the coverage scenario, and the helpers of the coverage scenarios.
+const PRESENT=[['píšem','VKesa+','admitted',''],['píšeš','VKesb+','admitted',''],
+  ['píše','VKesc+','awaiting-review','assessor 2: not yet assessed'],['píšeme','VKepa+','admitted',''],
+  ['píšete','VKepb+','admitted',''],['píšu','VKepc+','uncovered','not attempted']];
+const coverageRow=(sense,form,tag,status,reason)=>({sense,form,tag,status,reason,sharedWith:[],
+  plan:status==='uncovered'?null:'písať · '+form+' · 1',basis:status==='uncovered'?null:'verbatim',
+  category:status==='uncovered'?null:'dictionary',admittedLevels:status==='admitted'?['short','authentic']:[]});
+const coverageShown=p=>descendants(p.view).filter(el=>el.className.split(' ').includes('meaning-coverage'));
+const PISAL=['VLesai+','VLesam+','VLesbi+','VLesbm+','VLesci+','VLescm+'];
+// A clone of a shipped plan with assessment groups, standing for the given vocabulary.
+const clonePlan=(data,name,vocabulary)=>{
+  const plan=JSON.parse(JSON.stringify(data.plans.find(p=>p.groups?.length)));
+  return {...plan,name,vocabulary:{...plan.vocabulary,...vocabulary}};
+};
+const options=p=>descendants(p.view).find(el=>el.tagName==='SELECT').children;
+const optionText=(p,form,tag)=>options(p).find(o=>o.value===JSON.stringify([form,tag]))?.textContent||'';
+const headings=p=>descendants(p.view).filter(el=>el.tagName==='H3').map(el=>el.textContent);
+// PLAYER_BROWSER_ONLY: a comma-separated list of the named scenarios below to run alone; every case runs without it.
+const SCENARIOS={presentCoverage,sharedAnalysisUnits,sharedAnalyses,manySharedAnalyses,publishedMaterial,publishedCoverage};
+const ONLY=process.env.PLAYER_BROWSER_ONLY;
+if(ONLY){
+  (async()=>{for(const name of ONLY.split(',')){
+    assert.ok(Object.hasOwn(SCENARIOS,name),'unknown scenario '+name+'; known: '+Object.keys(SCENARIOS).join(', '));
+    await SCENARIOS[name]();}})().catch(error=>{console.error(error);process.exitCode=1;});
+  return;
+}
 const base={events:[],rounds:{},assisted:[],speed:'normal',pause:3,threshold:2,seenSources:[]};
 
 // (a) A decision answered in an earlier session.
@@ -315,16 +341,14 @@ const lookup=async(p,word)=>{p.input().value=word;await p.click('Look up word');
     console.log('History carried over when browser storage cannot hold it passed.');
   }
   await presentCoverage();
+  await sharedAnalysisUnits();
+  await sharedAnalyses();
+  await manySharedAnalyses();
   await publishedMaterial();
+  await publishedCoverage();
 })().catch(error=>{console.error(error);process.exitCode=1;});
 
 // The word overview shows the coverage of the selected present-tense form, per meaning, and no other form's.
-const PRESENT=[['píšem','VKesa+','admitted',''],['píšeš','VKesb+','admitted',''],
-  ['píše','VKesc+','awaiting-review','assessor 2: not yet assessed'],['píšeme','VKepa+','admitted',''],
-  ['píšete','VKepb+','admitted',''],['píšu','VKepc+','uncovered','not attempted']];
-const coverageRow=(sense,form,tag,status,reason)=>({sense,form,tag,status,reason,sharedWith:[],
-  plan:status==='uncovered'?null:'písať · '+form+' · 1',basis:status==='uncovered'?null:'verbatim',
-  category:status==='uncovered'?null:'dictionary',admittedLevels:status==='admitted'?['short','authentic']:[]});
 // Selects form and tag in the word page's form picker, as a learner choosing an option does.
 function pick(p,form,tag){
   const picker=descendants(p.view).find(el=>el.tagName==='SELECT');
@@ -333,7 +357,6 @@ function pick(p,form,tag){
   assert.ok(picker.children.some(o=>o.value===value),'no option '+value);
   picker.value=value;picker.onchange();
 }
-const coverageShown=p=>descendants(p.view).filter(el=>el.className.split(' ').includes('meaning-coverage'));
 async function presentCoverage(){
   const rows=[coverageRow('syn-1','písať','VIe+','admitted',''),
     ...PRESENT.flatMap(([f,t,status,reason],i)=>[coverageRow('syn-1',f,t,status,reason),coverageRow('syn-f'+i,f,t,'admitted','')])];
@@ -356,6 +379,75 @@ async function presentCoverage(){
   console.log('Per-form coverage of the present tense in the word overview passed.');
 }
 
+// A plan stands for every analysis its spelling shares (vocabulary.sharedTags), as well as its own tag.
+async function sharedAnalysisUnits(){
+  const {coversAnalysis,analysisKeys}=require('../scaffold/player.js');
+  const shared={form:'písal',tag:'VLesai+',sharedTags:['VLescm+']};
+  assert.equal(coversAnalysis(shared,'písal','VLescm+'),true);
+  assert.equal(coversAnalysis(shared,'písal','VLesai+'),true);
+  assert.equal(coversAnalysis(shared,'písal','VLesaf+'),false);
+  assert.equal(coversAnalysis(shared,'písala','VLescm+'),false);
+  const own={form:'písal',tag:'VLesai+'};
+  assert.equal(coversAnalysis(own,'písal','VLesai+'),true);
+  assert.equal(coversAnalysis(own,'písal','VLescm+'),false);
+  assert.equal(coversAnalysis({form:'x',tag:''},'x',''),true);
+  const key=(f,t)=>JSON.stringify([f,t]);
+  const targets=[{form:'a',tag:'T1',sharedTags:['T2']},{form:'b',tag:'T3'}];
+  assert.deepEqual([...analysisKeys(targets,[0,1])].sort(),[key('a','T1'),key('a','T2'),key('b','T3')].sort());
+  assert.deepEqual([...analysisKeys(targets,[1])],[key('b','T3')]);
+  console.log('Shared analyses of a plan passed.');
+}
+// The word overview links every analysis of a shared spelling to the plan's material.
+async function sharedAnalyses(){
+  const name='písať · písal · synthetic';
+  const lessons=data=>({...data,plans:[...data.plans,clonePlan(data,name,{lemma:'písať',form:'písal',tag:'VLesai+',sharedTags:PISAL.slice(1)})],
+    coverage:{...data.coverage,'písať':{edition:'synthetic',notes:[],outOfScope:[],senses:[{id:'syn-1',number:'1',gloss:'synthetic meaning'}],
+      rows:PISAL.map(t=>coverageRow('syn-1','písal',t,'admitted',''))}}});
+  const p=open({lessons});
+  p.input().value='písal';await p.click('Look up word');
+  const choice=p.buttons().find(b=>b.textContent.endsWith('(VLescm+)'));
+  assert.ok(choice,'no analysis VLescm+ of písal');
+  choice.onclick();
+  const check=tag=>{
+    assert.ok(headings(p).includes(name),'no heading '+name+' for '+tag);
+    assert.ok(p.find('Start learning'),'no Start learning for '+tag);
+    assert.deepEqual(coverageShown(p).map(el=>el.getAttribute('data-status')),['admitted'],tag);
+    assert.ok(optionText(p,'písal',tag).endsWith('learning material'),optionText(p,'písal',tag));
+  };
+  check('VLescm+');
+  pick(p,'písal','VLesai+');
+  check('VLesai+');
+  // Legacy deck material keeps its label: a synthetic lemma that no plan carries.
+  const legacy=data=>({...data,inventory:{...data.inventory,words:{...data.inventory?.words,'syn-legacy':{'syn-form':['VLesaf+']}}},
+    legacy:[...(data.legacy||[]),{lemma:'syn-legacy',form:'syn-form',features:'VLesaf+',deck:'clinical-deck',numbers:[1],
+      source:{text:'Synthetic.',edition:'synthetic',locator:'syn'},pos:'VERB',sense:'synthetic',contrast:'syn-contrast'}]});
+  const q=open({lessons:legacy});
+  q.click('syn-legacy');
+  assert.ok(optionText(q,'syn-form','VLesaf+').endsWith('learning material'),optionText(q,'syn-form','VLesaf+'));
+  console.log('Every analysis of a shared spelling leads to its material passed.');
+}
+// 200 plans of 19 analyses each, 4,000 picker cells: each form's last analysis has no plan.
+async function manySharedAnalyses(){
+  const pad=(n,w)=>String(n).padStart(w,'0'),forms=Array.from({length:200},(_,i)=>'f'+pad(i,3));
+  const tags=Array.from({length:20},(_,i)=>'T'+pad(i,2));
+  const lessons=data=>({...data,inventory:{...data.inventory,words:{...data.inventory?.words,'syn-lemma':Object.fromEntries(forms.map(f=>[f,tags]))}},
+    plans:[...data.plans,...forms.map(f=>clonePlan(data,'syn-lemma · '+f+' · 1',{lemma:'syn-lemma',form:f,tag:'T00',sharedTags:tags.slice(1,19)}))]});
+  const p=open({lessons});
+  p.click('syn-lemma');
+  const all=options(p);
+  assert.equal(all.length,4000);
+  const material=all.filter(o=>o.textContent.endsWith('learning material'));
+  assert.equal(material.length,3800);
+  const missing=all.filter(o=>JSON.parse(o.value)[1]==='T19');
+  assert.equal(missing.length,200);
+  assert.ok(missing.every(o=>o.textContent.endsWith('identified · awaiting exercises')));
+  pick(p,'f199','T18');
+  assert.ok(headings(p).includes('syn-lemma · f199 · 1'),'no heading for f199 T18');
+  pick(p,'f199','T19');
+  assert.ok(!headings(p).some(h=>h.startsWith('syn-lemma · ')),headings(p).join(' | '));
+  console.log('Many shared analyses in the word overview passed.');
+}
+
 // Against a deck with published písať material (LISTENING_DECK): the producer's output is accepted by the player.
 async function publishedMaterial(){
   if(!process.env.LISTENING_DECK)return;
@@ -376,6 +468,11 @@ async function publishedMaterial(){
   for(const [plan] of pisat){
     const p=planPage(plan);
     assert.ok(descendants(p.view).some(el=>el.tagName==='H3' && el.textContent===plan.name),'no heading '+plan.name);
+    // Every analysis the plan's spelling shares leads to the plan as well.
+    for(const tag of [plan.vocabulary.tag,...(plan.vocabulary.sharedTags||[])]){
+      pick(p,plan.vocabulary.form,tag);
+      assert.ok(descendants(p.view).some(el=>el.tagName==='H3' && el.textContent===plan.name),'no heading '+plan.name+' for '+tag);
+    }
   }
   if(pending){
     const p=planPage(pending[0]);
@@ -397,14 +494,26 @@ async function publishedMaterial(){
     assert.ok(fs.existsSync(path.join(page,link.href)),link.href);
   }
   {
+    const p=open();p.click('otvoriť');p.click('Start learning');
+    played.length=0;p.click('Hear expression');
+    assert.equal(played.length,1);assert.ok(fs.existsSync(path.join(page,played[0])),played[0]);
+  }
+  console.log('Published písať material in '+page+' passed.');
+}
+
+// Against a deck published by author-form or author-slice (LISTENING_DECK), even one holding only coverage rows.
+async function publishedCoverage(){
+  if(!process.env.LISTENING_DECK)return;
+  {
     // Each form's overview lists every meaning of its report, or of the deck's rows for it, with status and reason.
+    // The deck's rows are copied out of the page's context, whose arrays deepStrictEqual does not take for this one's.
     const coverage=open().data.coverage['písať'],senses=coverage.senses;
     const cells=[...new Map(coverage.rows.map(r=>[JSON.stringify([r.form,r.tag]),[r.form,r.tag]])).values()];
     assert.ok(cells.length,'no coverage rows of písať');
     for(const [form,tag] of cells){
       const reportFile=page+'.store/reports/písať-'+form+'-'+tag+'.json';
-      const rows=fs.existsSync(reportFile)?JSON.parse(fs.readFileSync(reportFile,'utf8')).coverage.rows:
-        coverage.rows.filter(r=>r.form===form && r.tag===tag);
+      const rows=fs.existsSync(reportFile)?JSON.parse(fs.readFileSync(reportFile,'utf8')).coverage.rows.filter(r=>r.tag===tag):
+        Array.from(coverage.rows.filter(r=>r.form===form && r.tag===tag));
       const p=open();p.click('písať');pick(p,form,tag);
       const shown=coverageShown(p);
       assert.equal(shown.length,rows.length,form+' '+tag);
@@ -417,9 +526,13 @@ async function publishedMaterial(){
     }
   }
   {
-    const p=open();p.click('otvoriť');p.click('Start learning');
-    played.length=0;p.click('Hear expression');
-    assert.equal(played.length,1);assert.ok(fs.existsSync(path.join(page,played[0])),played[0]);
+    // Every analysis a published plan stands for has coverage rows, so the overview shows it whichever is selected.
+    const data=open().data,coverage=data.coverage['písať'];
+    for(const plan of data.plans.filter(p=>p.vocabulary?.lemma==='písať')){
+      const form=plan.vocabulary.form;
+      for(const t of [plan.vocabulary.tag,...(plan.vocabulary.sharedTags||[])])
+        assert.ok(coverage.rows.some(r=>r.form===form && r.tag===t),'no coverage row of '+form+' '+t);
+    }
   }
-  console.log('Published písať material in '+page+' passed.');
+  console.log('Published písať coverage in '+page+' passed.');
 }

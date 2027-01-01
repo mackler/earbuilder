@@ -353,11 +353,18 @@ def sentence_inputs(a, state, lexical):
     return Sentences(treebank, imported_sentences(state), contrast_rows_of)
 
 
-def author_unit(lexical, sentences, unit, tag, home, agent_budget, prior_calls=()):
+def kept_rows(rows, tags):
+    """The coverage rows whose tag is one of tags, in their order."""
+    wanted = frozenset(tags)
+    return [r for r in rows if r['tag'] in wanted]
+
+
+def author_unit(lexical, sentences, unit, tag, home, agent_budget, prior_calls=(), row_tags=()):
     """One form's meanings authored in turn; Stop for a stop.
 
     prior_calls: one tuple of agents.Call per earlier form of the command. The calls stay grouped, one group
-    per earlier form and then per earlier meaning, and are flattened only for a Stop."""
+    per earlier form and then per earlier meaning, and are flattened only for a Stop.
+    row_tags: the tags whose coverage rows the form keeps, every one carrying the unit's outcome; () keeps only tag's."""
     paradigm, chosen = lexical.paradigm, lexical.chosen
     context = dict(paradigm=paradigm, unit=unit, store=home, budget=agent_budget, treebank=sentences.treebank,
                    imported=sentences.imported, contrast_rows_of=sentences.contrast_rows_of)
@@ -366,7 +373,7 @@ def author_unit(lexical, sentences, unit, tag, home, agent_budget, prior_calls=(
     one_form = dataclasses.replace(paradigm, units=(unit,), out_of_scope=())
     coverage = form_coverage.report(one_form, chosen, {(m.sense.id, unit.spelling): m.outcome for m in done},
                                     lexical.meta['edition'])
-    coverage = dict(coverage, rows=[r for r in coverage['rows'] if r['tag'] == tag])
+    coverage = dict(coverage, rows=kept_rows(coverage['rows'], row_tags or (tag,)))
     return FormResult(unit, tag, done, coverage,
                       {m.sense.number: m.record['plan'] for m in done if m.record.get('plan')},
                       tuple(c for m in done for c in m.calls), any(m.deferred for m in done),

@@ -138,6 +138,12 @@ function describeTag(tag){
 const coverageLabels={admitted:'Admitted · ready to practise','awaiting-review':'Awaiting review',
   exhausted:'Review exhausted: three assessors without two passes','not-admitted':'Not admitted by review',uncovered:'Not produced'};
 const basisLabels={verbatim:'published sentence',modified:'modified published sentence'};
+// Whether a plan's target stands for the form under the analysis tag: its own tag, or one its spelling shares.
+function coversAnalysis(target,form,tag){return target.form===form && (target.tag===tag || (target.sharedTags||[]).includes(tag));}
+// The [form, tag] keys, as JSON, of every analysis the targets with the given ids stand for.
+function analysisKeys(targets,ids){
+  return new Set(ids.flatMap(i=>[targets[i].tag,...(targets[i].sharedTags||[])].map(t=>JSON.stringify([targets[i].form,t]))));
+}
 function coverageLine(row){
   return {label:coverageLabels[row.status]||row.status,reason:row.status==='admitted'?'':row.reason||'',basis:basisLabels[row.basis]||''};
 }
@@ -199,7 +205,7 @@ function admittedResumption(plans,saved){
   if(['group','question','task'].includes(next.kind) && plans[next.pi]?.groups?.[next.gi]?.reviewed!==true)return {kind:'refused',pi:next.pi};
   return next;
 }
-if (typeof module !== 'undefined') module.exports = {assessRound,seenCounterexamples,typedResult,coverage,coverageLine,cueFor,resumption,latestBookmark,describeTag,migrateHistory,admits,admittedResumption};
+if (typeof module !== 'undefined') module.exports = {assessRound,seenCounterexamples,typedResult,coverage,coverageLine,cueFor,resumption,latestBookmark,describeTag,coversAnalysis,analysisKeys,migrateHistory,admits,admittedResumption};
 if (typeof window !== 'undefined') start(window.LESSONS);
 function start(data) {
   const {plans,policy}=data, storage='slovak-paths-'+(data.progressVersion||data.version);
@@ -450,7 +456,7 @@ function start(data) {
     const decks=(data.legacy||[]).filter(t=>t.lemma===lemma);
     const forms=Object.hasOwn(lexicon(),lemma)?lexicon()[lemma]:{};
     const form=a.form||entry?.form||decks[0]?.form||lemma,raw=a.tag||'';
-    const matching=ids.filter(i=>targets[i].form===form && (!raw||raw===targets[i].tag));
+    const matching=ids.filter(i=>targets[i].form===form && (!raw||coversAnalysis(targets[i],form,raw)));
     node('h2',lemma);node('p',entry?entry.pos+' · '+entry.sense:
       decks.length?decks[0].pos+' · '+decks[0].sense:Object.keys(forms).length?'Morphological entry · lexical senses awaiting investigation':'Encountered spelling · lemma and senses awaiting analysis');
     for(const i of ids){
@@ -469,8 +475,9 @@ function start(data) {
     const label=node('label','Practise another form or grammatical analysis');const picker=node('select',undefined,label);
     const cells=Object.entries(forms).flatMap(([f,tags])=>tags.map(t=>[f,t]));
     if(!cells.some(([f,t])=>f===form && (!raw||t===raw)))cells.unshift([form,raw]);
+    const covered=analysisKeys(targets,ids);
     for(const [f,t] of cells){
-      const available=ids.some(i=>targets[i].form===f && targets[i].tag===t)||decks.some(d=>d.form===f && d.features===t);
+      const available=covered.has(JSON.stringify([f,t]))||decks.some(d=>d.form===f && d.features===t);
       const option=node('option',f+' · '+describeTag(t)+' · '+(available?'learning material':'identified · awaiting exercises'),picker);
       option.value=JSON.stringify([f,t]);
       if(f===form && (t===raw||(!raw && t===(entry?.tag||decks[0]?.features))))option.selected=true;

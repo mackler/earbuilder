@@ -7,6 +7,36 @@ sys.path.insert(0,str(HERE.parent));sys.path.insert(0,str(HERE/'fixtures'))
 import agents
 import author_form
 import authoring_scenario as sc
+import form_coverage
+import types
+from paradigm import Paradigm,Unit
+
+SIX=('VLesai+','VLesam+','VLesbi+','VLesbm+','VLesci+','VLescm+')
+
+def coverage_rows(unit,count):
+    senses=[types.SimpleNamespace(id='s%d'%n,number=str(n),gloss='gloss %d'%n) for n in range(1,count+1)]
+    return form_coverage.report(Paradigm('písať',(unit,),(),()),senses,{},'synthetic')['rows']
+
+class KeptRows(unittest.TestCase):
+    def test_keeps_given_tags(self):
+        rows=coverage_rows(Unit('písal',SIX),1)
+        kept=author_form.kept_rows(rows,SIX)
+        self.assertEqual([r['tag'] for r in kept],list(SIX))
+        for r in kept:self.assertEqual(r['sharedWith'],[t for t in SIX if t!=r['tag']])
+        self.assertEqual([r['tag'] for r in author_form.kept_rows(rows,('VLesai+',))],['VLesai+'])
+    def test_many_analyses(self):
+        tags=tuple('T%03d'%i for i in range(300))
+        rows=coverage_rows(Unit('x',tags),5)
+        self.assertEqual(len(rows),1500)
+        every=author_form.kept_rows(rows,tags)
+        self.assertEqual(every,rows)
+        for r in every:self.assertEqual(r['sharedWith'],[t for t in tags if t!=r['tag']])
+        even=tags[::2]
+        half=author_form.kept_rows(rows,even)
+        self.assertEqual(len(half),750)
+        self.assertEqual({r['tag'] for r in half},set(even))
+        self.assertEqual(half,[r for r in rows if r['tag'] in set(even)])
+        for r in half:self.assertEqual(len(r['sharedWith']),299)
 
 class FormAuthoring(unittest.TestCase):
     def setUp(self):

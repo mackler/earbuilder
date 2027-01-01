@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""`publish_deck.py OUT [--sense N]... [--slice present]`: copy the písať-free baseline of the shipped deck to OUT and
+"""`publish_deck.py OUT [--sense N]... [--slice SLICE]`: copy the písať-free baseline of the shipped deck to OUT and
 publish the canned písať scenario into it: the infinitive with author-form, or with --slice present the present-tense
-forms' meaning 1 with author-slice (slice_scenario).
+forms' meaning 1 with author-slice (slice_scenario), or with --slice past-imperative-transgressive meaning 1 of
+písal, píš and píšuc with author-slice (later_slice_scenario, PUBLISH_ROWS).
 
 EARBUILDER_SHIPPED_DECK, read only here, names the deck that SHIPPED and baseline copy (by default
 demo/listening-paths), so that the tests can be run against a deck that already carries published písať
@@ -115,21 +116,38 @@ def author_present(inputs):
     return ss.author_slice(inputs['store'], inputs, '--sense', '1', *publish_options(inputs), env=environment(inputs))
 
 
+def later_inputs(directory):
+    import later_slice_scenario as ls
+    return ls.write_inputs(directory, rows=ls.PUBLISH_ROWS)
+
+
+def author_later(inputs):
+    """author-slice písať past-imperative-transgressive --sense 1 for later_slice_scenario, publishing into
+    inputs['out']."""
+    import later_slice_scenario as ls
+    return ls.author_slice(inputs['store'], inputs, '--sense', '1', *publish_options(inputs), env=environment(inputs))
+
+
 def main(argv):
-    """publish_deck.py OUT [--sense N]... [--slice present]: with --sense, only those meanings are drafted and
-    published; with --slice present, meaning 1 of the present-tense forms is, and --sense is refused."""
+    """publish_deck.py OUT [--sense N]... [--slice SLICE]: with --sense, only those meanings are drafted and
+    published; with --slice present, meaning 1 of the present-tense forms is; with --slice
+    past-imperative-transgressive, meaning 1 of písal, píš and píšuc is; --sense is refused with --slice."""
     import argparse
     parser = argparse.ArgumentParser(prog='publish_deck.py')
     parser.add_argument('out')
     parser.add_argument('--sense', action='append', default=[])
-    parser.add_argument('--slice', choices=('present',))
+    parser.add_argument('--slice', choices=('present', 'past-imperative-transgressive'))
     a = parser.parse_args(argv)
     if a.slice:
         if a.sense:
             parser.error('--sense is not used with --slice')
         import slice_scenario as ss
-        inputs = prepare(a.out, write_inputs=ss.write_inputs)
-        done = author_present(inputs)
+        if a.slice == 'present':
+            inputs = prepare(a.out, write_inputs=ss.write_inputs)
+            done = author_present(inputs)
+        else:
+            inputs = prepare(a.out, write_inputs=later_inputs)
+            done = author_later(inputs)
         if done.returncode:
             sys.stderr.write(done.stderr)
             return done.returncode
