@@ -57,8 +57,20 @@ The shipped word overview shows no coverage rows for písať yet, and `word_smok
 - **`coverage.json`** is keyed by lemma, `{lemma: coverage}`. Rows of other meanings, forms and tags of the lemma are kept when one form is published. `LESSONS.coverage['písať']` therefore equals the report's coverage.
 - **`--sense N`.** A run with `--sense N` reports only the selected meanings. A run without it reports all five.
 - **Published recordings keep their audio.** When new plans share a text with the deck, such as *Áno.*, the deck's existing Lili and Regulus recordings of that text are kept, so published paths keep their recordings and complete-exercise files.
-- **Parallel work.** `package.full_audio` assembles complete-exercise files in parallel. `regulus_render` runs the external synthesis process in parallel, by speed and in waves of texts; the in-process model renders one text at a time. Outputs are unchanged. The first text always runs alone, and each later wave starts only within the render budget's allowance.
+- **Parallel work.** `package.full_audio` assembles complete-exercise files in parallel. `regulus_render` renders one new text at a time with either synthesiser; the external synthesis process still runs the three speeds of one text side by side. Outputs are unchanged. The first text always starts, and each later text starts only within the render budget's allowance.
 - **Treebank dates.** A treebank sentence's retrieval date is the date its file was written, which `source_data.py` does when it downloads it. A hand-imported sentence has no recorded retrieval date and keeps an empty one.
+
+## Corrections after the work review
+
+- **Progress kept across publication.** The bundle records `identity` and the `lineage` of earlier revisions, and the player migrates learning history by plan name, preparation and group `reviewId`; a republished plan keeps its place in `sequences.json`. The shipped deck's `progressVersion` is unchanged.
+- **Stored assessment-failure reasons.** A group's stored assessment failure, not a later deferral, supplies its reason in the report and the published coverage until a retry resolves it.
+- **Imported dictionary examples and `setAside`.** Unlabelled imported dictionary examples reach drafting for every meaning; imports of closeness 3 are listed in the report's `setAside[]` and not sent to Codex.
+- **Per-text Regulus admission and closed descriptors.** Each new text is admitted by its own budget check with either synthesiser, and every temporary WAV descriptor is closed at once.
+- **The deck lock.** A publication holds an exclusive lock on the deck directory from its first read through its commit.
+- **Removal of stale staging directories only.** Only `.publish-<pid>` directories of ended processes are removed, so a sibling deck's live publication keeps its staging directory.
+- **The interrupted-commit report.** A failed move during the commit is reported as `publication interrupted during its commit`; rerunning the same command completes the deck.
+
+The Codex blocker still held on 1 Jan 2027: `check_toolchain.py` again printed `executable not found: codex`, so no request was sent and the shipped deck still holds no písať material.
 
 ## Checks run
 

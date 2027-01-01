@@ -76,11 +76,11 @@ def packet(r,state):
 def handle(a,s,home):
     cmd=a.cmd
     if cmd=='sequence-refresh':
-        from scaffold.package import finish
+        from scaffold.package import finish,lessons_of
         deck=Path(a.deck)
         def read(name):return load(deck/name)
         reviews=read('reviews.json') if (deck/'reviews.json').exists() else {}
-        return dict(deck=str(deck),version=finish(read('sequences.json'),deck,read('audio.json'),3,reviews))
+        return dict(deck=str(deck),version=finish(read('sequences.json'),deck,read('audio.json'),3,reviews,lessons_of(deck/'bundle.js')))
     if cmd=='author-form':
         import author_form
         return author_form.run(a,s,home)

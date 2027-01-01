@@ -77,10 +77,10 @@ class AuthorForm(unittest.TestCase):
         self.assertGreater(again['requests']['reused'],0)
         self.assertEqual(again['requestSeconds'],{'codex':None,'claude':None})
         self.assertEqual(len(self.lines()),count)
-        self.check_frozen_records(r)
 
-    def check_frozen_records(self,first):
+    def test_frozen_records(self):
         """Frozen records: a newly imported sentence carrying písať redrafts nothing."""
+        first=self.report()
         before=(self.store/'authoring'/'písať'/'písať'/'sense-1.json').read_bytes()
         imported=subprocess.run([sys.executable,str(HERE.parent/'vocab'),'--home',str(self.store),'import','corpus',
                                  'synthetic edition','syn-new','Treba písať pomaly.','synthetic test fixture'],
@@ -136,6 +136,60 @@ class AuthorForm(unittest.TestCase):
         self.assertEqual(self.record('3').get('groupFailures',{}),{})
         self.assertEqual(self.meaning(recovered,'3')['status'],'admitted')
 
+    def test_assessment_failure_survives_deferral(self):
+        self.fix({'draft písať':sc.draft_reply('3')})
+        failed=self.report('--sense','3',env=dict(self.env,FAKE_AGENT_EXIT='1',FAKE_AGENT_EXIT_PURPOSE='blind'))
+        kept=failed['unfinished']
+        self.assertTrue(kept)
+        def check(r,needle,absent):
+            m=self.meaning(r,'3')
+            texts=[m['reason']]+[g['reasons'][-1] for g in m['groups']]+[x['reason'] for x in r['remaining'] if x['sense']=='3']
+            texts+=[x['reason'] for x in r['coverage']['rows'] if x['sense']=='manual:písať:3']
+            self.assertTrue(len(texts)>=5,texts)
+            for t in texts:
+                self.assertIn(needle,t)
+                for a in absent:self.assertNotIn(a,t)
+        replay=self.report('--sense','3','--replay-only')
+        self.assertEqual(replay['unfinished'],kept)
+        check(replay,'exit 1',('deferred: request budget',))
+        timed=self.report('--sense','3','--request-timeout','1',env=dict(self.env,FAKE_AGENT_SLEEP='3'))
+        self.assertTrue(all('timed out after 1 s' in u['reason'] for u in timed['unfinished']),timed['unfinished'])
+        check(self.report('--sense','3','--replay-only'),'timed out after 1 s',('deferred: request budget','exit 1'))
+        done=self.report('--sense','3')
+        self.assertEqual(self.meaning(done,'3')['status'],'admitted')
+        self.assertEqual(done['unfinished'],[])
+        reasons=[self.meaning(done,'3')['reason']]+[x['reason'] for x in done['coverage']['rows']]
+        for t in reasons:
+            self.assertNotIn('exit 1',t);self.assertNotIn('timed out',t)
+
+    def test_imports_reach_drafting_or_are_set_aside(self):
+        import drafting
+        from paradigm import paradigm
+        def imported(*args):
+            done=subprocess.run([sys.executable,str(HERE.parent/'vocab'),'--home',str(self.store),'import',*args],
+                                capture_output=True,text=True,env=self.env)
+            self.assertEqual(done.returncode,0,done.stderr)
+        other='Vonku sneží celý deň.'
+        imported('dictionary','synthetic edition','syn-dict','Musím písať úhľadne.','synthetic test fixture')
+        imported('corpus','synthetic edition','syn-other',other,'synthetic test fixture')
+        sense3=next(s for s in sc.senses() if s.number=='3')
+        p=paradigm('písať',sc.ROWS[:4],())
+        unit=next(u for u in p.units if u.spelling=='písať')
+        import author_form
+        state=json.loads((self.store/'state.json').read_text(encoding='utf-8'))
+        probe=next(x for x in author_form.imported_sentences(state) if x.text==other)
+        self.assertEqual(drafting.closeness(p,unit,sense3,probe),3)
+        self.fix({'draft písať':sc.draft_reply('3')})
+        r=self.report('--sense','3')
+        drafts=[l for l in self.lines() if l['header'].get('purpose')=='draft']
+        self.assertTrue(drafts)
+        self.assertIn('Musím písať úhľadne.',drafts[0]['stdin'])
+        self.assertNotIn(other,drafts[0]['stdin'])
+        self.assertEqual(len(r['setAside']),1,r['setAside'])
+        entry=r['setAside'][0]
+        self.assertEqual((entry['sense'],entry['text']),('3',other))
+        self.assertTrue(entry['sourceId'])
+
     def test_zero_deadline(self):
         r=self.report('--deadline-seconds','0')
         self.assertTrue(r['deferred'])
@@ -148,6 +202,32 @@ class AuthorForm(unittest.TestCase):
         r=self.report('--request-timeout','1140','--deadline-seconds','1140')
         self.assertTrue(r['deferred'])
         self.assertEqual(self.lines(),[])
+
+    def clocked_run(self,advance):
+        import argparse,author_form
+        from unittest import mock
+        self.fix({'draft písať':sc.draft_reply('3')})
+        now=[0.0]
+        original=author_form.paradigms.read_paradigm
+        def reading(*args,**kw):
+            value=original(*args,**kw);now[0]+=advance;return value
+        a=argparse.Namespace(lemma=sc.LEMMA,form=sc.FORM,tag=sc.TAG,sense=['3'],senses=sc.SENSES,
+                             morphology=self.inputs['morphology'],treebank=[self.inputs['treebank']],
+                             deadline_seconds=1140.0,request_timeout=1139,replay_only=False,publish=None,
+                             piper_python=None,lili=None)
+        with mock.patch.dict(os.environ,self.env),mock.patch.object(author_form.paradigms,'read_paradigm',side_effect=reading):
+            return author_form.run(a,{},self.store,clock=lambda:now[0])
+
+    def test_injected_clock_counts_source_loading(self):
+        r=self.clocked_run(2)
+        self.assertTrue(r['deferred'])
+        self.assertEqual(r['requests']['total'],0)
+        self.assertEqual(self.lines(),[])
+
+    def test_injected_clock_allows_within_deadline(self):
+        self.clocked_run(0.5)
+        self.assertEqual([l['header'].get('purpose') for l in self.lines()][:1],['draft'])
+        self.assertEqual(sum(l['header'].get('purpose')=='draft' for l in self.lines()),1)
 
     def test_request_seconds(self):
         self.fix({'draft písať':sc.ABSTAIN})
@@ -171,12 +251,14 @@ class AuthorForm(unittest.TestCase):
         for line in self.lines():self.assertNotIn(sentinel,line['stdin'])
 
     def test_unknown_unit(self):
+        self.report()
+        count=len(self.lines())
         argv=[sys.executable,str(HERE.parent/'vocab'),'--home',str(self.store),'author-form','písať','písať','VKesc+',
               '--senses',str(sc.SENSES),'--morphology',str(self.inputs['morphology']),'--treebank',str(self.inputs['treebank'])]
         bad=subprocess.run(argv,capture_output=True,text=True,env=self.env)
         self.assertEqual(bad.returncode,1)
         self.assertIn('VKesc+',json.loads(bad.stderr)['problem'])
-        self.assertEqual(self.lines(),[])
+        self.assertEqual(len(self.lines()),count)
 
 import hashlib
 import publish_deck as pd
@@ -194,12 +276,16 @@ class Publish(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.inputs=pd.prepare(Path(self.tmp.name)/'deck')
         self.deck=self.inputs['out']
+        self.base={name:self.read(name) for name in ('sequences.json','reviews.json','audio.json')}
+        self.base_bundle=bundle(self.deck)
+        self.base_media={str(f.relative_to(self.deck/'media')):hashlib.sha256(f.read_bytes()).hexdigest()
+                         for f in sorted((self.deck/'media').rglob('*')) if f.is_file()}
     def tearDown(self):self.tmp.cleanup()
     def fix(self,table):self.inputs['fixture'].write_text(json.dumps(table,ensure_ascii=False))
     def agent_lines(self):
         log=self.inputs['log'];return log.read_text().splitlines() if log.exists() else []
-    def run_pd(self,*extra,publish=True,**env):
-        return pd.author(self.inputs,*extra,publish=publish,env=pd.environment(self.inputs,**env))
+    def run_pd(self,*extra,publish=True,prefix=(),**env):
+        return pd.author(self.inputs,*extra,publish=publish,env=pd.environment(self.inputs,**env),prefix=prefix)
     def published(self,*extra,publish=True,**env):
         done=self.run_pd(*extra,publish=publish,**env)
         self.assertEqual(done.returncode,0,done.stderr)
@@ -208,9 +294,9 @@ class Publish(unittest.TestCase):
     def pisat_plans(self):return [p for p in self.read('sequences.json') if p.get('vocabulary',{}).get('lemma')=='písať']
 
     def test_publication_and_idempotence(self):
-        shipped_plans=json.loads((pd.SHIPPED/'sequences.json').read_text())
-        shipped_reviews=json.loads((pd.SHIPPED/'reviews.json').read_text())
-        shipped_audio=json.loads((pd.SHIPPED/'audio.json').read_text())
+        shipped_plans=self.base['sequences.json']
+        shipped_reviews=self.base['reviews.json']
+        shipped_audio=self.base['audio.json']
         r=self.published()
         self.assertFalse(r['renderDeferred'])
         plans=self.read('sequences.json')
@@ -239,11 +325,33 @@ class Publish(unittest.TestCase):
                     self.assertTrue((media/voice['full'][e['full']]).is_file(),e['full'])
         for key,value in shipped_audio['voices']['sk_a']['full'].items():
             self.assertEqual(voice['full'][key],value)
+        # The baseline's own files and maps are retained, whatever was published into the shipped deck.
+        for name,digest in self.base_media.items():
+            self.assertEqual(hashlib.sha256((media/name).read_bytes()).hexdigest(),digest,name)
+        base_audio,base_voice=shipped_audio,shipped_audio['voices']['sk_a']
+        for text in collect(shipped_plans):
+            self.assertEqual(audio['assets'][text],base_audio['assets'][text],text)
+            for speed in ('normal','slow','careful'):
+                self.assertEqual(audio['speeds'][speed]['assets'][text],base_audio['speeds'][speed]['assets'][text],(text,speed))
+        for speed,profile in base_voice['speeds'].items():
+            for text,file in profile['assets'].items():
+                self.assertEqual(voice['speeds'][speed]['assets'][text],file,(text,speed))
+        for key,value in base_voice['full'].items():
+            self.assertTrue((media/key).is_file(),key);self.assertTrue((media/value).is_file(),value)
         self.assertEqual(data['coverage']['písať'],r['coverage'])
         before=snapshot(self.deck)
         again=self.published()
         self.assertFalse(again['renderDeferred'])
         self.assertEqual(snapshot(self.deck),before)
+
+    def test_subset_republication_keeps_progress(self):
+        self.published()
+        first=bundle(self.deck)
+        self.assertEqual([e['version'] for e in first['lineage']][:1],[self.base_bundle['progressVersion']])
+        names=[p['name'] for p in self.read('sequences.json')]
+        self.published('--sense','3','--replay-only')
+        self.assertEqual([p['name'] for p in self.read('sequences.json')],names)
+        self.assertEqual(bundle(self.deck)['progressVersion'],first['progressVersion'])
 
     def test_replay_only_rendering(self):
         self.fix({'draft písať':[sc.draft_reply('3'),sc.draft_reply('4')]})
@@ -258,6 +366,20 @@ class Publish(unittest.TestCase):
         self.assertGreaterEqual(len({tuple(b['texts']) for b in batches if b['engine']=='piper_cpu.py'}),2)
         self.assertGreater(len(self.inputs['regulus_log'].read_text().splitlines()),3)
         self.assertEqual(len(self.pisat_plans()),2)
+        from scaffold.synthesize import collect
+        audio=self.read('audio.json');voice=audio['voices']['sk_a'];media=self.deck/'media'
+        for text in collect(self.pisat_plans()):
+            for speed in ('normal','slow','careful'):
+                self.assertTrue((media/audio['speeds'][speed]['assets'][text]).is_file(),(text,speed))
+                self.assertTrue((media/voice['speeds'][speed]['assets'][text]).is_file(),(text,speed))
+        names={p['name'] for p in self.pisat_plans()}
+        for plan in bundle(self.deck)['plans']:
+            if plan['name'] not in names:continue
+            for g in plan['groups']:
+                for e in g['items']:
+                    self.assertTrue((media/e['full']).is_file(),e['full'])
+                    self.assertTrue((media/voice['full'][e['full']]).is_file(),e['full'])
+        self.assertTrue(names<=set(voice['paths']),voice['paths'])
 
     def test_failure_atomicity(self):
         self.fix({'draft písať':sc.draft_reply('3')})
@@ -275,6 +397,58 @@ class Publish(unittest.TestCase):
         done=self.published('--sense','3','--replay-only')
         self.assertFalse(done['renderDeferred'])
         self.assertEqual([p['name'] for p in self.pisat_plans()],['písať · písať · 3'])
+
+    def test_assessment_failure_to_publication(self):
+        self.fix({'draft písať':sc.draft_reply('3')})
+        self.published('--sense','3',publish=False,FAKE_AGENT_EXIT='1',FAKE_AGENT_EXIT_PURPOSE='blind')
+        r=self.published('--sense','3','--replay-only')
+        self.assertFalse(r['renderDeferred'])
+        def row():
+            return next(x for x in bundle(self.deck)['coverage']['písať']['rows'] if x['sense']=='manual:písať:3')
+        self.assertEqual(row()['status'],'awaiting-review')
+        self.assertIn('exit 1',row()['reason'])
+        self.assertNotIn('deferred: request budget',row()['reason'])
+        self.published('--sense','3',publish=False)
+        self.published('--sense','3','--replay-only')
+        self.assertEqual(row()['status'],'admitted')
+
+    def test_sibling_publication_staging_survives(self):
+        self.fix({'draft písať':sc.draft_reply('3')})
+        running=subprocess.Popen(['sleep','60'])
+        try:
+            ended=subprocess.Popen(['true']);ended.wait()
+            other=self.deck.parent/('.publish-%d'%running.pid)
+            (other/'media').mkdir(parents=True);(other/'media'/'marker').write_text('another publication')
+            leftover=self.deck.parent/('.publish-%d'%ended.pid);leftover.mkdir()
+            self.published('--sense','3')
+            self.assertTrue((other/'media'/'marker').is_file())
+            self.assertFalse(leftover.exists())
+            self.assertEqual([p['name'] for p in self.pisat_plans()],['písať · písať · 3'])
+        finally:
+            running.kill();running.wait()
+
+    def test_interrupted_commit_is_reported_and_repaired(self):
+        from scaffold.synthesize import collect
+        self.fix({'draft písať':sc.draft_reply('3')})
+        self.published('--sense','3',publish=False)
+        fixture=str(HERE/'fixtures'/'interrupt_replace.py')
+        for name in ('media','reviews.json','bundle.js'):
+            failed=self.run_pd('--sense','3','--replay-only',prefix=(fixture,str(self.deck),name))
+            self.assertEqual(failed.returncode,1,(name,failed.stdout))
+            problem=json.loads(failed.stderr)['problem']
+            self.assertIn('interrupted during its commit',problem)
+            self.assertNotIn('the deck is unchanged',problem)
+            done=self.published('--sense','3','--replay-only')
+            self.assertFalse(done['renderDeferred'])
+            plans=self.pisat_plans()
+            self.assertEqual([p['name'] for p in plans],['písať · písať · 3'])
+            self.assertIn('písať · písať · 3',[p['name'] for p in bundle(self.deck)['plans']])
+            audio=self.read('audio.json');voice=audio['voices']['sk_a'];media=self.deck/'media'
+            for text in collect(plans):
+                for speed in ('normal','slow','careful'):
+                    self.assertTrue((media/audio['speeds'][speed]['assets'][text]).is_file(),(name,text,speed))
+                    self.assertTrue((media/voice['speeds'][speed]['assets'][text]).is_file(),(name,text,speed))
+            self.assertEqual(strays(self.deck),[])
 
     def test_failure_to_publication(self):
         self.fix({'draft písať':sc.draft_reply('3')})
@@ -294,6 +468,35 @@ class Publish(unittest.TestCase):
         self.assertNotIn('lastFailure',record)
         self.published('--sense','2','--sense','3','--replay-only')
         self.assertEqual(sorted(p['name'] for p in self.pisat_plans()),['písať · písať · 2','písať · písať · 3'])
+
+class ReportedStatus(unittest.TestCase):
+    def review(self,*assessments,disposition='pending'):
+        import assessment as a
+        return a.GroupReview('rid','aid',disposition,tuple(x.reason for x in assessments if x.reason),assessments,())
+    def one(self,status,reason,n=1):
+        import assessment as a
+        return a.Assessment('aid',n,status,None,reason,())
+    def status(self,review):
+        import form_coverage as fc
+        return fc.group_status('short',review)
+    def test_stored_failure_replaces_deferral(self):
+        import author_form
+        r=self.review(self.one('incomplete',agents.DEFERRED))
+        got=author_form.reported_status(self.status(r),r,{'rid':{'reason':'exit 1'}})
+        self.assertEqual(got.status,'awaiting-review')
+        self.assertEqual(got.reasons[-1],'assessor 1: exit 1')
+    def test_deferral_without_stored_failure(self):
+        import author_form
+        r=self.review(self.one('incomplete',agents.DEFERRED))
+        self.assertEqual(author_form.reported_status(self.status(r),r,{}),self.status(r))
+    def test_admitted_group_unchanged(self):
+        import author_form
+        r=self.review(self.one('complete',''),self.one('complete','',2),disposition='reviewed')
+        self.assertEqual(author_form.reported_status(self.status(r),r,{'rid':{'reason':'exit 1'}}),self.status(r))
+    def test_own_failure_unchanged(self):
+        import author_form
+        r=self.review(self.one('incomplete','assessor 1 blind turn failed: exit 2'))
+        self.assertEqual(author_form.reported_status(self.status(r),r,{'rid':{'reason':'exit 1'}}),self.status(r))
 
 class Treebank(unittest.TestCase):
     def test_large_treebank(self):

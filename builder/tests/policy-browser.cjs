@@ -114,3 +114,97 @@ console.log('Tag descriptions passed for '+verbs.length+' verbal and '+nominal.l
   assert.deepEqual(line('uncovered',null),{label:'Not produced',reason:'why',basis:''});
   console.log('Coverage lines of the word overview passed.');
 }
+
+// Learning history carried over to a new deck revision by plan and group identity.
+{
+  const {migrateHistory}=require('../scaffold/player.js');
+  const plan=(name,preparation,groups)=>({name,preparation,groups});
+  const A=plan('a','pa',['ga0','ga1']),B=plan('b','pb',['gb0']),C=plan('c','pc',['gc0']);
+  const history=()=>({events:[{type:'result',pi:0,gi:1,result:'Good'},{type:'navigate',pi:0},{type:'result',pi:1,gi:0},
+      {type:'setting',field:'pause',value:3}],
+    rounds:{'0/1':{number:1,remaining:['x']},'1/0':{number:2,remaining:[]}},
+    attempts:{'0/1/1/x':{answer:'Áno.'},'1/0/2/y':{answer:'Nie.'}},
+    bookmarks:{0:{pi:0,mode:'study',step:1},1:{pi:1,gi:0,mode:'assessment'}},
+    active:{pi:1,gi:0,mode:'assessment',round:2,item:'y'},
+    seenSources:['s'],knownQuestions:['q'],speed:'slow',voice:'sk_a',pause:3,threshold:2});
+  const keep=['seenSources','knownQuestions','speed','voice','pause','threshold'];
+  // An appended plan keeps everything as it was.
+  assert.deepEqual(migrateHistory(history(),[A,B],[A,B,C]),history());
+  // Two swapped plans swap pi everywhere, in keys and in values.
+  {
+    const got=migrateHistory(history(),[A,B],[B,A]);
+    assert.deepEqual(got.events.map(e=>e.pi),[1,1,0,undefined]);
+    assert.deepEqual(Object.keys(got.rounds).sort(),['0/0','1/1']);
+    assert.deepEqual(Object.keys(got.attempts).sort(),['0/0/2/y','1/1/1/x']);
+    assert.deepEqual(got.bookmarks,{1:{pi:1,mode:'study',step:1},0:{pi:0,gi:0,mode:'assessment'}});
+    assert.deepEqual(got.active,{pi:0,gi:0,mode:'assessment',round:2,item:'y'});
+    for(const k of keep)assert.deepEqual(got[k],history()[k],k);
+  }
+  // A plan whose preparation changed loses its history; an active state at it becomes null.
+  {
+    const got=migrateHistory(history(),[A,B],[A,plan('b','pb2',['gb0'])]);
+    assert.deepEqual(got.events.map(e=>e.pi),[0,0,undefined]);
+    assert.deepEqual(Object.keys(got.rounds),['0/1']);
+    assert.deepEqual(Object.keys(got.attempts),['0/1/1/x']);
+    assert.deepEqual(Object.keys(got.bookmarks),['0']);
+    assert.equal(got.active,null);
+  }
+  // A group whose reviewId changed loses its events, rounds, attempts and a bookmark at it.
+  {
+    const h=history();h.bookmarks[0]={pi:0,gi:1,mode:'assessment'};
+    const got=migrateHistory(h,[A,B],[plan('a','pa',['ga0','ga1-new']),B]);
+    assert.deepEqual(got.events.map(e=>[e.pi,e.gi]),[[0,undefined],[1,0],[undefined,undefined]]);
+    assert.deepEqual(Object.keys(got.rounds),['1/0']);
+    assert.deepEqual(Object.keys(got.attempts),['1/0/2/y']);
+    assert.deepEqual(Object.keys(got.bookmarks),['1']);
+  }
+  // A renamed plan with unchanged preparation and groups keeps its history at its new index.
+  {
+    const got=migrateHistory(history(),[A,B],[C,plan('b2','pb',['gb0']),A]);
+    assert.deepEqual(got.events.map(e=>e.pi),[2,2,1,undefined]);
+    assert.deepEqual(Object.keys(got.rounds).sort(),['1/0','2/1']);
+    assert.deepEqual(got.bookmarks,{2:{pi:2,mode:'study',step:1},1:{pi:1,gi:0,mode:'assessment'}});
+    const changed=migrateHistory(history(),[A,B],[A,plan('b2','pb-new',['gb0'])]);
+    assert.deepEqual(Object.keys(changed.bookmarks),['0']);
+    assert.equal(changed.active,null);
+  }
+  // Two unmapped new plans that share the renamed plan's content leave it unmatched.
+  {
+    const got=migrateHistory(history(),[A,B],[A,plan('b2','pb',['gb0']),plan('b3','pb',['gb0'])]);
+    assert.deepEqual(Object.keys(got.bookmarks),['0']);
+    assert.equal(got.active,null);
+    assert.deepEqual(got.events.map(e=>e.pi),[0,0,undefined]);
+  }
+  // A decision bookmark whose destination group moved from index 1 to index 0.
+  for(const nextMode of ['group','question','task']){
+    const h={...history(),bookmarks:{0:{pi:0,gi:0,mode:'decision',nextMode,nextStep:1}},active:{pi:0,gi:0,mode:'decision',nextMode,nextStep:1}};
+    const got=migrateHistory(h,[A,B],[plan('a','pa',['ga1','ga0']),B]);
+    assert.equal(got.bookmarks[0].nextStep,0,nextMode);
+    assert.equal(got.bookmarks[0].gi,1,nextMode);
+    assert.equal(got.active.nextStep,0,nextMode);
+  }
+  // A decision whose destination group's reviewId changed is dropped.
+  {
+    const h={...history(),bookmarks:{0:{pi:0,gi:0,mode:'decision',nextMode:'group',nextStep:1}},active:{pi:0,gi:0,mode:'decision',nextMode:'group',nextStep:1}};
+    const got=migrateHistory(h,[A,B],[plan('a','pa',['ga0','ga1-new']),B]);
+    assert.deepEqual(got.bookmarks,{});
+    assert.equal(got.active,null);
+  }
+  // A study decision keeps its preparation step when its plan moves.
+  {
+    const h={...history(),bookmarks:{0:{pi:0,gi:0,mode:'decision',nextMode:'study',nextStep:2}}};
+    const got=migrateHistory(h,[A,B],[B,A]);
+    assert.deepEqual(got.bookmarks[1],{pi:1,gi:0,mode:'decision',nextMode:'study',nextStep:2});
+  }
+  // A generated history of 10,000 events over 500 plans with 3 groups each, every other plan moved.
+  {
+    const from=Array.from({length:500},(_,i)=>plan('p'+i,'prep'+i,[0,1,2].map(g=>'r'+i+'-'+g)));
+    const to=[...from.filter((_,i)=>i%2===0),...from.filter((_,i)=>i%2===1)];
+    const where=new Map(to.map((p,j)=>[p.name,j]));
+    const events=Array.from({length:10000},(_,k)=>({type:'result',pi:k%500,gi:k%3}));
+    const got=migrateHistory({events,rounds:{},attempts:{},bookmarks:{},active:null},from,to);
+    assert.equal(got.events.length,10000);
+    got.events.forEach((e,k)=>{assert.equal(e.pi,where.get('p'+(k%500)));assert.equal(e.gi,k%3);});
+  }
+  console.log('Learning history migration by plan and group identity passed.');
+}

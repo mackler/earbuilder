@@ -21,9 +21,11 @@ def longest(calls, provider):
     return max(started) if started else None
 
 
-def report(lemma, form, tag, senses_meta, coverage, drafts, statuses, calls, deferred, unfinished, render_deferred):
+def report(lemma, form, tag, senses_meta, coverage, drafts, statuses, calls, deferred, unfinished, render_deferred, *,
+           set_aside=()):
     """senses_meta: {url, edition, retrieved}; coverage: the form's coverage report; drafts: {number: plan};
-    statuses: {number: (GroupStatus, ...)}; calls: every agents.Call of this command."""
+    statuses: {number: (GroupStatus, ...)}; calls: every agents.Call of this command; set_aside: the imported
+    sentences not sent to Codex, as {sense, sourceId, text}, in meaning order."""
     rows = {r['sense']: r for r in coverage['rows']}
 
     def meaning(sense):
@@ -46,6 +48,7 @@ def report(lemma, form, tag, senses_meta, coverage, drafts, statuses, calls, def
                    for m in meanings if m['status'] == 'uncovered'] +
                   [dict(sense=n, reviewId=g.review_id, level=g.level, status=g.status, reason='; '.join(g.reasons))
                    for n, g in numbered if g.status != 'admitted'],
+        setAside=list(set_aside),
         deferred=bool(deferred), unfinished=list(unfinished), renderDeferred=bool(render_deferred),
         requests=agents.ledger(calls),
         requestSeconds=dict(codex=longest(calls, 'codex'), claude=longest(calls, 'claude')),

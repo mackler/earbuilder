@@ -171,6 +171,22 @@ class DraftGates(unittest.TestCase):
         self.assertEqual([(c.sentence.text,c.closeness) for c in got if c.closeness!=2],
             [('Pero dobre píše.',0),('Mama píše list.',0),('Mama písala list.',1),('Otec písal list.',1),('Dnes prší.',3)])
 
+    def test_unlabelled_dictionary_sentences(self):
+        unlabelled=sent('Musím písať úhľadne.','dictionary','syn-dict',None)
+        labelled=sent('Pero dobre píše.','dictionary','kssj4 písať 2/1','manual:písať:2')
+        sense2=Sense('manual:písať:2','2','to work as a writer',('písať romány',),(labelled,))
+        ids=lambda sense:{c.sentence.id for c in d.candidate_pool(P,PISE,sense,(unlabelled,labelled,PISALA))}
+        self.assertEqual(ids(SENSE),{unlabelled.id,PISALA.id})
+        self.assertEqual(ids(sense2),{unlabelled.id,labelled.id,PISALA.id})
+
+    def test_set_aside_large(self):
+        import author_form
+        imports=tuple(sent('Dnes prší %d.'%i,'corpus','syn-%d'%i) for i in range(20000))
+        got=author_form.set_aside(P,PISE,SENSE,imports)
+        self.assertEqual(len(got),20000)
+        self.assertEqual([g['sourceId'] for g in got],[s.id for s in imports])
+        self.assertEqual(got[0],dict(sense='1',sourceId=imports[0].id,text='Dnes prší 0.'))
+
     def test_unpaired_alternative(self):
         only_alt=sequence();only_alt['steps'][1]['alternative']='číta'
         got=d.parse_reply(reply(only_alt))

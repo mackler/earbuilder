@@ -93,7 +93,7 @@ class SequenceRefresh(unittest.TestCase):
         shutil.copytree(SHIPPED,self.deck)
     def tearDown(self):self.tmp.cleanup()
     def test_without_coverage(self):
-        self.assertFalse((self.deck/'coverage.json').exists())
+        (self.deck/'coverage.json').unlink(missing_ok=True)
         done=refresh(self.deck);self.assertEqual(done.returncode,0,done.stderr)
         self.assertEqual(lessons(self.deck).get('coverage'),{})
     def test_refresh_keeps_the_deck(self):
@@ -114,3 +114,42 @@ class SequenceRefresh(unittest.TestCase):
         first={f:f.read_bytes() for f in self.deck.rglob('*') if f.is_file()}
         self.assertEqual(refresh(self.deck).returncode,0)
         self.assertEqual({f:f.read_bytes() for f in self.deck.rglob('*') if f.is_file()},first)
+
+sys.path.insert(0,str(ROOT/'tests'/'fixtures'))
+class Lineage(unittest.TestCase):
+    """identity and lineage of a rebuilt bundle, on a písať-free baseline copy whose bundle has no lineage."""
+    def setUp(self):
+        import publish_deck
+        self.tmp=tempfile.TemporaryDirectory();self.deck=publish_deck.baseline(Path(self.tmp.name)/'listening-paths')
+    def tearDown(self):self.tmp.cleanup()
+    def refreshed(self):
+        done=refresh(self.deck);self.assertEqual(done.returncode,0,done.stderr);return lessons(self.deck)
+    def edit(self,change):
+        path=self.deck/'sequences.json'
+        path.write_text(json.dumps(change(json.loads(path.read_text(encoding='utf-8'))),ensure_ascii=False,indent=2),encoding='utf-8')
+    def test_identity(self):
+        data=self.refreshed()
+        self.assertEqual([x['name'] for x in data['identity']],[p['name'] for p in data['plans']])
+        for x,p in zip(data['identity'],data['plans']):
+            self.assertEqual(x['groups'],[g['reviewId'] for g in p['groups']])
+            self.assertRegex(x['preparation'],'^[0-9a-f]{64}$')
+        by_steps={json.dumps(p['steps'],sort_keys=True):x['preparation'] for x,p in zip(data['identity'],data['plans'])}
+        self.assertGreater(len(set(by_steps.values())),1)
+        self.assertEqual(len(set(by_steps.values())),len(by_steps))
+        self.assertEqual(data['lineage'],[])
+    def test_reordered_plans(self):
+        old=self.refreshed()
+        self.edit(lambda plans:plans[::-1])
+        new=self.refreshed()
+        self.assertNotEqual(new['progressVersion'],old['progressVersion'])
+        self.assertEqual([e['version'] for e in new['lineage']],[old['progressVersion']])
+        self.assertEqual(new['lineage'][0]['plans'],old['identity'])
+        before=(self.deck/'bundle.js').read_bytes()
+        self.refreshed()
+        self.assertEqual((self.deck/'bundle.js').read_bytes(),before)
+    def test_renamed_plan_keeps_the_key(self):
+        old=self.refreshed()
+        self.edit(lambda plans:[dict(plans[0],name=plans[0]['name']+' (renamed)')]+plans[1:])
+        new=self.refreshed()
+        self.assertEqual(new['progressVersion'],old['progressVersion'])
+        self.assertEqual(new['lineage'],[])

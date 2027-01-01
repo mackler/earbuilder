@@ -1,5 +1,5 @@
 """Build a standalone progressive player from an agent-authored proposal."""
-import hashlib,json,re,shutil,subprocess,tempfile
+import hashlib,json,re,shutil,subprocess,tempfile,types
 from pathlib import Path
 from interchange import run_core,assess
 from .synthesize import render
@@ -153,7 +153,38 @@ def published_player_plan(plan):
     additional = [g['source'] for g in plan['groups'] if g['level']=='transfer']
     return dict(plan, groups=[], matching=trials, additionalListening=additional)
 
-def finish(plans,out,audio,pause,reviews=None):
+NO_PREVIOUS=types.MappingProxyType({})
+def plan_identity(plans):
+    """Each player plan's {name, preparation, groups}: what the player's learning history refers to.
+
+    preparation hashes the fields the migration signature uses for preparation; groups are the reviewIds in order.
+    """
+    def preparation(p):
+        return hashlib.sha256(json.dumps([p['form'],p['source'],p['steps'],p.get('matching')],sort_keys=True,
+                                         ensure_ascii=False).encode()).hexdigest()
+    return [dict(name=p['name'],preparation=preparation(p),groups=[g['reviewId'] for g in p['groups']]) for p in plans]
+def lineage_of(previous,version):
+    """The plan identities of the deck's earlier revisions, newest first, without version itself or a repeat.
+
+    The first entry is the previous bundle's own, computed from its plans, so a bundle built before lineage
+    existed still yields one. Not capped: history stored under an older revision stays recoverable.
+    """
+    if not previous:return []
+    own=dict(version=previous.get('progressVersion') or previous['version'],plans=plan_identity(previous['plans']))
+    seen={version};kept=[]
+    for entry in [own,*previous.get('lineage',[])]:
+        if entry['version'] not in seen:
+            seen.add(entry['version']);kept.append(entry)
+    return kept
+def lessons_of(path):
+    """The window.LESSONS value of a bundle.js, or {} when there is none; ValueError when it is malformed."""
+    path=Path(path)
+    if not path.is_file():return {}
+    text=path.read_text(encoding='utf-8').strip()
+    prefix='window.LESSONS='
+    if not text.startswith(prefix) or not text.endswith(';'):raise ValueError('malformed bundle %s'%path)
+    return json.loads(text[len(prefix):-1])
+def finish(plans,out,audio,pause,reviews=None,previous=NO_PREVIOUS):
     require(0.25<=pause<=60,'Pause must be between 0.25 and 60 seconds')
     pause=int(pause) if float(pause).is_integer() else pause
     require(bool(plans) and len({p['name'] for p in plans})==len(plans),'Expected distinct named sequences')
@@ -175,7 +206,7 @@ def finish(plans,out,audio,pause,reviews=None):
     prior_version='3bde05af7eeb964a' if signature=='955f01fadf41ec9b5aeb9a5b6da91926d1bce26851ab104380b3632ec4449baa' else None
     coverage_file=out/'coverage.json'
     coverage=json.loads(coverage_file.read_text(encoding='utf-8')) if coverage_file.is_file() else {}
-    data=dict(progressVersion=signature,priorVersion=prior_version,legacy=deck_groups(out.parent),inventory=inventory,version=version,plans=plans,audio=audio,pause=pause,policy=policies,coverage=coverage)
+    data=dict(progressVersion=signature,priorVersion=prior_version,identity=plan_identity(plans),lineage=lineage_of(previous,signature),legacy=deck_groups(out.parent),inventory=inventory,version=version,plans=plans,audio=audio,pause=pause,policy=policies,coverage=coverage)
     (out/'bundle.js').write_text('window.LESSONS='+json.dumps(data,ensure_ascii=False)+';\n')
     for f in ('index.html','player.js'):shutil.copyfile(HERE/f,out/f)
     return version

@@ -141,14 +141,68 @@ const basisLabels={verbatim:'published sentence',modified:'modified published se
 function coverageLine(row){
   return {label:coverageLabels[row.status]||row.status,reason:row.status==='admitted'?'':row.reason||'',basis:basisLabels[row.basis]||''};
 }
-if (typeof module !== 'undefined') module.exports = {assessRound,seenCounterexamples,typedResult,coverage,coverageLine,cueFor,resumption,latestBookmark,describeTag};
+// Learning history of an earlier deck revision, rewritten to this revision's plan and group indices.
+// from: a lineage entry's plans; to: LESSONS.identity; both lists of {name, preparation, groups}.
+// A plan maps by name and unchanged preparation, or, renamed, to the one unmapped plan with the same preparation
+// and groups; a group maps by reviewId. An entry with any unmapped reference is dropped.
+function migrateHistory(old,from,to){
+  const byName=new Map(to.map((p,j)=>[p.name,j])),plans=new Map();
+  from.forEach((p,i)=>{const j=byName.get(p.name);if(j!==undefined && to[j].preparation===p.preparation)plans.set(i,j);});
+  const taken=new Set(plans.values()),content=p=>p.preparation+'\u0000'+p.groups.join('\u0000'),byContent=new Map();
+  to.forEach((p,j)=>{if(!taken.has(j)){const k=content(p);byContent.set(k,byContent.has(k)?null:j);}});
+  from.forEach((p,i)=>{
+    if(plans.has(i))return;
+    const k=content(p),j=byContent.get(k);
+    if(Number.isInteger(j)){plans.set(i,j);byContent.delete(k);}
+  });
+  const groups=new Map([...plans].map(([i,j])=>[i,new Map(to[j].groups.map((rid,g)=>[rid,g]))]));
+  const group=(pi,gi)=>groups.get(pi)?.get(from[pi].groups[gi]);
+  const groupSteps=['group','question','task'];
+  function state(s){
+    if(!s || typeof s!=='object' || !Number.isInteger(s.pi))return s;
+    if(!plans.has(s.pi))return null;
+    const out={...s,pi:plans.get(s.pi)};
+    if(Number.isInteger(s.gi)){const g=group(s.pi,s.gi);if(g===undefined)return null;out.gi=g;}
+    if(s.mode==='decision' && groupSteps.includes(s.nextMode) && Number.isInteger(s.nextStep)){
+      const g=group(s.pi,s.nextStep);if(g===undefined)return null;out.nextStep=g;
+    }
+    return out;
+  }
+  // 'pi/gi/...' keys: the rest (a round and an item) is kept as it is.
+  function keyed(record){
+    return Object.fromEntries(Object.entries(record||{}).flatMap(([key,value])=>{
+      const [pi,gi,...rest]=key.split('/'),i=Number(pi),g=Number(gi);
+      if(!Number.isInteger(i) || !Number.isInteger(g))return [[key,value]];
+      const j=plans.get(i),h=j===undefined?undefined:group(i,g);
+      return h===undefined?[]:[[[j,h,...rest].join('/'),value]];
+    }));
+  }
+  const bookmarks=Object.fromEntries(Object.entries(old.bookmarks||{}).flatMap(([key,value])=>{
+    const moved=state(value),i=Number(key);
+    if(!Number.isInteger(i) || !plans.has(i) || moved===null)return [];
+    return [[String(plans.get(i)),moved]];
+  }));
+  return {...old,events:(old.events||[]).map(state).filter(e=>e!==null),rounds:keyed(old.rounds),
+    attempts:keyed(old.attempts),bookmarks,active:old.active?state(old.active):null};
+}
+if (typeof module !== 'undefined') module.exports = {assessRound,seenCounterexamples,typedResult,coverage,coverageLine,cueFor,resumption,latestBookmark,describeTag,migrateHistory};
 if (typeof window !== 'undefined') start(window.LESSONS);
 function start(data) {
   const {plans,policy}=data, storage='slovak-paths-'+(data.progressVersion||data.version);
   const $=id=>document.getElementById(id), view=$('view'), notice=$('notice');
   const init={events:[], rounds:{}, active:null, assisted:[], speed:'normal',pause:data.pause,threshold:2,seenSources:[]};
   let db;
-  try { db=JSON.parse(localStorage.getItem(storage)) || (data.priorVersion && JSON.parse(localStorage.getItem('slovak-paths-'+data.priorVersion))) || init; }
+  // The current key, else the legacy priorVersion key, else the first earlier revision that holds history,
+  // migrated by plan and group identity and saved under the current key at once; else a first visit.
+  function earlier(){
+    for(const entry of data.lineage||[]){
+      let old=null;
+      try{old=JSON.parse(localStorage.getItem('slovak-paths-'+entry.version));}catch{old=null;}
+      if(old){const migrated=migrateHistory(old,entry.plans,data.identity||[]);localStorage.setItem(storage,JSON.stringify(migrated));return migrated;}
+    }
+    return null;
+  }
+  try { db=JSON.parse(localStorage.getItem(storage)) || (data.priorVersion && JSON.parse(localStorage.getItem('slovak-paths-'+data.priorVersion))) || earlier() || init; }
   catch(e){notice.textContent='Browser history is unavailable. Export your history before closing.';db=init;}
   const libraryKey='slovak-personal-words-v1';
   try{

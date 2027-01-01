@@ -127,9 +127,9 @@ def environment(inputs, base=None):
     return env
 
 
-def author_form(store, inputs, *extra, env=None, senses_file=SENSES):
-    """Run the real builder/vocab author-form; the CompletedProcess."""
-    argv = [sys.executable, str(BUILDER / 'vocab'), '--home', str(store), 'author-form', LEMMA, FORM, TAG,
+def author_form(store, inputs, *extra, env=None, senses_file=SENSES, prefix=()):
+    """Run the real builder/vocab author-form; the CompletedProcess. prefix: argv put before builder/vocab."""
+    argv = [sys.executable, *prefix, str(BUILDER / 'vocab'), '--home', str(store), 'author-form', LEMMA, FORM, TAG,
             '--senses', str(senses_file), '--morphology', str(inputs['morphology']),
             '--treebank', str(inputs['treebank']), *extra]
     return subprocess.run(argv, capture_output=True, text=True, env=env or environment(inputs))

@@ -4,18 +4,24 @@ Everything is built in DECK/../.publish-<pid> first. The deck changes only at
 the commit, once every render succeeded and none was deferred: new media files
 first (unreferenced until the bundle changes), then the JSON files and
 player.js, and bundle.js last. Every merge is idempotent, so a rerun repairs a
-commit that a kill interrupted.
+commit that a kill or a failed move interrupted; a failed move raises
+CommitInterrupted. A publication holds a lock on the deck directory from its
+first read through its commit, so a second publication to the deck waits, and
+it removes only the staging directories of processes that have ended.
 """
+import contextlib
 import copy
 import dataclasses
+import fcntl
 import json
 import os
+import re
 import shutil
 from pathlib import Path
 
 from scaffold import synthesize
 from scaffold.install_voice import merged_voice, regulus_full
-from scaffold.package import finish
+from scaffold.package import finish, lessons_of
 import scaffold.regulus_render as regulus_render
 
 PAUSE = 3
@@ -27,6 +33,47 @@ GROUP_FIELDS = ('items', 'probes', 'reviewed', 'reviewId')
 @dataclasses.dataclass(frozen=True)
 class Published:
     render_deferred: bool
+
+
+class CommitInterrupted(OSError):
+    """A move or directory creation of the commit failed: the deck may be partly updated; a rerun completes it."""
+
+
+@contextlib.contextmanager
+def deck_lock(deck):
+    """An exclusive lock on the deck directory itself, held while the block runs; a second publication waits.
+
+    The lock is on the directory, so it leaves no file in the checkout.
+    """
+    fd = os.open(deck, os.O_RDONLY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        os.close(fd)
+
+
+def alive(pid):
+    """Whether process pid exists (one owned by another user counts)."""
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
+STAGING = re.compile(r'\.publish-(\d+)')
+
+
+def stale_stagings(parent, alive=alive):
+    """The .publish-<pid> directories of parent whose process has ended, sorted; other names are left alone."""
+    def stale(entry):
+        match = STAGING.fullmatch(entry.name)
+        return match is not None and entry.is_dir(follow_symlinks=False) and not alive(int(match.group(1)))
+    with os.scandir(parent) as entries:
+        return tuple(sorted(Path(e.path) for e in entries if stale(e)))
 
 
 def read(directory, name, default=None):
@@ -61,8 +108,10 @@ def stored_plan(plan):
 
 
 def merged_plans(existing, plans):
-    names = {p['name'] for p in plans}
-    return [p for p in existing if p['name'] not in names] + [stored_plan(p) for p in plans]
+    """A plan already in the deck is replaced at its position; new plans are appended in their given order."""
+    fresh = {p['name']: stored_plan(p) for p in plans}
+    known = {p['name'] for p in existing}
+    return [fresh.get(p['name'], p) for p in existing] + [fresh[n] for n in fresh if n not in known]
 
 
 def merged_coverage(existing, lemma, form, tag, coverage):
@@ -109,22 +158,37 @@ def only_new(rendered, previous):
 
 
 def commit(staging, deck):
+    """Move the staged files into the deck, bundle.js last; CommitInterrupted, naming the file, if a move fails."""
+    def move(source, target, make_parent=False):
+        try:
+            if make_parent:
+                target.parent.mkdir(parents=True, exist_ok=True)
+            os.replace(source, target)
+        except OSError as error:
+            raise CommitInterrupted(error.errno, 'could not move %s into the deck: %s' % (target, error)) from error
     for f in sorted((staging / 'media').rglob('*')):
         target = deck / 'media' / f.relative_to(staging / 'media')
         if f.is_file() and not target.exists():
-            target.parent.mkdir(parents=True, exist_ok=True)
-            os.replace(f, target)
+            move(f, target, make_parent=True)
     for name in ('sequences.json', 'reviews.json', 'audio.json', 'coverage.json', 'index.html', 'player.js'):
-        os.replace(staging / name, deck / name)
-    os.replace(staging / 'bundle.js', deck / 'bundle.js')
+        move(staging / name, deck / name)
+    move(staging / 'bundle.js', deck / 'bundle.js')
 
 
 def publish(deck, store, lemma, form, tag, plans, receipts, coverage, python, voice, budget):
     """Published(render_deferred); a RenderError or a failed Lili batch propagates with the deck unchanged."""
     deck, store = Path(deck).resolve(), Path(store)
-    for stray in deck.parent.glob('.publish-*'):
-        shutil.rmtree(stray, ignore_errors=True)
+    with deck_lock(deck):
+        return locked_publish(deck, store, lemma, form, tag, plans, receipts, coverage, python, voice, budget)
+
+
+def locked_publish(deck, store, lemma, form, tag, plans, receipts, coverage, python, voice, budget):
+    """publish, under the deck lock. Only ended processes' staging directories are removed, and then our own
+    name, which this process has not created yet and so belongs to an ended process that had the same pid."""
+    bundle = lessons_of(deck / 'bundle.js')
     staging = deck.parent / ('.publish-%d' % os.getpid())
+    for stray in stale_stagings(deck.parent) + ((staging,) if staging.exists() else ()):
+        shutil.rmtree(stray, ignore_errors=True)
     try:
         (staging / 'media').mkdir(parents=True)
         stage_media(deck, staging)
@@ -152,7 +216,7 @@ def publish(deck, store, lemma, form, tag, plans, receipts, coverage, python, vo
         write(staging / 'reviews.json', reviews)
         write(staging / 'audio.json', audio)
         write(staging / 'coverage.json', merged_coverage(read(deck, 'coverage.json', {}), lemma, form, tag, coverage))
-        finish(copy.deepcopy(sequences), staging, audio, PAUSE, reviews)
+        finish(copy.deepcopy(sequences), staging, audio, PAUSE, reviews, bundle)
         commit(staging, deck)
         return Published(False)
     finally:

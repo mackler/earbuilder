@@ -108,9 +108,24 @@ def imported_sentences(state):
                  for v in state.get('sources', {}).values())
 
 
+def closeness_partition(paradigm, unit, sense, sentences):
+    """(kept, set aside): the sentences carrying a form of the word or a collocate of the meaning, and the rest."""
+    scored = tuple((s, drafting.closeness(paradigm, unit, sense, s) < 3) for s in sentences)
+    return tuple(s for s, near in scored if near), tuple(s for s, near in scored if not near)
+
+
 def relevant(paradigm, unit, sense, sentences):
     """Imported sentences that carry a form of the word or a collocate of the meaning."""
-    return tuple(s for s in sentences if drafting.closeness(paradigm, unit, sense, s) < 3)
+    return closeness_partition(paradigm, unit, sense, sentences)[0]
+
+
+def set_aside(paradigm, unit, sense, imported):
+    """The imported sentences the closeness filter keeps from Codex for this meaning: {sense, sourceId, text}.
+
+    They may have been gathered for another word, and ADR-011 limits Codex to the word's own sentences.
+    """
+    return tuple(dict(sense=sense.number, sourceId=s.id, text=s.text)
+                 for s in closeness_partition(paradigm, unit, sense, imported)[1])
 
 
 def select_unit(paradigm, form, tag):
@@ -170,6 +185,22 @@ def group_failures(record, reviews):
     return dict(record, groupFailures=failures) if failures else without(record, 'groupFailures')
 
 
+def reported_status(status, review, failures):
+    """The group's status as reported: a stored failure, not a later deferral, supplies its last reason.
+
+    failures is the record's groupFailures after group_failures. Only an awaiting group whose last
+    assessment was deferred takes the stored reason; any other status is its own account.
+    """
+    last = review.assessments[-1] if review.assessments else None
+    stored = failures.get(review.review_id)
+    if (status.status != 'awaiting-review' or stored is None or last is None
+            or (last.status, last.reason) != ('incomplete', agents.DEFERRED)):
+        return status
+    reason = form_coverage.assessor_reason(dataclasses.replace(last, assessor=len(review.assessments),
+                                                               reason=stored['reason']))
+    return dataclasses.replace(status, reasons=status.reasons[:-1] + (reason,))
+
+
 def uncovered_reason(record, result):
     frozen = record.get('result', {})
     if frozen.get('kind') == 'abstained':
@@ -219,8 +250,10 @@ def author_meaning(context, sense):
                        deferred, ())
     reviews = tuple(assessment.review_group(plan, gi, store / 'assessments', store / 'agent-cache', budget)
                     for gi in range(len(plan['groups'])))
-    statuses = tuple(form_coverage.group_status(g['level'], r) for g, r in zip(plan['groups'], reviews))
     updated = group_failures(record, reviews)
+    failures = updated.get('groupFailures', {})
+    statuses = tuple(reported_status(form_coverage.group_status(g['level'], r), r, failures)
+                     for g, r in zip(plan['groups'], reviews))
     if updated != record:
         write_json(path, updated)
     review_calls = tuple(c for r in reviews for c in r.calls)
@@ -239,16 +272,18 @@ def unfinished_of(meaning):
                                for rid, f in meaning.record.get('groupFailures', {}).items()]
 
 
-def budgets(a, start):
+def budgets(a, start, clock):
     deadline = None if a.deadline_seconds is None else start + a.deadline_seconds
     agent = (agents.REPLAY_ONLY if a.replay_only else
-             agents.RequestBudget(deadline, a.request_timeout or agents.TIMEOUT, time.monotonic))
-    return agent, agents.RequestBudget(deadline, 0, time.monotonic)
+             agents.RequestBudget(deadline, a.request_timeout or agents.TIMEOUT, clock))
+    return agent, agents.RequestBudget(deadline, 0, clock)
 
 
-def run(a, state, home):
-    """The authoring report of one form, saved under STORE/reports; Stop for a stop."""
-    start = time.monotonic()
+def run(a, state, home, clock=time.monotonic):
+    """The authoring report of one form, saved under STORE/reports; Stop for a stop.
+
+    clock is the monotonic time source of both budgets; the deadline counts from its first reading."""
+    start = clock()
     lemma, form, tag = a.lemma, a.form, a.tag
     root = None if a.senses and a.morphology and a.treebank else data_root()
     senses, meta = read_senses(lemma, a.senses or root / 'senses' / (file_name(lemma) + '.json'))
@@ -264,7 +299,7 @@ def run(a, state, home):
     unit = select_unit(paradigm, form, tag)
     contrast_rows_of = lru_cache(maxsize=None)(lambda other: sources.inventory(other, morphology))
     treebank = treebank_sentences(a.treebank or tuple(source_path(s) for s in TREEBANK_SPLITS), lemma)
-    agent_budget, render_budget = budgets(a, start)
+    agent_budget, render_budget = budgets(a, start, clock)
     context = dict(paradigm=paradigm, unit=unit, store=home, budget=agent_budget, treebank=treebank,
                    imported=imported_sentences(state), contrast_rows_of=contrast_rows_of, calls=())
     done = reduce(lambda acc, sense: acc + (author_meaning(dict(context, calls=tuple(c for m in acc for c in m.calls)),
@@ -278,7 +313,9 @@ def run(a, state, home):
     published = publish(a, home, done, coverage, render_budget) if a.publish else dict(renderDeferred=False)
     result = author_report.report(lemma, form, tag, meta, coverage, drafts, {m.sense.number: m.statuses for m in done},
                                   calls, any(m.deferred for m in done), [u for m in done for u in unfinished_of(m)],
-                                  published['renderDeferred'])
+                                  published['renderDeferred'],
+                                  set_aside=tuple(e for sense in chosen
+                                                  for e in set_aside(paradigm, unit, sense, context['imported'])))
     write_json(home / 'reports' / ('%s-%s-%s.json' % (lemma, form, tag)), result)
     return result
 
@@ -296,6 +333,9 @@ def publish(a, home, done, coverage, render_budget):
                                        a.piper_python or '/usr/bin/python3', voice, render_budget)
     except regulus_render.RenderError as error:
         raise Stop(str(error))
+    except publishing.CommitInterrupted as error:
+        raise Stop('publication interrupted during its commit, so the deck may be partly updated; '
+                   'rerun the same command to complete it: %s' % error)
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         raise Stop('publication failed, the deck is unchanged: %s' % error)
     return dict(renderDeferred=published.render_deferred)

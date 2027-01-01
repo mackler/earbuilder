@@ -66,6 +66,30 @@ def pisat_lookup(d,deck,tmp):
 
 def lessons(d):return d.execute_script('return window.LESSONS')
 
+def after(d,name,label):
+    """The first button labelled label after the plan heading name in the word overview."""
+    return d.find_elements(By.XPATH,f"//h3[normalize-space(.)='{name}']/following-sibling::button[normalize-space(.)='{label}'][1]")
+
+def open_assessment(page,d,plan_name,steps=None):
+    """After a group's practice button: work through any question preparation into the listening assessment.
+
+    Asserts that the stored active exercise is an admitted group of plan_name; returns the 'Next phrase' clicks.
+    steps, if given, receives 'next', 'start' and 'assessment' in the order they happened.
+    """
+    steps=[] if steps is None else steps
+    clicks=0
+    while d.find_elements(By.XPATH,"//button[normalize-space(.)='Next phrase' and not(@disabled)]"):
+        page.click('Next phrase');clicks+=1;steps.append('next')
+    if d.find_elements(By.XPATH,"//button[normalize-space(.)='Start assessment' and not(@disabled)]"):
+        page.click('Start assessment');steps.append('start')
+    assert 'Listening assessment' in page.view(),page.view()
+    steps.append('assessment')
+    active=page.js("return JSON.parse(localStorage.getItem('slovak-paths-'+LESSONS.progressVersion)).active")
+    plan=lessons(d)['plans'][active['pi']]
+    assert plan['name']==plan_name,(plan['name'],plan_name)
+    assert plan['groups'][active['gi']]['reviewed'],(plan_name,active)
+    return clicks
+
 def check_infinitive(d,deck,expected=None):
     """písať's infinitive overview: one row per meaning with its status, reason and basis; material opens by status."""
     page=Page(d)
@@ -84,23 +108,20 @@ def check_infinitive(d,deck,expected=None):
         if r['status']!='admitted':assert r['reason'] and r['reason'] in e.text,(e.text,r['reason'])
         if r['status']=='uncovered':assert 'published sentence' not in e.text,e.text
     plans={p['name'] for p in lessons(d)['plans']}
-    def after(name,label):
-        return d.find_elements(By.XPATH,f"//h3[normalize-space(.)='{name}']/following-sibling::button[normalize-space(.)='{label}'][1]")
     for r in rows:
         if r['status']=='uncovered':
             assert r['plan'] is None or r['plan'] not in plans
             continue
         if r['status']=='admitted':
-            overview();after(r['plan'],'Practice with short sentences')[0].click()
-            assert 'Prepare the assessment question' in page.view() or 'Listening assessment' in page.view() or \
-                'Next phrase' in page.view(),page.view()
+            overview();after(d,r['plan'],'Practice with short sentences')[0].click()
+            open_assessment(page,d,r['plan'])
         else:
-            overview();after(r['plan'],'Start learning')[0].click()
+            overview();after(d,r['plan'],'Start learning')[0].click()
             assert 'Preparation' in page.view(),page.view()
             overview()
             group=next(g for g in next(p for p in lessons(d)['plans'] if p['name']==r['plan'])['groups'] if not g['reviewed'])
             label={'short':'Practice with short sentences','authentic':'Practice the published sentence'}[group['level']]
-            after(r['plan'],label)[0].click()
+            after(d,r['plan'],label)[0].click()
             assert 'Independent group review is pending' in d.find_element(By.ID,'notice').text
     for width in (1280,375):
         d.set_window_size(width,900);overview()
@@ -119,6 +140,18 @@ def pisat_infinitive(d,deck,tmp,given=False):
         subprocess.run([sys.executable,str(root/'tests/fixtures/publish_deck.py'),str(deck)],check=True,stdout=subprocess.DEVNULL)
         print('pisat-infinitive: fake-published deck')
     check_infinitive(d,deck,{'1':'exhausted','2':'uncovered','3':'admitted','4':'admitted','5':'admitted'})
+    # The preparation branch: a retained shipped group whose assessment question needs preparation.
+    page=Page(d);name='Starting operations'
+    d.get((deck/'index.html').as_uri())
+    short=next(g for g in next(p for p in lessons(d)['plans'] if p['name']==name)['groups'] if g['level']=='short')
+    assert short['reviewed'] and short.get('questionPreparation'),'the shipped group no longer has admitted question preparation'
+    page.enter('otvorili')
+    d.find_element(By.XPATH,"//button[contains(.,'third person · plural · masculine animate')]").click()
+    after(d,name,'Practice with short sentences')[0].click()
+    steps=[]
+    assert open_assessment(page,d,name,steps)>=1,steps
+    assert steps.index('start')<steps.index('assessment'),steps
+    print('pisat-infinitive: the retained shipped group reached its assessment through question preparation.')
     print('pisat-infinitive: five meanings with their statuses, reasons, bases and practice by status passed at 1280 and 375 px.')
 
 def pisat_shipped(d,deck,tmp):
@@ -128,18 +161,43 @@ def pisat_shipped(d,deck,tmp):
     rows=check_infinitive(d,deck)
     print('pisat-shipped: the shipped coverage of písať (%s) passed.'%', '.join(r['status'] for r in rows))
 
-SCENARIOS={'otvorit':otvorit,'pisat-lookup':pisat_lookup,'pisat-infinitive':pisat_infinitive,'pisat-shipped':pisat_shipped}
+def progress_kept(d,deck,tmp,given=False):
+    """History stored under the deck's previous revision resumes after a real --publish (producer to consumer)."""
+    if not given:
+        deck=Path(tmp)/'pisat-one'
+        subprocess.run([sys.executable,str(root/'tests/fixtures/publish_deck.py'),str(deck),'--sense','3'],
+                       check=True,stdout=subprocess.DEVNULL)
+        print('progress-kept: fake-published deck')
+    page=Page(d)
+    d.get((deck/'index.html').as_uri())
+    data=lessons(d)
+    assert data.get('lineage'),'the published bundle has no lineage'
+    previous=data['lineage'][0]
+    name=next(p['name'] for p in data['plans'] if p.get('vocabulary',{}).get('lemma')=='otvoriť')
+    pi=[x['name'] for x in previous['plans']].index(name)
+    history=dict(events=[],rounds={},assisted=[],speed='normal',pause=3,threshold=2,seenSources=[],active=None,
+                 bookmarks={str(pi):dict(pi=pi,mode='study',step=1)})
+    d.execute_script("localStorage.setItem(arguments[0],arguments[1]);localStorage.removeItem(arguments[2]);",
+                     'slovak-paths-'+previous['version'],json.dumps(history,ensure_ascii=False),
+                     'slovak-paths-'+data['progressVersion'])
+    d.refresh()
+    d.find_element(By.XPATH,"//button[@aria-label='Continue learning: otvoriť']").click()
+    assert 'expression 2 of' in page.view(),page.view()
+    print('progress-kept: a bookmark stored under the previous deck revision resumed after publication passed.')
+
+SCENARIOS={'otvorit':otvorit,'pisat-lookup':pisat_lookup,'pisat-infinitive':pisat_infinitive,'pisat-shipped':pisat_shipped,
+           'progress-kept':progress_kept}
 
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--deck',type=Path,help='the built deck to open (default: the shipped deck; pisat-infinitive builds its own)')
+    parser.add_argument('--deck',type=Path,help='the built deck to open (default: the shipped deck; pisat-infinitive and progress-kept build their own)')
     parser.add_argument('--only',choices=sorted(SCENARIOS),help='run one scenario; all run without it')
     args=parser.parse_args(argv)
     for name,scenario in SCENARIOS.items():
         if args.only and name!=args.only:continue
         with tempfile.TemporaryDirectory() as tmp, browser(tmp) as d:
             deck=(args.deck or SHIPPED).resolve()
-            if scenario is pisat_infinitive:scenario(d,deck,tmp,given=args.deck is not None)
+            if scenario in (pisat_infinitive,progress_kept):scenario(d,deck,tmp,given=args.deck is not None)
             else:scenario(d,deck,tmp)
 
 if __name__=='__main__':main()

@@ -43,7 +43,9 @@ function storage(items){
 const played=[];
 class Audio{constructor(src){this.src=src;played.push(src);}
   play(){setTimeout(()=>this.onended&&this.onended(),0);return Promise.resolve();}pause(){}}
-function open({progress,protocol='file:',fetch}={}){
+// key: the storage key the progress is put under (the current one by default);
+// lessons: a function applied to LESSONS before player.js runs.
+function open({progress,protocol='file:',fetch,key:given,lessons}={}){
   const elements=new Map();
   const document={
     getElementById(id){if(!elements.has(id))elements.set(id,element('div'));return elements.get(id);},
@@ -51,8 +53,9 @@ function open({progress,protocol='file:',fetch}={}){
     querySelectorAll(){return [];}};
   const env={document,location:{protocol},window:{},setTimeout,console,URL,Blob,fetch,Audio};
   vm.runInNewContext(sources[0],env);
+  if(lessons)env.window.LESSONS=lessons(env.window.LESSONS);
   const data=env.window.LESSONS,key='slovak-paths-'+data.progressVersion;
-  env.localStorage=storage(progress?{[key]:JSON.stringify(progress)}:{});
+  env.localStorage=storage(progress?{[given||key]:JSON.stringify(progress)}:{});
   vm.runInNewContext(sources[1],env);
   const view=document.getElementById('view');
   const buttons=()=>descendants(view).filter(el=>el.tagName==='BUTTON');
@@ -125,6 +128,27 @@ const stale={...base,rounds:{[otvorit+'/0']:{number:1,remaining:items.slice(1)}}
   assert.ok(!p.buttons().some(b=>b.textContent==='Continue learning'));
 }
 console.log('Opening on My vocabulary and continuing cases passed.');
+
+// (f) History stored under an earlier revision, whose plans were in reverse order, is carried over.
+{
+  const identity=env0.window.LESSONS.identity||[];
+  const reversed=[...identity].reverse(),old=identity.length-1-otvorit;
+  const history={...base,rounds:{[old+'/0']:{number:1,remaining:items.slice(1)}},active:{pi:old,mode:'study',step:1}};
+  const inject=change=>data=>({...data,lineage:[{version:'feedc0defeedc0de',plans:change(reversed)}]});
+  const p=open({progress:history,key:'slovak-paths-feedc0defeedc0de',lessons:inject(x=>x)});
+  assert.equal(p.heading(),'Vocabulary');
+  assert.deepEqual(p.stored()?.bookmarks?.[otvorit],{pi:otvorit,mode:'study',step:1});
+  assert.ok(p.stored().rounds[otvorit+'/0']);
+  p.click('Continue learning: otvoriť');
+  assert.match(p.text(),/expression 2 of/);
+  const altered=x=>x.map((e,i)=>i===old?{...e,groups:e.groups.map((g,gi)=>gi===0?g+'-changed':g)}:e);
+  const q=open({progress:history,key:'slovak-paths-feedc0defeedc0de',lessons:inject(altered)});
+  assert.equal(q.stored()?.rounds?.[otvorit+'/0'],undefined);
+  assert.deepEqual(q.stored().bookmarks[otvorit],{pi:otvorit,mode:'study',step:1});
+  q.click('Continue learning: otvoriť');
+  assert.match(q.text(),/expression 2 of/);
+  console.log('Learning history carried over from an earlier deck revision passed.');
+}
 
 // Analyses are described in plain English, from the bundled sample and the full database.
 const lookup=async(p,word)=>{p.input().value=word;await p.click('Look up word');};

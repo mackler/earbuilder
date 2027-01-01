@@ -69,7 +69,9 @@ def jobs(text, lili_speeds):
 def process_synth(executable, work):
     """`executable MODE OUT.wav`, text on stdin: the process seam ($VOCAB_REGULUS_SYNTH)."""
     def synth(text, mode):
-        wav = Path(tempfile.mkstemp(suffix='.wav', dir=work)[1])
+        fd, name = tempfile.mkstemp(suffix='.wav', dir=work)
+        os.close(fd)
+        wav = Path(name)
         subprocess.run([executable, mode, str(wav)], input=text.encode('utf-8'), check=True)
         return wav
     synth.parallel = True
@@ -87,7 +89,9 @@ def model_synth(directory, work):
     def synth(text, mode):
         from regulus_preview import synthesize_pcm, write_wav
         engine, rate = _engine(str(directory))
-        wav = Path(tempfile.mkstemp(suffix='.wav', dir=work)[1])
+        fd, name = tempfile.mkstemp(suffix='.wav', dir=work)
+        os.close(fd)
+        wav = Path(name)
         write_wav(wav, synthesize_pcm(engine, text, mode), rate)
         return wav
     return synth
@@ -136,6 +140,22 @@ def is_cached(text, lili_speeds, cache):
     return all((cache / name).is_file() for _, _, _, name in jobs(text, lili_speeds))
 
 
+def admitted(texts, budget, render_one):
+    """(text, placed) for each text rendered in turn, stopping at the first the budget refuses.
+
+    The first text always starts; each later one only while budget allows twice the longest time measured so far.
+    One text at a time with either synthesiser, so the allowance measures the unit it admits.
+    """
+    longest = 0.0
+    for n, text in enumerate(texts):
+        if n and not dataclasses.replace(budget, request_timeout=2 * longest).allows():
+            return
+        began = budget.clock()
+        placed = render_one(text)
+        longest = max(longest, budget.clock() - began)
+        yield text, placed
+
+
 def render(plans, out, lili_audio, cache_dir, synth=None, budget=None):
     """{speeds: {normal|slow|careful: {assets: {text: 'regulus/<file>'}}}, paths: [plan names]}, or Deferred.
 
@@ -148,26 +168,15 @@ def render(plans, out, lili_audio, cache_dir, synth=None, budget=None):
     (out / 'media' / 'regulus').mkdir(parents=True, exist_ok=True)
     speeds = lili_audio['speeds']
     texts = collect(plans)
-    cached = [t for t in texts if is_cached(t, speeds, cache)]
-    new = [t for t in texts if t not in set(cached)]
+    cached = tuple(t for t in texts if is_cached(t, speeds, cache))
+    known = frozenset(cached)
+    new = tuple(t for t in texts if t not in known)
     with tempfile.TemporaryDirectory(dir=cache) as work:
         synthesise = synth or default_synth(work)
-        # Separate synthesis processes may run side by side; the in-process model renders one text at a time.
-        width = min(8, os.cpu_count() or 1) if getattr(synthesise, 'parallel', False) else 1
-        assets = {t: render_text(t, out, speeds, cache, synthesise) for t in cached}
-
-        def timed(text):
-            began = budget.clock()
-            placed = render_text(text, out, speeds, cache, synthesise)
-            return text, placed, budget.clock() - began
-        waves = [new[:1]] + [new[k:k + width] for k in range(1, len(new), width)]
-        longest = 0.0
-        with ThreadPoolExecutor(max_workers=width) as workers:
-            for n, wave in enumerate(w for w in waves if w):
-                if n and not dataclasses.replace(budget, request_timeout=2 * longest).allows():
-                    finished = cached + [t for t in new if t in assets]
-                    return Deferred(tuple(finished), tuple(t for t in new if t not in assets))
-                for text, placed, seconds in workers.map(timed, wave):
-                    assets, longest = {**assets, text: placed}, max(longest, seconds)
+        reused = tuple((t, render_text(t, out, speeds, cache, synthesise)) for t in cached)
+        rendered = tuple(admitted(new, budget, lambda t: render_text(t, out, speeds, cache, synthesise)))
+    if len(rendered) < len(new):
+        return Deferred(cached + tuple(t for t, _ in rendered), new[len(rendered):])
+    assets = dict(reused + rendered)
     return dict(speeds={speed: dict(assets={t: a[speed] for t, a in assets.items()}) for speed, _ in SPEEDS},
                 paths=list(dict.fromkeys(p['name'] for p in plans)))

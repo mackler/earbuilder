@@ -75,8 +75,12 @@ def closeness(paradigm, unit, sense, sentence):
 
 
 def candidate_pool(paradigm, unit, sense, sentences):
-    """Dictionary examples only from the chosen meaning; ordered by closeness, category, id."""
-    kept = {s.id: s for s in sentences if s.category != 'dictionary' or s.sense_id == sense.id}
+    """Dictionary examples of the chosen meaning or of none (an unlabelled import); ordered by closeness, category, id.
+
+    An unlabelled dictionary sentence is treated as a treebank one: the drafter states the meaning and the
+    assessors judge it. An example labelled with another meaning is dropped.
+    """
+    kept = {s.id: s for s in sentences if s.category != 'dictionary' or s.sense_id in (sense.id, None)}
     pool = (Candidate(s, closeness(paradigm, unit, sense, s)) for s in kept.values())
     return tuple(sorted(pool, key=lambda c: (c.closeness, CATEGORY_ORDER.get(c.sentence.category, 9), c.sentence.id)))
 

@@ -2,7 +2,7 @@
 import copy
 import json
 from pathlib import Path
-from scaffold.package import finish, full_audio
+from scaffold.package import finish, full_audio, lessons_of
 from scaffold.synthesize import collect
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -45,6 +45,6 @@ def install(deck,manifest,voice_id='sk_a',label='Regulus · Slovak male (preview
     full=regulus_full([p for p in plans if p['name'] in available],deck/'media',audio,speeds['normal']['assets'])
     voices=audio.setdefault('voices',{})
     voices[voice_id]=merged_voice(voices.get(voice_id),label,available,speeds,full)
-    finish(plans,deck,audio,3,read('reviews.json'))
+    finish(plans,deck,audio,3,read('reviews.json'),lessons_of(deck/'bundle.js'))
     (deck/'audio.json').write_text(json.dumps(audio,ensure_ascii=False,indent=2))
 if __name__=='__main__':install(ROOT/'demo/listening-paths',ROOT/'demo/speech-comparison/recordings.json')
