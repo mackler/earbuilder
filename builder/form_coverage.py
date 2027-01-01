@@ -91,6 +91,31 @@ def placeholder_row(sense_id, form, tag, tags):
     return analysis_row(sense_id, form, tag, tags, NOT_ATTEMPTED)
 
 
+def completed_rows(senses, units, rows):
+    """A row for every meaning x unit x tag: the existing row, else the outcome of a row of the same meaning and
+    form whose tag or sharedWith names the tag (with its own tag and sharedWith), else placeholder_row.
+
+    senses: [{id, ...}]; units: [{form, tags, ...}]. Every existing row stays identical; the rows are in one order
+    whatever order they were given in: meaning, unit and tag order, then every row outside those analyses in its
+    order. O(R·T + S·Σ_u T_u²) for R rows, T the largest tag count, S meanings and T_u the tags of unit u."""
+    def key(r):
+        return (r['sense'], r['form'], r['tag'])
+    present = {key(r): r for r in rows}
+    models = {}
+    for r in rows:
+        for t in [r['tag'], *r['sharedWith']]:
+            models.setdefault((r['sense'], r['form'], t), r)
+
+    def missing(sense, unit, tag):
+        model = models.get((sense, unit['form'], tag))
+        own = dict(tag=tag, sharedWith=[t for t in unit['tags'] if t != tag])
+        return dict(model, **own) if model else placeholder_row(sense, unit['form'], tag, unit['tags'])
+    grid = [(s['id'], u, t) for s in senses for u in units for t in u['tags']]
+    keys = {(sense, u['form'], t) for sense, u, t in grid}
+    return ([present.get((sense, u['form'], t)) or missing(sense, u, t) for sense, u, t in grid] +
+            [r for r in rows if key(r) not in keys])
+
+
 def report(paradigm, senses, outcomes, edition):
     """The coverage report: {edition, senses, notes, rows, outOfScope}; a missing unit is 'not attempted'."""
     return dict(edition=edition,

@@ -340,11 +340,15 @@ def lexical_inputs(a):
     if unknown:
         raise Stop('no meaning numbered %s in the senses file' % ', '.join(sorted(unknown)))
     morphology = a.morphology or source_path('morphology')
+    return Lexical(senses, meta, chosen, read_word_paradigm(a.lemma, morphology), morphology)
+
+
+def read_word_paradigm(lemma, path):
+    """The lemma's paradigm from the morphology database at path; Stop for an unreadable file."""
     try:
-        paradigm = paradigms.read_paradigm(a.lemma, morphology)
+        return paradigms.read_paradigm(lemma, path)
     except (OSError, EOFError, ValueError) as error:
-        raise Stop('cannot read the morphology %s: %s' % (morphology, error))
-    return Lexical(senses, meta, chosen, paradigm, morphology)
+        raise Stop('cannot read the morphology %s: %s' % (path, error))
 
 
 def sentence_inputs(a, state, lexical):

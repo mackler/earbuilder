@@ -336,6 +336,11 @@ class LaterSliceAuthoring(unittest.TestCase):
 import hashlib,shutil,subprocess
 import publish_deck as pd
 
+def word_report(store,morphology):
+    argv=[sys.executable,str(sc.BUILDER/'vocab'),'--home',str(store),'word-report','písať','--senses',str(sc.SENSES),
+          '--morphology',str(morphology)]
+    return subprocess.run(argv,capture_output=True,text=True)
+
 def snapshot(deck):
     return {str(f.relative_to(deck)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(deck.rglob('*')) if f.is_file()}
 
@@ -391,6 +396,17 @@ class SlicePublish(unittest.TestCase):
         wanted={(sense.id,u['form'],t) for sense in sc.senses() for u in self.coverage().get('units',[]) for t in u['tags']}
         self.assertTrue(wanted,'no units published')
         self.assertLessEqual(wanted,keys)
+
+    def test_word_report_matches_deck(self):
+        done=word_report(self.inputs['store'],self.inputs['morphology'])
+        self.assertEqual(done.returncode,0,done.stderr)
+        rows=json.loads(done.stdout)['coverage'].get('rows',[])
+        self.assertTrue(rows,'the word report has no coverage rows')
+        deck={(r['sense'],r['form'],r['tag']):r for r in self.rows()}
+        for r in rows:self.assertEqual(deck[(r['sense'],r['form'],r['tag'])]['status'],r['status'],(r['sense'],r['form'],r['tag']))
+        first=sc.senses()[0].id
+        for r in rows:
+            if r['sense']==first and r['form'] in ss.SPELLINGS:self.assertEqual(r,deck[(r['sense'],r['form'],r['tag'])])
 
     def test_plans_and_receipts(self):
         names=[p['name'] for p in self.read('sequences.json') if p.get('vocabulary',{}).get('lemma')=='písať']
@@ -483,6 +499,20 @@ class SharedCoverageRefresh(unittest.TestCase):
         for done,tag in ((self.alternate,'VLescm+'),(self.representative,'VLesai+')):
             self.assertEqual(done.returncode,0,done.stderr)
             self.assertEqual({r['tag'] for r in json.loads(done.stdout)['coverage']['rows']},{tag})
+
+    def test_word_report_keeps_both_meanings(self):
+        done=word_report(self.inputs['store'],self.inputs['morphology'])
+        self.assertEqual(done.returncode,0,done.stderr)
+        r=json.loads(done.stdout)
+        statuses={(f['form'],m['number']):m['status'] for f in r['forms'] for m in f['meanings']}
+        self.assertEqual((statuses.get(('písal','1')),statuses.get(('písal','2'))),('admitted','admitted'))
+        self.assertLessEqual({'písať · písal · 1','písať · písal · 2'},{p['plan'] for p in r['produced']})
+        deck=self.by_key(self.after_representative)
+        mine={(x['sense'],x['form'],x['tag']):x for x in r['coverage']['rows']}
+        for n in ('1','2'):
+            for t in ls.FORMS[0][1]:
+                k=(self.sense_id(n),'písal',t)
+                self.assertEqual(mine[k]['status'],deck[k]['status'],k)
 
     def test_overview_after_each_completion(self):
         for browser in (self.alternate_browser,self.representative_browser):
