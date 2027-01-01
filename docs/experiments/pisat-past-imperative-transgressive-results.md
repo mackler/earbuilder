@@ -98,7 +98,9 @@ Browser checks (`player-browser.cjs`, with simulated responses and no human list
 - `presentCoverage`, `sharedAnalysisUnits`, `sharedAnalyses` and `manySharedAnalyses` against the rebuilt shipped deck;
 - `publishedMaterial` and `publishedCoverage` against `scratch/s8-deck` and `scratch/s3-deck`, and `publishedCoverage` against `scratch/s2-deck`.
 
-`SliceAuthoring`, `SlicePublish`, `SliceDeferredRender`, `authoring.AuthorForm`, `authoring.Publish`, the word-page cases of `player-browser.cjs` that cannot run alone, and the real-browser smokes are left to the full suite, `make -C builder test`.
+`SliceAuthoring`, `SlicePublish`, `SliceDeferredRender`, `authoring.AuthorForm`, `authoring.Publish` and the word-page cases of `player-browser.cjs` that cannot run alone are left to the full suite, `make -C builder test`.
+
+The real-browser smokes (`builder/scaffold/browser_smoke.py`, `interface_smoke.py`, `word_smoke.py` and `audition_smoke.py`) are separate manual checks outside `make -C builder test`, as `builder/README.md` says; none of them ran in this issue.
 
 ## Limitations
 
