@@ -430,8 +430,13 @@ def run(a, state, home, clock=time.monotonic):
 
 
 def save_report(home, report):
-    """STORE/reports/<lemma>-<form>-<tag>.json, named by the report's own lemma, form and tag."""
+    """STORE/reports/<lemma>-<form>-<tag>.json, named by the report's own lemma, form and tag, and one outcome
+    snapshot per meaning, STORE/outcomes/<lemma>/<NFC form>/sense-<n>.json, which a later run of that meaning
+    replaces while the snapshots of other meanings stay."""
     write_json(home / 'reports' / ('%s-%s-%s.json' % (report['lemma'], report['form'], report['tag'])), report)
+    form = unicodedata.normalize('NFC', report['form'])
+    for snapshot in author_report.meaning_snapshots(report):
+        write_json(home / 'outcomes' / report['lemma'] / form / ('sense-%s.json' % snapshot['sense']), snapshot)
 
 
 def plans_and_receipts(done):

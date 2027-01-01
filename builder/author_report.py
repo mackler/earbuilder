@@ -72,3 +72,35 @@ def slice_report(lemma, slice_name, meta, forms, calls, deferred, render_deferre
         requests=agents.ledger(calls),
         requestSeconds=dict(codex=longest(calls, 'codex'), claude=longest(calls, 'claude')),
         coverage=coverage)
+
+
+SNAPSHOT_FORMAT = 'meaning-outcome-v1'
+SNAPSHOT_LISTS = ('admitted', 'exhausted', 'remaining', 'unfinished', 'setAside')
+
+
+def grouped(entries, key):
+    """{key(entry): [entries with that key, in order]}, in one pass."""
+    groups = {}
+    for entry in entries:
+        groups.setdefault(key(entry), []).append(entry)
+    return groups
+
+
+def meaning_snapshots(report):
+    """One outcome snapshot per meaning of a form report, in meaning order: what the report holds of it alone.
+
+    {format, lemma, form, tag, sense, senseId, meaning, produced, admitted, exhausted, remaining, unfinished,
+    setAside, rows}; produced is the distinct plans of the meaning's coverage rows. O(M + E) for M meanings and
+    E entries and rows."""
+    ids = {s['number']: s['id'] for s in report['coverage']['senses']}
+    lists = {key: grouped(report[key], lambda e: e['sense']) for key in SNAPSHOT_LISTS}
+    rows = grouped(report['coverage']['rows'], lambda r: r['sense'])
+
+    def snapshot(meaning):
+        number, sense_id = meaning['number'], ids.get(meaning['number'])
+        own = rows.get(sense_id, [])
+        return dict(format=SNAPSHOT_FORMAT, lemma=report['lemma'], form=report['form'], tag=report['tag'], sense=number,
+                    senseId=sense_id, meaning=meaning,
+                    produced=list(dict.fromkeys(r['plan'] for r in own if r['plan'] is not None)),
+                    **{key: lists[key].get(number, []) for key in SNAPSHOT_LISTS}, rows=own)
+    return tuple(snapshot(m) for m in report['meanings'])

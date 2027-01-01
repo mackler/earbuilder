@@ -17,7 +17,12 @@ DEFERRED_REASON='drafting incomplete: deferred: request budget; a rerun retries'
 def form_report(form,tag,groups,calls=(),set_aside=()):
     """A per-form report as author_form.form_report gives it. groups: {number: (status, ...)}."""
     senses=[dict(id='s'+n,number=n,gloss='gloss '+n) for n in groups]
-    rows=[dict(sense='s'+n,form=form,tag=tag,status=st[0] if st else 'uncovered',reason='' if st else 'not attempted')
+    def levels(st):return [('short','authentic','extra')[i%3] for i,x in enumerate(st) if x=='admitted']
+    def plan_fields(n,st):
+        return (dict(plan='%s · %s · %s'%('písať',form,n),basis='verbatim',category='dictionary',admittedLevels=levels(st)) if st else
+                dict(plan=None,basis=None,category=None,admittedLevels=[]))
+    rows=[dict(sense='s'+n,form=form,tag=tag,status=st[0] if st else 'uncovered',reason='' if st else 'not attempted',
+               sharedWith=[],**plan_fields(n,st))
           for n,st in groups.items()]
     coverage=dict(edition='synthetic',senses=senses,notes=[],rows=rows,outOfScope=[])
     statuses={n:tuple(GroupStatus('%s-%s-%d'%(form,n,i),('short','authentic','extra')[i%3],s,(() if s=='admitted' else ('reason %d'%i,)))
@@ -92,6 +97,23 @@ class SliceAuthoring(unittest.TestCase):
         logs=self.logs()
         self.assertEqual(len(logs),1)
         self.assertEqual(logs[0]['calls'],[dict(provider='codex',purpose='draft',unit='píšem',cached=False,started=True)])
+
+    def test_snapshots_saved(self):
+        self.report('--sense','1','--sense','2')
+        root=self.store/'outcomes'/'písať'
+        def snapshot(spelling,number):return json.loads((root/spelling/('sense-%s.json'%number)).read_text(encoding='utf-8'))
+        def expected(spelling,tag,number):
+            own=json.loads((self.store/'reports'/('písať-%s-%s.json'%(spelling,tag))).read_text(encoding='utf-8'))
+            return next(x for x in author_report.meaning_snapshots(own) if x['sense']==number)
+        files=sorted(root.rglob('*.json')) if root.is_dir() else []
+        self.assertEqual(len(files),12)
+        for spelling,tag,_,_ in ss.PRESENT:
+            for n in ('1','2'):self.assertEqual(snapshot(spelling,n),expected(spelling,tag,n),(spelling,n))
+        before={s_:snapshot(s_,'2') for s_ in ss.SPELLINGS}
+        self.report('--sense','1','--replay-only')
+        for spelling,tag,_,_ in ss.PRESENT:
+            self.assertEqual(snapshot(spelling,'2'),before[spelling],spelling)
+            self.assertEqual(snapshot(spelling,'1'),expected(spelling,tag,'1'),spelling)
 
     def test_slice_report_fields(self):
         one=form_report('píšem','VKesa+',{'1':('admitted','exhausted'),'2':()},set_aside=[dict(sense='1',sourceId='x',text='t')])
@@ -195,6 +217,53 @@ class SliceAuthoring(unittest.TestCase):
             self.assertEqual(r['requests']['per_form'][f]['codex']+r['requests']['per_form'][f]['claude'],len(mine))
         self.assertEqual(len(r['admitted']),sum(len(rep['admitted']) for rep in reports))
         self.assertEqual(len(r['setAside']),2000)
+
+LISTS=('admitted','exhausted','remaining','unfinished','setAside')
+
+class MeaningSnapshots(unittest.TestCase):
+    """author_report.meaning_snapshots: one outcome per meaning of a form report. Pure."""
+    def test_two_meanings(self):
+        r=form_report('píšem','VKesa+',{'1':('admitted','exhausted'),'2':()},
+                      set_aside=[dict(sense='1',sourceId='x',text='t'),dict(sense='2',sourceId='y',text='u')])
+        got=author_report.meaning_snapshots(r)
+        self.assertEqual(len(got),2)
+        one,two=got
+        self.assertEqual((one['format'],one['lemma'],one['form'],one['tag'],one['sense'],one['senseId']),
+                         ('meaning-outcome-v1','písať','píšem','VKesa+','1','s1'))
+        self.assertEqual(one['meaning'],r['meanings'][0])
+        for key in LISTS:self.assertEqual(one[key],[e for e in r[key] if e['sense']=='1'],key)
+        self.assertEqual([e['level'] for e in one['admitted']],['short'])
+        self.assertEqual(len(one['exhausted']),1)
+        self.assertEqual({x['sense'] for x in one['rows']},{'s1'})
+        self.assertEqual(one['produced'],['písať · píšem · 1'])
+        self.assertEqual(two['produced'],[])
+        self.assertEqual(two['remaining'],[dict(sense='2',status='uncovered',reason='not attempted')])
+        self.assertEqual(two['setAside'],[dict(sense='2',sourceId='y',text='u')])
+
+    def test_large(self):
+        import form_coverage as fc
+        from paradigm import Paradigm,Unit
+        from web_sources import Sense
+        unit=Unit('x',tuple('T%03d'%n for n in range(300)))
+        senses=tuple(Sense('s%d'%n,str(n),'gloss %d'%n,(),()) for n in range(1,6))
+        outcomes={('s%d'%n,'x'):fc.Admitted('plan %d'%n,'verbatim','dictionary',('short',)) for n in range(1,5)}
+        coverage=fc.report(Paradigm('písať',(unit,),(),()),senses,outcomes,'synthetic')
+        self.assertEqual(len(coverage['rows']),1500)
+        statuses={str(n):(GroupStatus('r%d-0'%n,'short','admitted',()),GroupStatus('r%d-1'%n,'authentic',('exhausted','awaiting-review')[n%2],('why',)))
+                  for n in range(1,5)}
+        drafts={str(n):dict(name='plan %d'%n,source=dict(basis=dict(kind='verbatim'))) for n in range(1,5)}
+        set_aside=[dict(sense=str(1+k%5),sourceId='src%d'%k,text='t%d'%k) for k in range(1000)]
+        r=author_report.report('písať','x','T000',META,coverage,drafts,statuses,(),False,
+                               [dict(sense='3',reason='interrupted')],False,set_aside=set_aside)
+        got=author_report.meaning_snapshots(r)
+        self.assertEqual([x['sense'] for x in got],['1','2','3','4','5'])
+        for key in LISTS:
+            for x in got:self.assertTrue(all(e['sense']==x['sense'] for e in x[key]),key)
+            self.assertEqual(sorted(json.dumps(e,sort_keys=True) for x in got for e in x[key]),
+                             sorted(json.dumps(e,sort_keys=True) for e in r[key]),key)
+        for x in got:self.assertTrue(all(row['sense']==x['senseId'] for row in x['rows']))
+        self.assertEqual(sum(len(x['rows']) for x in got),1500)
+        self.assertEqual([x['produced'] for x in got],[['plan 1'],['plan 2'],['plan 3'],['plan 4'],[]])
 
 class LaterSliceAuthoring(unittest.TestCase):
     """One author-slice run of the past-tense, imperative and transgressive forms for the class: the tests read it."""
