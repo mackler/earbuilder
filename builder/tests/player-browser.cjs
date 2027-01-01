@@ -28,11 +28,15 @@ function matcher(selector){
   const alternatives=selector.split(',').map(s=>s.trim());
   return el=>alternatives.some(s=>s.startsWith('.')?el.className.split(' ').includes(s.slice(1)):el.tagName===s.toUpperCase());
 }
-function storage(items){
+// limit: the longest value a write may store; a longer one throws QuotaExceededError and stores nothing.
+function storage(items,limit=Infinity){
   const store={};
   Object.defineProperties(store,{
+    limit:{value:limit,writable:true},
     getItem:{value:key=>Object.hasOwn(store,key)?store[key]:null},
-    setItem:{value:(key,value)=>{store[key]=String(value);}},
+    setItem:{value:(key,value)=>{
+      if(String(value).length>store.limit){const e=new Error('full');e.name='QuotaExceededError';throw e;}
+      store[key]=String(value);}},
     removeItem:{value:key=>{delete store[key];}},
     clear:{value:()=>{for(const key of Object.keys(store))delete store[key];}}});
   Object.assign(store,items);
@@ -46,22 +50,31 @@ class Audio{constructor(src){this.src=src;played.push(src);}
 // key: the storage key the progress is put under (the current one by default);
 // lessons: a function applied to LESSONS before player.js runs.
 // deck: the deck directory to load, the module's deck by default.
-function open({progress,protocol='file:',fetch,key:given,lessons,deck=page}={}){
+// limit: the storage's write limit; store: an existing storage object, for a reload (progress is then not written).
+function open({progress,protocol='file:',fetch,key:given,lessons,deck=page,limit,store}={}){
   const sources=deck===page?pageSources:['bundle.js','player.js'].map(name=>fs.readFileSync(path.join(deck,name),'utf8'));
   const elements=new Map();
   const document={
-    getElementById(id){if(!elements.has(id))elements.set(id,element('div'));return elements.get(id);},
+    getElementById(id){
+      if(!elements.has(id)){const el=element('div');el.hidden=id==='history-warning';elements.set(id,el);}
+      return elements.get(id);},
     createElement:element,
     querySelectorAll(){return [];}};
-  const env={document,location:{protocol},window:{},setTimeout,console,URL,Blob,fetch,Audio};
+  const blobs=[];
+  const PageURL=class extends URL{
+    static createObjectURL(blob){blobs.push(blob);return URL.createObjectURL(blob);}
+    static revokeObjectURL(url){return URL.revokeObjectURL(url);}};
+  const env={document,location:{protocol},window:{},setTimeout,console,URL:PageURL,Blob,fetch,Audio};
   vm.runInNewContext(sources[0],env);
   if(lessons)env.window.LESSONS=lessons(env.window.LESSONS);
   const data=env.window.LESSONS,key='slovak-paths-'+data.progressVersion;
-  env.localStorage=storage(progress?{[given||key]:JSON.stringify(progress)}:{});
+  env.localStorage=store||storage(progress?{[given||key]:JSON.stringify(progress)}:{},limit);
   vm.runInNewContext(sources[1],env);
   const view=document.getElementById('view');
   const buttons=()=>descendants(view).filter(el=>el.tagName==='BUTTON');
-  return {data,view,
+  return {data,view,storage:env.localStorage,
+    warning:()=>{const w=document.getElementById('history-warning');return {text:w.textContent,hidden:w.hidden};},
+    exported:async()=>{document.getElementById('export').onclick();return JSON.parse(await blobs.at(-1).text());},
     text:()=>view.textContent,
     notice:()=>document.getElementById('notice').textContent,
     heading:()=>descendants(view).find(el=>el.tagName==='H2')?.textContent,
@@ -189,6 +202,38 @@ if(page===path.join(__dirname,'../demo/listening-paths')){
   const decision={pi:i,gi:0,item:ids[0],mode:'decision',answer:'Áno.',result:'Good',feedback:'Correct.',reason:'',
     nextMode:'question',nextStep:0,nextLabel:'Practise the question or instructions'};
   refused(open({deck,progress:{...base,active:decision,bookmarks:{[i]:decision}}}),'decision');
+  // A saved decision's own group, and the group it recommends, are checked before it is followed.
+  assert.equal(stale.plans[i].groups[1]?.reviewed,true,'the stale-receipt deck has no admitted group 1');
+  const decisionAt=(pi,gi,nextMode,nextStep)=>{const d={...decision,pi,gi,nextMode,nextStep};
+    return {...base,active:d,bookmarks:{[pi]:d}};};
+  for(const [gi,mode,step] of [[0,'group',0],[0,'group',1],[0,'study',1],[1,'group',0]])
+    refused(open({deck,progress:decisionAt(i,gi,mode,step)}),'decision of group '+gi+' recommending '+mode+' '+step);
+  const lineage=data=>({...data,lineage:[{version:'feedc0defeedc0de',plans:reversed}]});
+  for(const [mode,step] of [['group',0],['study',1]])
+    refused(open({deck,progress:decisionAt(old,0,mode,step),key:'slovak-paths-feedc0defeedc0de',lessons:lineage}),
+      'migrated decision recommending '+mode+' '+step);
+  // The migrated history does not fit in storage: the refusal and the save-failure warning are both shown.
+  {
+    const unsaved=at(old);
+    unsaved.events=Array.from({length:100},(_,k)=>({type:'presented',time:'2026-12-01T00:00:00.000Z',pi:old,gi:0,item:ids[k%ids.length]}));
+    const p=open({deck,progress:unsaved,key:'slovak-paths-feedc0defeedc0de',lessons:lineage,limit:1000});
+    refused(p,'migrated, unsaved');
+    assert.deepEqual(p.warning(),{text:'History could not be saved. Use Export learning history.',hidden:false});
+  }
+  const refusedFromWordPage=(p,label)=>{
+    p.click('otvoriť');
+    p.click('Continue learning');
+    assert.ok(p.text().includes('Preparation · expression 1 of'),label+': '+p.text().slice(0,200));
+    assert.equal(p.notice(),'Independent group review is pending. Preparation is available.',label);
+    for(const shown of ['Listening assessment','Play prompt','Prepare the assessment question'])
+      assert.ok(!p.text().includes(shown),label+' shows '+shown);
+  };
+  refusedFromWordPage(open({deck,progress:decisionAt(i,0,'group',0)}),'word overview');
+  {
+    const p=open({progress:decisionAt(i,0,'group',1)});
+    p.click('Continue learning: otvoriť');
+    assert.match(p.text(),/Listening assessment|Prepare the assessment question/);
+  }
   const control=open({progress:at(i)});
   control.click('Continue learning: otvoriť');
   assert.ok(control.text().includes('Listening assessment'),control.text().slice(0,200));
@@ -224,6 +269,51 @@ const lookup=async(p,word)=>{p.input().value=word;await p.click('Look up word');
     assert.ok(!p.text().includes('not described'));
   }
   console.log('Plain-English analyses from the bundled sample and the database passed.');
+  // (h) History carried over when browser storage cannot hold it.
+  {
+    const identity=env0.window.LESSONS.identity||[];
+    const reversed=[...identity].reverse(),old=identity.length-1-otvorit,lineage='slovak-paths-feedc0defeedc0de';
+    const inject=change=>data=>({...data,lineage:[{version:'feedc0defeedc0de',plans:change(reversed)}]});
+    const presented=Array.from({length:100},(_,k)=>({type:'presented',time:'2026-12-01T00:00:00.000Z',pi:old,gi:0,item:items[k%items.length]}));
+    const big={...base,rounds:{[old+'/0']:{number:1,remaining:items.slice(1)}},active:{pi:old,mode:'study',step:1},events:presented};
+    assert.ok(JSON.stringify(big).length>1000);assert.ok(JSON.stringify(base).length<500);
+    const failure={text:'History could not be saved. Use Export learning history.',hidden:false};
+    const current='slovak-paths-'+env0.window.LESSONS.progressVersion;
+    for(const limit of [1000,0]){
+      const label='limit '+limit;
+      const p=open({progress:big,key:lineage,lessons:inject(x=>x),limit});
+      assert.equal(p.heading(),'Vocabulary',label);
+      assert.ok(p.find('Continue learning: otvoriť'),label+': no Continue learning: otvoriť');
+      assert.deepEqual(p.warning(),failure,label);
+      assert.equal(p.storage.getItem(current),null,label);
+      assert.equal(p.storage.getItem(lineage),JSON.stringify(big),label);
+      const exported=await p.exported();
+      assert.equal(exported.events.length,100,label);
+      assert.ok(exported.events.every(e=>e.pi===otvorit),label);
+      p.click('Continue learning: otvoriť');
+      assert.match(p.text(),/expression 2 of/,label);
+      assert.equal(p.notice(),'',label);
+      assert.deepEqual(p.warning(),failure,label);
+      p.click('My vocabulary');
+      assert.ok(p.input(),label);
+      await lookup(p,'otvorili');
+      assert.deepEqual(p.warning(),failure,label);
+      const r=open({store:p.storage,lessons:inject(x=>x)});
+      assert.ok(r.find('Continue learning: otvoriť'),label+': reload');
+      assert.equal((await r.exported()).events.length,100,label);
+      assert.deepEqual(r.warning(),failure,label);
+      if(limit===0)continue;
+      p.storage.limit=Infinity;
+      r.click('Continue learning: otvoriť');
+      assert.deepEqual(r.warning(),{text:'',hidden:true},label+': recovered');
+      const saved=JSON.parse(p.storage.getItem(current));
+      assert.ok(saved.events.filter(e=>e.type==='presented' && e.pi===otvorit).length>=100,label);
+    }
+    const c=open({progress:big,key:lineage,lessons:inject(x=>x)});
+    assert.equal(JSON.parse(c.storage.getItem(current)).events.length,100);
+    assert.equal(c.warning().text,'');
+    console.log('History carried over when browser storage cannot hold it passed.');
+  }
   await publishedMaterial();
 })().catch(error=>{console.error(error);process.exitCode=1;});
 

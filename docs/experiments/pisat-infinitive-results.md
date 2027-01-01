@@ -17,9 +17,9 @@ Not produced, therefore:
 
 The shipped word overview shows no coverage rows for písať yet, and `word_smoke.py --only pisat-shipped` reports `skipped, no published material for písať`.
 
-**To produce the material**, rebuild the image (see builder/README.md, *Rebuilding the image*), check that `check_toolchain.py` prints `toolchain ok`, and follow S9 of the plan:
+**To produce the material**, rebuild the image (see builder/README.md, *Rebuilding the image*), check that `check_toolchain.py` prints `toolchain ok`, and follow S23 of the plan, which is S9's procedure with integer timeouts:
 1. the startup measurement;
-2. one `author-form … --sense N --request-timeout T --deadline-seconds 1140` per meaning, repeated until its report shows `deferred: false`;
+2. one `author-form … --sense N --request-timeout T --deadline-seconds 1140` per meaning, repeated until its report shows `deferred: false`, where T is the integer given under *Request durations* below;
 3. `timeout 1170 builder/vocab author-form písať písať VIe+ --replay-only --deadline-seconds 1140 --publish builder/demo/listening-paths`, repeated while `renderDeferred` is true.
 
 ## Measurements on the real sources
@@ -42,8 +42,8 @@ The shipped word overview shows no coverage rows for písať yet, and `word_smok
   | 5 | 37 | 7 | 27 |
 
   The closeness-0 sentences include treebank sentences, which carry no meaning label. Whether one of them carries a given meaning is the drafter's statement and the assessors' judgment.
-- **Startup overhead O.** `author-form písať písať VIe+ --sense 3 --request-timeout 1140 --deadline-seconds 1140` exited 0 after **47.9 s**. It started no request (`deferred: true`, `requests.total: 0`). O covers reading the senses file, two passes over the morphology database and the three treebank splits, plus the report. With R = 1140 − 2·O ≈ 1044 s.
-- **Request durations.** Not measured, for either provider, because of the blocker. T is therefore undetermined. Per the plan it would be min(R, 3 × the slowest measured request), or R if no request is measured.
+- **Startup overhead O.** `author-form písať písať VIe+ --sense 3 --request-timeout 1140 --deadline-seconds 1140` exited 0 after **47.9 s**. It started no request (`deferred: true`, `requests.total: 0`). O covers reading the senses file, two passes over the morphology database and the three treebank splits, plus the report. R = floor(1140 − 2·O) = 1044 s.
+- **Request durations.** Not measured, for either provider, because of the blocker. T is therefore undetermined. T = min(R, ceil(3 × the largest measured duration)), and T = R when no request was measured; `--request-timeout` accepts only an integer. An R below 1 would be a blocker, because no request could then start within the deadline.
 - **Regulus.** One real synthesis of *písať* took 18.7 s (normal), 14.5 s (slow) and 14.6 s (slow with pauses) on this machine, including loading the model. Publishing a few dozen texts at three speeds will take several 1140 s commands. The render budget defers and resumes from the cache, so the loop ends.
 
 ## Assumptions for the owner to overrule
@@ -82,12 +82,20 @@ The Codex blocker still held on 1 Jan 2027: `check_toolchain.py` again printed `
 
 The Codex blocker still held on 1 Jan 2027 after these corrections: `check_toolchain.py` printed `executable not found: codex`, so no request was sent and the shipped deck still holds no písať material.
 
+## Corrections after the third work review
+
+- **Saved decisions checked before they are followed.** Continue learning checks a saved decision's own group, and the group it recommends, before following it. A refused resumption opens the plan's preparation with the notice that review is pending.
+- **Carried-over history kept when storage is full.** A failed save of migrated history keeps it for the visit and leaves the earlier revision's key to be migrated again. The save-failure warning has its own line on the page, which no other notice replaces, until a save succeeds.
+- **Integer timeouts in the instructions.** The instructions for producing the material follow S23's integer R and T.
+
+The Codex blocker still held on 1 Jan 2027 after these corrections: `check_toolchain.py` printed `executable not found: codex`, so no request was sent and the shipped deck still holds no písať material.
+
 ## Checks run
 
 Every check ran with fakes; none established linguistic quality. All passed:
 - focused unit tests: `paradigm_inventory`, `web_cache`, `coverage_report`, `assessments`, `agent_boundary`, `draft_gates`, `regulus_render`, `voice_preview`, `authoring`, `receipt_identity`, `paths`, `visual_practice` and `words`;
 - `policy-browser.cjs`, and `player-browser.cjs` against both the shipped deck and a fake-published copy;
-- the `word_smoke.py` scenarios `otvorit`, `pisat-lookup`, `pisat-infinitive` (at 1280 and 375 px) and `pisat-shipped` (skipped, as above);
+- the `word_smoke.py` scenarios `otvorit`, `pisat-lookup`, `pisat-infinitive` (at 1280 and 375 px), `progress-kept`, `legacy-progress-kept`, `history-unsaved` (at 1280 and 375 px) and `pisat-shipped` (skipped, as above);
 - the S8 integration check: a fresh fake-published deck, a `--replay-only` republish with `requests.total == 0` and `renderDeferred: false`, and a byte-identical deck afterwards.
 
 `builder/tests/authoring.py` now takes about five minutes, because its publishing scenarios render audio through ffmpeg.

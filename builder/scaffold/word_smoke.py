@@ -222,19 +222,70 @@ def legacy_progress_kept(d,deck,tmp,given=False):
     assert 'expression 2 of' in page.view(),page.view()
     print('legacy-progress-kept: history stored only under the legacy key resumed after publication passed.')
 
+FULL_STORAGE="""(()=>{const original=Storage.prototype.setItem;
+Storage.prototype.setItem=function(key,value){
+  if(String(value).length>1000)throw new DOMException('full','QuotaExceededError');
+  return original.call(this,key,value);};})();"""
+
+def history_unsaved(d,deck,tmp,given=False):
+    """History carried over from the previous revision that the browser cannot store stays for the visit, with a warning."""
+    if not given:
+        deck=Path(tmp)/'pisat-one'
+        subprocess.run([sys.executable,str(root/'tests/fixtures/publish_deck.py'),str(deck),'--sense','3'],
+                       check=True,stdout=subprocess.DEVNULL)
+        print('history-unsaved: fake-published deck')
+    page=Page(d)
+    d.get((deck/'index.html').as_uri())
+    d.execute_script('localStorage.clear();')
+    data=lessons(d)
+    assert data.get('lineage'),'the published bundle has no lineage'
+    previous=data['lineage'][0]
+    name=next(p['name'] for p in data['plans'] if p.get('vocabulary',{}).get('lemma')=='otvoriť')
+    pi=[x['name'] for x in previous['plans']].index(name)
+    items=[x['id'] for x in next(p for p in data['plans'] if p['name']==name)['groups'][0]['items']]
+    mark=dict(pi=pi,mode='study',step=1)
+    events=[dict(type='presented',time='2026-12-01T00:00:00.000Z',pi=pi,gi=0,item=items[k%len(items)]) for k in range(100)]
+    history=json.dumps(dict(events=events,rounds={},assisted=[],speed='normal',pause=3,threshold=2,seenSources=[],
+                            active=None,bookmarks={str(pi):mark}),ensure_ascii=False)
+    lineage,current='slovak-paths-'+previous['version'],'slovak-paths-'+data['progressVersion']
+    d.execute_script('localStorage.setItem(arguments[0],arguments[1]);',lineage,history)
+    assert len(d.execute_script('return localStorage.getItem(arguments[0])',lineage))>1000
+    script=d.execute_cdp_cmd('Page.addScriptToEvaluateOnNewDocument',{'source':FULL_STORAGE})['identifier']
+    try:
+        d.refresh()
+        warning=d.find_element(By.ID,'history-warning')
+        text='History could not be saved. Use Export learning history.'
+        assert warning.is_displayed() and warning.text==text,(warning.is_displayed(),warning.text)
+        assert d.find_elements(By.XPATH,"//button[@aria-label='Continue learning: otvoriť']"),\
+            'the vocabulary home offers no Continue learning: otvoriť'
+        d.find_element(By.XPATH,"//button[@aria-label='Continue learning: otvoriť']").click()
+        assert 'expression 2 of' in page.view(),page.view()
+        assert warning.is_displayed() and warning.text==text
+        assert d.execute_script('return localStorage.getItem(arguments[0])',current) is None
+        assert d.execute_script('return localStorage.getItem(arguments[0])',lineage)==history
+        for width in (1280,375):
+            d.set_window_size(width,900)
+            right,inner,scroll=d.execute_script('''const r=document.getElementById('history-warning').getBoundingClientRect();
+                return [r.left>=0?r.right:-1,innerWidth,document.documentElement.scrollWidth];''')
+            assert 0<=right<=inner,(width,right,inner)
+            assert scroll<=inner,(width,scroll,inner)
+    finally:
+        d.execute_cdp_cmd('Page.removeScriptToEvaluateOnNewDocument',{'identifier':script})
+    print('history-unsaved: carried-over history kept for the visit with its save-failure warning, at 1280 and 375 px, passed.')
+
 SCENARIOS={'otvorit':otvorit,'pisat-lookup':pisat_lookup,'pisat-infinitive':pisat_infinitive,'pisat-shipped':pisat_shipped,
-           'progress-kept':progress_kept,'legacy-progress-kept':legacy_progress_kept}
+           'progress-kept':progress_kept,'legacy-progress-kept':legacy_progress_kept,'history-unsaved':history_unsaved}
 
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--deck',type=Path,help='the built deck to open (default: the shipped deck; pisat-infinitive, progress-kept and legacy-progress-kept build their own)')
+    parser.add_argument('--deck',type=Path,help='the built deck to open (default: the shipped deck; pisat-infinitive, progress-kept, legacy-progress-kept and history-unsaved build their own)')
     parser.add_argument('--only',choices=sorted(SCENARIOS),help='run one scenario; all run without it')
     args=parser.parse_args(argv)
     for name,scenario in SCENARIOS.items():
         if args.only and name!=args.only:continue
         with tempfile.TemporaryDirectory() as tmp, browser(tmp) as d:
             deck=(args.deck or SHIPPED).resolve()
-            if scenario in (pisat_infinitive,progress_kept,legacy_progress_kept):scenario(d,deck,tmp,given=args.deck is not None)
+            if scenario in (pisat_infinitive,progress_kept,legacy_progress_kept,history_unsaved):scenario(d,deck,tmp,given=args.deck is not None)
             else:scenario(d,deck,tmp)
 
 if __name__=='__main__':main()

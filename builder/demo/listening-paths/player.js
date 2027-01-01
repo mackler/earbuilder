@@ -191,25 +191,36 @@ function admits(plans,state){
   if(!state || typeof state!=='object' || !Number.isInteger(state.pi) || !GROUP_MODES.includes(state.mode))return true;
   return plans[state.pi]?.groups?.[state.gi]?.reviewed===true;
 }
-if (typeof module !== 'undefined') module.exports = {assessRound,seenCounterexamples,typedResult,coverage,coverageLine,cueFor,resumption,latestBookmark,describeTag,migrateHistory,admits};
+// What Continue learning opens, once review admission is checked: a saved state review no longer admits,
+// or one whose recommendation leads into a group review does not admit, is refused.
+function admittedResumption(plans,saved){
+  if(!admits(plans,saved))return {kind:'refused',pi:saved.pi};
+  const next=resumption(saved);
+  if(['group','question','task'].includes(next.kind) && plans[next.pi]?.groups?.[next.gi]?.reviewed!==true)return {kind:'refused',pi:next.pi};
+  return next;
+}
+if (typeof module !== 'undefined') module.exports = {assessRound,seenCounterexamples,typedResult,coverage,coverageLine,cueFor,resumption,latestBookmark,describeTag,migrateHistory,admits,admittedResumption};
 if (typeof window !== 'undefined') start(window.LESSONS);
 function start(data) {
   const {plans,policy}=data, storage='slovak-paths-'+(data.progressVersion||data.version);
   const $=id=>document.getElementById(id), view=$('view'), notice=$('notice');
+  const warning=$('history-warning');
   const init={events:[], rounds:{}, active:null, assisted:[], speed:'normal',pause:data.pause,threshold:2,seenSources:[]};
-  let db;
+  let db, carried=null;
   // The current key, else the legacy priorVersion key, else the first earlier revision that holds history,
-  // migrated by plan and group identity and saved under the current key at once; else a first visit.
+  // migrated by plan and group identity; else a first visit. Loading only reads: carried-over history is
+  // saved under the current key at once below, and stays for the visit if storage cannot hold it.
   function earlier(){
     for(const entry of data.lineage||[]){
       let old=null;
       try{old=JSON.parse(localStorage.getItem('slovak-paths-'+entry.version));}catch{old=null;}
-      if(old){const migrated=migrateHistory(old,entry.plans,data.identity||[]);localStorage.setItem(storage,JSON.stringify(migrated));return migrated;}
+      if(old)return migrateHistory(old,entry.plans,data.identity||[]);
     }
     return null;
   }
-  try { db=JSON.parse(localStorage.getItem(storage)) || (data.priorVersion && JSON.parse(localStorage.getItem('slovak-paths-'+data.priorVersion))) || earlier() || init; }
+  try { db=JSON.parse(localStorage.getItem(storage)) || (data.priorVersion && JSON.parse(localStorage.getItem('slovak-paths-'+data.priorVersion))) || (carried=earlier()) || init; }
   catch(e){notice.textContent='Browser history is unavailable. Export your history before closing.';db=init;}
+  if(carried)save();
   const libraryKey='slovak-personal-words-v1';
   try{
     const library=JSON.parse(localStorage.getItem(libraryKey));
@@ -269,7 +280,7 @@ function start(data) {
     refresh();return refresh;
   }
   let sound=null, playback=0, replayStudy=null;
-  function save(){try{localStorage.setItem(storage,JSON.stringify(db));}catch(e){notice.textContent='History could not be saved. Use Export learning history.';}}
+  function save(){try{localStorage.setItem(storage,JSON.stringify(db));warning.hidden=true;warning.textContent='';}catch(e){warning.textContent='History could not be saved. Use Export learning history.';warning.hidden=false;}}
   function log(type,extra={}){
     const p=plans[db.active?.pi],v=p?.vocabulary;
     db.events.push({type,time:new Date().toISOString(),...(v?{lemma:v.lemma,sense:v.sense,form:v.form,features:v.tag}:{}),...db.active,...extra});save();
@@ -360,8 +371,9 @@ function start(data) {
   function resume(i){
     const saved=db.bookmarks?.[i];
     if(!saved||!voiceAvailable(i))return;
-    const next=resumption(saved);
+    const next=admittedResumption(plans,saved);
     switch(next.kind){
+      case 'refused':refuse(next.pi);return;
       case 'study':study(next.pi,next.step,'resumed');return;
       case 'group':openGroup(next.pi,next.gi,'resumed');return;
       case 'question':db.active={pi:next.pi,gi:next.gi,mode:'question-study',part:0};save();draw();return;
@@ -585,12 +597,16 @@ function start(data) {
       button('Return to preparation',()=>study(a.pi));button('Word overview',()=>overview(targets[a.pi].lemma,targets[a.pi].form,targets[a.pi].tag));button('Inspect progress',history);return;
     }
 
+  // A state review does not admit opens its plan's preparation at step 0, with the notice that review is pending.
+  function refuse(pi){
+    db.active={pi,mode:'study',step:0};save();draw();
+    notice.textContent='Independent group review is pending. Preparation is available.';
+  }
   function draw(){
     if(!db.active){home();return;}
     if(!admits(plans,db.active)){
       // Restored bookmarks, migrated histories and saved steps all arrive here: preparation stays available.
-      db.active={pi:db.active.pi,mode:'study',step:0};save();draw();
-      notice.textContent='Independent group review is pending. Preparation is available.';return;
+      refuse(db.active.pi);return;
     }
     clear();
     const a=db.active,p=plans[a.pi];

@@ -222,3 +222,34 @@ console.log('Tag descriptions passed for '+verbs.length+' verbal and '+nominal.l
   assert.equal(admits(plans,null),true);
   console.log('Review admission of saved states passed.');
 }
+
+// Continue learning checks a saved decision's own group, and the group it recommends, before following it.
+{
+  const {admittedResumption,resumption}=require('../scaffold/player.js');
+  const plans=[{groups:[{reviewed:false},{reviewed:true}]}];
+  const decision=(gi,nextMode,nextStep,extra={})=>({pi:0,gi,item:'a',mode:'decision',answer:'Áno.',result:'Good',
+    feedback:'Correct.',reason:'',nextMode,nextStep,nextLabel:'Next',...extra});
+  const refused={kind:'refused',pi:0};
+  for(const [gi,mode,step,extra] of [[0,'group',0],[0,'group',1],[0,'study',1],
+    [1,'group',0],[1,'question',0],[1,'task',0,{taskId:'property'}]])
+    assert.deepEqual(admittedResumption(plans,decision(gi,mode,step,extra)),refused,[gi,mode,step].join(' '));
+  assert.deepEqual(admittedResumption(plans,{pi:0,gi:0,mode:'assessment',round:1,item:'a'}),refused,'assessment');
+  const controls=[decision(1,'group',1),decision(1,'study',2),{pi:0,mode:'study',step:1},
+    {pi:0,mode:'matching',order:[3,1,0,2],index:0,options:[0,1],heard:true,choice:0}];
+  for(const saved of controls)assert.deepEqual(admittedResumption(plans,saved),resumption(saved),JSON.stringify(saved));
+  assert.deepEqual(admittedResumption(plans,decision(1,'group',1)),{kind:'group',pi:0,gi:1});
+  assert.deepEqual(admittedResumption(plans,decision(1,'study',2)),{kind:'study',pi:0,step:2});
+  console.log('Resumption checked against review admission passed.');
+}
+
+// The player writes the save-failure warning only through save(): every line naming it has one of two allowed forms.
+{
+  const allowed=[
+    "const warning=$('history-warning');",
+    "function save(){try{localStorage.setItem(storage,JSON.stringify(db));warning.hidden=true;warning.textContent='';}catch(e){warning.textContent='History could not be saved. Use Export learning history.';warning.hidden=false;}}"];
+  const scope=fs.readFileSync(path.join(__dirname,'../scaffold/player.js'),'utf8').split('\n').filter(line=>/warn/i.test(line)).map(line=>line.trim());
+  assert.equal(scope.length,2,'lines naming the warning: '+JSON.stringify(scope));
+  for(const line of scope)assert.ok(allowed.includes(line),'a line naming the warning outside its allowed forms: '+line);
+  assert.deepEqual([...new Set(scope)].sort(),[...allowed].sort());
+  console.log('The save-failure warning written only by save() passed.');
+}
