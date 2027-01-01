@@ -338,7 +338,11 @@ class Publish(unittest.TestCase):
                 self.assertEqual(voice['speeds'][speed]['assets'][text],file,(text,speed))
         for key,value in base_voice['full'].items():
             self.assertTrue((media/key).is_file(),key);self.assertTrue((media/value).is_file(),value)
-        self.assertEqual(data['coverage']['písať'],r['coverage'])
+        # The deck holds every row of the report, and completes the word's other analyses and meanings.
+        deck_coverage=data['coverage']['písať']
+        for row in r['coverage']['rows']:self.assertIn(row,deck_coverage['rows'])
+        self.assertEqual([u['form'] for u in deck_coverage['units']],['písať','píše','píšu'])
+        self.assertEqual(len(deck_coverage['rows']),len(deck_coverage['senses'])*3)
         before=snapshot(self.deck)
         again=self.published()
         self.assertFalse(again['renderDeferred'])
@@ -404,7 +408,7 @@ class Publish(unittest.TestCase):
         r=self.published('--sense','3','--replay-only')
         self.assertFalse(r['renderDeferred'])
         def row():
-            return next(x for x in bundle(self.deck)['coverage']['písať']['rows'] if x['sense']=='manual:písať:3')
+            return next(x for x in bundle(self.deck)['coverage']['písať']['rows'] if (x['sense'],x['form'],x['tag'])==('manual:písať:3','písať','VIe+'))
         self.assertEqual(row()['status'],'awaiting-review')
         self.assertIn('exit 1',row()['reason'])
         self.assertNotIn('deferred: request budget',row()['reason'])
@@ -449,7 +453,7 @@ class Publish(unittest.TestCase):
         third=self.published('--sense','3','--replay-only')
         self.assertFalse(third['renderDeferred'])
         check(third)
-        row=next(x for x in bundle(self.deck)['coverage']['písať']['rows'] if x['sense']=='manual:písať:3')
+        row=next(x for x in bundle(self.deck)['coverage']['písať']['rows'] if (x['sense'],x['form'],x['tag'])==('manual:písať:3','písať','VIe+'))
         self.assertEqual(row['status'],'awaiting-review')
         self.assertIn('assessor 2: deferred: request budget',row['reason'])
         self.assertNotIn('assessor 2: assessor 1',row['reason'])
@@ -499,7 +503,7 @@ class Publish(unittest.TestCase):
         r=self.published('--sense','2','--sense','3','--replay-only')
         self.assertFalse(r['renderDeferred'])
         self.assertEqual([p['name'] for p in self.pisat_plans()],['písať · písať · 3'])
-        row=next(x for x in bundle(self.deck)['coverage']['písať']['rows'] if x['sense']=='manual:písať:2')
+        row=next(x for x in bundle(self.deck)['coverage']['písať']['rows'] if (x['sense'],x['form'],x['tag'])==('manual:písať:2','písať','VIe+'))
         self.assertEqual(row['status'],'uncovered')
         self.assertTrue(row['reason'].startswith('drafting incomplete: exit 1'),row['reason'])
         self.assertEqual([u['sense'] for u in r['unfinished']],['2'])

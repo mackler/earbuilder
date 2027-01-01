@@ -169,4 +169,15 @@ class ExhaustionSurvivesRerun(unittest.TestCase):
         self.assertEqual(fc.group_status('short',second).status,'exhausted')
         self.assertEqual(agents.ledger(second.calls)['total'],0)
 
+class PlaceholderRow(unittest.TestCase):
+    def test_equals_not_attempted_row(self):
+        from paradigm import Unit
+        tags=('VLesai+','VLescm+')
+        self.assertEqual(fc.placeholder_row(S1.id,'písal','VLescm+',tags),
+                         fc.row(S1,Unit('písal',tags),'VLescm+',fc.NOT_ATTEMPTED))
+    def test_single_analysis(self):
+        from paradigm import Unit
+        self.assertEqual(fc.placeholder_row(S2.id,'písať','VIe+',('VIe+',)),
+                         fc.row(S2,Unit('písať',('VIe+',)),'VIe+',fc.NOT_ATTEMPTED))
+
 if __name__=='__main__':unittest.main()

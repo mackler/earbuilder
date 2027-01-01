@@ -571,10 +571,20 @@ async function publishedCoverage(){
     const coverage=open().data.coverage['písať'],senses=coverage.senses;
     const cells=[...new Map(coverage.rows.map(r=>[JSON.stringify([r.form,r.tag]),[r.form,r.tag]])).values()];
     assert.ok(cells.length,'no coverage rows of písať');
+    // Publication stores the word's forms in word order and completes a row for every analysis and meaning.
+    assert.ok(Array.isArray(coverage.units),'the deck stores no units of písať');
+    const unitForms=new Set(coverage.units.map(u=>u.form));
+    for(const r of coverage.rows)assert.ok(unitForms.has(r.form),'no unit for '+r.form);
+    const count=new Map();
+    for(const r of coverage.rows){const k=JSON.stringify([r.sense,r.form,r.tag]);count.set(k,(count.get(k)||0)+1);}
+    for(const u of coverage.units)for(const t of u.tags)for(const s of senses)
+      assert.equal(count.get(JSON.stringify([s.id,u.form,t])),1,'rows of '+[s.id,u.form,t].join(' '));
     for(const [form,tag] of cells){
+      const rows=Array.from(coverage.rows.filter(r=>r.form===form && r.tag===tag));
+      // A saved form report agrees with the deck for every meaning it holds.
       const reportFile=page+'.store/reports/písať-'+form+'-'+tag+'.json';
-      const rows=fs.existsSync(reportFile)?JSON.parse(fs.readFileSync(reportFile,'utf8')).coverage.rows.filter(r=>r.tag===tag):
-        Array.from(coverage.rows.filter(r=>r.form===form && r.tag===tag));
+      if(fs.existsSync(reportFile))for(const own of JSON.parse(fs.readFileSync(reportFile,'utf8')).coverage.rows.filter(r=>r.tag===tag))
+        assert.equal(rows.find(r=>r.sense===own.sense)?.status,own.status,form+' '+tag+' '+own.sense+': the report and the deck');
       const p=open();p.click('písať');pick(p,form,tag);
       const shown=coverageShown(p);
       assert.equal(shown.length,rows.length,form+' '+tag);

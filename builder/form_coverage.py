@@ -75,10 +75,20 @@ def material(outcome):
                 admittedLevels=list(outcome.admitted_levels))
 
 
-def row(sense, unit, tag, outcome):
-    return dict(sense=sense.id, form=unit.spelling, tag=tag, status=STATUS[type(outcome)],
-                reason=one_line(reasons_of(outcome)), sharedWith=[t for t in unit.tags if t != tag],
+def analysis_row(sense_id, form, tag, tags, outcome):
+    """The row of the analysis tag of the unit form with tags, carrying outcome: the one shape of every row."""
+    return dict(sense=sense_id, form=form, tag=tag, status=STATUS[type(outcome)],
+                reason=one_line(reasons_of(outcome)), sharedWith=[t for t in tags if t != tag],
                 **material(outcome))
+
+
+def row(sense, unit, tag, outcome):
+    return analysis_row(sense.id, unit.spelling, tag, unit.tags, outcome)
+
+
+def placeholder_row(sense_id, form, tag, tags):
+    """The row of an analysis never attempted: what row() gives for a unit of tags with NOT_ATTEMPTED."""
+    return analysis_row(sense_id, form, tag, tags, NOT_ATTEMPTED)
 
 
 def report(paradigm, senses, outcomes, edition):

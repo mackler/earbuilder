@@ -33,7 +33,7 @@ def run(a, state, home, clock=time.monotonic):
     results = reduce(lambda earlier, form: earlier + (author_form.author_unit(
         lexical, sentences, form[0], form[1], home, agent_budget, tuple(r.calls for r in earlier),
         row_tags=slices.slice_tags(form[0], a.slice)),), forms, ())
-    render_deferred = publish(a, home, results, render_budget) if a.publish else False
+    render_deferred = publish(a, home, lexical, results, render_budget) if a.publish else False
     reports = tuple(author_form.form_report(lexical, r, render_deferred, r.unit.spelling) for r in results)
     for report in reports:
         author_form.save_report(home, report)
@@ -45,8 +45,9 @@ def run(a, state, home, clock=time.monotonic):
 
 
 
-def publish(a, home, results, render_budget):
+def publish(a, home, lexical, results, render_budget):
     """One staged publication of every form's plans, admitted receipts and coverage rows; whether it was deferred."""
-    coverage = dict(results[0].coverage, rows=[row for r in results for row in r.coverage['rows']])
+    coverage = author_form.publication_coverage(
+        lexical, dict(results[0].coverage, rows=[row for r in results for row in r.coverage['rows']]))
     done = tuple(m for r in results for m in r.done)
     return author_form.publish(a, home, done, coverage, render_budget)['renderDeferred']

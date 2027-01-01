@@ -123,6 +123,36 @@ def merged_coverage(existing, lemma, coverage):
                                          rows=sorted(rows, key=lambda r: rank.get(r['sense'], len(rank))))})
 
 
+def completed_coverage(entries, lemma):
+    """coverage.json with the lemma's entry completed: a row for every unit, tag and meaning it lists.
+
+    Every existing row stays identical. A missing analysis takes the outcome of a row of the same meaning and
+    form whose tag or sharedWith names it, with its own tag and sharedWith, as merged_coverage's refresh does;
+    else it is form_coverage.placeholder_row. The rows are in one order, whatever order the merge gave them, so
+    that a repeated publication writes the same file: meaning, unit and tag order, then every row outside those
+    analyses in its order. An entry without units, and other lemmas, are kept.
+    O(R·T + S·Σ_u T_u²) for R rows, T the largest tag count, S meanings and T_u the tags of unit u."""
+    import form_coverage
+    entry = entries.get(lemma)
+    if not entry or 'units' not in entry:
+        return entries
+    rows = entry.get('rows', [])
+    present = {coverage_key(r): r for r in rows}
+    models = {}
+    for r in rows:
+        for t in [r['tag'], *r['sharedWith']]:
+            models.setdefault((r['sense'], r['form'], t), r)
+
+    def missing(sense, unit, tag):
+        own = dict(tag=tag, sharedWith=[t for t in unit['tags'] if t != tag])
+        model = models.get((sense, unit['form'], tag))
+        return dict(model, **own) if model else form_coverage.placeholder_row(sense, unit['form'], tag, unit['tags'])
+    grid = [(s['id'], u, t) for s in entry.get('senses', []) for u in entry['units'] for t in u['tags']]
+    keys = {(sense, u['form'], t) for sense, u, t in grid}
+    completed = [present.get((sense, u['form'], t)) or missing(sense, u, t) for sense, u, t in grid]
+    return dict(entries, **{lemma: dict(entry, rows=completed + [r for r in rows if coverage_key(r) not in keys])})
+
+
 # The fields of a coverage row that describe its own analysis; the rest are the outcome its unit shares.
 OWN_FIELDS = ('tag', 'sharedWith')
 
@@ -219,7 +249,8 @@ def locked_publish(deck, store, lemma, plans, receipts, coverage, python, voice,
         write(staging / 'sequences.json', sequences)
         write(staging / 'reviews.json', reviews)
         write(staging / 'audio.json', audio)
-        write(staging / 'coverage.json', merged_coverage(read(deck, 'coverage.json', {}), lemma, coverage))
+        write(staging / 'coverage.json',
+              completed_coverage(merged_coverage(read(deck, 'coverage.json', {}), lemma, coverage), lemma))
         finish(copy.deepcopy(sequences), staging, audio, PAUSE, reviews, bundle)
         commit(staging, deck)
         return Published(False)

@@ -282,4 +282,89 @@ class MergedCoverage(unittest.TestCase):
         self.assertEqual(sum(r['status']=='admitted' for r in rows),1500)
         self.assertEqual([r for r in rows if r['form']!='x'],others)
 
+def placeholder(sense,form,tag,tags):return row(sense,form,tag,tags,'uncovered',reason='not attempted')
+
+def with_units(entry,units):
+    """entry with the units list publication stores: [{form, tags, slice}] in word order."""
+    return dict(entry,units=[dict(form=f,tags=list(tags),slice='s') for f,tags in units])
+
+class CompletedCoverage(unittest.TestCase):
+    """completed_coverage: a row for every unit, tag and meaning of the lemma's entry, existing rows kept. Pure."""
+    UNITS=(('písať',('VIe+',)),('písal',('VLesai+','VLescm+')))
+    def entry(self,rows):return {'písať':with_units(coverage(('s1','s2'),rows),self.UNITS),'other':DECK['other']}
+    def keys(self,rows):return [key(r) for r in rows]
+
+    def test_placeholders_added(self):
+        admitted=row('s1','písať','VIe+',('VIe+',),'admitted',plan='písať · písať · 1')
+        got=publish.completed_coverage(self.entry([admitted]),'písať')['písať']['rows']
+        self.assertEqual(got[0],admitted)
+        expected=[placeholder(s,f,t,tags) for s in ('s1','s2') for f,tags in self.UNITS for t in tags if (s,f,t)!=key(admitted)]
+        self.assertEqual(got[1:],expected)
+        self.assertEqual(len(got),6)
+
+    def test_idempotent(self):
+        once=publish.completed_coverage(self.entry([row('s2','písal','VLesai+',self.UNITS[1][1],'admitted',plan='p')]),'písať')
+        self.assertEqual(publish.completed_coverage(once,'písať'),once)
+
+    def test_rows_outside_the_units_kept_last(self):
+        stale=row('s1','písala','VLesaf+',('VLesaf+',),'admitted',plan='p')
+        got=publish.completed_coverage(self.entry([stale]),'písať')['písať']['rows']
+        self.assertEqual(len(got),7)
+        self.assertEqual(got[-1],stale)
+
+    def test_other_entries_unchanged(self):
+        plain={'písať':coverage(('s1',),[row('s1','písať','VIe+',('VIe+',),'admitted',plan='p')]),'other':DECK['other']}
+        self.assertEqual(publish.completed_coverage(plain,'písať'),plain)
+        entries=self.entry([])
+        got=publish.completed_coverage(entries,'písať')
+        self.assertEqual(got['other'],DECK['other'])
+        self.assertEqual(len(got['písať']['rows']),6)
+
+    def test_property(self):
+        for seed in range(200):
+            rnd=random.Random(seed)
+            units=[('f%d'%i,tuple(sorted(rnd.sample(['T%d'%n for n in range(8)],rnd.randint(1,4))))) for i in range(rnd.randint(0,5))]
+            senses=['s%d'%n for n in range(1,rnd.randint(1,4)+1)]
+            rows=[row(s,f,t,tags,rnd.choice(STATUSES),plan=rnd.choice([None,'p1'])) for s in senses for f,tags in units
+                  for t in tags if rnd.random()<0.4]
+            entries={'písať':with_units(coverage(senses,rows),units)}
+            got=publish.completed_coverage(entries,'písať')['písať']['rows']
+            keys=self.keys(got)
+            self.assertEqual(len(keys),len(set(keys)),seed)
+            self.assertEqual(set(keys),{key(r) for r in rows}|{(s,f,t) for s in senses for f,tags in units for t in tags},seed)
+            for r in rows:self.assertIn(r,got,seed)
+            grid=[(s,f,t) for s in senses for f,tags in units for t in tags]
+            self.assertEqual(keys[:len(grid)],grid,seed)
+            shuffled=list(rows);rnd.shuffle(shuffled)
+            again=publish.completed_coverage({'písať':with_units(coverage(senses,shuffled),units)},'písať')['písať']['rows']
+            self.assertEqual(self.keys(again),keys,seed)
+
+    def test_shared_analyses_take_the_outcome(self):
+        tags=PISAL
+        only=row('s1','písal','VLescm+',tags,'admitted',plan='písať · písal · 1')
+        entries={'písať':with_units(coverage(('s1','s2'),[only]),[('písal',tags)])}
+        got={key(r):r for r in publish.completed_coverage(entries,'písať')['písať']['rows']}
+        self.assertEqual(len(got),12)
+        for t in tags:
+            r=got[('s1','písal',t)]
+            self.assertEqual({k:v for k,v in r.items() if k not in ('tag','sharedWith')},
+                             {k:v for k,v in only.items() if k not in ('tag','sharedWith')},t)
+            self.assertEqual((r['tag'],r['sharedWith']),(t,[x for x in tags if x!=t]),t)
+            self.assertEqual(got[('s2','písal',t)],placeholder('s2','písal',t,tags),t)
+
+    def test_large(self):
+        tags=tuple('T%02d'%n for n in range(20));senses=tuple('s%d'%n for n in range(1,6))
+        units=[('f%03d'%i,tags) for i in range(200)]
+        rows=[row('s1',f,tags[0],tags,'admitted',plan='p'+f) for i,(f,_) in enumerate(units) if i%2==0]
+        got=publish.completed_coverage({'písať':with_units(coverage(senses,rows),units)},'písať')['písať']['rows']
+        self.assertEqual(len(got),20000)
+        self.assertEqual(len(set(self.keys(got))),20000)
+        even={f for i,(f,_) in enumerate(units) if i%2==0}
+        for r in got:
+            if r['sense']=='s1' and r['form'] in even:
+                self.assertEqual((r['status'],r['plan']),('admitted','p'+r['form']))
+            else:
+                self.assertEqual(r,placeholder(r['sense'],r['form'],r['tag'],tags))
+                self.assertEqual(len(r['sharedWith']),19)
+
 if __name__=='__main__':unittest.main()

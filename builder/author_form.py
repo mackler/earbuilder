@@ -381,6 +381,17 @@ def author_unit(lexical, sentences, unit, tag, home, agent_budget, prior_calls=(
                       tuple(e for sense in chosen for e in set_aside(paradigm, unit, sense, sentences.imported)))
 
 
+def publication_coverage(lexical, coverage):
+    """The coverage a publication stores: the rows authored, every meaning of the senses file, the paradigm's
+    units in word order ({form, tags, slice}) and its out-of-scope forms. The deck completes the other rows."""
+    import word_report
+    return dict(coverage, senses=[dict(id=s.id, number=s.number, gloss=s.gloss) for s in lexical.senses],
+                units=[dict(form=w.unit.spelling, tags=list(w.unit.tags), slice=w.slice)
+                       for w in word_report.word_units(lexical.paradigm)],
+                outOfScope=[dict(form=o.form, tag=o.tag, headword=o.headword, reason=o.reason)
+                            for o in lexical.paradigm.out_of_scope])
+
+
 def form_report(lexical, result, render_deferred, form):
     """The authoring report of one form; form is the spelling the report carries."""
     return author_report.report(lexical.paradigm.lemma, form, result.tag, lexical.meta,
@@ -399,8 +410,8 @@ def run(a, state, home, clock=time.monotonic):
     sentences = sentence_inputs(a, state, lexical)
     agent_budget, render_budget = budgets(a, start, clock)
     result = author_unit(lexical, sentences, unit, a.tag, home, agent_budget)
-    published = (publish(a, home, result.done, result.coverage, render_budget) if a.publish
-                 else dict(renderDeferred=False))
+    published = (publish(a, home, result.done, publication_coverage(lexical, result.coverage), render_budget)
+                 if a.publish else dict(renderDeferred=False))
     report = form_report(lexical, result, published['renderDeferred'], a.form)
     save_report(home, report)
     return report

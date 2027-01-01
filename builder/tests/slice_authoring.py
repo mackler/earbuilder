@@ -265,7 +265,23 @@ class SlicePublish(unittest.TestCase):
 
     def test_infinitive_row_kept(self):
         self.assertIn(self.seeded,self.rows())
-        self.assertEqual({r['form'] for r in self.rows()},{'písať'}|set(ss.SPELLINGS))
+        self.assertEqual({r['form'] for r in self.rows()},{'písať','písal'}|set(ss.SPELLINGS))
+
+    def coverage(self):return self.read('coverage.json')['písať']
+
+    def test_units_in_word_order(self):
+        self.assertEqual([u['form'] for u in self.coverage().get('units',[])],['písať',*ss.SPELLINGS,'písal'])
+
+    def test_out_of_scope_published(self):
+        import paradigm
+        self.assertEqual(self.coverage()['outOfScope'],
+                         [dict(form='nepísať',tag='VIe-',headword='písať',reason=paradigm.NEGATION_REASON)])
+
+    def test_every_analysis_and_meaning_has_a_row(self):
+        keys={(r['sense'],r['form'],r['tag']) for r in self.rows()}
+        wanted={(sense.id,u['form'],t) for sense in sc.senses() for u in self.coverage().get('units',[]) for t in u['tags']}
+        self.assertTrue(wanted,'no units published')
+        self.assertLessEqual(wanted,keys)
 
     def test_plans_and_receipts(self):
         names=[p['name'] for p in self.read('sequences.json') if p.get('vocabulary',{}).get('lemma')=='písať']
@@ -315,11 +331,22 @@ class SharedCoverageRefresh(unittest.TestCase):
     def test_slice_published_awaiting(self):
         self.assertEqual(self.slice.returncode,0,self.slice.stderr)
         self.assertFalse(json.loads(self.slice.stdout)['renderDeferred'])
-        pisal=[r for r in self.after_slice if r['form']=='písal']
+        import form_coverage
+        authored={self.sense_id('1'),self.sense_id('2')}
+        pisal=[r for r in self.after_slice if r['form']=='písal' and r['sense'] in authored]
         self.assertEqual(len(pisal),12)
         self.assertEqual({r['status'] for r in pisal},{'awaiting-review'})
+        tags=ls.FORMS[0][1]
+        others=[r for r in self.after_slice if r['form']=='písal' and r['sense'] not in authored]
+        self.assertEqual(len(others),18)
+        for r in others:
+            self.assertEqual(r,form_coverage.placeholder_row(r['sense'],'písal',r['tag'],tags))
         self.assertIn(self.seeded,self.after_slice)
-        self.assertEqual(len(self.after_slice),13)
+        units={u['form']:u['tags'] for u in json.loads((self.deck/'coverage.json').read_text(encoding='utf-8'))['písať']['units']}
+        for r in self.after_slice:
+            if r in pisal or r==self.seeded:continue
+            self.assertEqual(r,form_coverage.placeholder_row(r['sense'],r['form'],r['tag'],tuple(units[r['form']])))
+        self.assertEqual(len(self.after_slice),len(sc.senses())*sum(len(t) for t in units.values()))
         self.assertLessEqual({'písať · písal · 1','písať · písal · 2'},self.after_slice_plans)
 
     def check_completion(self,done,number,before,after,tag):
@@ -352,6 +379,30 @@ class SharedCoverageRefresh(unittest.TestCase):
         for browser in (self.alternate_browser,self.representative_browser):
             self.assertEqual(browser.returncode,0,browser.stdout+browser.stderr)
             self.assertIn('Shared písať coverage of 2 plans in',browser.stdout)
+
+class FirstFormPublication(unittest.TestCase):
+    """A first publication of one analysis of písal: its other analyses take its outcome."""
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp=tempfile.TemporaryDirectory()
+        inputs=pd.prepare(Path(cls.tmp.name)/'deck',write_inputs=lambda d:ls.write_inputs(d,rows=ls.PISAL_ROWS))
+        cls.deck=inputs['out']
+        cls.done=ls.author_form(inputs['store'],inputs,'písal','VLescm+','--sense','1',*publish_options(inputs),
+                                env=pd.environment(inputs))
+    @classmethod
+    def tearDownClass(cls):cls.tmp.cleanup()
+
+    def test_shared_analyses_take_the_outcome(self):
+        self.assertEqual(self.done.returncode,0,self.done.stderr)
+        printed=next(r for r in json.loads(self.done.stdout)['coverage']['rows'] if r['tag']=='VLescm+')
+        sid=printed['sense']
+        rows=[r for r in json.loads((self.deck/'coverage.json').read_text(encoding='utf-8'))['písať']['rows']
+              if r['form']=='písal' and r['sense']==sid]
+        tags=ls.FORMS[0][1]
+        self.assertEqual(sorted(r['tag'] for r in rows),sorted(tags))
+        for r in rows:
+            self.assertEqual((r['status'],r['plan']),(printed['status'],printed['plan']),r['tag'])
+            self.assertEqual(r['sharedWith'],[t for t in tags if t!=r['tag']],r['tag'])
 
 class SliceDeferredRender(unittest.TestCase):
     def setUp(self):
