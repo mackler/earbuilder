@@ -83,6 +83,22 @@ The work review found six points to correct, and the plan added steps S12–S18 
   - `python3 builder/scaffold/audition_smoke.py`: exit 0 in 27 s;
   - `python3 builder/scaffold/word_smoke.py`: the first run ended after 24 s with exit 1. In its first scenario, `otvorit`, the browser's download of the 'Request learning material' file did not appear within the scenario's 5-second wait. No change of this run touches that path. `--only otvorit` then passed twice, in 54 s each. A second run of the whole script, every scenario including `pisat-word`, ended with exit 0 in 13 min 4 s.
 
+## Corrections after the second work review
+
+The second work review found two points to correct, and the plan added steps S22 and S23 for them. Each was committed on its own. The times are from this run, on 1 Jan 2027, with `VOCAB_CORE` set to the compiled core.
+
+- S22, test-only: each per-field refusal case of `parse_legacy_report` now asserts the field's name as well as its entry (`meanings[0]` with `number`, `gloss`, `status` or `reason`; `senses[0]` with `id` or `number`; `rows[0]` with `sense`). `tests/word_reporting.py WordReport.test_parse_legacy_report` passed; no case required a parser change.
+- S23, deck finalization brings coverage rows in line with the receipts that still admit their groups. `scaffold.package.finish`, used by `sequence-refresh` and every publication, now reconciles `coverage.json` with the groups' `reviewed` flags before bundling it, and rewrites the file only when it changes.
+  - Settled rule: a row of an authored plan is admitted only when the plan has groups and every group is reviewed. An admitted row whose plan is only partly admitted becomes waiting for review, not admitted, with the reason 'the review receipt no longer matches the material; two new assessments are needed' and the reviewed levels. This is how `form_coverage.outcome_of` writes such a row at authoring time, so a refresh of an unchanged, partly admitted plan keeps its authoring row. The player still lets the owner practise the admitted level. Other rows keep their status and reason; rows of hand-made plans and rows without a plan are untouched.
+  - The pure tests `tests/publishing.py ReconciledCoverage` (6 tests) first failed on their assertions against a stub that returned the coverage unchanged. The four `tests/receipt_identity.py CoverageFollowsReceipts` tests, through `sequence-refresh` and `publish.publish`, first failed at the simulated-browser scenario `receiptCoverage`, which found 'Admitted · ready to practise' for a plan no receipt admitted.
+  - One fixture of `test_rows_kept` was corrected before the code passed: its row of another lemma named a plan in the deck. Real plan names carry their lemma, so it now names its own plan.
+  - The step's checks passed after the change: `tests/publishing.py ReconciledCoverage Commit DeckWriterLocks PublishedCoverage` (15 tests, 11 s); `tests/receipt_identity.py` (13 tests, 61 s); `node tests/player-browser.cjs` on the shipped deck (exit 0, 8 s), which does not run `receiptCoverage`; `tests/authoring.py Publish.test_publication_and_idempotence` (103 s); and `tests/slice_authoring.py SlicePublish.test_republication_identical` (167 s). The last two together took longer than the step's 2-minute budget.
+- S25, final end-to-end run after the second corrections, on 1 Jan 2027. The shipped deck was first rebuilt with `sequence-refresh`, which left it unchanged. The shipped deck has no `coverage.json`, so S23's change writes none there. The scripts ran one at a time, with `timeout 1200` and `VOCAB_CORE` set:
+  - `python3 builder/scaffold/word_smoke.py`: exit 0 in 415 s, every scenario including `pisat-word`; `pisat-shipped` skipped itself because the shipped deck has no published písať material;
+  - `python3 builder/scaffold/browser_smoke.py`: exit 0 in 52 s;
+  - `python3 builder/scaffold/interface_smoke.py`: exit 0 in 52 s, at 390×844 and 1280×900;
+  - `python3 builder/scaffold/audition_smoke.py`: exit 0 in 15 s.
+
 ## Unresolved points for the owner
 
 - Whether the decision that nothing plays before review (Q1) should be recorded as an ADR. Decisions are documented outside Interloq.
