@@ -86,6 +86,7 @@ def role(item_id, group):
 
 
 def judgment_prompt(header, plan, group, mapping, answers):
+    from scaffold.package import audible_steps
     by_id = {item['id']: item for item in group['items']}
     data = dict(
         meaning=dict(lemma=plan['vocabulary']['lemma'], form=plan['form'], tags=[plan['vocabulary']['tag']] + plan['vocabulary']['sharedTags'],
@@ -97,7 +98,7 @@ def judgment_prompt(header, plan, group, mapping, answers):
                     yourAnswer=answers[alias])
                for alias in sorted(mapping)],
         source=plan['source'], setAside=plan['source'].get('basis', {}).get('setAside', []),
-        steps=[st['text'] for st in plan['steps']])
+        steps=audible_steps(plan))
     return fill('judge-v1.md', header, data)
 
 

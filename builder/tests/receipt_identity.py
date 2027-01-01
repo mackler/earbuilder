@@ -23,7 +23,7 @@ def preparation_change():
 
 def new_formula(plan,group):
     material=[review_id(plan,group),group['controlPurpose'],plan['vocabulary'],plan['source'].get('basis'),
-              [st['text'] for st in plan['steps']]]
+              [[st['text'],st['contrast']] for st in plan['steps']]]
     return sha256(json.dumps(material,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
 
 class Fake(unittest.TestCase):
@@ -64,6 +64,13 @@ class ReceiptIdentity(Fake):
         self.assertEqual(errors,())
         self.assertEqual(review_id(changed,changed['groups'][0]),review_id(self.plan,group))
         self.assertNotEqual(a.assessment_id(changed,changed['groups'][0]),a.assessment_id(self.plan,group))
+    def test_identity_covers_preparation_contrast(self):
+        changed=copy.deepcopy(self.plan);changed['steps'][1]['contrast']='Mama číta list'
+        group,cgroup=self.plan['groups'][0],changed['groups'][0]
+        self.assertEqual(review_id(changed,cgroup),review_id(self.plan,group))
+        self.assertNotEqual(a.assessment_id(changed,cgroup),a.assessment_id(self.plan,group))
+        self.assertNotEqual(package.assessment_id(changed,cgroup),package.assessment_id(self.plan,group))
+        self.assertFalse(receipt_admits(changed,cgroup,self.record))
     def test_stale_preparation_receipt(self):
         changed,errors=preparation_change()
         self.assertEqual(errors,())

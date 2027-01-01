@@ -131,10 +131,13 @@ def review_id(plan,group):
     if group.get('direction'):material.append(group['direction'])
     if group.get('otherControls'):material.append(group['otherControls'])
     return hashlib.sha256(json.dumps(material,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+def audible_steps(plan):
+    """Every preparation sentence the learner hears: each step's text and, under Hear contrast, its contrast."""
+    return [dict(text=st['text'],contrast=st['contrast']) for st in plan['steps']]
 def assessment_id(plan,group):
     """Identity of what an assessor judges: more than the receipt key review_id covers."""
     material=[review_id(plan,group),group['controlPurpose'],plan['vocabulary'],plan['source'].get('basis'),
-              [st['text'] for st in plan['steps']]]
+              [[st['text'],st['contrast']] for st in audible_steps(plan)]]
     return hashlib.sha256(json.dumps(material,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
 def receipt_admits(plan,group,record):
     """Whether a reviews.json receipt admits the group as it now stands; a legacy receipt has no assessmentId."""

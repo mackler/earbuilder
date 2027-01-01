@@ -9,6 +9,8 @@ practised word and serve its stated purpose. A semantic use of one word is legit
 Where the source basis is "modified" (ADR-008), judge whether the modified sentence is natural Slovak and keeps
 the meaning practised, and whether each edit is minimal. For each set-aside sentence, judge whether its stated
 reason is true of the sentence shown. Where your earlier answer differs from the key, decide which is right.
+The learner hears both the text and the contrast of every preparation step (`steps`). Judge each as natural
+Slovak, carrying the meaning practised or its contrast; a faulty step fails the group verdict.
 
 Verdicts are "pass", "fail" or "uncertain", each with a reason. Reply with exactly one JSON object in a
 ```json fence: {"items": {"<id>": {"verdict": …, "reason": …}, ...}, "group": {"verdict": …, "reason": …}}.

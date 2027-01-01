@@ -149,6 +149,31 @@ class Assessments(unittest.TestCase):
         self.assertIn('Pero dobre píše.',stdin)
         self.assertIn('different meaning: the pen writes well',stdin)
 
+    def judged_steps(self,plan):
+        import agents
+        group=plan['groups'][0]
+        mapping={'x%d'%i:item['id'] for i,item in enumerate(group['items'])}
+        prompt=a.judgment_prompt(agents.header('judgment','písať','short',1),plan,group,mapping,{k:'?' for k in mapping})
+        return prompt,a.reply_value(prompt)['steps']
+
+    def test_judgment_prompt_carries_contrasts(self):
+        prompt,steps=self.judged_steps(self.plan)
+        self.assertEqual(steps,[{'text':st['text'],'contrast':st['contrast']} for st in self.plan['steps']])
+        self.assertIn('The learner hears both the text and the contrast of every preparation step',prompt)
+
+    def test_many_steps(self):
+        plan=copy.deepcopy(self.plan)
+        plan['steps']=[dict(plan['steps'][0],text='krok %d'%n,contrast='kontrast %d'%n) for n in range(200)]
+        plan['steps'][-1]['contrast']='k'*10000
+        _,steps=self.judged_steps(plan)
+        self.assertEqual(len(steps),200)
+        self.assertEqual(steps,[{'text':st['text'],'contrast':st['contrast']} for st in plan['steps']])
+        self.assertEqual(len(steps[-1]['contrast']),10000)
+        changed=copy.deepcopy(plan);changed['steps'][-1]['contrast']='l'*10000
+        group,cgroup=plan['groups'][0],changed['groups'][0]
+        self.assertNotEqual(a.assessment_id(changed,cgroup),a.assessment_id(plan,group))
+        self.assertEqual(review_id(changed,cgroup),review_id(plan,group))
+
     def test_distinct_sessions(self):
         self.review()
         cwd={n:{l['cwd'] for l in self.lines() if l['header'].get('assessor')==str(n)} for n in (1,2)}
