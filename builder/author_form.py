@@ -258,7 +258,7 @@ def author_meaning(context, sense):
                                           store / 'agent-cache', budget)
         calls = tuple(getattr(result, 'calls', ()))
         if isinstance(result, drafting.ProviderUnavailable):
-            raise Stop(result.reason, context['calls'] + calls)
+            raise Stop(result.reason, tuple(c for group in context['calls'] for c in group) + calls)
         deferred = isinstance(result, drafting.DraftIncomplete) and result.reason == agents.DEFERRED
         pool = [c.sentence.id for c in drafting.candidate_pool(paradigm, unit, sense, sentences)]
         updated = drafted_record(record, result, pool)
@@ -300,45 +300,103 @@ def budgets(a, start, clock):
     return agent, agents.RequestBudget(deadline, 0, clock)
 
 
-def run(a, state, home, clock=time.monotonic):
-    """The authoring report of one form, saved under STORE/reports; Stop for a stop.
+@dataclasses.dataclass(frozen=True)
+class Lexical:
+    """The word's inputs: its meanings, the senses file's provenance, the chosen meanings and its paradigm."""
+    senses: tuple
+    meta: dict
+    chosen: tuple
+    paradigm: object
+    morphology: object
 
-    clock is the monotonic time source of both budgets; the deadline counts from its first reading."""
-    start = clock()
-    lemma, form, tag = a.lemma, a.form, a.tag
+
+@dataclasses.dataclass(frozen=True)
+class Sentences:
+    """The sentences every form of the word drafts from, and the contrast rows of other lemmas."""
+    treebank: tuple
+    imported: tuple
+    contrast_rows_of: object
+
+
+@dataclasses.dataclass(frozen=True)
+class FormResult:
+    """One form's authoring: its meanings, coverage rows, plans and this form's own calls."""
+    unit: object
+    tag: str
+    done: tuple
+    coverage: dict
+    drafts: dict
+    calls: tuple
+    deferred: bool
+    unfinished: tuple
+    set_aside: tuple
+
+
+def lexical_inputs(a):
     root = None if a.senses and a.morphology and a.treebank else data_root()
-    senses, meta = read_senses(lemma, a.senses or root / 'senses' / (file_name(lemma) + '.json'))
+    senses, meta = read_senses(a.lemma, a.senses or root / 'senses' / (file_name(a.lemma) + '.json'))
     chosen = tuple(s for s in senses if not a.sense or s.number in a.sense)
     unknown = set(a.sense) - {s.number for s in senses}
     if unknown:
         raise Stop('no meaning numbered %s in the senses file' % ', '.join(sorted(unknown)))
     morphology = a.morphology or source_path('morphology')
     try:
-        paradigm = paradigms.read_paradigm(lemma, morphology)
+        paradigm = paradigms.read_paradigm(a.lemma, morphology)
     except (OSError, EOFError, ValueError) as error:
         raise Stop('cannot read the morphology %s: %s' % (morphology, error))
-    unit = select_unit(paradigm, form, tag)
-    contrast_rows_of = lru_cache(maxsize=None)(lambda other: sources.inventory(other, morphology))
-    treebank = treebank_sentences(a.treebank or tuple(source_path(s) for s in TREEBANK_SPLITS), lemma)
-    agent_budget, render_budget = budgets(a, start, clock)
-    context = dict(paradigm=paradigm, unit=unit, store=home, budget=agent_budget, treebank=treebank,
-                   imported=imported_sentences(state), contrast_rows_of=contrast_rows_of, calls=())
-    done = reduce(lambda acc, sense: acc + (author_meaning(dict(context, calls=tuple(c for m in acc for c in m.calls)),
+    return Lexical(senses, meta, chosen, paradigm, morphology)
+
+
+def sentence_inputs(a, state, lexical):
+    contrast_rows_of = lru_cache(maxsize=None)(lambda other: sources.inventory(other, lexical.morphology))
+    treebank = treebank_sentences(a.treebank or tuple(source_path(s) for s in TREEBANK_SPLITS), a.lemma)
+    return Sentences(treebank, imported_sentences(state), contrast_rows_of)
+
+
+def author_unit(lexical, sentences, unit, tag, home, agent_budget, prior_calls=()):
+    """One form's meanings authored in turn; Stop for a stop.
+
+    prior_calls: one tuple of agents.Call per earlier form of the command. The calls stay grouped, one group
+    per earlier form and then per earlier meaning, and are flattened only for a Stop."""
+    paradigm, chosen = lexical.paradigm, lexical.chosen
+    context = dict(paradigm=paradigm, unit=unit, store=home, budget=agent_budget, treebank=sentences.treebank,
+                   imported=sentences.imported, contrast_rows_of=sentences.contrast_rows_of)
+    done = reduce(lambda acc, sense: acc + (author_meaning(dict(context, calls=prior_calls + tuple(m.calls for m in acc)),
                                                            sense),), chosen, ())
     one_form = dataclasses.replace(paradigm, units=(unit,), out_of_scope=())
     coverage = form_coverage.report(one_form, chosen, {(m.sense.id, unit.spelling): m.outcome for m in done},
-                                    meta['edition'])
+                                    lexical.meta['edition'])
     coverage = dict(coverage, rows=[r for r in coverage['rows'] if r['tag'] == tag])
-    drafts = {m.sense.number: m.record['plan'] for m in done if m.record.get('plan')}
-    calls = tuple(c for m in done for c in m.calls)
-    published = publish(a, home, done, coverage, render_budget) if a.publish else dict(renderDeferred=False)
-    result = author_report.report(lemma, form, tag, meta, coverage, drafts, {m.sense.number: m.statuses for m in done},
-                                  calls, any(m.deferred for m in done), [u for m in done for u in unfinished_of(m)],
-                                  published['renderDeferred'],
-                                  set_aside=tuple(e for sense in chosen
-                                                  for e in set_aside(paradigm, unit, sense, context['imported'])))
-    write_json(home / 'reports' / ('%s-%s-%s.json' % (lemma, form, tag)), result)
-    return result
+    return FormResult(unit, tag, done, coverage,
+                      {m.sense.number: m.record['plan'] for m in done if m.record.get('plan')},
+                      tuple(c for m in done for c in m.calls), any(m.deferred for m in done),
+                      tuple(u for m in done for u in unfinished_of(m)),
+                      tuple(e for sense in chosen for e in set_aside(paradigm, unit, sense, sentences.imported)))
+
+
+def form_report(lexical, result, render_deferred):
+    """The authoring report of one form."""
+    return author_report.report(lexical.paradigm.lemma, result.unit.spelling, result.tag, lexical.meta,
+                                result.coverage, result.drafts, {m.sense.number: m.statuses for m in result.done},
+                                result.calls, result.deferred, list(result.unfinished), render_deferred,
+                                set_aside=result.set_aside)
+
+
+def run(a, state, home, clock=time.monotonic):
+    """The authoring report of one form, saved under STORE/reports; Stop for a stop.
+
+    clock is the monotonic time source of both budgets; the deadline counts from its first reading."""
+    start = clock()
+    lexical = lexical_inputs(a)
+    unit = select_unit(lexical.paradigm, a.form, a.tag)
+    sentences = sentence_inputs(a, state, lexical)
+    agent_budget, render_budget = budgets(a, start, clock)
+    result = author_unit(lexical, sentences, unit, a.tag, home, agent_budget)
+    published = (publish(a, home, result.done, result.coverage, render_budget) if a.publish
+                 else dict(renderDeferred=False))
+    report = form_report(lexical, result, published['renderDeferred'])
+    write_json(home / 'reports' / ('%s-%s-%s.json' % (a.lemma, a.form, a.tag)), report)
+    return report
 
 
 def publish(a, home, done, coverage, render_budget):
