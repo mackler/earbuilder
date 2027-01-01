@@ -18,6 +18,13 @@ def word_report(store,morphology,senses=sc.SENSES,env=None,lemma='písať'):
           '--morphology',str(morphology)]
     return subprocess.run(argv,capture_output=True,text=True,env=env or dict(os.environ))
 
+def assert_problem(case,done,*parts):
+    """The command stopped with exit 1 and a JSON problem holding every part."""
+    case.assertTrue(done.stderr.lstrip().startswith('{'),done.stderr[-600:])
+    case.assertEqual(done.returncode,1,done.stdout[:300])
+    problem=json.loads(done.stderr)['problem']
+    for part in parts:case.assertIn(part,problem)
+
 class WordReportCommand(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -37,10 +44,7 @@ class WordReportCommand(unittest.TestCase):
     def meanings(self,r):return {(f['form'],m['number']):m for f in r['forms'] for m in f['meanings']}
     def copy(self,name):
         store=self.root/name;shutil.rmtree(store,ignore_errors=True);shutil.copytree(self.store,store);return store
-    def assertProblem(self,done,*parts):
-        self.assertEqual(done.returncode,1,done.stdout[:300])
-        problem=json.loads(done.stderr)['problem']
-        for part in parts:self.assertIn(part,problem)
+    def assertProblem(self,done,*parts):assert_problem(self,done,*parts)
 
     def test_saved(self):
         self.assertEqual(self.report(),json.loads((self.store/'reports'/'písať.json').read_text(encoding='utf-8')))
@@ -148,6 +152,10 @@ class OwnStore(unittest.TestCase):
         self.assertEqual(self.meaning(nfc_report,'3')['status'],'admitted')
         self.assertEqual(json.loads((self.store/'reports'/'písať.json').read_text(encoding='utf-8')),nfd_report)
         self.assertFalse((self.store/'reports'/('%s.json'%nfd)).exists())
+
+    def test_malformed_morphology(self):
+        bad=self.root/'bad.xz';bad.write_bytes(b'not an xz stream\n')
+        assert_problem(self,word_report(self.store,bad),'cannot read the morphology',str(bad))
 
     def test_unlogged_interrupted_work(self):
         self.author('písať')

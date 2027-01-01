@@ -84,6 +84,17 @@ class FormAuthoring(unittest.TestCase):
         self.assertEqual(done.returncode,1,done.stderr)
         self.assertIn('the morphology has no form písať with the tag VKesc+',json.loads(done.stderr)['problem'])
 
+    def test_malformed_morphology(self):
+        bad=self.root/'bad.xz';bad.write_bytes(b'not an xz stream\n')
+        argv=[sys.executable,str(HERE.parent/'vocab'),'--home',str(self.store),'author-form','písať','písať','VIe+',
+              '--senses',str(sc.SENSES),'--sense','3','--morphology',str(bad),'--treebank',str(self.inputs['treebank'])]
+        done=subprocess.run(argv,capture_output=True,text=True,env=self.env)
+        self.assertTrue(done.stderr.lstrip().startswith('{'),done.stderr[-600:])
+        self.assertEqual(done.returncode,1,done.stdout[:300])
+        problem=json.loads(done.stderr)['problem']
+        for part in ('cannot read the morphology',str(bad)):self.assertIn(part,problem)
+        self.assertEqual(self.lines(),[])
+
     def test_run_logged(self):
         self.fix({'draft písať':sc.draft_reply('3')})
         argv=[sys.executable,str(HERE.parent/'vocab'),'--home',str(self.store),'author-form','písať','písať','VIe+',

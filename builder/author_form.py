@@ -13,6 +13,7 @@ drafted again here. Redrafting is the owner's deliberate, separate step.
 import dataclasses
 import datetime
 import json
+import lzma
 import os
 import re
 import tempfile
@@ -347,7 +348,7 @@ def read_word_paradigm(lemma, path):
     """The lemma's paradigm from the morphology database at path; Stop for an unreadable file."""
     try:
         return paradigms.read_paradigm(lemma, path)
-    except (OSError, EOFError, ValueError) as error:
+    except (OSError, EOFError, ValueError, lzma.LZMAError) as error:
         raise Stop('cannot read the morphology %s: %s' % (path, error))
 
 

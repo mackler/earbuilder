@@ -41,6 +41,14 @@ class SliceAuthoring(unittest.TestCase):
         return [json.loads(l) for l in log.read_text(encoding='utf-8').splitlines()] if log.exists() else []
     def run_slice(self,*extra,env=None,**kw):
         return ss.author_slice(self.store,self.inputs,*extra,env=env or self.env,**kw)
+    def test_malformed_morphology(self):
+        bad=self.root/'bad.xz';bad.write_bytes(b'not an xz stream\n')
+        done=ss.author_slice(self.store,dict(self.inputs,morphology=bad),env=self.env)
+        self.assertTrue(done.stderr.lstrip().startswith('{'),done.stderr[-600:])
+        self.assertEqual(done.returncode,1,done.stdout[:300])
+        problem=json.loads(done.stderr)['problem']
+        for part in ('cannot read the morphology',str(bad)):self.assertIn(part,problem)
+        self.assertEqual(self.lines(),[])
     def report(self,*extra,env=None,**kw):
         done=self.run_slice(*extra,env=env,**kw)
         self.assertEqual(done.returncode,0,done.stderr)
