@@ -314,8 +314,47 @@ const lookup=async(p,word)=>{p.input().value=word;await p.click('Look up word');
     assert.equal(c.warning().text,'');
     console.log('History carried over when browser storage cannot hold it passed.');
   }
+  await presentCoverage();
   await publishedMaterial();
 })().catch(error=>{console.error(error);process.exitCode=1;});
+
+// The word overview shows the coverage of the selected present-tense form, per meaning, and no other form's.
+const PRESENT=[['píšem','VKesa+','admitted',''],['píšeš','VKesb+','admitted',''],
+  ['píše','VKesc+','awaiting-review','assessor 2: not yet assessed'],['píšeme','VKepa+','admitted',''],
+  ['píšete','VKepb+','admitted',''],['píšu','VKepc+','uncovered','not attempted']];
+const coverageRow=(sense,form,tag,status,reason)=>({sense,form,tag,status,reason,sharedWith:[],
+  plan:status==='uncovered'?null:'písať · '+form+' · 1',basis:status==='uncovered'?null:'verbatim',
+  category:status==='uncovered'?null:'dictionary',admittedLevels:status==='admitted'?['short','authentic']:[]});
+// Selects form and tag in the word page's form picker, as a learner choosing an option does.
+function pick(p,form,tag){
+  const picker=descendants(p.view).find(el=>el.tagName==='SELECT');
+  assert.ok(picker,'no form picker');
+  const value=JSON.stringify([form,tag]);
+  assert.ok(picker.children.some(o=>o.value===value),'no option '+value);
+  picker.value=value;picker.onchange();
+}
+const coverageShown=p=>descendants(p.view).filter(el=>el.className.split(' ').includes('meaning-coverage'));
+async function presentCoverage(){
+  const rows=[coverageRow('syn-1','písať','VIe+','admitted',''),
+    ...PRESENT.flatMap(([f,t,status,reason],i)=>[coverageRow('syn-1',f,t,status,reason),coverageRow('syn-f'+i,f,t,'admitted','')])];
+  const lessons=data=>({...data,coverage:{...data.coverage,'písať':{edition:'synthetic',notes:[],outOfScope:[],
+    senses:[{id:'syn-1',number:'1',gloss:'shared meaning'},...PRESENT.map(([f],i)=>({id:'syn-f'+i,number:String(i+2),gloss:'meaning of '+f}))],rows}}});
+  const p=open({lessons});
+  p.input().value='píšem';await p.click('Look up word');
+  assert.match(p.text(),/Practise another form or grammatical analysis/);
+  // Each form's second row has a meaning of its own, so the meanings shown identify the form.
+  for(const [i,[form,tag,status,reason]] of PRESENT.entries()){
+    pick(p,form,tag);
+    const shown=coverageShown(p);
+    assert.deepEqual(shown.map(el=>[el.getAttribute('data-sense'),el.getAttribute('data-status')]),[['1',status],[String(i+2),'admitted']],form);
+    const reasons=shown.map(el=>el.querySelector('.coverage-reason')?.textContent??null);
+    assert.deepEqual(reasons,[status==='admitted'?null:reason,null],form);
+    assert.ok(p.text().includes('Selected form: '+form+' · '),form);
+  }
+  pick(p,'písať','VIe+');
+  assert.deepEqual(coverageShown(p).map(el=>el.getAttribute('data-status')),['admitted']);
+  console.log('Per-form coverage of the present tense in the word overview passed.');
+}
 
 // Against a deck with published písať material (LISTENING_DECK): the producer's output is accepted by the player.
 async function publishedMaterial(){
@@ -323,22 +362,29 @@ async function publishedMaterial(){
   const ticks=()=>new Promise(resolve=>setTimeout(resolve,5));
   const pisat=plans.map((p,i)=>[p,i]).filter(([p])=>p.vocabulary?.lemma==='písať');
   assert.ok(pisat.length,'the deck has no published písať material');
+  // Every plan is fully reviewed or has a group awaiting or exhausting review, so at least one check runs.
   const admitted=pisat.find(([p])=>p.groups.length && p.groups.every(g=>g.reviewed));
   const pending=pisat.find(([p])=>p.groups.some(g=>!g.reviewed));
-  assert.ok(admitted,'no admitted písať plan');assert.ok(pending,'no písať plan awaiting or exhausting review');
+  assert.ok(admitted||pending,'no písať plan with assessment groups');
   const levelButton=(p,name,label)=>{
     const all=descendants(p.view),at=all.findIndex(el=>el.tagName==='H3' && el.textContent===name);
     assert.ok(at>=0,'no heading '+name);
     return all.slice(at).find(el=>el.tagName==='BUTTON' && el.textContent===label);
   };
-  {
-    const p=open();p.click('písať');
+  // The word page of písať with the plan's own form and tag selected in the form picker.
+  const planPage=plan=>{const p=open();p.click('písať');pick(p,plan.vocabulary.form,plan.vocabulary.tag);return p;};
+  for(const [plan] of pisat){
+    const p=planPage(plan);
+    assert.ok(descendants(p.view).some(el=>el.tagName==='H3' && el.textContent===plan.name),'no heading '+plan.name);
+  }
+  if(pending){
+    const p=planPage(pending[0]);
     const g=pending[0].groups.findIndex(x=>!x.reviewed);
     levelButton(p,pending[0].name,'Practice with '+(pending[0].groups[g].level==='short'?'short sentences':'the published sentence')).onclick();
     assert.match(p.notice(),/Independent group review is pending/);
   }
-  {
-    const p=open();p.click('písať');
+  if(admitted){
+    const p=planPage(admitted[0]);
     levelButton(p,admitted[0].name,'Practice with short sentences').onclick();
     assert.equal(p.heading(),'Listening assessment');
     played.length=0;p.click('Play prompt');
@@ -351,20 +397,24 @@ async function publishedMaterial(){
     assert.ok(fs.existsSync(path.join(page,link.href)),link.href);
   }
   {
-    // The infinitive's overview lists every meaning of the report with its status and reason.
-    const reportFile=page+'.store/reports/písať-písať-VIe+.json';
-    const rows=fs.existsSync(reportFile)?JSON.parse(fs.readFileSync(reportFile,'utf8')).coverage.rows:
-      open().data.coverage['písať'].rows;
-    const p=open();p.click('písať');
-    const shown=descendants(p.view).filter(el=>el.getAttribute('data-sense')!==null);
-    assert.equal(shown.length,rows.length);
-    assert.deepEqual(shown.map(el=>el.getAttribute('data-status')),rows.map(r=>r.status));
-    const senses=open().data.coverage['písať'].senses;
-    assert.deepEqual(shown.map(el=>el.getAttribute('data-sense')),rows.map(r=>senses.find(s=>s.id===r.sense).number));
-    rows.forEach((r,i)=>{
-      if(r.status!=='admitted')assert.ok(shown[i].textContent.includes(r.reason),'reason of meaning '+(i+1));
-      if(r.status==='uncovered')assert.ok(!/published sentence/.test(shown[i].textContent),shown[i].textContent);
-    });
+    // Each form's overview lists every meaning of its report, or of the deck's rows for it, with status and reason.
+    const coverage=open().data.coverage['písať'],senses=coverage.senses;
+    const cells=[...new Map(coverage.rows.map(r=>[JSON.stringify([r.form,r.tag]),[r.form,r.tag]])).values()];
+    assert.ok(cells.length,'no coverage rows of písať');
+    for(const [form,tag] of cells){
+      const reportFile=page+'.store/reports/písať-'+form+'-'+tag+'.json';
+      const rows=fs.existsSync(reportFile)?JSON.parse(fs.readFileSync(reportFile,'utf8')).coverage.rows:
+        coverage.rows.filter(r=>r.form===form && r.tag===tag);
+      const p=open();p.click('písať');pick(p,form,tag);
+      const shown=coverageShown(p);
+      assert.equal(shown.length,rows.length,form+' '+tag);
+      assert.deepEqual(shown.map(el=>el.getAttribute('data-status')),rows.map(r=>r.status),form+' '+tag);
+      assert.deepEqual(shown.map(el=>el.getAttribute('data-sense')),rows.map(r=>senses.find(s=>s.id===r.sense).number),form+' '+tag);
+      rows.forEach((r,i)=>{
+        if(r.status!=='admitted')assert.ok(shown[i].textContent.includes(r.reason),form+': reason of meaning '+(i+1));
+        if(r.status==='uncovered')assert.ok(!/published sentence/.test(shown[i].textContent),shown[i].textContent);
+      });
+    }
   }
   {
     const p=open();p.click('otvoriť');p.click('Start learning');

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""`publish_deck.py OUT [--sense N]...`: copy the písať-free baseline of the shipped deck to OUT and publish the canned
-písať scenario into it.
+"""`publish_deck.py OUT [--sense N]... [--slice present]`: copy the písať-free baseline of the shipped deck to OUT and
+publish the canned písať scenario into it: the infinitive with author-form, or with --slice present the present-tense
+forms' meaning 1 with author-slice (slice_scenario).
 
 EARBUILDER_SHIPPED_DECK, read only here, names the deck that SHIPPED and baseline copy (by default
 demo/listening-paths), so that the tests can be run against a deck that already carries published písať
@@ -70,14 +71,16 @@ def places(out):
     return dict(out=out, store=out.with_name(out.name + '.store'), inputs=out.with_name(out.name + '.inputs'))
 
 
-def prepare(out, copy=True):
-    """A fresh store, the scenario inputs, a dummy Lili voice and (with copy) the baseline of the shipped deck."""
+def prepare(out, copy=True, write_inputs=sc.write_inputs):
+    """A fresh store, the scenario inputs, a dummy Lili voice and (with copy) the baseline of the shipped deck.
+
+    write_inputs writes the scenario's inputs into a directory, authoring_scenario's by default."""
     where = places(out)
     for key in ('store', 'inputs') + (('out',) if copy else ()):
         shutil.rmtree(where[key], ignore_errors=True)
     if copy:
         baseline(where['out'])
-    inputs = sc.write_inputs(where['inputs'])
+    inputs = write_inputs(where['inputs'])
     voice = where['inputs'] / 'fake-voice.onnx'
     voice.write_bytes(b'not a voice model: a test fixture')
     voice.with_name(voice.name + '.json').write_text('{}')
@@ -97,18 +100,44 @@ def environment(inputs, **extra):
 
 def author(inputs, *extra, env=None, publish=True, prefix=()):
     """author-form for the scenario, publishing into inputs['out'] unless publish is False; prefix as sc.author_form."""
-    options = (('--publish', str(inputs['out']), '--piper-python', str(FIX / 'fake_piper_python.py'),
-                '--lili', str(inputs['voice'])) if publish else ())
+    options = publish_options(inputs) if publish else ()
     return sc.author_form(inputs['store'], inputs, *extra, *options, env=env or environment(inputs), prefix=prefix)
 
 
+def publish_options(inputs):
+    return ('--publish', str(inputs['out']), '--piper-python', str(FIX / 'fake_piper_python.py'),
+            '--lili', str(inputs['voice']))
+
+
+def author_present(inputs):
+    """author-slice písať present --sense 1 for slice_scenario, publishing into inputs['out']."""
+    import slice_scenario as ss
+    return ss.author_slice(inputs['store'], inputs, '--sense', '1', *publish_options(inputs), env=environment(inputs))
+
+
 def main(argv):
-    """publish_deck.py OUT [--sense N]...: with --sense, only those meanings are drafted and published."""
+    """publish_deck.py OUT [--sense N]... [--slice present]: with --sense, only those meanings are drafted and
+    published; with --slice present, meaning 1 of the present-tense forms is, and --sense is refused."""
     import argparse
     parser = argparse.ArgumentParser(prog='publish_deck.py')
     parser.add_argument('out')
     parser.add_argument('--sense', action='append', default=[])
+    parser.add_argument('--slice', choices=('present',))
     a = parser.parse_args(argv)
+    if a.slice:
+        if a.sense:
+            parser.error('--sense is not used with --slice')
+        import slice_scenario as ss
+        inputs = prepare(a.out, write_inputs=ss.write_inputs)
+        done = author_present(inputs)
+        if done.returncode:
+            sys.stderr.write(done.stderr)
+            return done.returncode
+        if json.loads(done.stdout)['renderDeferred']:
+            print('publish_deck.py: rendering was deferred', file=sys.stderr)
+            return 1
+        print(inputs['store'])
+        return 0
     inputs = prepare(a.out)
     if a.sense:
         inputs['fixture'].write_text(json.dumps({'draft písať': [sc.draft_reply(n) for n in a.sense]},
