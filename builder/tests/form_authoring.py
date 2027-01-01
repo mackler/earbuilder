@@ -84,6 +84,20 @@ class FormAuthoring(unittest.TestCase):
         self.assertEqual(done.returncode,1,done.stderr)
         self.assertIn('the morphology has no form písať with the tag VKesc+',json.loads(done.stderr)['problem'])
 
+    def test_run_logged(self):
+        self.fix({'draft písať':sc.draft_reply('3')})
+        argv=[sys.executable,str(HERE.parent/'vocab'),'--home',str(self.store),'author-form','písať','písať','VIe+',
+              '--senses',str(sc.SENSES),'--sense','3','--morphology',str(self.inputs['morphology']),
+              '--treebank',str(self.inputs['treebank'])]
+        done=subprocess.run(argv,capture_output=True,text=True,env=self.env)
+        self.assertEqual(done.returncode,0,done.stderr)
+        runs=self.store/'requests'/'písať'/'runs'
+        logs=[json.loads(f.read_text(encoding='utf-8')) for f in sorted(runs.glob('*.json'))] if runs.is_dir() else []
+        self.assertEqual(len(logs),1)
+        self.assertEqual((logs[0]['command'],logs[0]['scope']),('author-form','písať VIe+'))
+        calls=[agents.Call(c['provider'],c['purpose'],c['unit'],c['cached'],c['started']) for c in logs[0]['calls']]
+        self.assertEqual(agents.ledger(calls),json.loads(done.stdout)['requests'])
+
     def test_form_as_given_in_report(self):
         nfd=unicodedata.normalize('NFD',sc.FORM)
         self.assertNotEqual(nfd,sc.FORM)

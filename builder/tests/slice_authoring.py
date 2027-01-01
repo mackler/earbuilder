@@ -53,6 +53,46 @@ class SliceAuthoring(unittest.TestCase):
     def shared_deadline_run(self):
         return self.in_process(lambda:0.0 if not self.lines() else 10_000.0)
 
+    def logs(self):
+        runs=self.store/'requests'/'písať'/'runs'
+        return [json.loads(f.read_text(encoding='utf-8')) for f in sorted(runs.glob('*.json'))] if runs.is_dir() else []
+    def baseline(self):
+        path=self.store/'requests'/'písať'/'baseline.json'
+        return json.loads(path.read_text(encoding='utf-8')) if path.is_file() else None
+    @staticmethod
+    def ledger_of(log):
+        return agents.ledger([agents.Call(c['provider'],c['purpose'],c['unit'],c['cached'],c['started']) for c in log['calls']])
+
+    def test_each_run_logged(self):
+        first=self.report('--sense','1')
+        second=self.report('--sense','1','--replay-only')
+        logs=self.logs()
+        self.assertEqual(len(logs),2)
+        self.assertEqual([self.ledger_of(l) for l in logs],[first['requests'],second['requests']])
+        self.assertEqual(second['requests']['total'],0);self.assertGreater(second['requests']['reused'],0)
+        self.assertEqual({(l['command'],l['scope']) for l in logs},{('author-slice','present')})
+        self.assertEqual(self.baseline()['spellings'],[])
+
+    def test_pre_logging_store_stays_unrecorded(self):
+        import shutil
+        self.report('--sense','1')
+        shutil.rmtree(self.store/'requests',ignore_errors=True)
+        self.report('--sense','1','--replay-only')
+        self.assertEqual(sorted((self.baseline() or {}).get('spellings',[])),sorted(ss.SPELLINGS))
+        self.report('--sense','1','--replay-only')
+        self.assertEqual(sorted(self.baseline()['spellings']),sorted(ss.SPELLINGS))
+
+    def test_stop_logs_its_calls(self):
+        import author_form
+        call=agents.Call('codex','draft','píšem',False,True)
+        stop=author_form.Stop('provider gone',calls=(call,))
+        with mock.patch.object(author_form,'author_unit',side_effect=stop):
+            with self.assertRaises(author_form.Stop) as caught:self.in_process(lambda:0.0)
+        self.assertIs(caught.exception,stop)
+        logs=self.logs()
+        self.assertEqual(len(logs),1)
+        self.assertEqual(logs[0]['calls'],[dict(provider='codex',purpose='draft',unit='píšem',cached=False,started=True)])
+
     def test_slice_report_fields(self):
         one=form_report('píšem','VKesa+',{'1':('admitted','exhausted'),'2':()},set_aside=[dict(sense='1',sourceId='x',text='t')])
         two=form_report('píšeš','VKesb+',{'1':('admitted','awaiting-review'),'2':('admitted',)})

@@ -9,6 +9,7 @@ from functools import reduce
 
 import author_form
 import author_report
+import request_log
 import slices
 from author_form import Stop
 
@@ -30,9 +31,13 @@ def run(a, state, home, clock=time.monotonic):
     forms = selected(lexical, a.slice)
     sentences = author_form.sentence_inputs(a, state, lexical)
     agent_budget, render_budget = author_form.budgets(a, start, clock)
-    results = reduce(lambda earlier, form: earlier + (author_form.author_unit(
-        lexical, sentences, form[0], form[1], home, agent_budget, tuple(r.calls for r in earlier),
-        row_tags=slices.slice_tags(form[0], a.slice)),), forms, ())
+    lemma = lexical.paradigm.lemma
+    results = request_log.logged(
+        home, lemma, 'author-slice', a.slice, author_form.this_run(), request_log.prior_spellings(home, lemma),
+        lambda: reduce(lambda earlier, form: earlier + (author_form.author_unit(
+            lexical, sentences, form[0], form[1], home, agent_budget, tuple(r.calls for r in earlier),
+            row_tags=slices.slice_tags(form[0], a.slice)),), forms, ()),
+        lambda done: tuple(c for r in done for c in r.calls))
     render_deferred = publish(a, home, lexical, results, render_budget) if a.publish else False
     reports = tuple(author_form.form_report(lexical, r, render_deferred, r.unit.spelling) for r in results)
     for report in reports:

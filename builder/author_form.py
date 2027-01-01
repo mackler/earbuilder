@@ -400,16 +400,28 @@ def form_report(lexical, result, render_deferred, form):
                                 set_aside=result.set_aside)
 
 
+def this_run():
+    """The id of this run's request log, from the clock and the process id: read here, at the boundary."""
+    import request_log
+    return request_log.run_id(datetime.datetime.now(datetime.timezone.utc), os.getpid())
+
+
 def run(a, state, home, clock=time.monotonic):
     """The authoring report of one form, saved under STORE/reports; Stop for a stop.
 
-    clock is the monotonic time source of both budgets; the deadline counts from its first reading."""
+    clock is the monotonic time source of both budgets; the deadline counts from its first reading. The run's
+    calls are logged (request_log) once authoring ends, before publication."""
+    import request_log
     start = clock()
     lexical = lexical_inputs(a)
     unit = select_unit(lexical.paradigm, a.form, a.tag)
     sentences = sentence_inputs(a, state, lexical)
     agent_budget, render_budget = budgets(a, start, clock)
-    result = author_unit(lexical, sentences, unit, a.tag, home, agent_budget)
+    lemma = lexical.paradigm.lemma
+    result = request_log.logged(home, lemma, 'author-form', '%s %s' % (a.form, a.tag), this_run(),
+                                request_log.prior_spellings(home, lemma),
+                                lambda: author_unit(lexical, sentences, unit, a.tag, home, agent_budget),
+                                lambda r: r.calls)
     published = (publish(a, home, result.done, publication_coverage(lexical, result.coverage), render_budget)
                  if a.publish else dict(renderDeferred=False))
     report = form_report(lexical, result, published['renderDeferred'], a.form)
