@@ -212,6 +212,12 @@ class WordReport(unittest.TestCase):
                ('exhausted',entry_of('exhausted',reasons='why')),('unfinished',changed(unfinished=[dict(sense='1',reason=3)])),
                ('setAside',changed(setAside=[dict(sense='1',sourceId='x')])),('admitted',entry_of('admitted',sense='2')),
                ('rows',changed(rows=[dict(snap['rows'][0],sharedWith='VIe+')])),('rows',changed(rows=[dict(snap['rows'][0],plan=3)]))]
+        for key in ('produced','admitted','exhausted','remaining','unfinished','setAside','rows'):
+            cases+=[(key,{k:v for k,v in snap.items() if k!=key}),(key,changed(**{key:'x'}))]
+        cases.append(('rows[0]',changed(rows=[1])))
+        row=snap['rows'][0]
+        for f in ('sense','form','tag','status','reason'):
+            cases+=[('rows[0].'+f,changed(rows=[{k:v for k,v in row.items() if k!=f}])),('rows[0].'+f,changed(rows=[dict(row,**{f:7})]))]
         for field,value in cases:
             got=wr.parse_snapshot(value,'písať','písať','1')
             self.assertIsInstance(got,wr.InvalidSnapshot,(field,str(value)[:100]))
@@ -229,7 +235,21 @@ class WordReport(unittest.TestCase):
                ('senses',changed(coverage={k:v for k,v in cover.items() if k!='senses'})),
                ('senses',changed(coverage=dict(cover,senses=[dict(number='1',gloss='g')]))),
                ('rows',changed(coverage=dict(cover,rows=[dict(sense='s1',plan=3)]))),
-               ('admitted',{k:v for k,v in r.items() if k!='admitted'}),('setAside',changed(setAside=[dict(sourceId='x',text='t')]))]
+               ('admitted',{k:v for k,v in r.items() if k!='admitted'}),('setAside',changed(setAside=[dict(sourceId='x',text='t')])),
+               ('meanings',changed(meanings='x')),('coverage',changed(coverage='x')),
+               ('senses',changed(coverage=dict(cover,senses='x'))),('rows',changed(coverage=dict(cover,rows='x'))),
+               ('rows[0]',changed(coverage=dict(cover,rows=[{k:v for k,v in cover['rows'][0].items() if k!='sense'}]))),
+               ('rows[0]',changed(coverage=dict(cover,rows=[dict(cover['rows'][0],sense=7)]))),
+               ('rows[0].plan',changed(coverage=dict(cover,rows=[dict(cover['rows'][0],plan=7)])))]
+        for key in ('admitted','exhausted','remaining','unfinished','setAside'):cases.append((key,changed(**{key:'x'})))
+        meaning=r['meanings'][0]
+        for f in ('number','gloss','status','reason'):
+            cases+=[('meanings[0]',changed(meanings=[{k:v for k,v in meaning.items() if k!=f}])),
+                    ('meanings[0]',changed(meanings=[dict(meaning,**{f:7})]))]
+        sense=cover['senses'][0]
+        for f in ('id','number'):
+            cases+=[('senses[0]',changed(coverage=dict(cover,senses=[{k:v for k,v in sense.items() if k!=f}]))),
+                    ('senses[0]',changed(coverage=dict(cover,senses=[dict(sense,**{f:7})])))]
         for field,value in cases:
             got=wr.parse_legacy_report(value,'písať','písať',('VIe+',))
             self.assertIsInstance(got,wr.InvalidSnapshot,field)
