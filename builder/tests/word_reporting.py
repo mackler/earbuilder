@@ -230,30 +230,30 @@ class WordReport(unittest.TestCase):
         r=self.scenario_reports()[0]
         def changed(**kw):return dict(copy.deepcopy(r),**kw)
         cover=r['coverage']
-        cases=[('object','x'),('lemma',changed(lemma=1)),('form',changed(form='píše')),('tag',changed(tag='VKesa+')),
-               ('meanings',changed(meanings=[None])),('coverage',{k:v for k,v in r.items() if k!='coverage'}),
-               ('senses',changed(coverage={k:v for k,v in cover.items() if k!='senses'})),
-               ('senses',changed(coverage=dict(cover,senses=[dict(number='1',gloss='g')]))),
-               ('rows',changed(coverage=dict(cover,rows=[dict(sense='s1',plan=3)]))),
-               ('admitted',{k:v for k,v in r.items() if k!='admitted'}),('setAside',changed(setAside=[dict(sourceId='x',text='t')])),
-               ('meanings',changed(meanings='x')),('coverage',changed(coverage='x')),
-               ('senses',changed(coverage=dict(cover,senses='x'))),('rows',changed(coverage=dict(cover,rows='x'))),
-               ('rows[0]',changed(coverage=dict(cover,rows=[{k:v for k,v in cover['rows'][0].items() if k!='sense'}]))),
-               ('rows[0]',changed(coverage=dict(cover,rows=[dict(cover['rows'][0],sense=7)]))),
-               ('rows[0].plan',changed(coverage=dict(cover,rows=[dict(cover['rows'][0],plan=7)])))]
-        for key in ('admitted','exhausted','remaining','unfinished','setAside'):cases.append((key,changed(**{key:'x'})))
+        cases=[(('object',),'x'),(('lemma',),changed(lemma=1)),(('form',),changed(form='píše')),(('tag',),changed(tag='VKesa+')),
+               (('meanings',),changed(meanings=[None])),(('coverage',),{k:v for k,v in r.items() if k!='coverage'}),
+               (('senses',),changed(coverage={k:v for k,v in cover.items() if k!='senses'})),
+               (('senses',),changed(coverage=dict(cover,senses=[dict(number='1',gloss='g')]))),
+               (('rows',),changed(coverage=dict(cover,rows=[dict(sense='s1',plan=3)]))),
+               (('admitted',),{k:v for k,v in r.items() if k!='admitted'}),(('setAside',),changed(setAside=[dict(sourceId='x',text='t')])),
+               (('meanings',),changed(meanings='x')),(('coverage',),changed(coverage='x')),
+               (('senses',),changed(coverage=dict(cover,senses='x'))),(('rows',),changed(coverage=dict(cover,rows='x'))),
+               (('rows[0]','sense'),changed(coverage=dict(cover,rows=[{k:v for k,v in cover['rows'][0].items() if k!='sense'}]))),
+               (('rows[0]','sense'),changed(coverage=dict(cover,rows=[dict(cover['rows'][0],sense=7)]))),
+               (('rows[0].plan',),changed(coverage=dict(cover,rows=[dict(cover['rows'][0],plan=7)])))]
+        for key in ('admitted','exhausted','remaining','unfinished','setAside'):cases.append(((key,),changed(**{key:'x'})))
         meaning=r['meanings'][0]
         for f in ('number','gloss','status','reason'):
-            cases+=[('meanings[0]',changed(meanings=[{k:v for k,v in meaning.items() if k!=f}])),
-                    ('meanings[0]',changed(meanings=[dict(meaning,**{f:7})]))]
+            cases+=[(('meanings[0]',f),changed(meanings=[{k:v for k,v in meaning.items() if k!=f}])),
+                    (('meanings[0]',f),changed(meanings=[dict(meaning,**{f:7})]))]
         sense=cover['senses'][0]
         for f in ('id','number'):
-            cases+=[('senses[0]',changed(coverage=dict(cover,senses=[{k:v for k,v in sense.items() if k!=f}]))),
-                    ('senses[0]',changed(coverage=dict(cover,senses=[dict(sense,**{f:7})])))]
-        for field,value in cases:
+            cases+=[(('senses[0]',f),changed(coverage=dict(cover,senses=[{k:v for k,v in sense.items() if k!=f}]))),
+                    (('senses[0]',f),changed(coverage=dict(cover,senses=[dict(sense,**{f:7})])))]
+        for names,value in cases:
             got=wr.parse_legacy_report(value,'písať','písať',('VIe+',))
-            self.assertIsInstance(got,wr.InvalidSnapshot,field)
-            self.assertIn(field,got.reason,field)
+            self.assertIsInstance(got,wr.InvalidSnapshot,names)
+            for name in names:self.assertIn(name,got.reason,(names,got.reason))
 
     def test_tally_equals_ledger(self):
         rnd=random.Random(3)
