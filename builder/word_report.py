@@ -228,12 +228,19 @@ UNREPORTED = 'authored, but no report holds its outcome; rerun its slice with --
 SESSION_LIMIT = 'assessment session limit reached; '
 
 
+def in_meaning_order(sense_list, rows):
+    """rows sorted stably by the rank of their meaning in sense_list, unlisted meanings last: the order a deck's merge
+    leaves them in, so that the report and the deck are completed by one rule. O(S + P log P)."""
+    rank = {s['id']: n for n, s in enumerate(sense_list)}
+    return sorted(rows, key=lambda r: rank.get(r['sense'], len(rank)))
+
+
 def report(lemma, meta, paradigm, senses, outcomes, attempted, runs, baseline):
     """The whole-word report from the stored records; every snapshot already accepted by parse_snapshot.
 
     outcomes: {(spelling, meaning number): snapshot}; attempted: the (spelling, number) that have an authoring
     record; runs: request_log.RunLog tuple; baseline: request_log.Baseline or Unlogged. Pure; it reads nothing.
-    O(C + U log U + S·Σ_u T_u² + P) for C calls, U units, S meanings, T_u unit u's tags, P the snapshots' size."""
+    O(C + U log U + S·Σ_u T_u² + P log P) for C calls, U units, S meanings, T_u unit u's tags, P the snapshots' size."""
     units = word_units(paradigm)
     slice_of = {w.unit.spelling: w.slice for w in units}
     rank = {w.unit.spelling: i for i, w in enumerate(units)}
@@ -289,6 +296,6 @@ def report(lemma, meta, paradigm, senses, outcomes, attempted, runs, baseline):
                           k for k in by_slice if k not in names)},
                       runs=len(runs), unrecorded=unrecorded, complete=not unrecorded),
         coverage=dict(edition=meta['edition'], senses=sense_list, notes=list(paradigm.notes), units=unit_list,
-                      rows=form_coverage.completed_rows(sense_list, unit_list,
-                                                        [r for _, _, snap in cells if snap for r in snap['rows']]),
+                      rows=form_coverage.completed_rows(sense_list, unit_list, in_meaning_order(
+                          sense_list, [r for _, _, snap in cells if snap for r in snap['rows']])),
                       outOfScope=out_of_scope))

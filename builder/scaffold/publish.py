@@ -102,11 +102,16 @@ def merged_plans(existing, plans):
 def merged_coverage(existing, lemma, coverage):
     """coverage.json: {lemma: coverage}, with the lemma's fresh coverage rows merged into the deck's.
 
-    A fresh row replaces the row of its meaning, form and tag, and refreshes the rows of the same meaning and form
-    whose tags it lists in sharedWith: every analysis of one unit carries one outcome (form_coverage), so those rows
-    take its outcome and keep their own tag and sharedWith. Rows of other meanings, forms, tags and lemmas are kept."""
+    A fresh row replaces the deck's row of its meaning, form and tag where that row stands (a later deck row with
+    the same key is dropped), and refreshes the rows of the same meaning and form whose tags it lists in sharedWith:
+    every analysis of one unit carries one outcome (form_coverage), so those rows take its outcome and keep their own
+    tag and sharedWith. Fresh rows the deck lacks follow, in their order. Rows of other meanings, forms, tags and
+    lemmas are kept in place. The rows are then sorted stably by meaning: the fresh meanings in their order, then the
+    deck's other meanings. O(S + R + F·T + (R+F) log (R+F)) for S meanings, R deck rows, F fresh rows and T the
+    largest tag count."""
     previous = existing.get(lemma, {})
-    fresh = {coverage_key(r) for r in coverage['rows']}
+    firsts = dict(reversed([(coverage_key(r), r) for r in coverage['rows']]))
+    fresh = {k: firsts[k] for k in dict.fromkeys(coverage_key(r) for r in coverage['rows'])}
     outcomes = {}
     for r in coverage['rows']:
         outcomes.setdefault((r['sense'], r['form']), (r, frozenset(r['sharedWith']) | {r['tag']}))
@@ -114,9 +119,14 @@ def merged_coverage(existing, lemma, coverage):
     def refreshed(old):
         model, tags = outcomes.get((old['sense'], old['form']), (None, frozenset()))
         return dict(model, **{k: old[k] for k in OWN_FIELDS}) if old['tag'] in tags else old
-    rows = [refreshed(r) for r in previous.get('rows', []) if coverage_key(r) not in fresh] + coverage['rows']
+    old_rows = previous.get('rows', [])
+    first = dict(reversed([(coverage_key(r), i) for i, r in enumerate(old_rows)]))
+    kept = [fresh[k] if k in fresh else refreshed(r)
+            for i, r in enumerate(old_rows) for k in (coverage_key(r),) if k not in fresh or first[k] == i]
+    rows = kept + [r for k, r in fresh.items() if k not in first]
     senses = {s['id']: s for s in previous.get('senses', []) + coverage['senses']}
-    order = [s['id'] for s in coverage['senses']] + [i for i in senses if i not in {s['id'] for s in coverage['senses']}]
+    fresh_ids = frozenset(s['id'] for s in coverage['senses'])
+    order = [s['id'] for s in coverage['senses']] + [i for i in senses if i not in fresh_ids]
     rank = {sid: n for n, sid in enumerate(order)}
     return dict(existing, **{lemma: dict(previous, **{k: v for k, v in coverage.items() if k not in ('rows', 'senses')},
                                          senses=[senses[i] for i in order],
@@ -125,14 +135,19 @@ def merged_coverage(existing, lemma, coverage):
 
 def completed_coverage(entries, lemma):
     """coverage.json with the lemma's entry completed by form_coverage.completed_rows: a row for every unit, tag
-    and meaning it lists, in one order, so that a repeated publication writes the same file. An entry without
-    units, and other lemmas, are kept."""
+    and meaning it lists, each existing row kept in place and each missing one added among its meaning's rows, so
+    that a repeated publication writes the same file. An entry without units, and other lemmas, are kept."""
     import form_coverage
     entry = entries.get(lemma)
     if not entry or 'units' not in entry:
         return entries
     rows = form_coverage.completed_rows(entry.get('senses', []), entry['units'], entry.get('rows', []))
     return dict(entries, **{lemma: dict(entry, rows=rows)})
+
+
+def published_coverage(existing, lemma, coverage):
+    """coverage.json as a publication writes it: the fresh coverage merged into the deck's, then completed."""
+    return completed_coverage(merged_coverage(existing, lemma, coverage), lemma)
 
 
 # The fields of a coverage row that describe its own analysis; the rest are the outcome its unit shares.
@@ -231,8 +246,7 @@ def locked_publish(deck, store, lemma, plans, receipts, coverage, python, voice,
         write(staging / 'sequences.json', sequences)
         write(staging / 'reviews.json', reviews)
         write(staging / 'audio.json', audio)
-        write(staging / 'coverage.json',
-              completed_coverage(merged_coverage(read(deck, 'coverage.json', {}), lemma, coverage), lemma))
+        write(staging / 'coverage.json', published_coverage(read(deck, 'coverage.json', {}), lemma, coverage))
         finish(copy.deepcopy(sequences), staging, audio, PAUSE, reviews, bundle)
         commit(staging, deck)
         return Published(False)

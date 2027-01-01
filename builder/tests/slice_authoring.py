@@ -375,9 +375,17 @@ class SlicePublish(unittest.TestCase):
         (cls.deck/'coverage.json').write_text(json.dumps(seeded,ensure_ascii=False),encoding='utf-8')
         cls.done=ss.author_slice(cls.inputs['store'],cls.inputs,'--sense','1',*publish_options(cls.inputs),
                                  env=pd.environment(cls.inputs))
+        cls.first=(cls.deck/'coverage.json').read_bytes()
+        cls.again=ss.author_slice(cls.inputs['store'],cls.inputs,'--sense','1','--replay-only',*publish_options(cls.inputs),
+                                  env=pd.environment(cls.inputs))
+        cls.second=(cls.deck/'coverage.json').read_bytes()
     @classmethod
     def tearDownClass(cls):cls.tmp.cleanup()
     def setUp(self):self.assertEqual(self.done.returncode,0,self.done.stderr)
+
+    def test_republication_identical(self):
+        self.assertEqual(self.again.returncode,0,self.again.stderr)
+        self.assertEqual(self.second,self.first)
     def read(self,name):return json.loads((self.deck/name).read_text(encoding='utf-8'))
     def rows(self):return self.read('coverage.json').get('písať',{}).get('rows',[])
 
@@ -449,8 +457,16 @@ class SharedCoverageRefresh(unittest.TestCase):
             return done,rows,browser
         cls.alternate,cls.after_alternate,cls.alternate_browser=complete('VLescm+','1')
         cls.representative,cls.after_representative,cls.representative_browser=complete('VLesai+','2')
+        cls.first=(cls.deck/'coverage.json').read_bytes()
+        cls.again=ls.author_form(store,inputs,'písal','VLesai+','--sense','2','--replay-only',*publish_options(inputs),
+                                 env=pd.environment(inputs))
+        cls.second=(cls.deck/'coverage.json').read_bytes()
     @classmethod
     def tearDownClass(cls):cls.tmp.cleanup()
+
+    def test_republication_identical(self):
+        self.assertEqual(self.again.returncode,0,self.again.stderr)
+        self.assertEqual(self.second,self.first)
     @classmethod
     def rows(cls):return json.loads((cls.deck/'coverage.json').read_text(encoding='utf-8')).get('písať',{}).get('rows',[])
     @classmethod

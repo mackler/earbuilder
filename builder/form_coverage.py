@@ -5,6 +5,7 @@ carries the same outcome, but each tag is its own row. Pure: the authoring
 command gathers the outcomes and this module only reports them.
 """
 from dataclasses import dataclass
+from itertools import accumulate
 
 import assessment
 
@@ -91,18 +92,34 @@ def placeholder_row(sense_id, form, tag, tags):
     return analysis_row(sense_id, form, tag, tags, NOT_ATTEMPTED)
 
 
+def insertion_points(sense_ids, rows):
+    """{anchor: [sense id, ...]}: where the missing rows of each meaning go, in sense_ids order.
+
+    The anchor is the index of the meaning's last row; a meaning without rows takes the anchor of the nearest
+    preceding meaning that has one, or -1, the very start. O(R + S) for R rows and S meanings."""
+    last = {r['sense']: i for i, r in enumerate(rows)}
+    anchors = tuple(accumulate(sense_ids, lambda previous, sid: last.get(sid, previous), initial=-1))[1:]
+    points = {}
+    for sid, anchor in zip(sense_ids, anchors):
+        points.setdefault(anchor, []).append(sid)
+    return points
+
+
 def completed_rows(senses, units, rows):
     """A row for every meaning x unit x tag: the existing row, else the outcome of a row of the same meaning and
     form whose tag or sharedWith names the tag (with its own tag and sharedWith), else placeholder_row.
 
-    senses: [{id, ...}]; units: [{form, tags, ...}]. Every existing row stays identical; the rows are in one order
-    whatever order they were given in: meaning, unit and tag order, then every row outside those analyses in its
-    order. O(R·T + S·Σ_u T_u²) for R rows, T the largest tag count, S meanings and T_u the tags of unit u."""
+    senses: [{id, ...}]; units: [{form, tags, ...}]. Every existing row stays identical and in its place (a later
+    row repeating a key is dropped). The missing rows of a meaning, in unit and tag order, follow its last existing
+    row; those of a meaning without rows follow the rows of the nearest preceding meaning that has some, or open
+    the list. Rows given in meaning order therefore stay in meaning order.
+    O(S + R·T + S·Σ_u T_u²) for S meanings, R rows, T the largest tag count and T_u the tags of unit u."""
     def key(r):
         return (r['sense'], r['form'], r['tag'])
-    present = {key(r): r for r in rows}
+    first = dict(reversed([(key(r), i) for i, r in enumerate(rows)]))
+    kept = [r for i, r in enumerate(rows) if first[key(r)] == i]
     models = {}
-    for r in rows:
+    for r in kept:
         for t in [r['tag'], *r['sharedWith']]:
             models.setdefault((r['sense'], r['form'], t), r)
 
@@ -110,10 +127,12 @@ def completed_rows(senses, units, rows):
         model = models.get((sense, unit['form'], tag))
         own = dict(tag=tag, sharedWith=[t for t in unit['tags'] if t != tag])
         return dict(model, **own) if model else placeholder_row(sense, unit['form'], tag, unit['tags'])
-    grid = [(s['id'], u, t) for s in senses for u in units for t in u['tags']]
-    keys = {(sense, u['form'], t) for sense, u, t in grid}
-    return ([present.get((sense, u['form'], t)) or missing(sense, u, t) for sense, u, t in grid] +
-            [r for r in rows if key(r) not in keys])
+
+    def added(sense_ids):
+        return [missing(sid, u, t) for sid in sense_ids for u in units for t in u['tags']
+                if (sid, u['form'], t) not in first]
+    points = insertion_points([s['id'] for s in senses], kept)
+    return added(points.get(-1, [])) + [x for i, r in enumerate(kept) for x in [r, *added(points.get(i, []))]]
 
 
 def report(paradigm, senses, outcomes, edition):

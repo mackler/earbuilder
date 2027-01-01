@@ -131,10 +131,32 @@ class WordReport(unittest.TestCase):
         grid=[(s.id,u.spelling,t) for s in SENSES for w in wr.word_units(paradigm_of(UNITS)) for u in (w.unit,) for t in u.tags]
         self.assertEqual(sorted(keys),sorted(grid))
         self.assertEqual(len(keys),len(set(keys)))
-        snapshot_rows=[x for snap in outcomes().values() for x in snap['rows']]
+        rank={s.id:n for n,s in enumerate(SENSES)}
+        snapshot_rows=sorted((x for snap in outcomes().values() for x in snap['rows']),key=lambda x:rank.get(x['sense'],len(rank)))
         entry=dict(r['coverage'],rows=snapshot_rows)
         self.assertEqual(publish.completed_coverage({'písať':entry},'písať')['písať']['rows'],r['coverage']['rows'])
+        ranks=[rank[x['sense']] for x in r['coverage']['rows']]
+        self.assertEqual(ranks,sorted(ranks))
         self.assertEqual({x['status'] for x in r['coverage']['rows'] if x['form']=='písal' and x['sense']=='s1'},{'awaiting-review'})
+
+    def test_many_meanings(self):
+        senses=tuple(Sense('s%d'%n,str(n),'gloss %d'%n,(),()) for n in range(1,2001))
+        found={}
+        found.update(snapshots_of(form_report('písať','VIe+',{'2000':('admitted',)})))
+        found.update(snapshots_of(form_report('písal','VLesai+',{'1':('awaiting-review',)},tags=PISAL)))
+        r=wr.report('písať',META,paradigm_of(UNITS),senses,found,frozenset(),(),rl.Baseline(()))
+        rows=r['coverage']['rows']
+        keys=[(x['sense'],x['form'],x['tag']) for x in rows]
+        self.assertEqual(len(keys),len(set(keys)))
+        self.assertEqual(set(keys),{(s.id,u.spelling,t) for s in senses for u in UNITS for t in u.tags})
+        self.assertEqual(len(keys),16000)
+        rank={s.id:n for n,s in enumerate(senses)}
+        ranks=[rank[x['sense']] for x in rows]
+        self.assertEqual(ranks,sorted(ranks))
+        authored={('s2000','písať'):'admitted',('s1','písal'):'awaiting-review'}
+        for x in rows:
+            if (x['sense'],x['form']) in authored:self.assertEqual(x['status'],authored[(x['sense'],x['form'])],x)
+            else:self.assertEqual((x['status'],x['reason'],x['plan']),('uncovered','not attempted',None),x)
 
     def test_requests(self):
         q=synthetic_report()['requests']

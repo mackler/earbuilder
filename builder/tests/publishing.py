@@ -1,5 +1,5 @@
 """Staged publication: the deck lock, stale staging directories and an interrupted commit. No agents."""
-import copy,errno,json,os,shutil,subprocess,sys,tempfile,unittest
+import copy,errno,json,os,shutil,subprocess,sys,tempfile,time,unittest
 from pathlib import Path
 from unittest import mock
 HERE=Path(__file__).resolve().parent
@@ -259,6 +259,26 @@ class MergedCoverage(unittest.TestCase):
             self.assertEqual(got['other'],deck['other'],seed)
         self.assertGreater(refreshed,0)
 
+    def test_fresh_row_replaced_in_place(self):
+        a=row('s1','písať','VIe+',('VIe+',),'uncovered',reason='not attempted')
+        b=row('s1','píše','VKesc+',('VKesc+',),'uncovered',reason='not attempted')
+        a2=row('s1','písať','VIe+',('VIe+',),'admitted',plan='písať · písať · 1')
+        got=self.merged({'písať':coverage(('s1',),[a,b])},coverage(('s1',),[a2]))
+        self.assertEqual(got['písať']['rows'],[a2,b])
+
+    def test_many_meanings(self):
+        # Input: a deck entry with meanings s1…s5000 and no rows, a fresh coverage with s2501…s7500 and one row. The
+        # merge that rebuilt the fresh id set for every meaning took 30.31 s on it; the bound is a tenth of that,
+        # rounded down to a hundredth of a second.
+        bound=3.03
+        deck={'písať':coverage(['s%d'%n for n in range(1,5001)],[])}
+        only=row('s2501','písať','VIe+',('VIe+',),'uncovered',reason='not attempted')
+        fresh=coverage(['s%d'%n for n in range(2501,7501)],[only])
+        start=time.perf_counter();got=self.merged(deck,fresh)['písať'];took=time.perf_counter()-start
+        self.assertEqual([x['id'] for x in got['senses']],['s%d'%n for n in range(2501,7501)]+['s%d'%n for n in range(1,2501)])
+        self.assertEqual(got['rows'],[only])
+        self.assertLess(took,bound)
+
     def test_large_unit(self):
         tags=tuple('T%03d'%n for n in range(300));senses=tuple('s%d'%n for n in range(1,6))
         others=[row('s1','g%03d'%n,'G+',('G+',),'awaiting-review',plan='g') for n in range(1000)]
@@ -306,11 +326,23 @@ class CompletedCoverage(unittest.TestCase):
         once=publish.completed_coverage(self.entry([row('s2','písal','VLesai+',self.UNITS[1][1],'admitted',plan='p')]),'písať')
         self.assertEqual(publish.completed_coverage(once,'písať'),once)
 
-    def test_rows_outside_the_units_kept_last(self):
+    def test_existing_rows_keep_their_order(self):
+        p=row('s1','písal','VLescm+',('VLesai+','VLescm+'),'admitted',plan='p')
+        q=row('s1','písať','VIe+',('VIe+',),'admitted',plan='q')
+        got=publish.completed_coverage(self.entry([p,q]),'písať')['písať']['rows']
+        self.assertEqual(self.keys(got),[('s1','písal','VLescm+'),('s1','písať','VIe+'),('s1','písal','VLesai+'),
+                                         ('s2','písať','VIe+'),('s2','písal','VLesai+'),('s2','písal','VLescm+')])
+        self.assertEqual(got[:2],[p,q])
+        own=('tag','sharedWith')
+        self.assertEqual({k:v for k,v in got[2].items() if k not in own},{k:v for k,v in p.items() if k not in own})
+        self.assertEqual(got[3:],[placeholder('s2',f,t,tags) for f,tags in self.UNITS for t in tags])
+
+    def test_rows_outside_the_units_kept_in_place(self):
         stale=row('s1','písala','VLesaf+',('VLesaf+',),'admitted',plan='p')
         got=publish.completed_coverage(self.entry([stale]),'písať')['písať']['rows']
         self.assertEqual(len(got),7)
-        self.assertEqual(got[-1],stale)
+        self.assertEqual(got[0],stale)
+        self.assertEqual(got[1:],[placeholder(s,f,t,tags) for s in ('s1','s2') for f,tags in self.UNITS for t in tags])
 
     def test_other_entries_unchanged(self):
         plain={'písať':coverage(('s1',),[row('s1','písať','VIe+',('VIe+',),'admitted',plan='p')]),'other':DECK['other']}
@@ -325,19 +357,27 @@ class CompletedCoverage(unittest.TestCase):
             rnd=random.Random(seed)
             units=[('f%d'%i,tuple(sorted(rnd.sample(['T%d'%n for n in range(8)],rnd.randint(1,4))))) for i in range(rnd.randint(0,5))]
             senses=['s%d'%n for n in range(1,rnd.randint(1,4)+1)]
-            rows=[row(s,f,t,tags,rnd.choice(STATUSES),plan=rnd.choice([None,'p1'])) for s in senses for f,tags in units
-                  for t in tags if rnd.random()<0.4]
+            blocks=[[row(s,f,t,tags,rnd.choice(STATUSES),plan=rnd.choice([None,'p1'])) for f,tags in units
+                     for t in tags if rnd.random()<0.4] for s in senses]
+            for block in blocks:rnd.shuffle(block)
+            rows=[r for block in blocks for r in block]
             entries={'písať':with_units(coverage(senses,rows),units)}
             got=publish.completed_coverage(entries,'písať')['písať']['rows']
             keys=self.keys(got)
             self.assertEqual(len(keys),len(set(keys)),seed)
             self.assertEqual(set(keys),{key(r) for r in rows}|{(s,f,t) for s in senses for f,tags in units for t in tags},seed)
             for r in rows:self.assertIn(r,got,seed)
-            grid=[(s,f,t) for s in senses for f,tags in units for t in tags]
-            self.assertEqual(keys[:len(grid)],grid,seed)
-            shuffled=list(rows);rnd.shuffle(shuffled)
-            again=publish.completed_coverage({'písať':with_units(coverage(senses,shuffled),units)},'písať')['písať']['rows']
-            self.assertEqual(self.keys(again),keys,seed)
+            kept=iter(got)
+            self.assertTrue(all(any(r is x or r==x for x in kept) for r in rows),seed)
+            rank={s:n for n,s in enumerate(senses)}
+            ranks=[rank[r['sense']] for r in got]
+            self.assertEqual(ranks,sorted(ranks),seed)
+            for s,block in zip(senses,blocks):
+                existing={key(r) for r in block}
+                missing=[(s,f,t) for f,tags in units for t in tags if (s,f,t) not in existing]
+                self.assertEqual([key(r) for r in got if r['sense']==s],[key(r) for r in block]+missing,seed)
+            again=publish.completed_coverage({'písať':with_units(coverage(senses,got),units)},'písať')['písať']['rows']
+            self.assertEqual(again,got,seed)
 
     def test_shared_analyses_take_the_outcome(self):
         tags=PISAL
@@ -366,5 +406,78 @@ class CompletedCoverage(unittest.TestCase):
             else:
                 self.assertEqual(r,placeholder(r['sense'],r['form'],r['tag'],tags))
                 self.assertEqual(len(r['sharedWith']),19)
+
+PRESENT=(('píšem',('VKesa+',)),('píšeš',('VKesb+',)),('píše',('VKesc+',)),('píšeme',('VKepa+',)),('píšete',('VKepb+',)),
+         ('píšu',('VKepc+',)))
+SLICE_UNITS=(('písať',('VIe+',)),)+PRESENT+(('písal',PISAL),)
+
+class PublishedCoverage(unittest.TestCase):
+    """published_coverage, as publication writes coverage.json: a repeated identical publication writes the same file. Pure."""
+    def publish(self,deck,fresh):return publish.published_coverage(deck,'písať',fresh)
+    def dumped(self,entries):return json.dumps(entries,ensure_ascii=False)
+    def twice(self,deck,fresh):
+        """The first and second publication of fresh, with the byte equality and the authored rows' positions asserted."""
+        once=self.publish(deck,fresh);again=self.publish(once,fresh)
+        self.assertEqual(self.dumped(again),self.dumped(once))
+        for entries in (once,again):
+            positions=[self.keys(entries).index(key(r)) for r in fresh['rows']]
+            self.assertEqual(positions,[self.keys(once).index(key(r)) for r in fresh['rows']])
+        return once,again
+    def keys(self,entries):return [key(r) for r in entries['písať']['rows']]
+
+    def check_one_form(self,other):
+        fresh=with_units(coverage(('s1',),[row('s1','písať','VIe+',('VIe+',),'admitted',plan='písať · písať · 1')]),
+                         [('písať',('VIe+',)),other])
+        once,_=self.twice({},fresh)
+        self.assertEqual(self.keys(once),[('s1','písať','VIe+'),('s1',other[0],other[1][0])])
+
+    def test_one_form_before_a_present_form(self):self.check_one_form(('píše',('VKesc+',)))
+    def test_one_form_before_the_first_person(self):self.check_one_form(('píšem',('VKesa+',)))
+
+    def present_slice(self):
+        seeded=row('s1','písať','VIe+',('VIe+',),'uncovered',reason='not attempted')
+        fresh=with_units(coverage(('s1',),[row('s1',f,tags[0],tags,'awaiting-review',plan='písať · %s · 1'%f,reason='deferred')
+                                           for f,tags in PRESENT]),SLICE_UNITS)
+        return self.twice({'písať':coverage(('s1',),[seeded])},fresh)[0]
+
+    def test_present_slice(self):
+        once=self.present_slice()
+        self.assertEqual(len(once['písať']['rows']),13)
+
+    def test_shared_analysis_refresh(self):
+        deck=self.present_slice()
+        fresh=with_units(coverage(('s1',),[row('s1','písal','VLescm+',PISAL,'admitted',plan='písať · písal · 1')]),SLICE_UNITS)
+        once,_=self.twice(deck,fresh)
+        self.assertEqual(self.keys(once),self.keys(deck))
+        for r in once['písať']['rows']:
+            if r['form']=='písal':
+                self.assertEqual((r['status'],r['plan'],r['sharedWith']),('admitted','písať · písal · 1',[t for t in PISAL if t!=r['tag']]))
+
+    def test_property(self):
+        for seed in range(300):
+            rnd=random.Random(seed)
+            units=[('f%d'%i,tuple(sorted(rnd.sample(['T%d'%n for n in range(10)],rnd.randint(1,5))))) for i in range(rnd.randint(1,4))]
+            senses=['s%d'%n for n in range(1,rnd.randint(1,3)+1)]
+            def fresh():
+                rows=[]
+                for s in senses:
+                    for f,tags in units:
+                        if rnd.random()<0.5:continue
+                        st=rnd.choice(STATUSES)
+                        o=dict(status=st,reason=rnd.choice(['','r1']),plan=None if st=='uncovered' else rnd.choice(['p1','p2']))
+                        rows+=[row(s,f,t,tags,**o) for t in ([rnd.choice(tags)] if rnd.random()<0.5 else tags)]
+                rnd.shuffle(rows)
+                return with_units(coverage(senses,rows),units)
+            f0,f1=fresh(),fresh()
+            d0=self.publish({},f0);d1=self.publish(d0,f1);d2=self.publish(d1,f1)
+            self.assertEqual(self.dumped(d2),self.dumped(d1),seed)
+            keys=self.keys(d1)
+            self.assertEqual(len(keys),len(set(keys)),seed)
+            self.assertEqual(set(keys),{(s,f,t) for s in senses for f,tags in units for t in tags},seed)
+            rank={s:n for n,s in enumerate(senses)}
+            ranks=[rank[s] for s,_,_ in keys]
+            self.assertEqual(ranks,sorted(ranks),seed)
+            kept=iter(keys)
+            self.assertTrue(all(k in kept for k in self.keys(d0)),seed)
 
 if __name__=='__main__':unittest.main()
