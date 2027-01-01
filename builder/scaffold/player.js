@@ -185,7 +185,13 @@ function migrateHistory(old,from,to){
   return {...old,events:(old.events||[]).map(state).filter(e=>e!==null),rounds:keyed(old.rounds),
     attempts:keyed(old.attempts),bookmarks,active:old.active?state(old.active):null};
 }
-if (typeof module !== 'undefined') module.exports = {assessRound,seenCounterexamples,typedResult,coverage,coverageLine,cueFor,resumption,latestBookmark,describeTag,migrateHistory};
+// Whether review lets state be drawn: false for a state bound to the assessment of a group that review has not admitted.
+const GROUP_MODES=['assessment','question-study','task-study','decision'];
+function admits(plans,state){
+  if(!state || typeof state!=='object' || !Number.isInteger(state.pi) || !GROUP_MODES.includes(state.mode))return true;
+  return plans[state.pi]?.groups?.[state.gi]?.reviewed===true;
+}
+if (typeof module !== 'undefined') module.exports = {assessRound,seenCounterexamples,typedResult,coverage,coverageLine,cueFor,resumption,latestBookmark,describeTag,migrateHistory,admits};
 if (typeof window !== 'undefined') start(window.LESSONS);
 function start(data) {
   const {plans,policy}=data, storage='slovak-paths-'+(data.progressVersion||data.version);
@@ -580,7 +586,13 @@ function start(data) {
     }
 
   function draw(){
-    if(!db.active){home();return;}clear();
+    if(!db.active){home();return;}
+    if(!admits(plans,db.active)){
+      // Restored bookmarks, migrated histories and saved steps all arrive here: preparation stays available.
+      db.active={pi:db.active.pi,mode:'study',step:0};save();draw();
+      notice.textContent='Independent group review is pending. Preparation is available.';return;
+    }
+    clear();
     const a=db.active,p=plans[a.pi];
     if(a.mode==='overview'){wordPage(a);return;}
     if(a.mode==='matching'){matching(a,p);return;}

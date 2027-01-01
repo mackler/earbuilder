@@ -208,3 +208,17 @@ console.log('Tag descriptions passed for '+verbs.length+' verbal and '+nominal.l
   }
   console.log('Learning history migration by plan and group identity passed.');
 }
+
+// Review admission of a state: a state bound to an unadmitted group's assessment is refused.
+{
+  const {admits}=require('../scaffold/player.js');
+  const plans=[{groups:[{reviewed:false}]},{groups:[{reviewed:true}]}];
+  for(const mode of ['assessment','question-study','task-study','decision'])
+    assert.equal(admits(plans,{pi:0,gi:0,mode}),false,mode);
+  assert.equal(admits(plans,{pi:1,gi:5,mode:'assessment'}),false,'a group that does not exist');
+  assert.equal(admits(plans,{pi:1,gi:0,mode:'assessment'}),true);
+  assert.equal(admits(plans,{pi:0,mode:'study',step:0}),true);
+  assert.equal(admits(plans,{pi:0,mode:'matching',order:[],index:0}),true);
+  assert.equal(admits(plans,null),true);
+  console.log('Review admission of saved states passed.');
+}

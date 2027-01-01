@@ -100,6 +100,35 @@ class Commit(unittest.TestCase):
         self.assertNotIsInstance(caught.exception,publish.CommitInterrupted)
         self.assertEqual(sorted(str(p) for p in deck.rglob('*')),before)
 
+class DeckWriterLocks(unittest.TestCase):
+    """Every read and write of a deck writer happens under the deck lock."""
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name)
+    def tearDown(self):self.tmp.cleanup()
+
+    def assertAllHeld(self,log,*expected):
+        for line in expected:self.assertTrue(any(l.startswith(line+' ') for l in log),(line,log))
+        self.assertTrue(log and all(l.endswith(' held') for l in log),log)
+
+    def test_sequence_refresh_holds_lock(self):
+        deck=pd.baseline(self.root/'deck');log=self.root/'log'
+        done=subprocess.run([sys.executable,str(HERE/'fixtures/probe_lock.py'),str(deck),str(log),
+                             str(HERE.parent/'vocab'),'--home',str(self.root/'store'),'sequence-refresh',str(deck)],
+                            capture_output=True,text=True)
+        self.assertEqual(done.returncode,0,done.stderr)
+        self.assertAllHeld(log.read_text(encoding='utf-8').splitlines(),
+                           'read sequences.json','read audio.json','read bundle.js','write bundle.js')
+
+    def test_synthesize_main_holds_lock(self):
+        from scaffold import synthesize
+        import probe_lock
+        deck=self.root/'deck';shutil.copytree(pd.SHIPPED,deck)
+        log=[]
+        with mock.patch.object(synthesize,'render',return_value={'voice':'v','assets':{},'speeds':{}}), \
+             probe_lock.recording(deck,log):
+            synthesize.main([str(deck),'py','voice'])
+        self.assertAllHeld(log,'read sequences.json','write audio.json')
+
 def player_plan(i,groups=3):
     return dict(name='p%d'%i,form='f%d'%i,source=dict(id=i),steps=[dict(text='t%d'%i)],
                 groups=[dict(reviewId='r%d-%d'%(i,g)) for g in range(groups)])
@@ -125,5 +154,24 @@ class Lineage(unittest.TestCase):
             self.assertEqual(len(entry['plans']),500)
             self.assertTrue(all(len(x['groups'])==3 for x in entry['plans']))
         self.assertEqual(lineage_of({},'new'),[])
+
+    def legacy_previous(self,prior='l1'):
+        plans=[player_plan(i) for i in range(2)]
+        return dict(progressVersion='p1',priorVersion=prior,plans=plans,lineage=[dict(version='p0',plans=[])])
+
+    def test_lineage_keeps_legacy_alias(self):
+        from scaffold.package import plan_identity,lineage_of
+        previous=self.legacy_previous()
+        got=lineage_of(previous,'p2')
+        self.assertEqual([e['version'] for e in got],['p1','l1','p0'])
+        self.assertEqual(got[1]['plans'],plan_identity(previous['plans']))
+
+    def test_lineage_omits_alias_kept_as_prior(self):
+        from scaffold.package import lineage_of
+        self.assertEqual([e['version'] for e in lineage_of(self.legacy_previous(),'p2','l1')],['p1','p0'])
+
+    def test_lineage_without_legacy_alias(self):
+        from scaffold.package import lineage_of
+        self.assertEqual([e['version'] for e in lineage_of(self.legacy_previous(None),'p2')],['p1','p0'])
 
 if __name__=='__main__':unittest.main()

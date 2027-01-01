@@ -9,10 +9,8 @@ CommitInterrupted. A publication holds a lock on the deck directory from its
 first read through its commit, so a second publication to the deck waits, and
 it removes only the staging directories of processes that have ended.
 """
-import contextlib
 import copy
 import dataclasses
-import fcntl
 import json
 import os
 import re
@@ -21,6 +19,7 @@ from pathlib import Path
 
 from scaffold import synthesize
 from scaffold.install_voice import merged_voice, regulus_full
+from scaffold.locking import deck_lock
 from scaffold.package import finish, lessons_of
 import scaffold.regulus_render as regulus_render
 
@@ -37,20 +36,6 @@ class Published:
 
 class CommitInterrupted(OSError):
     """A move or directory creation of the commit failed: the deck may be partly updated; a rerun completes it."""
-
-
-@contextlib.contextmanager
-def deck_lock(deck):
-    """An exclusive lock on the deck directory itself, held while the block runs; a second publication waits.
-
-    The lock is on the directory, so it leaves no file in the checkout.
-    """
-    fd = os.open(deck, os.O_RDONLY)
-    try:
-        fcntl.flock(fd, fcntl.LOCK_EX)
-        yield
-    finally:
-        os.close(fd)
 
 
 def alive(pid):

@@ -3,6 +3,7 @@ import hashlib,json,subprocess,tempfile,sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
+if not __package__:sys.path.append(str(ROOT))  # run as a script or as `synthesize`: main imports scaffold.locking
 def collect(plans):
     words=set()
     for p in plans:
@@ -56,7 +57,12 @@ def render(plans,out,python,voice):
     batch(careful,1.55,['slow'],multi)
     batch(boundaries,1.55,['careful'],multi)
     return dict(**profiles['normal'],speeds=profiles)
+def main(argv):
+    """`synthesize.py DECK PYTHON VOICE`: render DECK's texts with Piper and rewrite its audio.json, under the deck lock."""
+    from scaffold.locking import deck_lock
+    bundle=Path(argv[0])
+    with deck_lock(bundle):
+        data=render(json.loads((bundle/'sequences.json').read_text()),bundle/'media',*argv[1:])
+        (bundle/'audio.json').write_text(json.dumps(data,ensure_ascii=False,indent=2))
 if __name__=='__main__':
-    bundle=Path(sys.argv[1])
-    data=render(json.loads((bundle/'sequences.json').read_text()),bundle/'media',*sys.argv[2:])
-    (bundle/'audio.json').write_text(json.dumps(data,ensure_ascii=False,indent=2))
+    main(sys.argv[1:])

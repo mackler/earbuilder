@@ -81,3 +81,78 @@ class InstallKeepsOtherPaths(unittest.TestCase):
             self.assertIn('Extra path',after['paths'])
             for speed in after['speeds'].values():self.assertEqual(speed['assets'].get('Extra text.'),'regulus/extra.mp3')
             self.assertEqual(after['full'].get('extra-baseline.mp3'),'extra-regulus.mp3')
+
+    def test_install_holds_lock(self):
+        import shutil,sys,tempfile
+        sys.path.insert(0,str(DEMO.parent));sys.path.insert(0,str(DEMO.parent/'tests/fixtures'))
+        from scaffold.install_voice import install
+        import probe_lock
+        with tempfile.TemporaryDirectory() as tmp:
+            deck=Path(tmp)/'listening-paths';shutil.copytree(DEMO/'listening-paths',deck)
+            log=[]
+            with probe_lock.recording(deck,log):install(deck,DEMO/'speech-comparison/recordings.json')
+            for line in ('read audio.json','read sequences.json','read bundle.js','write bundle.js','write audio.json'):
+                self.assertTrue(any(l.startswith(line+' ') for l in log),(line,log))
+            self.assertTrue(all(l.endswith(' held') for l in log),log)
+
+    def test_shared_text_keeps_retained_recording(self):
+        import shutil,sys,tempfile
+        sys.path.insert(0,str(DEMO.parent))
+        from scaffold.install_voice import install,regulus_full
+        from scaffold.synthesize import collect
+        with tempfile.TemporaryDirectory() as tmp:
+            deck=Path(tmp)/'listening-paths';shutil.copytree(DEMO/'listening-paths',deck)
+            manifest=Path(tmp)/'recordings.json';shutil.copyfile(DEMO/'speech-comparison/recordings.json',manifest)
+            before=read(deck/'audio.json')['voices']['sk_a'];plans={p['name']:p for p in read(deck/'sequences.json')}
+            recordings=read(manifest)
+            texts={name:set(collect([plans[name]])) for name in before['paths']}
+            normal={r['text']:key for key,r in recordings['records'].items()
+                    if r['config']['mode']=='normal' and r['config']['voice']=='sk_a'}
+            choice=None
+            for p in before['paths']:
+                others=set().union(*(texts[q] for q in before['paths'] if q!=p))
+                own=sorted(texts[p]-others)
+                for q in before['paths']:
+                    shared=sorted(t for t in texts[p]&texts[q] if t in normal) if q!=p else []
+                    if own and shared:choice=(p,q,shared[0],own[0]);break
+                if choice:break
+            self.assertIsNotNone(choice,'no plan shares a text with a covered plan and has a text of its own')
+            p,q,t,u=choice
+            recordings['records']={k:r for k,r in recordings['records'].items() if r['text']!=u}
+            record=recordings['records'][normal[t]]
+            new='replaced-'+record['file']
+            shutil.copyfile(deck/'media/regulus'/record['file'],deck/'media/regulus'/new)
+            record['file']=new
+            manifest.write_text(json.dumps(recordings,ensure_ascii=False,indent=2))
+            install(deck,manifest)
+            audio=read(deck/'audio.json');after=audio['voices']['sk_a']
+            for speed,profile in before['speeds'].items():
+                self.assertEqual(after['speeds'][speed]['assets'].get(t),profile['assets'].get(t),speed)
+            assets=after['speeds']['normal']['assets']
+            for name in (p,q):
+                expected=regulus_full([plans[name]],deck/'media',audio,assets)
+                self.assertEqual({k:after['full'][k] for k in expected},expected,name)
+                if name==p:self.assertEqual({k:before['full'][k] for k in expected},expected,name)
+
+    def test_effective_speeds_large(self):
+        import sys
+        sys.path.insert(0,str(DEMO.parent))
+        from scaffold.install_voice import retained_plans,effective_speeds
+        from scaffold.synthesize import collect
+        def plan(k):
+            return dict(name='plan %d'%k,steps=[dict(text='own %d'%k,contrast='Áno.')],
+                        groups=[dict(pairs=[dict(statement='pair %d'%(k-k%2),variant='variant %d'%k,question='Áno.',answers=['Áno.'])],
+                                     control=dict(statement='Áno.',question='Áno.',answer='Áno.'))])
+        plans=[plan(k) for k in range(2000)]
+        names=[p['name'] for p in plans]
+        every=collect(plans)
+        previous=dict(paths=names,speeds={s:dict(assets={t:'old/'+t for t in every}) for s in ('normal','slow','careful')})
+        speeds={s:dict(assets={t:'new/'+t for t in every}) for s in ('normal','slow','careful')}
+        retained=retained_plans(plans,names,names[::2])
+        self.assertEqual([p['name'] for p in retained],names[1::2])
+        effective=effective_speeds(previous,speeds,frozenset(collect(retained)))
+        odd=set(collect(plans[1::2]))
+        self.assertIn('Áno.',odd)
+        for s in speeds:
+            for t in every:
+                self.assertEqual(effective[s]['assets'][t],('old/' if t in odd else 'new/')+t,(s,t))

@@ -73,14 +73,19 @@ def packet(r,state):
     return dict(**r,sources=state['sources'],pictures=list(state['pictures']),proposal_schema=SCHEMA,
                 instructions="Return version 1 proposal JSON. Read the strategy and failure catalogues. Record generator identity. Use source IDs and declare semantic assumptions, controlled differences, axes and targeted controls. Abstain if unsupported.")
 
-def handle(a,s,home):
-    cmd=a.cmd
-    if cmd=='sequence-refresh':
-        from scaffold.package import finish,lessons_of
-        deck=Path(a.deck)
+def sequence_refresh(deck):
+    """Rebuild deck's bundle.js and player.js from its own files, under the deck lock from first read to last write."""
+    from scaffold.package import finish,lessons_of
+    from scaffold.locking import deck_lock
+    with deck_lock(deck):
         def read(name):return load(deck/name)
         reviews=read('reviews.json') if (deck/'reviews.json').exists() else {}
         return dict(deck=str(deck),version=finish(read('sequences.json'),deck,read('audio.json'),3,reviews,lessons_of(deck/'bundle.js')))
+
+def handle(a,s,home):
+    cmd=a.cmd
+    if cmd=='sequence-refresh':
+        return sequence_refresh(Path(a.deck))
     if cmd=='author-form':
         import author_form
         return author_form.run(a,s,home)

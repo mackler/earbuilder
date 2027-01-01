@@ -5,7 +5,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 // LISTENING_DECK names another built deck, such as a copy with published material; the shipped deck by default.
 const page=process.env.LISTENING_DECK?path.resolve(process.env.LISTENING_DECK):path.join(__dirname,'../demo/listening-paths');
-const sources=['bundle.js','player.js'].map(name=>fs.readFileSync(path.join(page,name),'utf8'));
+const pageSources=['bundle.js','player.js'].map(name=>fs.readFileSync(path.join(page,name),'utf8')),sources=pageSources;
 
 function element(tag){
   const attributes=new Map();
@@ -45,7 +45,9 @@ class Audio{constructor(src){this.src=src;played.push(src);}
   play(){setTimeout(()=>this.onended&&this.onended(),0);return Promise.resolve();}pause(){}}
 // key: the storage key the progress is put under (the current one by default);
 // lessons: a function applied to LESSONS before player.js runs.
-function open({progress,protocol='file:',fetch,key:given,lessons}={}){
+// deck: the deck directory to load, the module's deck by default.
+function open({progress,protocol='file:',fetch,key:given,lessons,deck=page}={}){
+  const sources=deck===page?pageSources:['bundle.js','player.js'].map(name=>fs.readFileSync(path.join(deck,name),'utf8'));
   const elements=new Map();
   const document={
     getElementById(id){if(!elements.has(id))elements.set(id,element('div'));return elements.get(id);},
@@ -148,6 +150,50 @@ console.log('Opening on My vocabulary and continuing cases passed.');
   q.click('Continue learning: otvoriť');
   assert.match(q.text(),/expression 2 of/);
   console.log('Learning history carried over from an earlier deck revision passed.');
+}
+
+// (g) A saved assessment of a group that review no longer admits opens the plan's preparation instead.
+if(page===path.join(__dirname,'../demo/listening-paths')){
+  const os=require('node:os'),{execFileSync}=require('node:child_process');
+  const name='Starting operations';
+  const shipped=env0.window.LESSONS,i=shipped.plans.findIndex(p=>p.name===name);
+  const reviewId=shipped.plans[i].groups[0].reviewId;
+  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'stale-receipt-')),deck=path.join(tmp,'listening-paths');
+  fs.cpSync(page,deck,{recursive:true});
+  const reviews=JSON.parse(fs.readFileSync(path.join(deck,'reviews.json'),'utf8'));
+  reviews[reviewId]={...reviews[reviewId],assessmentId:'stale'};
+  fs.writeFileSync(path.join(deck,'reviews.json'),JSON.stringify(reviews,null,2));
+  execFileSync(path.join(__dirname,'../vocab'),['--home',path.join(tmp,'store'),'sequence-refresh',deck],
+    {env:{...process.env,VOCAB_CORE:process.env.VOCAB_CORE||''},stdio:'ignore'});
+  const envS={window:{}};vm.runInNewContext(fs.readFileSync(path.join(deck,'bundle.js'),'utf8'),envS);
+  const stale=envS.window.LESSONS,group=stale.plans[i].groups[0];
+  assert.equal(stale.progressVersion,shipped.progressVersion);
+  assert.equal(group.reviewed,false);assert.equal(group.reviewId,reviewId);
+  const ids=shipped.plans[i].groups[0].items.map(x=>x.id);
+  const at=pi=>{const a={pi,gi:0,mode:'assessment',round:1,item:ids[0]};
+    return {...base,rounds:{[pi+'/0']:{number:1,remaining:ids}},active:a,bookmarks:{[pi]:a}};};
+  const refused=(p,label)=>{
+    assert.equal(p.heading(),'Vocabulary',label);
+    p.click('Continue learning: otvoriť');
+    assert.ok(p.text().includes('Preparation · expression 1 of'),label+': '+p.text().slice(0,200));
+    assert.equal(p.notice(),'Independent group review is pending. Preparation is available.',label);
+    for(const shown of ['Listening assessment','Play prompt','Prepare the assessment question'])
+      assert.ok(!p.text().includes(shown),label+' shows '+shown);
+  };
+  refused(open({deck,progress:at(i)}),'loaded directly');
+  const reversed=[...stale.identity].reverse(),old=stale.identity.length-1-i;
+  refused(open({deck,progress:at(old),key:'slovak-paths-feedc0defeedc0de',
+    lessons:data=>({...data,lineage:[{version:'feedc0defeedc0de',plans:reversed}]})}),'migrated');
+  const question={pi:i,gi:0,mode:'question-study',part:0};
+  refused(open({deck,progress:{...base,active:question,bookmarks:{[i]:question}}}),'question preparation');
+  const decision={pi:i,gi:0,item:ids[0],mode:'decision',answer:'Áno.',result:'Good',feedback:'Correct.',reason:'',
+    nextMode:'question',nextStep:0,nextLabel:'Practise the question or instructions'};
+  refused(open({deck,progress:{...base,active:decision,bookmarks:{[i]:decision}}}),'decision');
+  const control=open({progress:at(i)});
+  control.click('Continue learning: otvoriť');
+  assert.ok(control.text().includes('Listening assessment'),control.text().slice(0,200));
+  fs.rmSync(tmp,{recursive:true,force:true});
+  console.log('Saved assessments of a group review no longer admits refused passed.');
 }
 
 // Analyses are described in plain English, from the bundled sample and the full database.

@@ -14,6 +14,7 @@ import dataclasses
 import datetime
 import json
 import os
+import re
 import tempfile
 import time
 import unicodedata
@@ -172,15 +173,35 @@ def drafted_record(record, result, pool_ids):
     return without(record, 'lastFailure')
 
 
+def failure_assessor(entry):
+    """The assessor a stored groupFailures entry belongs to, or None when it names none.
+
+    An entry written before entries carried their assessor names it in a leading 'assessor N', as
+    assessment.blind_turn writes its reasons.
+    """
+    if isinstance(entry.get('assessor'), int):
+        return entry['assessor']
+    leading = re.match(r'assessor (\d+)\b', entry.get('reason', ''))
+    return int(leading.group(1)) if leading else None
+
+
+def owns(entry, assessment):
+    """Whether a stored failure belongs to assessment: its own assessor's, or one that names no assessor."""
+    return failure_assessor(entry) in (None, assessment.assessor)
+
+
 def group_failures(record, reviews):
-    """groupFailures after the reviews: set by a failure, kept by a deferral, cleared once none is incomplete."""
+    """groupFailures after the reviews: set by a failure with its assessor, kept by that assessor's deferral,
+    cleared once its assessor's assessment is no longer the incomplete one or none is incomplete."""
     def updated(failures, review):
         incomplete = [x for x in review.assessments if x.status == 'incomplete']
+        stored = failures.get(review.review_id)
         if not incomplete:
             return without(failures, review.review_id)
-        if incomplete[-1].reason == agents.DEFERRED:
-            return failures
-        return dict(failures, **{review.review_id: dict(reason=incomplete[-1].reason)})
+        last = incomplete[-1]
+        if last.reason == agents.DEFERRED:
+            return failures if stored is None or owns(stored, last) else without(failures, review.review_id)
+        return dict(failures, **{review.review_id: dict(assessor=last.assessor, reason=last.reason)})
     failures = reduce(updated, reviews, dict(record.get('groupFailures', {})))
     return dict(record, groupFailures=failures) if failures else without(record, 'groupFailures')
 
@@ -189,15 +210,15 @@ def reported_status(status, review, failures):
     """The group's status as reported: a stored failure, not a later deferral, supplies its last reason.
 
     failures is the record's groupFailures after group_failures. Only an awaiting group whose last
-    assessment was deferred takes the stored reason; any other status is its own account.
+    assessment was deferred takes the stored reason, and only the stored failure of that assessment's own
+    assessor (or one naming no assessor); any other status is its own account.
     """
     last = review.assessments[-1] if review.assessments else None
     stored = failures.get(review.review_id)
     if (status.status != 'awaiting-review' or stored is None or last is None
-            or (last.status, last.reason) != ('incomplete', agents.DEFERRED)):
+            or (last.status, last.reason) != ('incomplete', agents.DEFERRED) or not owns(stored, last)):
         return status
-    reason = form_coverage.assessor_reason(dataclasses.replace(last, assessor=len(review.assessments),
-                                                               reason=stored['reason']))
+    reason = form_coverage.assessor_reason(dataclasses.replace(last, reason=stored['reason']))
     return dataclasses.replace(status, reasons=status.reasons[:-1] + (reason,))
 
 

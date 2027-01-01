@@ -185,19 +185,56 @@ def progress_kept(d,deck,tmp,given=False):
     assert 'expression 2 of' in page.view(),page.view()
     print('progress-kept: a bookmark stored under the previous deck revision resumed after publication passed.')
 
+def legacy_progress_kept(d,deck,tmp,given=False):
+    """History stored only under the legacy priorVersion key resumes after a real --publish (producer to consumer)."""
+    if not given:
+        deck=Path(tmp)/'pisat-one'
+        subprocess.run([sys.executable,str(root/'tests/fixtures/publish_deck.py'),str(deck),'--sense','3'],
+                       check=True,stdout=subprocess.DEVNULL)
+        print('legacy-progress-kept: fake-published deck')
+    sys.path.insert(0,str(root/'tests/fixtures'))
+    import publish_deck
+    base=publish_deck.baseline(Path(tmp)/'baseline')
+    d.get((base/'index.html').as_uri())
+    started=lessons(d)
+    legacy=started.get('priorVersion')
+    assert legacy,'the deck publication started from has no legacy history key (priorVersion)'
+    name='Starting operations'
+    i=[x['name'] for x in started['identity']].index(name)
+    items=[x['id'] for x in started['plans'][i]['groups'][0]['items']]
+    page=Page(d)
+    d.get((deck/'index.html').as_uri())
+    d.execute_script('localStorage.clear();')
+    mark=dict(pi=i,mode='study',step=1)
+    history=dict(events=[],rounds={'%d/0'%i:dict(number=1,remaining=items[1:])},assisted=[],speed='normal',pause=3,
+                 threshold=2,seenSources=[],active=mark,bookmarks={str(i):mark})
+    d.execute_script('localStorage.setItem(arguments[0],arguments[1]);','slovak-paths-'+legacy,
+                     json.dumps(history,ensure_ascii=False))
+    d.refresh()
+    assert d.find_elements(By.XPATH,"//button[@aria-label='Continue learning: otvoriť']"),\
+        'the vocabulary home offers no Continue learning: otvoriť'
+    data=lessons(d)
+    j=[x['name'] for x in data['identity']].index(name)
+    saved=json.loads(d.execute_script('return localStorage.getItem(arguments[0])','slovak-paths-'+data['progressVersion']) or 'null')
+    assert saved and saved['rounds'].get('%d/0'%j)==dict(number=1,remaining=items[1:]),saved
+    assert saved['bookmarks'].get(str(j))==dict(pi=j,mode='study',step=1),saved
+    d.find_element(By.XPATH,"//button[@aria-label='Continue learning: otvoriť']").click()
+    assert 'expression 2 of' in page.view(),page.view()
+    print('legacy-progress-kept: history stored only under the legacy key resumed after publication passed.')
+
 SCENARIOS={'otvorit':otvorit,'pisat-lookup':pisat_lookup,'pisat-infinitive':pisat_infinitive,'pisat-shipped':pisat_shipped,
-           'progress-kept':progress_kept}
+           'progress-kept':progress_kept,'legacy-progress-kept':legacy_progress_kept}
 
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--deck',type=Path,help='the built deck to open (default: the shipped deck; pisat-infinitive and progress-kept build their own)')
+    parser.add_argument('--deck',type=Path,help='the built deck to open (default: the shipped deck; pisat-infinitive, progress-kept and legacy-progress-kept build their own)')
     parser.add_argument('--only',choices=sorted(SCENARIOS),help='run one scenario; all run without it')
     args=parser.parse_args(argv)
     for name,scenario in SCENARIOS.items():
         if args.only and name!=args.only:continue
         with tempfile.TemporaryDirectory() as tmp, browser(tmp) as d:
             deck=(args.deck or SHIPPED).resolve()
-            if scenario in (pisat_infinitive,progress_kept):scenario(d,deck,tmp,given=args.deck is not None)
+            if scenario in (pisat_infinitive,progress_kept,legacy_progress_kept):scenario(d,deck,tmp,given=args.deck is not None)
             else:scenario(d,deck,tmp)
 
 if __name__=='__main__':main()

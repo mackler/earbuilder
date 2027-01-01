@@ -142,8 +142,11 @@ class Lineage(unittest.TestCase):
         self.edit(lambda plans:plans[::-1])
         new=self.refreshed()
         self.assertNotEqual(new['progressVersion'],old['progressVersion'])
-        self.assertEqual([e['version'] for e in new['lineage']],[old['progressVersion']])
+        # The previous bundle's own entry, then its legacy key (priorVersion), whose history has its plans' indices.
+        self.assertTrue(old['priorVersion'])
+        self.assertEqual([e['version'] for e in new['lineage']],[old['progressVersion'],old['priorVersion']])
         self.assertEqual(new['lineage'][0]['plans'],old['identity'])
+        self.assertEqual(new['lineage'][1]['plans'],old['identity'])
         before=(self.deck/'bundle.js').read_bytes()
         self.refreshed()
         self.assertEqual((self.deck/'bundle.js').read_bytes(),before)

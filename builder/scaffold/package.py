@@ -163,16 +163,19 @@ def plan_identity(plans):
         return hashlib.sha256(json.dumps([p['form'],p['source'],p['steps'],p.get('matching')],sort_keys=True,
                                          ensure_ascii=False).encode()).hexdigest()
     return [dict(name=p['name'],preparation=preparation(p),groups=[g['reviewId'] for g in p['groups']]) for p in plans]
-def lineage_of(previous,version):
-    """The plan identities of the deck's earlier revisions, newest first, without version itself or a repeat.
+def lineage_of(previous,version,prior_version=None):
+    """The plan identities of the deck's earlier revisions, newest first, without version, prior_version or a repeat.
 
     The first entry is the previous bundle's own, computed from its plans, so a bundle built before lineage
-    existed still yields one. Not capped: history stored under an older revision stays recoverable.
+    existed still yields one. Next comes the previous bundle's legacy key (priorVersion), whose history the player
+    loaded unmigrated, so its plans are the previous bundle's. prior_version is the new bundle's own legacy key,
+    which the player reads directly. Not capped: history stored under an older revision stays recoverable.
     """
     if not previous:return []
     own=dict(version=previous.get('progressVersion') or previous['version'],plans=plan_identity(previous['plans']))
-    seen={version};kept=[]
-    for entry in [own,*previous.get('lineage',[])]:
+    legacy=[dict(version=previous['priorVersion'],plans=own['plans'])] if previous.get('priorVersion') else []
+    seen={version,prior_version};kept=[]
+    for entry in [own,*legacy,*previous.get('lineage',[])]:
         if entry['version'] not in seen:
             seen.add(entry['version']);kept.append(entry)
     return kept
@@ -206,7 +209,7 @@ def finish(plans,out,audio,pause,reviews=None,previous=NO_PREVIOUS):
     prior_version='3bde05af7eeb964a' if signature=='955f01fadf41ec9b5aeb9a5b6da91926d1bce26851ab104380b3632ec4449baa' else None
     coverage_file=out/'coverage.json'
     coverage=json.loads(coverage_file.read_text(encoding='utf-8')) if coverage_file.is_file() else {}
-    data=dict(progressVersion=signature,priorVersion=prior_version,identity=plan_identity(plans),lineage=lineage_of(previous,signature),legacy=deck_groups(out.parent),inventory=inventory,version=version,plans=plans,audio=audio,pause=pause,policy=policies,coverage=coverage)
+    data=dict(progressVersion=signature,priorVersion=prior_version,identity=plan_identity(plans),lineage=lineage_of(previous,signature,prior_version),legacy=deck_groups(out.parent),inventory=inventory,version=version,plans=plans,audio=audio,pause=pause,policy=policies,coverage=coverage)
     (out/'bundle.js').write_text('window.LESSONS='+json.dumps(data,ensure_ascii=False)+';\n')
     for f in ('index.html','player.js'):shutil.copyfile(HERE/f,out/f)
     return version

@@ -72,6 +72,16 @@ The shipped word overview shows no coverage rows for písať yet, and `word_smok
 
 The Codex blocker still held on 1 Jan 2027: `check_toolchain.py` again printed `executable not found: codex`, so no request was sent and the shipped deck still holds no písať material.
 
+## Corrections after the second work review
+
+- **The legacy history key kept.** Publication, `sequence-refresh` and voice installation keep the previous bundle's legacy history key (`priorVersion`) in `lineage`, with its plan identities, so history stored only under it is carried over.
+- **The deck lock for every writer.** `sequence-refresh`, voice installation and `scaffold/synthesize.py` hold the deck lock from their first read through their last write; a structural check (`tests/deck_writers.py`) holds their entry points and the publication's to one lock template.
+- **Shared recordings kept.** Voice installation keeps the recordings of texts that plans it no longer covers share with plans it covers, and assembles the covered plans' complete exercises from the recordings their segments play.
+- **Unadmitted saved assessments refused.** The player opens a plan's preparation, with the notice that review is pending, instead of a saved assessment, question or task step, or decision of a group that review no longer admits.
+- **Stored assessment failures tied to their assessor.** A stored failure records its assessor and is cleared once that assessor's assessment completes or is abandoned, so a later assessor's deferral neither reports nor keeps it.
+
+The Codex blocker still held on 1 Jan 2027 after these corrections: `check_toolchain.py` printed `executable not found: codex`, so no request was sent and the shipped deck still holds no písať material.
+
 ## Checks run
 
 Every check ran with fakes; none established linguistic quality. All passed:

@@ -412,6 +412,48 @@ class Publish(unittest.TestCase):
         self.published('--sense','3','--replay-only')
         self.assertEqual(row()['status'],'admitted')
 
+    def test_resolved_failure_not_inherited_by_later_deferral(self):
+        import argparse,author_form
+        from unittest import mock
+        self.fix({'draft písať':sc.draft_reply('3')})
+        self.published('--sense','3',publish=False,FAKE_AGENT_EXIT='1',FAKE_AGENT_EXIT_PURPOSE='blind')
+        count=len(self.agent_lines())
+        now=[0.0];original=agents._run
+        def timed(*args,**kw):
+            value=original(*args,**kw);now[0]+=100;return value
+        a=argparse.Namespace(lemma=sc.LEMMA,form=sc.FORM,tag=sc.TAG,sense=['3'],senses=sc.SENSES,
+                             morphology=self.inputs['morphology'],treebank=[self.inputs['treebank']],
+                             deadline_seconds=250.0,request_timeout=100,replay_only=False,publish=None,
+                             piper_python=None,lili=None)
+        with mock.patch.dict(os.environ,pd.environment(self.inputs)),mock.patch.object(agents,'_run',side_effect=timed):
+            second=author_form.run(a,{},self.inputs['store'],clock=lambda:now[0])
+        self.assertEqual(len(self.agent_lines()),count+2)
+        def strings(value):
+            if isinstance(value,str):return [value]
+            if isinstance(value,dict):return [x for v in value.values() for x in strings(v)]
+            if isinstance(value,list):return [x for v in value for x in strings(v)]
+            return []
+        def check(r):
+            m=next(x for x in r['meanings'] if x['number']=='3')
+            first,other=m['groups'][0],m['groups'][1]
+            self.assertEqual(first['status'],'awaiting-review')
+            self.assertEqual(list(first['reasons']),['assessor 1: pass','assessor 2: deferred: request budget'])
+            texts=strings(m)+strings([x for x in r['remaining'] if x['sense']=='3'])
+            self.assertFalse([t for t in texts if 'assessor 2: assessor 1' in t],texts)
+            self.assertEqual([u['reviewId'] for u in r['unfinished']],[other['reviewId']])
+            self.assertIn('exit 1',r['unfinished'][0]['reason'])
+        check(second)
+        record=json.loads((self.inputs['store']/'authoring'/'písať'/'písať'/'sense-3.json').read_text(encoding='utf-8'))
+        self.assertEqual(list(record['groupFailures']),[second['unfinished'][0]['reviewId']])
+        self.assertEqual(record['groupFailures'][second['unfinished'][0]['reviewId']]['assessor'],1)
+        third=self.published('--sense','3','--replay-only')
+        self.assertFalse(third['renderDeferred'])
+        check(third)
+        row=next(x for x in bundle(self.deck)['coverage']['písať']['rows'] if x['sense']=='manual:písať:3')
+        self.assertEqual(row['status'],'awaiting-review')
+        self.assertIn('assessor 2: deferred: request budget',row['reason'])
+        self.assertNotIn('assessor 2: assessor 1',row['reason'])
+
     def test_sibling_publication_staging_survives(self):
         self.fix({'draft písať':sc.draft_reply('3')})
         running=subprocess.Popen(['sleep','60'])
@@ -497,6 +539,40 @@ class ReportedStatus(unittest.TestCase):
         import author_form
         r=self.review(self.one('incomplete','assessor 1 blind turn failed: exit 2'))
         self.assertEqual(author_form.reported_status(self.status(r),r,{'rid':{'reason':'exit 1'}}),self.status(r))
+
+    def test_resolved_failure_not_given_to_later_assessor(self):
+        import author_form
+        r=self.review(self.one('complete',''),self.one('incomplete',agents.DEFERRED,2))
+        got=author_form.reported_status(self.status(r),r,{'rid':{'assessor':1,'reason':'exit 1'}})
+        self.assertEqual(got,self.status(r))
+        self.assertEqual(got.reasons[-1],'assessor 2: deferred: request budget')
+    def test_failure_given_to_its_assessor(self):
+        import author_form
+        r=self.review(self.one('complete',''),self.one('incomplete',agents.DEFERRED,2))
+        got=author_form.reported_status(self.status(r),r,{'rid':{'assessor':2,'reason':'exit 1'}})
+        self.assertEqual(got.reasons[-1],'assessor 2: exit 1')
+
+class GroupFailures(unittest.TestCase):
+    def failures(self,stored,*assessments):
+        import assessment as a,author_form
+        review=a.GroupReview('rid','aid','pending',(),tuple(a.Assessment('aid',n,status,None,reason,())
+                                                            for n,(status,reason) in enumerate(assessments,1)),())
+        record={'groupFailures':{'rid':stored}} if stored is not None else {}
+        return author_form.group_failures(record,[review]).get('groupFailures',{})
+    def test_failure_stored_with_its_assessor(self):
+        reason='assessor 1 blind turn failed: exit 1'
+        self.assertEqual(self.failures(None,('incomplete',reason)),{'rid':{'assessor':1,'reason':reason}})
+    def test_resolved_failure_removed(self):
+        got=self.failures({'assessor':1,'reason':'exit 1'},('complete',''),('incomplete',agents.DEFERRED))
+        self.assertEqual(got,{})
+    def test_resolved_failure_without_number_removed(self):
+        got=self.failures({'reason':'assessor 1 blind turn failed: exit 1'},('complete',''),('incomplete',agents.DEFERRED))
+        self.assertEqual(got,{})
+    def test_own_deferral_keeps_failure(self):
+        stored={'assessor':2,'reason':'exit 1'}
+        self.assertEqual(self.failures(stored,('complete',''),('incomplete',agents.DEFERRED)),{'rid':stored})
+    def test_nothing_incomplete_removes_failure(self):
+        self.assertEqual(self.failures({'assessor':1,'reason':'exit 1'},('complete',''),('complete','')),{})
 
 class Treebank(unittest.TestCase):
     def test_large_treebank(self):
