@@ -52,6 +52,14 @@ Each step's tests were written and seen to fail before its code, and passed afte
 - S9, the outcome snapshots: `MeaningSnapshots`, `test_snapshots_saved`, `test_slice_report_fields` and `test_form_as_given_in_report` passed.
 - S6, `word-report`: `tests/word_reporting.py`, `tests/word_report_cli.py`, `SlicePublish` and `SharedCoverageRefresh` passed.
 
+- Final end-to-end run, on 1 Jan 2027, after rebuilding the shipped deck with `sequence-refresh`, one script at a time with `timeout 1200`:
+  - `python3 builder/scaffold/word_smoke.py`, every scenario including `pisat-word`: exit 0 in 8 min 50 s;
+  - `python3 builder/scaffold/browser_smoke.py`: exit 0 in 65 s;
+  - `python3 builder/scaffold/interface_smoke.py`: exit 0 in 67 s, at 390×844 and 1280×900;
+  - `python3 builder/scaffold/audition_smoke.py`: exit 0 in 18 s.
+
+  A first run of `word_smoke.py` without `VOCAB_CORE` was cut off at 20 minutes. Without it, every call of the Haskell core is interpreted with `runghc`, so each fake-published deck took about 9 minutes to build; this also explains the long builds in the step checks above. With `VOCAB_CORE` naming the compiled core (`builder/.build/vocab-core`, after `make -C builder build`), as `make -C builder test` sets it for the Python tests, the whole script took 8 min 50 s. Run the real-browser simulations with it set.
+
 Browser checks use simulated responses, never the owner's listening.
 
 ## Unresolved points for the owner

@@ -266,7 +266,7 @@ xdg-open my-paths/index.html
 builder/vocab --home "$store" sequence-history ~/Downloads/listening-history.json
 ```
 
-The new release suite requires Node.js for the portable policy regressions. The optional real-browser simulations use system Python with Selenium, Chromium and chromedriver, which the image provides: `python3 builder/scaffold/browser_smoke.py`, `interface_smoke.py`, `word_smoke.py` and `audition_smoke.py` in the same directory. `word_smoke.py --only pisat-word` checks the coverage of every form of písať on a fake-published deck, at 1280 and 375 px. Run them by hand in the container; they stay outside `make -C builder test`. They use a temporary browser profile and simulated responses. [Evidence and limits](../docs/experiments/progressive-auditory-results.md)
+The new release suite requires Node.js for the portable policy regressions. The optional real-browser simulations use system Python with Selenium, Chromium and chromedriver, which the image provides: `python3 builder/scaffold/browser_smoke.py`, `interface_smoke.py`, `word_smoke.py` and `audition_smoke.py` in the same directory. `word_smoke.py --only pisat-word` checks the coverage of every form of písať on a fake-published deck, at 1280 and 375 px. Set `VOCAB_CORE` to the compiled core (`builder/.build/vocab-core`, after `make -C builder build`) before running them; otherwise each fake-published deck interprets the Haskell core with `runghc` and takes minutes to build. Run them by hand in the container; they stay outside `make -C builder test`. They use a temporary browser profile and simulated responses. [Evidence and limits](../docs/experiments/progressive-auditory-results.md)
 
 ### Release a sequence for assessment
 
