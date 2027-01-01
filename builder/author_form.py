@@ -404,16 +404,23 @@ def save_report(home, report, form=None):
     write_json(home / 'reports' / ('%s-%s-%s.json' % (report['lemma'], form or report['form'], report['tag'])), report)
 
 
+def plans_and_receipts(done):
+    """The plans of the meanings that have one, and the receipts of their admitted groups."""
+    return ([m.record['plan'] for m in done if m.record.get('plan')],
+            [r for m in done for review in m.reviews for r in assessment.receipt(review)])
+
+
 def publish(a, home, done, coverage, render_budget):
-    """Stage and commit the meanings' plans, admitted receipts, audio and coverage into the deck --publish names."""
+    """Stage and commit the meanings' plans, admitted receipts, audio and coverage into the deck --publish names.
+
+    done may hold the meanings of several forms; coverage then holds every form's rows, in one commit."""
     import subprocess
     from scaffold import publish as publishing
     import scaffold.regulus_render as regulus_render
-    plans = [m.record['plan'] for m in done if m.record.get('plan')]
-    receipts = [r for m in done for review in m.reviews for r in assessment.receipt(review)]
+    plans, receipts = plans_and_receipts(done)
     voice = a.lili or source_path('lili-model')
     try:
-        published = publishing.publish(a.publish, home, a.lemma, a.form, a.tag, plans, receipts, coverage,
+        published = publishing.publish(a.publish, home, a.lemma, plans, receipts, coverage,
                                        a.piper_python or '/usr/bin/python3', voice, render_budget)
     except regulus_render.RenderError as error:
         raise Stop(str(error))

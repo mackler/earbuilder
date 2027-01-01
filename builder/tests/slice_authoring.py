@@ -45,7 +45,8 @@ class SliceAuthoring(unittest.TestCase):
         import author_slice
         a=argparse.Namespace(**dict(dict(lemma=ss.LEMMA,slice=ss.SLICE,sense=['1'],senses=sc.SENSES,
                                          morphology=self.inputs['morphology'],treebank=[self.inputs['treebank']],
-                                         deadline_seconds=1140.0,request_timeout=600,replay_only=False),**kw))
+                                         deadline_seconds=1140.0,request_timeout=600,replay_only=False,publish=None,
+                                         piper_python=None,lili=None),**kw))
         with mock.patch.dict(os.environ,self.env):
             return author_slice.run(a,{},self.store,clock=clock)
     def shared_deadline_run(self):
@@ -153,5 +154,78 @@ class SliceAuthoring(unittest.TestCase):
             self.assertEqual(r['requests']['per_form'][f]['codex']+r['requests']['per_form'][f]['claude'],len(mine))
         self.assertEqual(len(r['admitted']),sum(len(rep['admitted']) for rep in reports))
         self.assertEqual(len(r['setAside']),2000)
+
+import hashlib,shutil
+import publish_deck as pd
+
+def snapshot(deck):
+    return {str(f.relative_to(deck)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(deck.rglob('*')) if f.is_file()}
+
+def slice_deck(root):
+    """A písať-free copy of the shipped deck with the slice scenario's inputs beside it, as publish_deck prepares."""
+    inputs=pd.prepare(Path(root)/'deck')
+    return dict(inputs,**ss.write_inputs(inputs['inputs']))
+
+def publish_options(inputs):
+    return ('--publish',str(inputs['out']),'--piper-python',str(HERE/'fixtures'/'fake_piper_python.py'),
+            '--lili',str(inputs['voice']))
+
+class SlicePublish(unittest.TestCase):
+    """One publication of the slice for the whole class: the tests only read the deck."""
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp=tempfile.TemporaryDirectory();cls.inputs=slice_deck(cls.tmp.name);cls.deck=cls.inputs['out']
+        sense=sc.senses()[0]
+        cls.seeded=dict(sense=sense.id,form='písať',tag='VIe+',status='uncovered',reason='not attempted',sharedWith=[],
+                        plan=None,basis=None,category=None,admittedLevels=[])
+        existing=json.loads((cls.deck/'coverage.json').read_text(encoding='utf-8')) if (cls.deck/'coverage.json').is_file() else {}
+        seeded=dict(existing,**{'písať':dict(edition='synthetic',senses=[dict(id=sense.id,number=sense.number,gloss=sense.gloss)],
+                                             notes=[],rows=[cls.seeded],outOfScope=[])})
+        (cls.deck/'coverage.json').write_text(json.dumps(seeded,ensure_ascii=False),encoding='utf-8')
+        cls.done=ss.author_slice(cls.inputs['store'],cls.inputs,'--sense','1',*publish_options(cls.inputs),
+                                 env=pd.environment(cls.inputs))
+    @classmethod
+    def tearDownClass(cls):cls.tmp.cleanup()
+    def setUp(self):self.assertEqual(self.done.returncode,0,self.done.stderr)
+    def read(self,name):return json.loads((self.deck/name).read_text(encoding='utf-8'))
+    def rows(self):return self.read('coverage.json').get('písať',{}).get('rows',[])
+
+    def test_present_rows_published(self):
+        self.assertEqual({r['form'] for r in self.rows() if r['tag'].startswith('VK')},set(ss.SPELLINGS))
+        self.assertFalse(json.loads(self.done.stdout)['renderDeferred'])
+
+    def test_infinitive_row_kept(self):
+        self.assertIn(self.seeded,self.rows())
+        self.assertEqual({r['form'] for r in self.rows()},{'písať'}|set(ss.SPELLINGS))
+
+    def test_plans_and_receipts(self):
+        names=[p['name'] for p in self.read('sequences.json') if p.get('vocabulary',{}).get('lemma')=='písať']
+        self.assertEqual(sorted(names),sorted('písať · %s · 1'%s for s in ss.SPELLINGS))
+        admitted={a['reviewId'] for a in json.loads(self.done.stdout)['admitted']}
+        self.assertEqual(len(admitted),12)
+        self.assertLessEqual(admitted,set(self.read('reviews.json')))
+
+class SliceDeferredRender(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();self.inputs=slice_deck(self.tmp.name);self.deck=self.inputs['out']
+        self.store=self.inputs['store']
+    def tearDown(self):self.tmp.cleanup()
+
+    def test_deferred_render_leaves_deck(self):
+        import author_slice
+        authored=ss.author_slice(self.store,self.inputs,'--sense','1',env=pd.environment(self.inputs))
+        self.assertEqual(authored.returncode,0,authored.stderr)
+        for d in ('scaffold-audio','regulus-cache'):shutil.rmtree(self.store/d,ignore_errors=True)
+        before=snapshot(self.deck)
+        audio=self.store/'scaffold-audio'
+        a=argparse.Namespace(lemma=ss.LEMMA,slice=ss.SLICE,sense=['1'],senses=sc.SENSES,
+                             morphology=self.inputs['morphology'],treebank=[self.inputs['treebank']],
+                             deadline_seconds=1140.0,request_timeout=None,replay_only=True,publish=self.deck,
+                             piper_python=str(HERE/'fixtures'/'fake_piper_python.py'),lili=str(self.inputs['voice']))
+        with mock.patch.dict(os.environ,pd.environment(self.inputs)):
+            r=author_slice.run(a,{},self.store,clock=lambda:0.0 if not any(audio.glob('*')) else 10_000.0)
+        self.assertIs(r['renderDeferred'],True)
+        self.assertEqual(snapshot(self.deck),before)
+        self.assertTrue(any(audio.glob('*')),'no Lili batch was rendered')
 
 if __name__=='__main__':unittest.main()

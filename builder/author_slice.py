@@ -29,14 +29,23 @@ def run(a, state, home, clock=time.monotonic):
     lexical = author_form.lexical_inputs(a)
     forms = selected(lexical, a.slice)
     sentences = author_form.sentence_inputs(a, state, lexical)
-    agent_budget, _ = author_form.budgets(a, start, clock)
+    agent_budget, render_budget = author_form.budgets(a, start, clock)
     results = reduce(lambda earlier, form: earlier + (author_form.author_unit(
         lexical, sentences, form[0], form[1], home, agent_budget, tuple(r.calls for r in earlier)),), forms, ())
-    reports = tuple(author_form.form_report(lexical, r, False) for r in results)
+    render_deferred = publish(a, home, results, render_budget) if a.publish else False
+    reports = tuple(author_form.form_report(lexical, r, render_deferred) for r in results)
     for report in reports:
         author_form.save_report(home, report)
     combined = author_report.slice_report(a.lemma, a.slice, lexical.meta, reports,
                                           tuple(c for r in results for c in r.calls),
-                                          any(r.deferred for r in results), False)
+                                          any(r.deferred for r in results), render_deferred)
     author_form.write_json(home / 'reports' / ('%s-%s.json' % (a.lemma, a.slice)), combined)
     return combined
+
+
+
+def publish(a, home, results, render_budget):
+    """One staged publication of every form's plans, admitted receipts and coverage rows; whether it was deferred."""
+    coverage = dict(results[0].coverage, rows=[row for r in results for row in r.coverage['rows']])
+    done = tuple(m for r in results for m in r.done)
+    return author_form.publish(a, home, done, coverage, render_budget)['renderDeferred']

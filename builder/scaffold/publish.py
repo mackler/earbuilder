@@ -99,7 +99,7 @@ def merged_plans(existing, plans):
     return [fresh.get(p['name'], p) for p in existing] + [fresh[n] for n in fresh if n not in known]
 
 
-def merged_coverage(existing, lemma, form, tag, coverage):
+def merged_coverage(existing, lemma, coverage):
     """coverage.json: {lemma: coverage}; rows of other meanings, forms and tags are kept."""
     previous = existing.get(lemma, {})
     fresh = {(r['sense'], r['form'], r['tag']) for r in coverage['rows']}
@@ -160,14 +160,14 @@ def commit(staging, deck):
     move(staging / 'bundle.js', deck / 'bundle.js')
 
 
-def publish(deck, store, lemma, form, tag, plans, receipts, coverage, python, voice, budget):
+def publish(deck, store, lemma, plans, receipts, coverage, python, voice, budget):
     """Published(render_deferred); a RenderError or a failed Lili batch propagates with the deck unchanged."""
     deck, store = Path(deck).resolve(), Path(store)
     with deck_lock(deck):
-        return locked_publish(deck, store, lemma, form, tag, plans, receipts, coverage, python, voice, budget)
+        return locked_publish(deck, store, lemma, plans, receipts, coverage, python, voice, budget)
 
 
-def locked_publish(deck, store, lemma, form, tag, plans, receipts, coverage, python, voice, budget):
+def locked_publish(deck, store, lemma, plans, receipts, coverage, python, voice, budget):
     """publish, under the deck lock. Only ended processes' staging directories are removed, and then our own
     name, which this process has not created yet and so belongs to an ended process that had the same pid."""
     bundle = lessons_of(deck / 'bundle.js')
@@ -200,7 +200,7 @@ def locked_publish(deck, store, lemma, form, tag, plans, receipts, coverage, pyt
         write(staging / 'sequences.json', sequences)
         write(staging / 'reviews.json', reviews)
         write(staging / 'audio.json', audio)
-        write(staging / 'coverage.json', merged_coverage(read(deck, 'coverage.json', {}), lemma, form, tag, coverage))
+        write(staging / 'coverage.json', merged_coverage(read(deck, 'coverage.json', {}), lemma, coverage))
         finish(copy.deepcopy(sequences), staging, audio, PAUSE, reviews, bundle)
         commit(staging, deck)
         return Published(False)

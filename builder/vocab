@@ -72,6 +72,7 @@ def parser():
     c.add_argument('--treebank',type=Path,action='append',default=[])
     c.add_argument('--deadline-seconds',type=float);c.add_argument('--request-timeout',type=int)
     c.add_argument('--replay-only',action='store_true')
+    c.add_argument('--publish',type=Path);c.add_argument('--piper-python');c.add_argument('--lili')
     command('sequence-refresh','Rebuild a deck\'s bundle.js and player.js from its own files','deck')
     return p
 

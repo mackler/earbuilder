@@ -58,7 +58,7 @@ class Lock(unittest.TestCase):
             return call
         with mock.patch.object(publish,'stage_media',side_effect=wrapped('stage',publish.stage_media)),\
              mock.patch.object(publish,'commit',side_effect=wrapped('commit',publish.commit)):
-            got=publish.publish(deck,self.root/'store','písať','písať','VIe+',[],[],{'senses':[],'rows':[]},
+            got=publish.publish(deck,self.root/'store','písať',[],[],{'senses':[],'rows':[]},
                                 sys.executable,self.root/'voice',agents.UNLIMITED)
         self.assertFalse(got.render_deferred)
         self.assertEqual(seen,{'stage':1,'commit':1})
@@ -95,7 +95,7 @@ class Commit(unittest.TestCase):
         (deck/'audio.json').write_text('{}')
         before=sorted(str(p) for p in deck.rglob('*'))
         with self.assertRaises(OSError) as caught:
-            publish.publish(deck,self.root/'store','písať','písať','VIe+',[],[],{'senses':[],'rows':[]},
+            publish.publish(deck,self.root/'store','písať',[],[],{'senses':[],'rows':[]},
                             sys.executable,self.root/'voice',agents.UNLIMITED)
         self.assertNotIsInstance(caught.exception,publish.CommitInterrupted)
         self.assertEqual(sorted(str(p) for p in deck.rglob('*')),before)
