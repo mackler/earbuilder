@@ -174,4 +174,108 @@ class Lineage(unittest.TestCase):
         from scaffold.package import lineage_of
         self.assertEqual([e['version'] for e in lineage_of(self.legacy_previous(None),'p2')],['p1','p0'])
 
+import random
+import later_slice_scenario as ls
+STATUSES=('admitted','awaiting-review','not-admitted','exhausted','uncovered')
+PISAL=next(t for f,t,_,_ in ls.FORMS if f=='písal')
+PISALA=next(t for f,t,_,_ in ls.FORMS if f=='písala')
+
+def row(sense,form,tag,tags,status,plan=None,reason=''):
+    """A coverage row as form_coverage.row builds it, for the analysis tag of the unit with tags."""
+    return dict(sense=sense,form=form,tag=tag,status=status,reason=reason,sharedWith=[t for t in tags if t!=tag],
+                plan=plan,basis=None,category=None,admittedLevels=[])
+
+def coverage(sense_ids,rows):
+    return dict(edition='synthetic',senses=[dict(id=s,number=s[1:],gloss='g') for s in sense_ids],notes=[],rows=rows,outOfScope=[])
+
+def key(r):return (r['sense'],r['form'],r['tag'])
+
+DECK_ROWS=([row(s,'písal',t,PISAL,'awaiting-review',plan='písať · písal · '+s[1:],reason='deferred') for s in ('s1','s2') for t in PISAL]+
+           [row('s1','písala',t,PISALA,'awaiting-review',plan='písať · písala · 1',reason='deferred') for t in PISALA]+
+           [row('s1','písať','VIe+',('VIe+',),'uncovered',reason='not attempted')])
+DECK={'písať':coverage(('s1','s2'),DECK_ROWS),'other':coverage(('s1',),[row('s1','x','X+',('X+',),'admitted',plan='other · x · 1')])}
+
+class MergedCoverage(unittest.TestCase):
+    """merged_coverage: a fresh row refreshes the deck rows of the analyses it shares its outcome with. Pure."""
+    def merged(self,deck,fresh):return publish.merged_coverage(deck,'písať',fresh)
+
+    def check_refreshed(self,tag,sense):
+        fresh=row(sense,'písal',tag,PISAL,'admitted',plan='písať · písal · '+sense[1:])
+        got=self.merged(DECK,coverage((sense,),[fresh]))
+        rows=got['písať']['rows']
+        self.assertEqual(len(rows),16)
+        self.assertEqual(len({key(r) for r in rows}),16)
+        by={key(r):r for r in rows}
+        for old in DECK_ROWS:
+            r=by[key(old)]
+            if old['sense']==sense and old['form']=='písal':
+                self.assertEqual((r['status'],r['plan'],r['reason']),('admitted',fresh['plan'],''),key(old))
+                self.assertEqual((r['tag'],r['sharedWith']),(old['tag'],old['sharedWith']),key(old))
+            else:self.assertEqual(r,old,key(old))
+        self.assertEqual(got['other'],DECK['other'])
+
+    def test_alternate_tag_refreshes_shared_analyses(self):self.check_refreshed('VLescm+','s1')
+    def test_representative_tag_refreshes_shared_analyses(self):self.check_refreshed('VLesai+','s2')
+
+    def test_row_without_shared_analyses_replaces_only_itself(self):
+        fresh=row('s1','písať','VIe+',('VIe+',),'admitted',plan='písať · písať · 1')
+        by={key(r):r for r in self.merged(DECK,coverage(('s1',),[fresh]))['písať']['rows']}
+        for old in DECK_ROWS:self.assertEqual(by[key(old)],fresh if key(old)==key(fresh) else old)
+
+    def test_property_against_oracle(self):
+        refreshed=0
+        for seed in range(300):
+            rnd=random.Random(seed)
+            units={'f%d'%i:tuple(sorted(rnd.sample(['T%d'%n for n in range(10)],rnd.randint(1,5)))) for i in range(rnd.randint(1,4))}
+            senses=['s%d'%n for n in range(1,rnd.randint(1,3)+1)]
+            def outcome():
+                st=rnd.choice(STATUSES)
+                return dict(status=st,reason=rnd.choice(['','r1','r2']),plan=None if st=='uncovered' else rnd.choice(['p1','p2']))
+            deck_rows=[row(s,f,t,tags,**outcome()) for s in senses for f,tags in units.items() for t in tags if rnd.random()<0.6]
+            deck={'písať':coverage(senses,deck_rows),'other':coverage(('s1',),[row('s1','x','X+',('X+',),'admitted')])}
+            fresh_rows,outcomes=[],{}
+            for s in senses:
+                for f,tags in units.items():
+                    if rnd.random()<0.5:continue
+                    o=outcome();outcomes[(s,f)]=o
+                    chosen=[rnd.choice(tags)] if rnd.random()<0.5 else list(tags)
+                    fresh_rows+=[row(s,f,t,tags,**o) for t in chosen]
+            fresh=coverage(senses,fresh_rows)
+            oracle={key(r):r for r in fresh_rows}
+            for r in deck_rows:
+                if key(r) in oracle:continue
+                o=outcomes.get((r['sense'],r['form']))
+                if o is not None and r['tag'] in units[r['form']]:
+                    model=next(x for x in fresh_rows if (x['sense'],x['form'])==(r['sense'],r['form']))
+                    oracle[key(r)]=dict(model,tag=r['tag'],sharedWith=r['sharedWith']);refreshed+=oracle[key(r)]!=r
+                else:oracle[key(r)]=r
+            got=self.merged(deck,fresh)
+            rows=got['písať']['rows']
+            self.assertEqual(len(rows),len(oracle),seed)
+            self.assertEqual({key(r):r for r in rows},oracle,seed)
+            rank={s['id']:n for n,s in enumerate(got['písať']['senses'])}
+            ranks=[rank[r['sense']] for r in rows]
+            self.assertEqual(ranks,sorted(ranks),seed)
+            self.assertEqual(got['other'],deck['other'],seed)
+        self.assertGreater(refreshed,0)
+
+    def test_large_unit(self):
+        tags=tuple('T%03d'%n for n in range(300));senses=tuple('s%d'%n for n in range(1,6))
+        others=[row('s1','g%03d'%n,'G+',('G+',),'awaiting-review',plan='g') for n in range(1000)]
+        deck={'písať':coverage(senses,[row(s,'x',t,tags,'awaiting-review',plan='p') for s in senses for t in tags]+others)}
+        rows=self.merged(deck,coverage(('s1',),[row('s1','x','T150',tags,'admitted',plan='p')]))['písať']['rows']
+        self.assertEqual(len(rows),2500)
+        admitted=[r for r in rows if r['status']=='admitted']
+        self.assertEqual(len(admitted),300)
+        self.assertEqual({(r['sense'],r['tag']) for r in admitted},{('s1',t) for t in tags})
+        self.assertTrue(all(r['sharedWith']==[t for t in tags if t!=r['tag']] for r in admitted))
+        unchanged=[r for r in deck['písať']['rows'] if r['sense']!='s1' or r['form']!='x']
+        self.assertEqual(len(unchanged),2200)
+        self.assertTrue(all(r in rows for r in [u for u in unchanged if u['form']=='x'][:50]))
+        self.assertEqual([r for r in rows if r['form']!='x'],others)
+        self.assertEqual(sum(r['status']=='awaiting-review' and r['form']=='x' for r in rows),1200)
+        rows=self.merged(deck,coverage(senses,[row(s,'x',t,tags,'admitted',plan='p') for s in senses for t in tags]))['písať']['rows']
+        self.assertEqual(sum(r['status']=='admitted' for r in rows),1500)
+        self.assertEqual([r for r in rows if r['form']!='x'],others)
+
 if __name__=='__main__':unittest.main()

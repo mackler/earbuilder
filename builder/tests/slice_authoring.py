@@ -224,7 +224,7 @@ class LaterSliceAuthoring(unittest.TestCase):
         self.assertEqual(done.returncode,1,done.stdout)
         self.assertEqual(json.loads(done.stderr)['problem'],'unknown slice past; known: present, past-imperative-transgressive')
 
-import hashlib,shutil
+import hashlib,shutil,subprocess
 import publish_deck as pd
 
 def snapshot(deck):
@@ -273,6 +273,81 @@ class SlicePublish(unittest.TestCase):
         admitted={a['reviewId'] for a in json.loads(self.done.stdout)['admitted']}
         self.assertEqual(len(admitted),12)
         self.assertLessEqual(admitted,set(self.read('reviews.json')))
+
+class SharedCoverageRefresh(unittest.TestCase):
+    """author-form completes a spelling author-slice published; every analysis of it then shows the new outcome."""
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp=tempfile.TemporaryDirectory()
+        inputs=cls.inputs=pd.prepare(Path(cls.tmp.name)/'deck',write_inputs=lambda d:ls.write_inputs(d,rows=ls.PISAL_ROWS))
+        cls.deck,store=inputs['out'],inputs['store']
+        sense=sc.senses()[0]
+        cls.seeded=dict(sense=sense.id,form='písať',tag='VIe+',status='uncovered',reason='not attempted',sharedWith=[],
+                        plan=None,basis=None,category=None,admittedLevels=[])
+        existing=json.loads((cls.deck/'coverage.json').read_text(encoding='utf-8')) if (cls.deck/'coverage.json').is_file() else {}
+        seeded=dict(existing,**{'písať':dict(edition='synthetic',senses=[dict(id=sense.id,number=sense.number,gloss=sense.gloss)],
+                                             notes=[],rows=[cls.seeded],outOfScope=[])})
+        (cls.deck/'coverage.json').write_text(json.dumps(seeded,ensure_ascii=False),encoding='utf-8')
+        cls.slice=ls.author_slice(store,inputs,'--sense','1','--sense','2',*publish_options(inputs),
+                                  env=pd.environment(inputs,FAKE_AGENT_EXIT='1',FAKE_AGENT_EXIT_PURPOSE='blind'))
+        cls.after_slice=cls.rows()
+        def complete(tag,sense):
+            done=ls.author_form(store,inputs,'písal',tag,'--sense',sense,*publish_options(inputs),env=pd.environment(inputs))
+            rows=cls.rows()
+            browser=subprocess.run(['node',str(HERE/'player-browser.cjs')],capture_output=True,text=True,
+                                   env=dict(os.environ,PLAYER_BROWSER_ONLY='sharedCoverage',LISTENING_DECK=str(cls.deck)))
+            return done,rows,browser
+        cls.alternate,cls.after_alternate,cls.alternate_browser=complete('VLescm+','1')
+        cls.representative,cls.after_representative,cls.representative_browser=complete('VLesai+','2')
+    @classmethod
+    def tearDownClass(cls):cls.tmp.cleanup()
+    @classmethod
+    def rows(cls):return json.loads((cls.deck/'coverage.json').read_text(encoding='utf-8')).get('písať',{}).get('rows',[])
+    @staticmethod
+    def by_key(rows):return {(r['sense'],r['form'],r['tag']):r for r in rows}
+    def sense_id(self,number):return next(s.id for s in sc.senses() if s.number==number)
+
+    def test_slice_published_awaiting(self):
+        self.assertEqual(self.slice.returncode,0,self.slice.stderr)
+        self.assertFalse(json.loads(self.slice.stdout)['renderDeferred'])
+        pisal=[r for r in self.after_slice if r['form']=='písal']
+        self.assertEqual(len(pisal),12)
+        self.assertEqual({r['status'] for r in pisal},{'awaiting-review'})
+        self.assertIn(self.seeded,self.after_slice)
+        self.assertEqual(len(self.after_slice),13)
+        names={p['name'] for p in json.loads((self.deck/'sequences.json').read_text(encoding='utf-8'))}
+        self.assertLessEqual({'písať · písal · 1','písať · písal · 2'},names)
+
+    def check_completion(self,done,number,before,after,tag):
+        self.assertEqual(done.returncode,0,done.stderr)
+        sid=self.sense_id(number)
+        printed=json.loads(done.stdout)['coverage']['rows']
+        self.assertEqual({r['status'] for r in printed if r['sense']==sid},{'admitted'})
+        old,new=self.by_key(before),self.by_key(after)
+        self.assertEqual(set(old),set(new))
+        for k,r in old.items():
+            if k[0]==sid and k[1]=='písal':
+                self.assertEqual(new[k]['status'],'admitted',k)
+                self.assertEqual((new[k]['tag'],new[k]['sharedWith']),(r['tag'],r['sharedWith']),k)
+            else:self.assertEqual(new[k],r,k)
+
+    def test_alternate_completion_refreshes_shared_analyses(self):
+        self.check_completion(self.alternate,'1',self.after_slice,self.after_alternate,'VLescm+')
+        self.assertEqual({k:v for k,v in self.by_key(self.after_alternate).items() if k[0]==self.sense_id('1') and k[1]=='písal'}.keys(),
+                         {(self.sense_id('1'),'písal',t) for t in ls.FORMS[0][1]})
+
+    def test_representative_completion_refreshes_shared_analyses(self):
+        self.check_completion(self.representative,'2',self.after_alternate,self.after_representative,'VLesai+')
+
+    def test_reports_keep_the_requested_tag(self):
+        for done,tag in ((self.alternate,'VLescm+'),(self.representative,'VLesai+')):
+            self.assertEqual(done.returncode,0,done.stderr)
+            self.assertEqual({r['tag'] for r in json.loads(done.stdout)['coverage']['rows']},{tag})
+
+    def test_overview_after_each_completion(self):
+        for browser in (self.alternate_browser,self.representative_browser):
+            self.assertEqual(browser.returncode,0,browser.stdout+browser.stderr)
+            self.assertIn('Shared písať coverage of 2 plans in',browser.stdout)
 
 class SliceDeferredRender(unittest.TestCase):
     def setUp(self):

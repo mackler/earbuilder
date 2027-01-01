@@ -107,7 +107,7 @@ const options=p=>descendants(p.view).find(el=>el.tagName==='SELECT').children;
 const optionText=(p,form,tag)=>options(p).find(o=>o.value===JSON.stringify([form,tag]))?.textContent||'';
 const headings=p=>descendants(p.view).filter(el=>el.tagName==='H3').map(el=>el.textContent);
 // PLAYER_BROWSER_ONLY: a comma-separated list of the named scenarios below to run alone; every case runs without it.
-const SCENARIOS={presentCoverage,sharedAnalysisUnits,sharedAnalyses,manySharedAnalyses,publishedMaterial,publishedCoverage};
+const SCENARIOS={presentCoverage,sharedAnalysisUnits,sharedAnalyses,manySharedAnalyses,publishedMaterial,publishedCoverage,sharedCoverage};
 const ONLY=process.env.PLAYER_BROWSER_ONLY;
 if(ONLY){
   (async()=>{for(const name of ONLY.split(',')){
@@ -346,6 +346,7 @@ const lookup=async(p,word)=>{p.input().value=word;await p.click('Look up word');
   await manySharedAnalyses();
   await publishedMaterial();
   await publishedCoverage();
+  await sharedCoverage();
 })().catch(error=>{console.error(error);process.exitCode=1;});
 
 // The word overview shows the coverage of the selected present-tense form, per meaning, and no other form's.
@@ -535,4 +536,24 @@ async function publishedCoverage(){
     }
   }
   console.log('Published písať coverage in '+page+' passed.');
+}
+
+// Against a published deck (LISTENING_DECK): every analysis of a plan's spelling shows the deck's rows, one outcome per meaning.
+async function sharedCoverage(){
+  if(!process.env.LISTENING_DECK)return;
+  const data=open().data,coverage=data.coverage['písať'],senses=coverage.senses;
+  const plans=data.plans.filter(p=>p.vocabulary?.lemma==='písať' && (p.vocabulary.sharedTags||[]).length);
+  for(const plan of plans){
+    const form=plan.vocabulary.form,tags=[plan.vocabulary.tag,...plan.vocabulary.sharedTags];
+    const shownAs=tag=>{const p=open();p.click('písať');pick(p,form,tag);
+      return coverageShown(p).map(el=>[el.getAttribute('data-sense'),el.getAttribute('data-status')]);};
+    const expected=shownAs(tags[0]);
+    assert.ok(expected.length,'no coverage shown for '+form+' '+tags[0]);
+    for(const tag of tags){
+      const rows=Array.from(coverage.rows.filter(r=>r.form===form && r.tag===tag),r=>[senses.find(s=>s.id===r.sense).number,r.status]);
+      assert.deepEqual(shownAs(tag),rows,form+' '+tag+': the overview and the deck');
+      assert.deepEqual(rows,expected,form+' '+tag+': one outcome per meaning for every analysis');
+    }
+  }
+  console.log('Shared písať coverage of '+plans.length+' plans in '+page+' passed.');
 }

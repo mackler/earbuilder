@@ -100,16 +100,35 @@ def merged_plans(existing, plans):
 
 
 def merged_coverage(existing, lemma, coverage):
-    """coverage.json: {lemma: coverage}; rows of other meanings, forms and tags are kept."""
+    """coverage.json: {lemma: coverage}, with the lemma's fresh coverage rows merged into the deck's.
+
+    A fresh row replaces the row of its meaning, form and tag, and refreshes the rows of the same meaning and form
+    whose tags it lists in sharedWith: every analysis of one unit carries one outcome (form_coverage), so those rows
+    take its outcome and keep their own tag and sharedWith. Rows of other meanings, forms, tags and lemmas are kept."""
     previous = existing.get(lemma, {})
-    fresh = {(r['sense'], r['form'], r['tag']) for r in coverage['rows']}
-    rows = [r for r in previous.get('rows', []) if (r['sense'], r['form'], r['tag']) not in fresh] + coverage['rows']
+    fresh = {coverage_key(r) for r in coverage['rows']}
+    outcomes = {}
+    for r in coverage['rows']:
+        outcomes.setdefault((r['sense'], r['form']), (r, frozenset(r['sharedWith']) | {r['tag']}))
+
+    def refreshed(old):
+        model, tags = outcomes.get((old['sense'], old['form']), (None, frozenset()))
+        return dict(model, **{k: old[k] for k in OWN_FIELDS}) if old['tag'] in tags else old
+    rows = [refreshed(r) for r in previous.get('rows', []) if coverage_key(r) not in fresh] + coverage['rows']
     senses = {s['id']: s for s in previous.get('senses', []) + coverage['senses']}
     order = [s['id'] for s in coverage['senses']] + [i for i in senses if i not in {s['id'] for s in coverage['senses']}]
     rank = {sid: n for n, sid in enumerate(order)}
     return dict(existing, **{lemma: dict(previous, **{k: v for k, v in coverage.items() if k not in ('rows', 'senses')},
                                          senses=[senses[i] for i in order],
                                          rows=sorted(rows, key=lambda r: rank.get(r['sense'], len(rank))))})
+
+
+# The fields of a coverage row that describe its own analysis; the rest are the outcome its unit shares.
+OWN_FIELDS = ('tag', 'sharedWith')
+
+
+def coverage_key(row):
+    return (row['sense'], row['form'], row['tag'])
 
 
 def render_lili(plans, cache, python, voice, budget):

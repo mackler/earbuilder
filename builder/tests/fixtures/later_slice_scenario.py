@@ -38,6 +38,8 @@ ROWS = BASE_ROWS + NEGATED + form_rows(FORMS)
 NO_FORMS_ROWS = BASE_ROWS
 # Three plans instead of eight, so that publication through the production encoders stays short.
 PUBLISH_ROWS = BASE_ROWS + NEGATED + form_rows(tuple(f for f in FORMS if f[0] in ('písal', 'píš', 'píšuc')))
+# písal alone: each meaning publishes one plan.
+PISAL_ROWS = BASE_ROWS + NEGATED + form_rows(tuple(f for f in FORMS if f[0] == 'písal'))
 # No candidate carries a slice form exactly (closeness 0).
 TREEBANK = '''# sent_id = syn-later-slice-1
 # text = Otec píše list.
@@ -74,6 +76,14 @@ environment = sc.environment
 def author_slice(store, inputs, *extra, env=None, senses_file=sc.SENSES):
     """Run the real builder/vocab author-slice for this slice; the CompletedProcess."""
     argv = [sys.executable, str(sc.BUILDER / 'vocab'), '--home', str(store), 'author-slice', LEMMA, SLICE,
+            '--senses', str(senses_file), '--morphology', str(inputs['morphology']),
+            '--treebank', str(inputs['treebank']), *extra]
+    return subprocess.run(argv, capture_output=True, text=True, env=env or environment(inputs))
+
+
+def author_form(store, inputs, form, tag, *extra, env=None, senses_file=sc.SENSES):
+    """Run the real builder/vocab author-form for písať's form and tag; the CompletedProcess."""
+    argv = [sys.executable, str(sc.BUILDER / 'vocab'), '--home', str(store), 'author-form', LEMMA, form, tag,
             '--senses', str(senses_file), '--morphology', str(inputs['morphology']),
             '--treebank', str(inputs['treebank']), *extra]
     return subprocess.run(argv, capture_output=True, text=True, env=env or environment(inputs))
