@@ -90,6 +90,10 @@ def open_assessment(page,d,plan_name,steps=None):
     assert plan['groups'][active['gi']]['reviewed'],(plan_name,active)
     return clicks
 
+# The word overview's label for each coverage status (an exhausted group is still waiting for review).
+STATUS_LABELS={'admitted':'Admitted · ready to practise','awaiting-review':'Waiting for review','exhausted':'Waiting for review',
+               'not-admitted':'Not admitted by review','uncovered':'Not covered'}
+
 def check_infinitive(d,deck,expected=None):
     """písať's infinitive overview: one row per meaning with its status, reason and basis; material opens by status."""
     page=Page(d)
@@ -105,6 +109,8 @@ def check_infinitive(d,deck,expected=None):
     assert [(e.get_attribute('data-sense'),e.get_attribute('data-status')) for e in shown]==\
         [(number[r['sense']],r['status']) for r in rows],[e.text for e in shown]
     for e,r in zip(shown,rows):
+        assert STATUS_LABELS[r['status']] in e.text,(e.text,r['status'])
+        if r['status']=='exhausted':assert 'assessment session limit reached' in e.text,e.text
         if r['status']!='admitted':assert r['reason'] and r['reason'] in e.text,(e.text,r['reason'])
         if r['status']=='uncovered':assert 'published sentence' not in e.text,e.text
     plans={p['name'] for p in lessons(d)['plans']}

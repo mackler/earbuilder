@@ -108,10 +108,13 @@ console.log('Tag descriptions passed for '+verbs.length+' verbal and '+nominal.l
   const {coverageLine}=require('../scaffold/player.js');
   const line=(status,basis,reason='why')=>coverageLine({status,basis,reason});
   assert.deepEqual(line('admitted','verbatim'),{label:'Admitted · ready to practise',reason:'',basis:'published sentence'});
-  assert.deepEqual(line('awaiting-review','modified'),{label:'Awaiting review',reason:'why',basis:'modified published sentence'});
-  assert.deepEqual(line('exhausted','verbatim'),{label:'Review exhausted: three assessors without two passes',reason:'why',basis:'published sentence'});
+  assert.deepEqual(line('awaiting-review','modified'),{label:'Waiting for review',reason:'why',basis:'modified published sentence'});
+  assert.deepEqual(line('exhausted','verbatim'),{label:'Waiting for review',reason:'assessment session limit reached; why',basis:'published sentence'});
+  assert.deepEqual(line('exhausted','verbatim',''),{label:'Waiting for review',reason:'assessment session limit reached',basis:'published sentence'});
   assert.deepEqual(line('not-admitted','modified'),{label:'Not admitted by review',reason:'why',basis:'modified published sentence'});
-  assert.deepEqual(line('uncovered',null),{label:'Not produced',reason:'why',basis:''});
+  assert.deepEqual(line('uncovered',null),{label:'Not covered',reason:'why',basis:''});
+  assert.deepEqual(line('out-of-scope',null,'negated form; outside the affirmative paradigm'),
+    {label:'Out of scope',reason:'negated form; outside the affirmative paradigm',basis:''});
   console.log('Coverage lines of the word overview passed.');
 }
 

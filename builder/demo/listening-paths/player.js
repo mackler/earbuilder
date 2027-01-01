@@ -135,8 +135,10 @@ function describeTag(tag){
   return parts.join(' · ')+' ('+tag+')';
 }
 // One meaning's coverage row of a form, as the word overview shows it.
-const coverageLabels={admitted:'Admitted · ready to practise','awaiting-review':'Awaiting review',
-  exhausted:'Review exhausted: three assessors without two passes','not-admitted':'Not admitted by review',uncovered:'Not produced'};
+// An exhausted group is still waiting for review: its reason says the assessment session limit was reached.
+const coverageLabels={admitted:'Admitted · ready to practise','awaiting-review':'Waiting for review',
+  exhausted:'Waiting for review','not-admitted':'Not admitted by review',uncovered:'Not covered','out-of-scope':'Out of scope'};
+const SESSION_LIMIT='assessment session limit reached';
 const basisLabels={verbatim:'published sentence',modified:'modified published sentence'};
 // Whether a plan's target stands for the form under the analysis tag: its own tag, or one its spelling shares.
 function coversAnalysis(target,form,tag){return target.form===form && (target.tag===tag || (target.sharedTags||[]).includes(tag));}
@@ -145,7 +147,8 @@ function analysisKeys(targets,ids){
   return new Set(ids.flatMap(i=>[targets[i].tag,...(targets[i].sharedTags||[])].map(t=>JSON.stringify([targets[i].form,t]))));
 }
 function coverageLine(row){
-  return {label:coverageLabels[row.status]||row.status,reason:row.status==='admitted'?'':row.reason||'',basis:basisLabels[row.basis]||''};
+  const reason=row.status==='admitted'?'':row.status==='exhausted'?[SESSION_LIMIT,row.reason].filter(Boolean).join('; '):row.reason||'';
+  return {label:coverageLabels[row.status]||row.status,reason,basis:basisLabels[row.basis]||''};
 }
 // Learning history of an earlier deck revision, rewritten to this revision's plan and group indices.
 // from: a lineage entry's plans; to: LESSONS.identity; both lists of {name, preparation, groups}.
