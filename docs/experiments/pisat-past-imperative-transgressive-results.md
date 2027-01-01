@@ -26,7 +26,7 @@ So none of the following exists yet:
 The store `data/authoring-store` does not exist yet. The shipped deck still holds no písať plan and no `coverage.json`. `data/senses/pisat.json` is present and holds five meanings.
 
 **To produce the material**, rebuild the image (see builder/README.md, *Rebuilding the image*) and check that `python3 builder/scaffold/check_toolchain.py` prints `toolchain ok`. Then, from the checkout root, one command at a time:
-1. Fetch the sources: `python3 builder/source_data.py fetch morphology ud-snk-train ud-snk-dev ud-snk-test lili-model lili-config`, then `python3 builder/scaffold/fetch_regulus.py`.
+1. Fetch the sources: `python3 builder/source_data.py fetch morphology ud-snk-train ud-snk-dev ud-snk-test lili-model lili-config`, then `python3 builder/scaffold/fetch_regulus.py`. If either command exits non-zero, stop and report the blocker: do not measure O, author or publish.
 2. Measure the startup time O: `mkdir -p scratch && s=$(date +%s); timeout 1170 builder/vocab --home data/authoring-store author-slice písať past-imperative-transgressive --replay-only --deadline-seconds 1140 > scratch/s5-measure.json 2> scratch/s5-measure.err; rc=$?; echo "exit $rc, O=$(( $(date +%s) - s )) s"`.
    - Use O only if the exit status is 0 and `scratch/s5-measure.json` parses as a report.
    - Exit 1 is a stop, with the problem in `scratch/s5-measure.err`. A missing or invalid senses file is such a stop.
@@ -53,9 +53,10 @@ Model review stays provisional, once real material exists. Your listening is the
   - transgressive: `VH`, aspect, `+`.
   - The present slice goes through the same table, and its old ordering function was removed.
 - **One form per spelling, under its first analysis.** Records, reply caches and assessments are keyed by spelling, so each spelling is authored once. It is authored under the first of its tags that the earliest accepting part accepts. For písať that is the tag the plan carries, and it names the per-form report: písal under `VLesai+`, for example. Past forms are ordered by number, then gender; imperatives by number, then person; the transgressive comes last. The present slice now also yields one pair for a spelling with two present tags, which it used to author twice under the same record.
-- **Coverage rows for every analysis.** `author_form.author_unit` gains `row_tags`, the tags whose coverage rows a form keeps. `author-slice` passes every tag of the form that the slice accepts (`slices.slice_tags`). `author-form` keeps only its own tag, as before. All of a form's rows carry the same outcome, and `sharedWith` lists the other analyses.
+- **Coverage rows for every analysis.** `author_form.author_unit` gains `row_tags`, the tags whose coverage rows a form keeps. `author-slice` passes every tag of the form that the slice accepts (`slices.slice_tags`). `author-form`'s report keeps only its own tag, as before. All of a form's rows carry the same outcome, and `sharedWith` lists the other analyses.
 - **The overview links every analysis of a shared spelling.** In `builder/scaffold/player.js`, `coversAnalysis` and `analysisKeys` match a plan to the selected form under its own tag or any of its `sharedTags`. They decide both the plan's heading and Start learning button and the picker's 'learning material' label. Legacy deck material keeps its label, and a plan without `sharedTags` behaves as before. The shipped deck's `player.js` and `bundle.js` were rebuilt with `sequence-refresh`.
-- **Named browser scenarios.** `PLAYER_BROWSER_ONLY=name,…` runs only the named scenarios of `builder/tests/player-browser.cjs`: `presentCoverage`, `sharedAnalysisUnits`, `sharedAnalyses`, `manySharedAnalyses`, `publishedMaterial` and `publishedCoverage`. Without it, every case runs, as `make -C builder test` runs them. An unknown name fails. The published-coverage checks are their own scenario, `publishedCoverage`, which also passes on a deck that holds only coverage rows.
+- **Publication refreshes shared analyses.** `scaffold/publish.py` `merged_coverage` lets each published coverage row refresh the deck's rows of the same meaning and form whose tags it lists in `sharedWith`. Those rows take its outcome and keep their own tag and `sharedWith`. The reason: `author-form` can complete a spelling that `author-slice` published, under its representative tag or any other, and the rows of the other analyses would otherwise stay stale beside live material. Rows of other meanings and forms are kept, and per-form reports are not rewritten.
+- **Named browser scenarios.** `PLAYER_BROWSER_ONLY=name,…` runs only the named scenarios of `builder/tests/player-browser.cjs`: `presentCoverage`, `sharedAnalysisUnits`, `sharedAnalyses`, `manySharedAnalyses`, `publishedMaterial`, `publishedCoverage` and `sharedCoverage`. `sharedCoverage` checks, on a published deck, that every analysis of a plan's spelling shows the deck's rows and the same outcome per meaning. Without it, every case runs, as `make -C builder test` runs them. An unknown name fails. The published-coverage checks are their own scenario, `publishedCoverage`, which also passes on a deck that holds only coverage rows.
 - **A test correction.** `publishedCoverage` now copies the deck's rows out of the page's sandbox before comparing them, because Node's `deepStrictEqual` does not treat the sandbox's arrays as equal to its own. The fallback to the deck's rows became reachable once a form's shared analyses had rows without a report file of their own.
 
 ## Changed files
@@ -71,7 +72,9 @@ Model review stays provisional, once real material exists. Your listening is the
   - `builder/tests/form_authoring.py` (`KeptRows`);
   - `builder/tests/slice_authoring.py` (`LaterSliceAuthoring`);
   - `builder/tests/player-browser.cjs`.
-- `builder/README.md`: *Author a slice with `author-slice`*.
+- `builder/scaffold/publish.py` (`merged_coverage`).
+- Tests of the coverage refresh: `builder/tests/publishing.py` (`MergedCoverage`), `builder/tests/slice_authoring.py` (`SharedCoverageRefresh`), `builder/tests/fixtures/later_slice_scenario.py` (`PISAL_ROWS`, `author_form`) and `builder/tests/player-browser.cjs` (`sharedCoverage`).
+- `builder/README.md`: *Author a slice with `author-slice`*, and the Report and Staged publication bullets of *Author one form with `author-form`*.
 
 ## Checks run
 
@@ -80,6 +83,10 @@ With fake agents and fake synthesisers (none establishes linguistic quality):
 - `form_authoring` (6 tests, including `KeptRows` with one unit of 300 analyses and 5 meanings), all passed;
 - `slice_authoring.LaterSliceAuthoring` (7 tests: eight forms in order, reports saved, one draft per spelling, all admitted, coverage rows for every analysis, the no-forms stop and the unknown-slice stop), all passed;
 - `slice_authoring.SliceAuthoring.test_no_present_forms` and `test_zero_deadline`, passed;
+- `publishing.MergedCoverage` (5 tests, including a 300-seed property test against an oracle and one unit of 300 analyses and 5 meanings), all passed, and the whole `publishing` module (18 tests), passed;
+- `slice_authoring.SharedCoverageRefresh` (5 tests: a slice publication with every blind assessment failing, then `author-form` completing písal under `VLescm+` for meaning 1 and under `VLesai+` for meaning 2, each followed by the `sharedCoverage` browser scenario on the deck), all passed in about 70 s;
+- `PLAYER_BROWSER_ONLY=sharedCoverage node builder/tests/player-browser.cjs` without a deck, passed;
+- the README checks of the `author-form` and `author-slice` sections, passed;
 - decks published from fixtures with `publish_deck.py`: one meaning of the infinitive (`scratch/s8-deck`), and twice `--slice past-imperative-transgressive` (`scratch/s2-deck`, `scratch/s3-deck`; písal, píš and píšuc).
 
 Of real data and material:
