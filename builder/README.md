@@ -145,6 +145,25 @@ It reads the meanings from `<data dir>/senses/<lemma without diacritics>.json` (
 
 Model review stays provisional. Your listening is the real check.
 
+### Author a slice with `author-slice`
+
+`author-slice LEMMA SLICE` authors every form of a slice of a word with one command, for example písať's present tense:
+
+```sh
+"$app" --home "$store" author-slice písať present --deadline-seconds 1140 --request-timeout 600
+"$app" --home "$store" author-slice písať present --replay-only --deadline-seconds 1140 --publish builder/demo/listening-paths
+```
+
+Its options are `author-form`'s: `--sense N` (repeatable), `--senses`, `--morphology`, `--treebank` (repeatable), `--deadline-seconds`, `--request-timeout`, `--replay-only`, and `--publish DECK` with `--piper-python` and `--lili`. Each form is authored exactly as `author-form` authors it, with the same meanings, sources, gates, two independent assessments per group, records and caches.
+
+- **Slices.** The set of slices is closed. `present` is the only slice for now: the affirmative present-indicative forms, the SNK tags `VK…+`, taken from the morphology database in person and number order (1st, 2nd and 3rd singular, then plural). For písať these are píšem, píšeš, píše, píšeme, píšete and píšu. Forms are never invented. An unknown slice, or a paradigm without the slice's forms, is a stop (exit 1). Past, imperative and transgressive forms are a later slice.
+- **One deadline.** All forms share one agent budget, whose deadline counts from the command's start. A form that the deadline reaches is reported as deferred, and a rerun continues where the last run stopped.
+- **Reports.** Each form's report is saved as `author-form` saves it, in `STORE/reports/<lemma>-<form>-<tag>.json`. The combined report is printed and saved as `STORE/reports/<lemma>-<slice>.json`. It has `forms[]`, with each form's meanings and their statuses, and `produced`, `admitted`, `exhausted`, `remaining`, `unfinished` and `setAside` over all forms, each entry carrying its `form` and `tag`. It also has `deferred`, `renderDeferred`, `requests` (the Codex and Claude Code requests started by the whole command, the reused replies, and `per_form`), `requestSeconds` and `coverage`, which holds one list of meanings and every form's rows. It shows no money or token figures.
+- **One staged publication.** With `--publish`, the command publishes once, after every form is authored. Publication is staged as for `author-form`: every form's plans, the receipts of their admitted groups, their audio and their coverage rows go in one commit. The deck therefore never shows half a slice. A deferred or failed render leaves the deck unchanged. The coverage rows of the lemma's other forms, such as the infinitive, are kept.
+- **Word overview.** Select a form in the word page's form picker ('Practise another form or grammatical analysis') to see that form's coverage per meaning: its status and, where it is not admitted, the reason. Coverage across forms is shown in a later slice.
+
+Model review stays provisional. Your listening is the real check.
+
 ## Diagnose, repair and review
 
 `submit` reports errors, semantic review flags and per-exercise solver predictions. A well-formed but invalid candidate is saved. Change the proposal and submit again within the budget. Each revision links to its predecessor; resubmitting identical content is idempotent. Structural JSON errors give field paths. `audit REVISION` reruns today's gates without changing the historical record. Mechanical validity cannot authorize learner admission.
