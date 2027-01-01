@@ -1,5 +1,5 @@
 """Build a standalone progressive player from an agent-authored proposal."""
-import hashlib,json,re,shutil,subprocess,tempfile,types
+import hashlib,json,os,re,shutil,subprocess,tempfile,types
 from pathlib import Path
 from interchange import run_core,assess
 from .synthesize import render
@@ -109,7 +109,6 @@ def validate(p):
 def full_audio(plans,media,audio,pause):
     """Each item's complete exercise (statement, question, pause, answer), assembled once per distinct key."""
     from concurrent.futures import ThreadPoolExecutor
-    import os
     assets=audio['assets'];names={}
     for plan in plans:
         for g in plan['groups']:
@@ -156,6 +155,28 @@ def published_player_plan(plan):
     additional = [g['source'] for g in plan['groups'] if g['level']=='transfer']
     return dict(plan, groups=[], matching=trials, additionalListening=additional)
 
+STALE_RECEIPT_REASON='the review receipt no longer matches the material; two new assessments are needed'
+def reconciled_row(row,plan):
+    """row as the receipts behind plan's reviewed flags now admit it, as form_coverage.outcome_of would write it:
+    admitted only when the plan has groups and all are reviewed; an admitted row otherwise awaits review with
+    STALE_RECEIPT_REASON; any other row keeps its status and reason. admittedLevels are the reviewed levels."""
+    levels=[g['level'] for g in plan['groups'] if g['reviewed']]
+    if plan['groups'] and len(levels)==len(plan['groups']):
+        return dict(row,status='admitted',reason='',admittedLevels=levels)
+    if row['status']=='admitted':
+        return dict(row,status='awaiting-review',reason=STALE_RECEIPT_REASON,admittedLevels=levels)
+    return dict(row,admittedLevels=levels)
+def reconciled_coverage(coverage,plans):
+    """coverage.json's value with each authored plan's rows in line with its groups' reviewed flags. Pure.
+
+    plans have their reviewed flags set by finish. A row of no plan, of an unknown plan or of a hand-made one (no
+    source.basis object, as player.js's authored) is kept, as is every other key of an entry.
+    """
+    authored={p['name']:p for p in plans if isinstance(p.get('source',{}).get('basis'),dict)}
+    def entry_of(entry):
+        if not isinstance(entry,dict) or 'rows' not in entry:return entry
+        return dict(entry,rows=[reconciled_row(r,authored[r['plan']]) if r.get('plan') in authored else r for r in entry['rows']])
+    return {lemma:entry_of(entry) for lemma,entry in coverage.items()}
 NO_PREVIOUS=types.MappingProxyType({})
 def plan_identity(plans):
     """Each player plan's {name, preparation, groups}: what the player's learning history refers to.
@@ -200,6 +221,13 @@ def finish(plans,out,audio,pause,reviews=None,previous=NO_PREVIOUS):
             record=(reviews or {}).get(review_id(p,group),{})
             group['reviewed']=receipt_admits(p,group,record)
             group['reviewId']=review_id(p,group)
+    coverage_file=out/'coverage.json'
+    read_coverage=json.loads(coverage_file.read_text(encoding='utf-8')) if coverage_file.is_file() else {}
+    coverage=reconciled_coverage(read_coverage,plans)
+    if coverage!=read_coverage:
+        with tempfile.NamedTemporaryFile('w',encoding='utf-8',dir=out,suffix='.json',delete=False) as f:
+            f.write(json.dumps(coverage,ensure_ascii=False,indent=2))
+        os.replace(f.name,coverage_file)
     full_audio(plans,out/'media',audio,pause)
     plans=[published_player_plan(plan) for plan in plans]
     policies={','.join(parts[:-1]):parts[-1] for line in run_core('','policy').splitlines() if (parts:=line.split('\t'))}
@@ -210,8 +238,6 @@ def finish(plans,out,audio,pause,reviews=None,previous=NO_PREVIOUS):
     signature=hashlib.sha256(json.dumps([[p['form'],p['source'],p['steps'],p.get('matching'),
         [g['reviewId'] for g in p['groups']]] for p in plans],sort_keys=True).encode()).hexdigest()
     prior_version='3bde05af7eeb964a' if signature=='955f01fadf41ec9b5aeb9a5b6da91926d1bce26851ab104380b3632ec4449baa' else None
-    coverage_file=out/'coverage.json'
-    coverage=json.loads(coverage_file.read_text(encoding='utf-8')) if coverage_file.is_file() else {}
     data=dict(progressVersion=signature,priorVersion=prior_version,identity=plan_identity(plans),lineage=lineage_of(previous,signature,prior_version),legacy=deck_groups(out.parent),inventory=inventory,version=version,plans=plans,audio=audio,pause=pause,policy=policies,coverage=coverage)
     (out/'bundle.js').write_text('window.LESSONS='+json.dumps(data,ensure_ascii=False)+';\n')
     for f in ('index.html','player.js'):shutil.copyfile(HERE/f,out/f)

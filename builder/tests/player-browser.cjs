@@ -88,7 +88,6 @@ const env0={window:{}};vm.runInNewContext(sources[0],env0);
 const {plans}=env0.window.LESSONS;
 const indexOf=lemma=>plans.findIndex(p=>p.vocabulary?.lemma===lemma);
 const otvorit=indexOf('otvoriť'),obliect=indexOf('obliecť');
-assert.ok(otvorit>=0 && obliect>=0);
 // The present-tense forms of the coverage scenario, and the helpers of the coverage scenarios.
 const PRESENT=[['píšem','VKesa+','admitted',''],['píšeš','VKesb+','admitted',''],
   ['píše','VKesc+','awaiting-review','assessor 2: not yet assessed'],['píšeme','VKepa+','admitted',''],
@@ -108,7 +107,7 @@ const optionText=(p,form,tag)=>options(p).find(o=>o.value===JSON.stringify([form
 const headings=p=>descendants(p.view).filter(el=>el.tagName==='H3').map(el=>el.textContent);
 const LEVEL_LABELS=['Practice with short sentences','Practice the published sentence'];
 // PLAYER_BROWSER_ONLY: a comma-separated list of the named scenarios below to run alone; every case runs without it.
-const SCENARIOS={presentCoverage,sharedAnalysisUnits,sharedAnalyses,manySharedAnalyses,publishedMaterial,publishedCoverage,sharedCoverage,waitingMaterial,wordCoverageShown};
+const SCENARIOS={presentCoverage,sharedAnalysisUnits,sharedAnalyses,manySharedAnalyses,publishedMaterial,publishedCoverage,sharedCoverage,waitingMaterial,wordCoverageShown,receiptCoverage};
 const ONLY=process.env.PLAYER_BROWSER_ONLY;
 if(ONLY){
   (async()=>{for(const name of ONLY.split(',')){
@@ -116,6 +115,7 @@ if(ONLY){
     await SCENARIOS[name]();}})().catch(error=>{console.error(error);process.exitCode=1;});
   return;
 }
+assert.ok(otvorit>=0 && obliect>=0);
 const base={events:[],rounds:{},assisted:[],speed:'normal',pause:3,threshold:2,seenSources:[]};
 
 // (a) A decision answered in an earlier session.
@@ -669,4 +669,48 @@ async function sharedCoverage(){
     }
   }
   console.log('Shared písať coverage of '+plans.length+' plans in '+page+' passed.');
+}
+
+// Against a deck of tests/receipt_identity.py only (selected by PLAYER_BROWSER_ONLY, never by the full run): every
+// coverage row of an authored plan shows the status the plan's receipts give it. The expectation comes from the
+// bundle's plans, whose reviewed flags finish derives from reviews.json, never from the bundle's coverage.
+async function receiptCoverage(){
+  if(!process.env.LISTENING_DECK)return;
+  const STALE='the review receipt no longer matches the material; two new assessments are needed';
+  let checked=0;
+  for(const plan of plans.filter(x=>x.source?.basis && typeof x.source.basis==='object')){
+    const lemma=plan.vocabulary.lemma,entry=(open().data.coverage||{})[lemma];
+    const rows=(entry?.rows||[]).filter(r=>r.plan===plan.name);
+    if(!rows.length)continue;
+    const number=Object.fromEntries(entry.senses.map(s=>[s.id,s.number]));
+    const admitted=plan.groups.length>0 && plan.groups.every(g=>g.reviewed);
+    const p=open();p.input().value=lemma;await p.click('Look up word');
+    pick(p,plan.vocabulary.form,plan.vocabulary.tag);
+    const expect=(el,what)=>{
+      assert.ok(el,'no '+what);
+      if(admitted){
+        assert.equal(el.getAttribute('data-status'),'admitted',what+': '+el.textContent);
+        assert.ok(el.textContent.includes('Admitted · ready to practise'),what+': '+el.textContent);
+      }else{
+        assert.equal(el.getAttribute('data-status'),'awaiting-review',what+': '+el.textContent);
+        assert.ok(el.textContent.includes('Waiting for review') && el.textContent.includes(STALE),what+': '+el.textContent);
+      }
+    };
+    const box=descendants(p.view).find(el=>hasClass(el,'word-coverage'));
+    assert.ok(box,'no coverage of every form');
+    for(const r of rows){
+      if(r.form===plan.vocabulary.form && r.tag===plan.vocabulary.tag)
+        expect(coverageShown(p).find(el=>el.getAttribute('data-sense')===number[r.sense]),'per-form row '+r.sense);
+      const sec=descendants(box).find(el=>hasClass(el,'form-coverage') && el.getAttribute('data-form')===r.form && el.getAttribute('data-tag')===r.tag);
+      assert.ok(sec,'no whole-word section '+r.form+' '+r.tag);
+      expect(descendants(sec).find(el=>hasClass(el,'word-coverage-row') && el.getAttribute('data-meaning')===number[r.sense]),
+        'whole-word row '+r.form+' '+r.tag+' '+r.sense);
+      checked++;
+    }
+    if(!plan.groups.some(g=>g.reviewed))
+      for(const label of ['Start learning',...LEVEL_LABELS])
+        assert.ok(!sectionButton(p,plan.name,label),plan.name+' offers '+label);
+  }
+  assert.ok(checked>0,'no coverage row of an authored plan');
+  console.log('Coverage follows the receipts passed.');
 }

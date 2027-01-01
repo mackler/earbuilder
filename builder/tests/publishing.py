@@ -480,4 +480,110 @@ class PublishedCoverage(unittest.TestCase):
             kept=iter(keys)
             self.assertTrue(all(k in kept for k in self.keys(d0)),seed)
 
+from scaffold import package
+AUTHORED=dict(basis=dict(kind='verbatim',category='dictionary'))
+def plan(name,reviewed,levels=('short','authentic'),authored=True):
+    """A player plan with one group per level, whose reviewed flags are reviewed; hand-made without a basis."""
+    return dict(name=name,source=AUTHORED if authored else dict(text='t'),
+                groups=[dict(level=l,reviewed=r) for l,r in zip(levels,reviewed)])
+PISAL_PLAN='písať · písal · 1'
+def admitted_rows():
+    return [dict(row('s1','písal',t,PISAL,'admitted',plan=PISAL_PLAN),basis='verbatim',category='dictionary',
+                 admittedLevels=['short','authentic']) for t in PISAL]
+
+class ReconciledCoverage(unittest.TestCase):
+    """reconciled_coverage: an authored plan's rows follow the receipts that still admit its groups. Pure."""
+    def reconciled(self,rows,plans,other=None):
+        deck={'písať':coverage(('s1',),rows),**(other or {})}
+        before=copy.deepcopy((deck,plans))
+        got=package.reconciled_coverage(deck,plans)
+        self.assertEqual((deck,plans),before)
+        return got
+    def rows_of(self,got):return got['písať']['rows']
+    def assert_stale(self,got,levels):
+        for r,t in zip(self.rows_of(got),PISAL):
+            self.assertEqual((r['status'],r['reason'],r['admittedLevels']),('awaiting-review',package.STALE_RECEIPT_REASON,levels))
+            self.assertEqual((r['tag'],r['sharedWith']),(t,[x for x in PISAL if x!=t]))
+        self.assertEqual(len(self.rows_of(got)),len(PISAL))
+
+    def test_invalidated_receipts(self):
+        self.assert_stale(self.reconciled(admitted_rows(),[plan(PISAL_PLAN,(False,False))]),[])
+
+    def test_partly_admitted(self):
+        self.assert_stale(self.reconciled(admitted_rows(),[plan(PISAL_PLAN,(True,False))]),['short'])
+
+    def test_reassessment_restores(self):
+        stale=self.reconciled(admitted_rows(),[plan(PISAL_PLAN,(False,False))])
+        self.assert_stale(stale,[])
+        restored=package.reconciled_coverage(stale,[plan(PISAL_PLAN,(True,True))])
+        self.assertEqual(self.rows_of(restored),admitted_rows())
+
+    def test_rows_kept(self):
+        waiting=dict(row('s1','píše','VKesc+',('VKesc+',),'awaiting-review',plan='p-waiting',reason='assessor 2: not yet assessed'),
+                     admittedLevels=['short'])
+        exhausted=row('s1','píšu','VKepc+',('VKepc+',),'exhausted',plan='p-none',reason='short: assessor 1: x')
+        refused=row('s1','píšeš','VKesb+',('VKesb+',),'not-admitted',plan='p-none',reason='assessor 1: the key is wrong')
+        empty=row('s1','písať','VIe+',('VIe+',),'uncovered',reason='not attempted')
+        hand=dict(row('s1','píšem','VKesa+',('VKesa+',),'admitted',plan='p-hand'),admittedLevels=['short','authentic'])
+        unknown=dict(row('s1','píšeme','VKepa+',('VKepa+',),'admitted',plan='p-unknown'),admittedLevels=['short'])
+        plans=[plan('p-waiting',(True,False)),plan('p-none',(False,False)),plan('p-hand',(False,False),authored=False)]
+        rows=[waiting,exhausted,refused,empty,hand,unknown]
+        entry=dict(coverage(('s1',),copy.deepcopy(rows)),units=[dict(form='píše',tags=['VKesc+'])],
+                   outOfScope=[dict(form='nepísať',tag='VIe-',headword='písať',reason='negated')])
+        other={'other':coverage(('s1',),[row('s1','x','X+',('X+',),'admitted',plan='other · x · 1')]),'bare':dict(edition='e',senses=[])}
+        deck={'písať':entry,**other}
+        got=package.reconciled_coverage(copy.deepcopy(deck),plans)
+        self.assertEqual(got,deck)
+        empty_plan=dict(row('s1','píše','VKesc+',('VKesc+',),'admitted',plan='p-empty'),admittedLevels=['short'])
+        got=self.reconciled([empty_plan],[plan('p-empty',())])
+        self.assertEqual(self.rows_of(got)[0]['status'],'awaiting-review')
+        self.assertEqual(self.rows_of(got)[0]['reason'],package.STALE_RECEIPT_REASON)
+
+    def test_property(self):
+        fields=('status','reason','admittedLevels')
+        for seed in range(200):
+            rnd=random.Random(seed)
+            levels=('short','authentic','transfer')
+            plans=[plan('p%d'%i,tuple(rnd.random()<0.5 for _ in range(n)),levels[:n],authored=rnd.random()<0.7)
+                   for i in range(rnd.randint(0,4)) for n in [rnd.randint(0,3)]]
+            by={p['name']:p for p in plans}
+            rows=[]
+            for i in range(rnd.randint(0,12)):
+                st=rnd.choice(STATUSES)
+                name=rnd.choice([None,'unknown',*by])
+                rows.append(dict(row('s1','f%d'%i,'T%d'%i,('T%d'%i,'U'),st,plan=name,reason=rnd.choice(['','r1'])),
+                                 admittedLevels=rnd.sample(list(levels),rnd.randint(0,2))))
+            deck={'písať':coverage(('s1',),rows)}
+            before=copy.deepcopy((deck,plans))
+            got=package.reconciled_coverage(deck,plans)
+            self.assertEqual((deck,plans),before,seed)
+            out=got['písať']['rows']
+            self.assertEqual(len(out),len(rows),seed)
+            for old,new in zip(rows,out):
+                self.assertEqual(list(new),list(old),seed)
+                self.assertEqual({k:v for k,v in new.items() if k not in fields},{k:v for k,v in old.items() if k not in fields},seed)
+                p=by.get(old['plan'])
+                if p is None or not isinstance(p['source'].get('basis'),dict):
+                    self.assertEqual(new,old,seed);continue
+                self.assertEqual(new['admittedLevels'],[g['level'] for g in p['groups'] if g['reviewed']],seed)
+                full=bool(p['groups']) and all(g['reviewed'] for g in p['groups'])
+                self.assertEqual(new['status']=='admitted',full,seed)
+                if full:self.assertEqual(new['reason'],'',seed)
+                elif old['status']=='admitted':self.assertEqual((new['status'],new['reason']),('awaiting-review',package.STALE_RECEIPT_REASON),seed)
+                else:self.assertEqual((new['status'],new['reason']),(old['status'],old['reason']),seed)
+            self.assertEqual(package.reconciled_coverage(got,plans),got,seed)
+
+    def test_large(self):
+        levels=('short','authentic','transfer')
+        plans=[plan('p%d'%i,(i%2==0,)*3,levels) for i in range(2000)]
+        rows=[dict(row('s1','f%d'%i,'T%d'%n,('T%d'%n,),'admitted',plan='p%d'%i),admittedLevels=list(levels))
+              for i in range(2000) for n in range(10)]
+        got=package.reconciled_coverage({'písať':coverage(('s1',),rows)},plans)
+        out=got['písať']['rows']
+        self.assertEqual(len(out),20000)
+        self.assertEqual([(r['form'],r['tag']) for r in out],[(r['form'],r['tag']) for r in rows])
+        for i,(old,new) in enumerate(zip(rows,out)):
+            if (i//10)%2==0:self.assertEqual(new,old)
+            else:self.assertEqual((new['status'],new['reason'],new['admittedLevels']),('awaiting-review',package.STALE_RECEIPT_REASON,[]))
+
 if __name__=='__main__':unittest.main()
