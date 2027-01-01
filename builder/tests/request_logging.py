@@ -40,13 +40,16 @@ class RequestLogFormat(unittest.TestCase):
                'command':dict(good,command='author-word'),'scope':dict(good,scope=None),'calls':dict(good,calls={}),
                'provider':dict(good,calls=[dict(call,provider='gemini')]),'purpose':dict(good,calls=[dict(call,purpose=1)]),
                'unit':dict(good,calls=[dict(call,unit=None)]),'cached':dict(good,calls=[dict(call,cached='no')]),
-               'started':dict(good,calls=[dict(call,started=1)])}
+               'started':dict(good,calls=[dict(call,started=1)]),
+               'lemma ':{k:v for k,v in good.items() if k!='lemma'},'command ':{k:v for k,v in good.items() if k!='command'},
+               'command  ':dict(good,command=7),'scope ':{k:v for k,v in good.items() if k!='scope'}}
         for field,value in cases.items():
             got=rl.parse(value)
             self.assertIsInstance(got,rl.InvalidLog,field)
             self.assertIn(field.strip(),got.reason,field)
         missing={k:v for k,v in good.items() if k!='scope'}
         self.assertIsInstance(rl.parse(missing),rl.InvalidLog)
+        self.assertIn('scope',rl.parse(missing).reason)
         base=rl.baseline_entry('písať',('píšem',))
         self.assertEqual(rl.parse_baseline(roundtrip(base)),rl.Baseline(('píšem',)))
         for field,value in {'format':dict(base,format='x'),'spellings':dict(base,spellings='píšem'),

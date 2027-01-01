@@ -271,6 +271,8 @@ class MeaningSnapshots(unittest.TestCase):
                              sorted(json.dumps(e,sort_keys=True) for e in r[key]),key)
         for x in got:self.assertTrue(all(row['sense']==x['senseId'] for row in x['rows']))
         self.assertEqual(sum(len(x['rows']) for x in got),1500)
+        self.assertEqual(sorted(json.dumps(row,sort_keys=True,ensure_ascii=False) for x in got for row in x['rows']),
+                         sorted(json.dumps(row,sort_keys=True,ensure_ascii=False) for row in r['coverage']['rows']))
         self.assertEqual([x['produced'] for x in got],[['plan 1'],['plan 2'],['plan 3'],['plan 4'],[]])
 
 class LaterSliceAuthoring(unittest.TestCase):
