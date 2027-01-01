@@ -24,7 +24,8 @@ class SliceForms(unittest.TestCase):
     def test_present_forms_in_order(self):
         self.assertEqual(slices.slice_forms(pisat(),'present'),expected())
     def test_shuffled_units_keep_order(self):
-        order=list(range(10));random.Random(7).shuffle(order)
+        order=list(range(len(pisat().units)));random.Random(7).shuffle(order)
+        self.assertEqual(len(pisat(order=order).units),11)
         self.assertEqual(slices.slice_forms(pisat(order=order),'present'),expected())
     def test_syncretic_unit_yields_its_present_tag(self):
         u=Unit('píše',('VKesc+','XX'))
