@@ -1,5 +1,5 @@
 """Staged publication: the deck lock, stale staging directories and an interrupted commit. No agents."""
-import errno,json,os,shutil,subprocess,sys,tempfile,unittest
+import copy,errno,json,os,shutil,subprocess,sys,tempfile,unittest
 from pathlib import Path
 from unittest import mock
 HERE=Path(__file__).resolve().parent
@@ -263,15 +263,19 @@ class MergedCoverage(unittest.TestCase):
         tags=tuple('T%03d'%n for n in range(300));senses=tuple('s%d'%n for n in range(1,6))
         others=[row('s1','g%03d'%n,'G+',('G+',),'awaiting-review',plan='g') for n in range(1000)]
         deck={'písať':coverage(senses,[row(s,'x',t,tags,'awaiting-review',plan='p') for s in senses for t in tags]+others)}
+        unchanged=[r for r in deck['písať']['rows'] if (r['sense'],r['form'])!=('s1','x')]
+        before=copy.deepcopy(unchanged)
+        self.assertEqual(len(before),2200)
         rows=self.merged(deck,coverage(('s1',),[row('s1','x','T150',tags,'admitted',plan='p')]))['písať']['rows']
         self.assertEqual(len(rows),2500)
+        merged={(r['sense'],r['form'],r['tag']):r for r in rows}
+        self.assertEqual(len(merged),2500)
+        self.assertEqual([merged[(u['sense'],u['form'],u['tag'])] for u in before],before)
+        self.assertEqual(sum((r['sense'],r['form'])!=('s1','x') for r in rows),2200)
         admitted=[r for r in rows if r['status']=='admitted']
         self.assertEqual(len(admitted),300)
         self.assertEqual({(r['sense'],r['tag']) for r in admitted},{('s1',t) for t in tags})
         self.assertTrue(all(r['sharedWith']==[t for t in tags if t!=r['tag']] for r in admitted))
-        unchanged=[r for r in deck['písať']['rows'] if r['sense']!='s1' or r['form']!='x']
-        self.assertEqual(len(unchanged),2200)
-        self.assertTrue(all(r in rows for r in [u for u in unchanged if u['form']=='x'][:50]))
         self.assertEqual([r for r in rows if r['form']!='x'],others)
         self.assertEqual(sum(r['status']=='awaiting-review' and r['form']=='x' for r in rows),1200)
         rows=self.merged(deck,coverage(senses,[row(s,'x',t,tags,'admitted',plan='p') for s in senses for t in tags]))['písať']['rows']

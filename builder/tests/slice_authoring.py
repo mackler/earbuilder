@@ -291,6 +291,7 @@ class SharedCoverageRefresh(unittest.TestCase):
         cls.slice=ls.author_slice(store,inputs,'--sense','1','--sense','2',*publish_options(inputs),
                                   env=pd.environment(inputs,FAKE_AGENT_EXIT='1',FAKE_AGENT_EXIT_PURPOSE='blind'))
         cls.after_slice=cls.rows()
+        cls.after_slice_plans=cls.plans()
         def complete(tag,sense):
             done=ls.author_form(store,inputs,'písal',tag,'--sense',sense,*publish_options(inputs),env=pd.environment(inputs))
             rows=cls.rows()
@@ -303,6 +304,10 @@ class SharedCoverageRefresh(unittest.TestCase):
     def tearDownClass(cls):cls.tmp.cleanup()
     @classmethod
     def rows(cls):return json.loads((cls.deck/'coverage.json').read_text(encoding='utf-8')).get('písať',{}).get('rows',[])
+    @classmethod
+    def plans(cls):
+        path=cls.deck/'sequences.json'
+        return frozenset(p['name'] for p in json.loads(path.read_text(encoding='utf-8'))) if path.is_file() else frozenset()
     @staticmethod
     def by_key(rows):return {(r['sense'],r['form'],r['tag']):r for r in rows}
     def sense_id(self,number):return next(s.id for s in sc.senses() if s.number==number)
@@ -315,8 +320,7 @@ class SharedCoverageRefresh(unittest.TestCase):
         self.assertEqual({r['status'] for r in pisal},{'awaiting-review'})
         self.assertIn(self.seeded,self.after_slice)
         self.assertEqual(len(self.after_slice),13)
-        names={p['name'] for p in json.loads((self.deck/'sequences.json').read_text(encoding='utf-8'))}
-        self.assertLessEqual({'písať · písal · 1','písať · písal · 2'},names)
+        self.assertLessEqual({'písať · písal · 1','písať · písal · 2'},self.after_slice_plans)
 
     def check_completion(self,done,number,before,after,tag):
         self.assertEqual(done.returncode,0,done.stderr)
