@@ -519,17 +519,21 @@ function start(data) {
     const shownTag=raw||matching.map(i=>targets[i].tag)[0]||'';
     const meaningRows=(data.coverage?.[lemma]?.rows||[]).filter(r=>r.form===form && r.tag===shownTag);
     const senseOf=Object.fromEntries((data.coverage?.[lemma]?.senses||[]).map(x=>[x.id,x]));
-    // el with the reason of its status, where there is one, in the element and class names of its list.
-    function withReason(el,reason,tag,className){
-      if(reason)node(tag,reason,el).className=className;
+    // The element holding a coverage entry's label, appended to parent, and the reason of its status where there is
+    // one, in the markup of its list (names): inside the label element or after it.
+    const ROW_NAMES={reasonTag:'p',reasonClass:'coverage-reason',reasonInLabel:false};
+    const WORD_NAMES={reasonTag:'span',reasonClass:'word-coverage-reason',reasonInLabel:true};
+    function labelled(parent,tag,text,reason,names){
+      const el=node(tag,text,parent);
+      if(reason)node(names.reasonTag,reason,names.reasonInLabel?el:parent).className=names.reasonClass;
       return el;
     }
     for(const r of meaningRows){
       const sense=senseOf[r.sense]||{number:'',gloss:''},line=coverageLine(r);
       const row=node('section');row.className='meaning-coverage';
       row.setAttribute('data-sense',sense.number);row.setAttribute('data-status',r.status);
-      node('strong',sense.number+'. '+sense.gloss,row);node('p',line.label,row);
-      withReason(row,line.reason,'p','coverage-reason');
+      node('strong',sense.number+'. '+sense.gloss,row);
+      labelled(row,'p',line.label,line.reason,ROW_NAMES);
       if(line.basis)node('small',line.basis,row);
     }
     if(data.coverage?.[lemma]){
@@ -541,14 +545,14 @@ function start(data) {
         part.setAttribute('data-form',a.form);part.setAttribute('data-tag',a.tag);
         node('strong',a.form+' · '+describeTag(a.tag),part);
         for(const x of a.rows){
-          const el=withReason(node('p',x.sense+'. '+x.gloss+' · '+x.label,part),x.reason,'span','word-coverage-reason');
+          const el=labelled(part,'p',x.sense+'. '+x.gloss+' · '+x.label,x.reason,WORD_NAMES);
           el.className='word-coverage-row';el.setAttribute('data-meaning',x.sense);el.setAttribute('data-status',x.status);
         }
       }
       const outside=node('details',undefined,box);outside.className='out-of-scope';
       node('summary','Out of scope · '+whole.outOfScope.length+' forms',outside);
       for(const o of whole.outOfScope){
-        const el=withReason(node('p',o.form+' · '+describeTag(o.tag)+' · '+o.label,outside),o.reason,'span','word-coverage-reason');
+        const el=labelled(outside,'p',o.form+' · '+describeTag(o.tag)+' · '+o.label,o.reason,WORD_NAMES);
         el.className='word-coverage-row';el.setAttribute('data-form',o.form);el.setAttribute('data-tag',o.tag);
         el.setAttribute('data-status',o.status);
       }
