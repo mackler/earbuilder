@@ -76,7 +76,7 @@ def outcomes_of(home, lemma, units, senses):
 
 def run(a, state, home):
     """The whole-word report, saved as STORE/reports/<lemma>.json; Stop for a stop."""
-    lemma = a.lemma
+    lemma = unicodedata.normalize('NFC', a.lemma)
     senses, meta = author_form.read_senses(
         lemma, a.senses or author_form.data_root() / 'senses' / (author_form.file_name(lemma) + '.json'))
     paradigm = author_form.read_word_paradigm(lemma, a.morphology or author_form.source_path('morphology'))

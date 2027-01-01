@@ -13,8 +13,8 @@ def table():
         for assessor in ('1','2','3'):replies['judgment písať %s %s'%(level,assessor)]=sc.PASS
     return replies
 
-def word_report(store,morphology,senses=sc.SENSES,env=None):
-    argv=[sys.executable,str(sc.BUILDER/'vocab'),'--home',str(store),'word-report','písať','--senses',str(senses),
+def word_report(store,morphology,senses=sc.SENSES,env=None,lemma='písať'):
+    argv=[sys.executable,str(sc.BUILDER/'vocab'),'--home',str(store),'word-report',lemma,'--senses',str(senses),
           '--morphology',str(morphology)]
     return subprocess.run(argv,capture_output=True,text=True,env=env or dict(os.environ))
 
@@ -136,6 +136,18 @@ class OwnStore(unittest.TestCase):
         r=self.report()
         self.assertEqual(self.meaning(r,'3')['status'],'admitted')
         self.assertEqual([p['plan'] for p in r['produced']],printed['produced'])
+
+    def test_nfd_lemma(self):
+        self.author('písať')
+        nfd=unicodedata.normalize('NFD','písať')
+        runs=[word_report(self.store,self.inputs['morphology']),word_report(self.store,self.inputs['morphology'],lemma=nfd)]
+        for done in runs:self.assertEqual(done.returncode,0,done.stderr)
+        nfc_report,nfd_report=(json.loads(done.stdout) for done in runs)
+        self.assertEqual(nfd_report,nfc_report)
+        self.assertTrue(nfc_report['forms'])
+        self.assertEqual(self.meaning(nfc_report,'3')['status'],'admitted')
+        self.assertEqual(json.loads((self.store/'reports'/'písať.json').read_text(encoding='utf-8')),nfd_report)
+        self.assertFalse((self.store/'reports'/('%s.json'%nfd)).exists())
 
     def test_unlogged_interrupted_work(self):
         self.author('písať')
