@@ -108,7 +108,7 @@ const optionText=(p,form,tag)=>options(p).find(o=>o.value===JSON.stringify([form
 const headings=p=>descendants(p.view).filter(el=>el.tagName==='H3').map(el=>el.textContent);
 const LEVEL_LABELS=['Practice with short sentences','Practice the published sentence'];
 // PLAYER_BROWSER_ONLY: a comma-separated list of the named scenarios below to run alone; every case runs without it.
-const SCENARIOS={presentCoverage,sharedAnalysisUnits,sharedAnalyses,manySharedAnalyses,publishedMaterial,publishedCoverage,sharedCoverage,waitingMaterial};
+const SCENARIOS={presentCoverage,sharedAnalysisUnits,sharedAnalyses,manySharedAnalyses,publishedMaterial,publishedCoverage,sharedCoverage,waitingMaterial,wordCoverageShown};
 const ONLY=process.env.PLAYER_BROWSER_ONLY;
 if(ONLY){
   (async()=>{for(const name of ONLY.split(',')){
@@ -349,6 +349,7 @@ const lookup=async(p,word)=>{p.input().value=word;await p.click('Look up word');
   await publishedCoverage();
   await sharedCoverage();
   await waitingMaterial();
+  await wordCoverageShown();
 })().catch(error=>{console.error(error);process.exitCode=1;});
 
 // The word overview shows the coverage of the selected present-tense form, per meaning, and no other form's.
@@ -505,6 +506,48 @@ async function waitingMaterial(){
     assert.equal(q.notice(),'Independent group review is pending. Preparation is available.');
   }
   console.log('Authored material waiting for review offers nothing to play passed.');
+}
+
+// The word overview's coverage of every form: each analysis per meaning, and the out-of-scope forms with reasons.
+function hasClass(el,name){return el.className.split(' ').includes(name);}
+async function wordCoverageShown(){
+  const {wordCoverage}=require('../scaffold/player.js');
+  const r=(sense,form,tag,status,reason='')=>({sense,form,tag,status,reason,sharedWith:[],plan:null,basis:null,category:null,admittedLevels:[]});
+  const entry={edition:'synthetic',notes:[],senses:[{id:'s1',number:'1',gloss:'to write'},{id:'s2',number:'2',gloss:'to be a writer'}],
+    units:[{form:'písať',tags:['VIe+'],slice:'infinitive'},{form:'písal',tags:['VLesai+','VLescm+'],slice:'past-imperative-transgressive'},
+      {form:'píšu',tags:['VKepc+'],slice:'present'}],
+    rows:[r('s2','píšu','VKepc+','uncovered','not attempted'),r('s1','písal','VLescm+','exhausted','short: assessor 1: x'),
+      r('s2','písať','VIe+','awaiting-review','assessor 2: not yet assessed'),r('s1','písať','VIe+','admitted'),
+      r('s2','písal','VLesai+','not-admitted','assessor 1: the key is wrong'),r('s1','píšu','VKepc+','uncovered','not attempted'),
+      r('s1','písal','VLesai+','exhausted','short: assessor 1: x'),r('s2','písal','VLescm+','not-admitted','assessor 1: the key is wrong')],
+    outOfScope:[{form:'nepísať',tag:'VIe-',headword:'písať',reason:'negated form; outside the affirmative paradigm'},
+      {form:'písaný',tag:'GtesmS1+',headword:'písaný',reason:'participle filed under the separate headword písaný'}]};
+  const p=open({lessons:data=>({...data,coverage:{...data.coverage,'písať':entry}})});
+  p.input().value='písať';await p.click('Look up word');
+  const box=descendants(p.view).find(el=>hasClass(el,'word-coverage'));
+  assert.ok(box,'no coverage of every form');
+  const expected=wordCoverage(entry);
+  const shown=descendants(box).filter(el=>hasClass(el,'form-coverage')).flatMap(sec=>
+    descendants(sec).filter(el=>hasClass(el,'word-coverage-row')).map(el=>({el,key:[sec.getAttribute('data-form'),sec.getAttribute('data-tag'),
+      el.getAttribute('data-meaning'),el.getAttribute('data-status')]})));
+  const order=[['písať','VIe+','1','admitted'],['písať','VIe+','2','awaiting-review'],['písal','VLesai+','1','exhausted'],
+    ['písal','VLesai+','2','not-admitted'],['písal','VLescm+','1','exhausted'],['písal','VLescm+','2','not-admitted'],
+    ['píšu','VKepc+','1','uncovered'],['píšu','VKepc+','2','uncovered']];
+  assert.deepEqual(shown.map(x=>x.key),order);
+  assert.deepEqual(expected.analyses.flatMap(a=>a.rows.map(x=>[a.form,a.tag,x.sense,x.status])),order);
+  const lines=expected.analyses.flatMap(a=>a.rows);
+  shown.forEach(({el},i)=>{
+    assert.ok(el.textContent.includes(lines[i].label),el.textContent);
+    if(lines[i].status!=='admitted')assert.ok(el.textContent.includes(lines[i].reason),el.textContent);
+  });
+  const outside=descendants(box).find(el=>hasClass(el,'out-of-scope'));
+  const outRows=descendants(outside).filter(el=>hasClass(el,'word-coverage-row'));
+  assert.deepEqual(outRows.map(el=>[el.getAttribute('data-form'),el.getAttribute('data-tag'),el.getAttribute('data-status')]),
+    [['nepísať','VIe-','out-of-scope'],['písaný','GtesmS1+','out-of-scope']]);
+  outRows.forEach((el,i)=>{assert.ok(el.textContent.includes('Out of scope'));assert.ok(el.textContent.includes(entry.outOfScope[i].reason));});
+  // The per-form rows still show only the selected form's meanings.
+  assert.deepEqual(coverageShown(p).map(el=>[el.getAttribute('data-sense'),el.getAttribute('data-status')]).sort(),[['1','admitted'],['2','awaiting-review']]);
+  console.log('Coverage of every form in the word overview passed.');
 }
 
 // Against a deck with published písať material (LISTENING_DECK): the producer's output is accepted by the player.

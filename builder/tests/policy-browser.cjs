@@ -118,6 +118,51 @@ console.log('Tag descriptions passed for '+verbs.length+' verbal and '+nominal.l
   console.log('Coverage lines of the word overview passed.');
 }
 
+// Coverage of every form of a word: each analysis per meaning in word order, and the out-of-scope forms.
+{
+  const {wordCoverage}=require('../scaffold/player.js');
+  const r=(sense,form,tag,status,reason='')=>({sense,form,tag,status,reason,sharedWith:[],plan:null});
+  const NEG='negated form; outside the affirmative paradigm',PART='participle filed under the separate headword písaný';
+  const entry={senses:[{id:'s1',number:'1',gloss:'to write'},{id:'s2',number:'2',gloss:'to be a writer'}],
+    units:[{form:'písať',tags:['VIe+'],slice:'infinitive'},{form:'písal',tags:['VLesai+','VLescm+'],slice:'past-imperative-transgressive'},
+      {form:'píšu',tags:['VKepc+'],slice:'present'}],
+    rows:[r('s2','píšu','VKepc+','uncovered','not attempted'),r('s1','písal','VLescm+','exhausted','short: assessor 1: x'),
+      r('s2','písať','VIe+','awaiting-review','assessor 2: not yet assessed'),r('s1','písať','VIe+','admitted'),
+      r('s2','písal','VLesai+','not-admitted','assessor 1: the key is wrong'),r('s1','píšu','VKepc+','uncovered','not attempted'),
+      r('s1','písal','VLesai+','exhausted','short: assessor 1: x'),r('s2','písal','VLescm+','not-admitted','assessor 1: the key is wrong')],
+    outOfScope:[{form:'nepísať',tag:'VIe-',headword:'písať',reason:NEG},{form:'písaný',tag:'GtesmS1+',headword:'písaný',reason:PART}]};
+  const got=wordCoverage(entry);
+  assert.deepEqual(got.analyses.map(a=>[a.form,a.tag]),[['písať','VIe+'],['písal','VLesai+'],['písal','VLescm+'],['píšu','VKepc+']]);
+  const line=(sense,gloss,status,label,reason)=>({sense,gloss,status,label,reason});
+  const exhausted='assessment session limit reached; short: assessor 1: x';
+  assert.deepEqual(got.analyses.map(a=>a.rows),[
+    [line('1','to write','admitted','Admitted · ready to practise',''),line('2','to be a writer','awaiting-review','Waiting for review','assessor 2: not yet assessed')],
+    [line('1','to write','exhausted','Waiting for review',exhausted),line('2','to be a writer','not-admitted','Not admitted by review','assessor 1: the key is wrong')],
+    [line('1','to write','exhausted','Waiting for review',exhausted),line('2','to be a writer','not-admitted','Not admitted by review','assessor 1: the key is wrong')],
+    [line('1','to write','uncovered','Not covered','not attempted'),line('2','to be a writer','uncovered','Not covered','not attempted')]]);
+  assert.deepEqual(got.outOfScope,[
+    {form:'nepísať',tag:'VIe-',headword:'písať',status:'out-of-scope',label:'Out of scope',reason:NEG},
+    {form:'písaný',tag:'GtesmS1+',headword:'písaný',status:'out-of-scope',label:'Out of scope',reason:PART}]);
+  // A deck published before units were stored: the analyses of its rows, in row order.
+  const legacy=wordCoverage({...entry,units:undefined,outOfScope:undefined});
+  assert.deepEqual(legacy.analyses.map(a=>[a.form,a.tag]),[['píšu','VKepc+'],['písal','VLescm+'],['písať','VIe+'],['písal','VLesai+']]);
+  assert.deepEqual(legacy.outOfScope,[]);
+  // The worst case: 200 units of 20 tags, 5 meanings (20,000 rows in reversed order), 500 out-of-scope forms, a long reason.
+  const pad=(n,w)=>String(n).padStart(w,'0');
+  const tags=Array.from({length:20},(_,i)=>'T'+pad(i,2)),senses=Array.from({length:5},(_,i)=>({id:'s'+i,number:String(i+1),gloss:'g'+i}));
+  const units=Array.from({length:200},(_,i)=>({form:'f'+pad(i,3),tags,slice:'other'}));
+  const long='x'.repeat(5000);
+  const rows=units.flatMap(u=>u.tags.flatMap(t=>senses.map(sn=>r(sn.id,u.form,t,'uncovered',u.form==='f007' && t==='T03' && sn.id==='s2'?long:'not attempted')))).reverse();
+  const outside=Array.from({length:500},(_,i)=>({form:'o'+pad(i,3),tag:'X',headword:'h',reason:'r'+i}));
+  const big=wordCoverage({senses,units,rows,outOfScope:outside});
+  assert.equal(big.analyses.length,4000);
+  assert.ok(big.analyses.every(a=>a.rows.length===5 && a.rows.map(x=>x.sense).join()==='1,2,3,4,5'));
+  assert.deepEqual(big.analyses.map(a=>a.form+' '+a.tag),units.flatMap(u=>u.tags.map(t=>u.form+' '+t)));
+  assert.deepEqual(big.outOfScope.map(o=>o.form),outside.map(o=>o.form));
+  assert.equal(big.analyses.find(a=>a.form==='f007' && a.tag==='T03').rows[2].reason,long);
+  console.log('Coverage of every form of a word passed.');
+}
+
 // Learning history carried over to a new deck revision by plan and group identity.
 {
   const {migrateHistory}=require('../scaffold/player.js');

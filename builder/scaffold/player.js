@@ -151,6 +151,23 @@ function coverageLine(row){
   const reason=row.status==='admitted'?'':row.status==='exhausted'?[SESSION_LIMIT,row.reason].filter(Boolean).join('; '):row.reason||'';
   return {label:coverageLabels[row.status]||row.status,reason,basis:basisLabels[row.basis]||''};
 }
+// The coverage of every analysis of a word, per meaning, and its out-of-scope forms, from its deck entry.
+// analyses: every (form, tag) of entry.units in order, or without units (a deck published before them) the
+// distinct analyses of its rows in row order; each with one line per meaning that has a row, in senses order.
+// O(R + A·S + O) for R rows, A analyses, S meanings and O out-of-scope forms.
+function wordCoverage(entry){
+  const senses=entry.senses||[],rows=entry.rows||[],key=(sense,form,tag)=>JSON.stringify([sense,form,tag]);
+  const byKey=new Map(rows.map(r=>[key(r.sense,r.form,r.tag),r]));
+  const cells=entry.units?entry.units.flatMap(u=>u.tags.map(t=>[u.form,t])):
+    [...new Map(rows.map(r=>[JSON.stringify([r.form,r.tag]),[r.form,r.tag]])).values()];
+  const analyses=cells.map(([form,tag])=>({form,tag,rows:senses.flatMap(s=>{
+    const r=byKey.get(key(s.id,form,tag));if(!r)return [];
+    const line=coverageLine(r);return [{sense:s.number,gloss:s.gloss,status:r.status,label:line.label,reason:line.reason}];
+  })}));
+  const outOfScope=(entry.outOfScope||[]).map(o=>({form:o.form,tag:o.tag,headword:o.headword,status:'out-of-scope',
+    label:coverageLabels['out-of-scope'],reason:o.reason}));
+  return {analyses,outOfScope};
+}
 // Learning history of an earlier deck revision, rewritten to this revision's plan and group indices.
 // from: a lineage entry's plans; to: LESSONS.identity; both lists of {name, preparation, groups}.
 // A plan maps by name and unchanged preparation, or, renamed, to the one unmapped plan with the same preparation
@@ -217,7 +234,7 @@ function admittedResumption(plans,saved){
   if(['group','question','task'].includes(next.kind) && plans[next.pi]?.groups?.[next.gi]?.reviewed!==true)return {kind:'refused',pi:next.pi};
   return next;
 }
-if (typeof module !== 'undefined') module.exports = {assessRound,seenCounterexamples,typedResult,coverage,coverageLine,cueFor,resumption,latestBookmark,describeTag,coversAnalysis,analysisKeys,migrateHistory,admits,admittedResumption,authored,playable};
+if (typeof module !== 'undefined') module.exports = {assessRound,seenCounterexamples,typedResult,coverage,coverageLine,cueFor,resumption,latestBookmark,describeTag,coversAnalysis,analysisKeys,migrateHistory,admits,admittedResumption,authored,playable,wordCoverage};
 if (typeof window !== 'undefined') start(window.LESSONS);
 function start(data) {
   const {plans,policy}=data, storage='slovak-paths-'+(data.progressVersion||data.version);
@@ -502,13 +519,39 @@ function start(data) {
     const shownTag=raw||matching.map(i=>targets[i].tag)[0]||'';
     const meaningRows=(data.coverage?.[lemma]?.rows||[]).filter(r=>r.form===form && r.tag===shownTag);
     const senseOf=Object.fromEntries((data.coverage?.[lemma]?.senses||[]).map(x=>[x.id,x]));
+    // el with the reason of its status, where there is one, in the element and class names of its list.
+    function withReason(el,reason,tag,className){
+      if(reason)node(tag,reason,el).className=className;
+      return el;
+    }
     for(const r of meaningRows){
       const sense=senseOf[r.sense]||{number:'',gloss:''},line=coverageLine(r);
       const row=node('section');row.className='meaning-coverage';
       row.setAttribute('data-sense',sense.number);row.setAttribute('data-status',r.status);
       node('strong',sense.number+'. '+sense.gloss,row);node('p',line.label,row);
-      if(line.reason)node('p',line.reason,row).className='coverage-reason';
+      withReason(row,line.reason,'p','coverage-reason');
       if(line.basis)node('small',line.basis,row);
+    }
+    if(data.coverage?.[lemma]){
+      // Every analysis of the word per meaning, then its out-of-scope forms, collapsed below the selected form.
+      const whole=wordCoverage(data.coverage[lemma]),box=node('details');box.className='word-coverage';
+      node('summary','Coverage of every form · '+whole.analyses.length+' analyses · '+whole.outOfScope.length+' out of scope',box);
+      for(const a of whole.analyses){
+        const part=node('section',undefined,box);part.className='form-coverage';
+        part.setAttribute('data-form',a.form);part.setAttribute('data-tag',a.tag);
+        node('strong',a.form+' · '+describeTag(a.tag),part);
+        for(const x of a.rows){
+          const el=withReason(node('p',x.sense+'. '+x.gloss+' · '+x.label,part),x.reason,'span','word-coverage-reason');
+          el.className='word-coverage-row';el.setAttribute('data-meaning',x.sense);el.setAttribute('data-status',x.status);
+        }
+      }
+      const outside=node('details',undefined,box);outside.className='out-of-scope';
+      node('summary','Out of scope · '+whole.outOfScope.length+' forms',outside);
+      for(const o of whole.outOfScope){
+        const el=withReason(node('p',o.form+' · '+describeTag(o.tag)+' · '+o.label,outside),o.reason,'span','word-coverage-reason');
+        el.className='word-coverage-row';el.setAttribute('data-form',o.form);el.setAttribute('data-tag',o.tag);
+        el.setAttribute('data-status',o.status);
+      }
     }
     for(const i of matching){
       const p=plans[i],saved=db.bookmarks?.[i];

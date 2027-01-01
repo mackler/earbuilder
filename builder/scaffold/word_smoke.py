@@ -1,5 +1,5 @@
 """Enter encountered forms, save a request, resume, and advance a complete lexical group."""
-import argparse,json,subprocess,sys,tempfile
+import argparse,json,shutil,subprocess,sys,tempfile
 from pathlib import Path
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
@@ -170,6 +170,75 @@ def pisat_infinitive(d,deck,tmp,given=False):
     print('pisat-infinitive: the retained shipped group reached its assessment through question preparation.')
     print('pisat-infinitive: five meanings with their statuses, reasons, bases and practice by status passed at 1280 and 375 px.')
 
+def open_word_coverage(d,deck):
+    """písať's word overview with its coverage of every form and its out-of-scope list opened."""
+    page=Page(d)
+    d.get((deck/'index.html').as_uri());page.enter('písať')
+    d.find_element(By.CSS_SELECTOR,'details.word-coverage > summary').click()
+    d.find_element(By.CSS_SELECTOR,'details.out-of-scope > summary').click()
+
+def word_coverage_contained(d,width):
+    """Every reason of the coverage of every form lies inside its entry, and the page does not scroll sideways."""
+    # One script measures every entry, so that hundreds of entries take one round trip to the browser.
+    outside=d.execute_script("""return [...document.querySelectorAll('.word-coverage-row')].flatMap(e=>{
+        const box=e.getBoundingClientRect();
+        return [...e.querySelectorAll('.word-coverage-reason')].map(r=>r.getBoundingClientRect()).filter(inner=>
+          inner.left<box.left || inner.right>box.right+0.5 || inner.top<box.top || inner.bottom>box.bottom+0.5)
+          .map(()=>e.textContent.slice(0,80));});""")
+    assert outside==[],(width,outside[:3])
+    assert d.execute_script('return document.querySelectorAll(".word-coverage-reason").length')>0,width
+    assert d.execute_script('return document.documentElement.scrollWidth<=window.innerWidth'),width
+
+def pisat_word(d,deck,tmp,given=False):
+    """The coverage of every form of písať: each analysis per meaning in word order, and the out-of-scope forms."""
+    if not given:
+        deck=Path(tmp)/'pisat-deck'
+        subprocess.run([sys.executable,str(root/'tests/fixtures/publish_deck.py'),str(deck)],check=True,stdout=subprocess.DEVNULL)
+        print('pisat-word: fake-published deck')
+    open_word_coverage(d,deck)
+    coverage=lessons(d)['coverage']['písať']
+    rows={(r['sense'],r['form'],r['tag']):r for r in coverage['rows']}
+    sections=d.find_elements(By.CSS_SELECTOR,'.word-coverage .form-coverage')
+    analyses=[(u['form'],t) for u in coverage['units'] for t in u['tags']]
+    assert [(e.get_attribute('data-form'),e.get_attribute('data-tag')) for e in sections]==analyses,[e.text for e in sections]
+    number={s['id']:s['number'] for s in coverage['senses']}
+    for section,(form,tag) in zip(sections,analyses):
+        shown=section.find_elements(By.CSS_SELECTOR,'.word-coverage-row')
+        expected=[rows[(s['id'],form,tag)] for s in coverage['senses']]
+        assert [(e.get_attribute('data-meaning'),e.get_attribute('data-status')) for e in shown]==\
+            [(number[r['sense']],r['status']) for r in expected],(form,tag,[e.text for e in shown])
+        for e,r in zip(shown,expected):
+            assert STATUS_LABELS[r['status']] in e.text,(e.text,r['status'])
+            if r['status']=='exhausted':assert 'assessment session limit reached' in e.text,e.text
+            if r['status']!='admitted':assert r['reason'] in e.text,(e.text,r['reason'])
+    infinitive=sections[analyses.index(('písať','VIe+'))].find_elements(By.CSS_SELECTOR,'.word-coverage-row')
+    assert 'Waiting for review' in infinitive[0].text and 'assessment session limit reached' in infinitive[0].text,infinitive[0].text
+    for form in ('píše','píšu'):
+        for e in d.find_elements(By.CSS_SELECTOR,f".word-coverage .form-coverage[data-form='{form}'] .word-coverage-row"):
+            assert 'Not covered' in e.text and 'not attempted' in e.text,e.text
+    outside=d.find_elements(By.CSS_SELECTOR,'.out-of-scope .word-coverage-row')
+    assert [(e.get_attribute('data-form'),e.get_attribute('data-tag')) for e in outside]==\
+        [(o['form'],o['tag']) for o in coverage['outOfScope']],[e.text for e in outside]
+    negated=next(e for e in outside if e.get_attribute('data-form')=='nepísať')
+    assert 'Out of scope' in negated.text and 'negated form; outside the affirmative paradigm' in negated.text,negated.text
+    for width in (1280,375):
+        d.set_window_size(width,900);open_word_coverage(d,deck);word_coverage_contained(d,width)
+    # The worst case: 300 further out-of-scope forms and a 2,000-character reason without spaces.
+    big=Path(tmp)/'pisat-word-large';shutil.copytree(deck,big)
+    entries=json.loads((big/'coverage.json').read_text(encoding='utf-8'))
+    entry=entries['písať']
+    entry['outOfScope']+=[dict(form='forma%03d'%i,tag='VIe-',headword='písať',reason='synthetic out-of-scope form %d'%i) for i in range(300)]
+    entry['rows'][0]['reason']='x'*2000
+    if entry['rows'][0]['status']=='admitted':entry['rows'][0]['status']='not-admitted'
+    (big/'coverage.json').write_text(json.dumps(entries,ensure_ascii=False),encoding='utf-8')
+    subprocess.run([str(root/'vocab'),'--home',str(Path(tmp)/'refresh'),'sequence-refresh',str(big)],check=True,stdout=subprocess.DEVNULL)
+    for width in (1280,375):
+        d.set_window_size(width,900);open_word_coverage(d,big)
+        assert len(d.find_elements(By.CSS_SELECTOR,'.out-of-scope .word-coverage-row'))==len(coverage['outOfScope'])+300
+        word_coverage_contained(d,width)
+    print('pisat-word: every analysis per meaning and the out-of-scope forms, with their reasons, passed at 1280 and 375 px,'
+          ' also with 300 further out-of-scope forms and a 2,000-character reason.')
+
 def pisat_shipped(d,deck,tmp):
     d.get((deck/'index.html').as_uri())
     if not [r for r in lessons(d).get('coverage',{}).get('písať',{}).get('rows',[]) if r['tag']=='VIe+']:
@@ -289,19 +358,19 @@ def history_unsaved(d,deck,tmp,given=False):
         d.execute_cdp_cmd('Page.removeScriptToEvaluateOnNewDocument',{'identifier':script})
     print('history-unsaved: carried-over history kept for the visit with its save-failure warning, at 1280 and 375 px, passed.')
 
-SCENARIOS={'otvorit':otvorit,'pisat-lookup':pisat_lookup,'pisat-infinitive':pisat_infinitive,'pisat-shipped':pisat_shipped,
+SCENARIOS={'otvorit':otvorit,'pisat-lookup':pisat_lookup,'pisat-infinitive':pisat_infinitive,'pisat-word':pisat_word,'pisat-shipped':pisat_shipped,
            'progress-kept':progress_kept,'legacy-progress-kept':legacy_progress_kept,'history-unsaved':history_unsaved}
 
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--deck',type=Path,help='the built deck to open (default: the shipped deck; pisat-infinitive, progress-kept, legacy-progress-kept and history-unsaved build their own)')
+    parser.add_argument('--deck',type=Path,help='the built deck to open (default: the shipped deck; pisat-infinitive, pisat-word, progress-kept, legacy-progress-kept and history-unsaved build their own)')
     parser.add_argument('--only',choices=sorted(SCENARIOS),help='run one scenario; all run without it')
     args=parser.parse_args(argv)
     for name,scenario in SCENARIOS.items():
         if args.only and name!=args.only:continue
         with tempfile.TemporaryDirectory() as tmp, browser(tmp) as d:
             deck=(args.deck or SHIPPED).resolve()
-            if scenario in (pisat_infinitive,progress_kept,legacy_progress_kept,history_unsaved):scenario(d,deck,tmp,given=args.deck is not None)
+            if scenario in (pisat_infinitive,pisat_word,progress_kept,legacy_progress_kept,history_unsaved):scenario(d,deck,tmp,given=args.deck is not None)
             else:scenario(d,deck,tmp)
 
 if __name__=='__main__':main()
