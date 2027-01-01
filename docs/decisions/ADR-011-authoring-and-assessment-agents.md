@@ -1,6 +1,6 @@
 # ADR-011: Codex drafts listening material and Claude Code assesses it
 
-- Status: accepted
+- Status: superseded by [ADR-013](ADR-013-swap-drafting-and-assessment-agents.md)
 - Date: 2026-12-28
 - Related requirements / questions: R-06, Q-06, Q-13, Q-19, Q-21;
   [ADR-004](ADR-004-experimental-authoring.md),
