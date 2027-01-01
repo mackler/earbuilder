@@ -1,5 +1,5 @@
 """The whole-word report: forms in word order. Paradigm literals are synthetic fixtures."""
-import copy,json,random,sys,unicodedata,unittest
+import copy,json,random,sys,time,unicodedata,unittest
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent));sys.path.insert(0,str(HERE));sys.path.insert(0,str(HERE/'fixtures'))
@@ -41,6 +41,15 @@ class WordUnits(unittest.TestCase):
             got=wr.word_units(paradigm_of(units))
             self.assertEqual(sorted(w.unit.spelling for w in got),sorted(u.spelling for u in UNITS))
             self.assertEqual(named(got),EXPECTED)
+    def test_many_units(self):
+        # Input: UNITS, then 12,000 single-tag units x00000…x11999 that no slice accepts. The quadratic
+        # removal of repeats took 30.13 s on it; the bound is a tenth of that, rounded down to a tenth of a second.
+        bound=3.0
+        p=paradigm_of(UNITS+tuple(Unit('x%05d'%i,('X%05d'%i,)) for i in range(12000)))
+        start=time.perf_counter();got=wr.word_units(p);took=time.perf_counter()-start
+        self.assertEqual(named(got),EXPECTED+[('other','x%05d'%i) for i in range(12000)])
+        self.assertEqual(len({w.unit for w in got}),len(got))
+        self.assertLess(took,bound)
 
 META=dict(url='https://example.test/synthetic/písať',edition='synthetic',retrieved='2026-12-31')
 SENSES=(Sense('s1','1','to write',(),()),Sense('s2','2','to be a writer',(),()))

@@ -5,7 +5,6 @@ The infinitive comes first, then each author-slice slice in slices.SLICES order,
 import dataclasses
 import unicodedata
 from dataclasses import dataclass
-from functools import reduce
 
 import author_report
 import form_coverage
@@ -37,16 +36,13 @@ def slice_units(p, name):
 def word_units(p):
     """Every unit of the paradigm once, as a WordUnit, in word order: the infinitive, each slice, then the rest.
 
+    The first occurrence of a unit decides its place and its slice; the removal of repeats is one linear pass.
     O(n·k + m log m) for n units with k tags, as slices.slice_forms."""
     infinitive = tuple(('infinitive', u) for u in p.units if any(is_infinitive(t) for t in u.tags))
     sliced = tuple((name, u) for name in slices.SLICES for u in slice_units(p, name))
-    placed = infinitive + sliced
-    rest = tuple(('other', u) for u in p.units)
-
-    def keep_first(acc, entry):
-        seen, out = acc
-        return acc if entry[1] in seen else (seen | {entry[1]}, out + (WordUnit(*entry),))
-    return reduce(keep_first, placed + rest, (frozenset(), ()))[1]
+    entries = infinitive + sliced + tuple(('other', u) for u in p.units)
+    first = dict(reversed([(u, name) for name, u in entries]))
+    return tuple(WordUnit(first[u], u) for u in dict.fromkeys(u for _, u in entries))
 
 
 # The whole-word report -----------------------------------------------------------
