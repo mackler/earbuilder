@@ -103,18 +103,20 @@ def replies(same_name=False):
     return table
 
 
-def write_inputs(directory):
-    """The morphology, treebank and fixture files in directory: {morphology, treebank, fixture, log}."""
+def write_inputs(directory, rows=ROWS, treebank_text=TREEBANK, table=None):
+    """The morphology, treebank and fixture files in directory: {morphology, treebank, fixture, log}.
+
+    rows, treebank_text and table (the fake agents' replies) default to this scenario's."""
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
     morphology = directory / 'morphology.txt.xz'
     with lzma.open(morphology, 'wt', encoding='utf-8') as out:
-        for row in ROWS:
+        for row in rows:
             out.write('\t'.join(row) + '\n')
     treebank = directory / TREEBANK_NAME
-    treebank.write_text(TREEBANK, encoding='utf-8')
+    treebank.write_text(treebank_text, encoding='utf-8')
     fixture = directory / 'replies.json'
-    fixture.write_text(json.dumps(replies(), ensure_ascii=False), encoding='utf-8')
+    fixture.write_text(json.dumps(replies() if table is None else table, ensure_ascii=False), encoding='utf-8')
     return dict(morphology=morphology, treebank=treebank, fixture=fixture, log=directory / 'agent.log')
 
 

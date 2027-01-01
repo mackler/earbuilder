@@ -395,8 +395,13 @@ def run(a, state, home, clock=time.monotonic):
     published = (publish(a, home, result.done, result.coverage, render_budget) if a.publish
                  else dict(renderDeferred=False))
     report = form_report(lexical, result, published['renderDeferred'])
-    write_json(home / 'reports' / ('%s-%s-%s.json' % (a.lemma, a.form, a.tag)), report)
+    save_report(home, report, a.form)
     return report
+
+
+def save_report(home, report, form=None):
+    """STORE/reports/<lemma>-<form>-<tag>.json; form defaults to the report's own spelling."""
+    write_json(home / 'reports' / ('%s-%s-%s.json' % (report['lemma'], form or report['form'], report['tag'])), report)
 
 
 def publish(a, home, done, coverage, render_budget):

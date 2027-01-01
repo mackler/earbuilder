@@ -53,3 +53,22 @@ def report(lemma, form, tag, senses_meta, coverage, drafts, statuses, calls, def
         requests=agents.ledger(calls),
         requestSeconds=dict(codex=longest(calls, 'codex'), claude=longest(calls, 'claude')),
         coverage=coverage)
+
+
+def slice_report(lemma, slice_name, meta, forms, calls, deferred, render_deferred):
+    """The report of a slice of a word's forms. forms: the per-form reports of report(), in slice order;
+    calls: every agents.Call of the command. Each listed entry carries its form and tag."""
+    def tagged(key):
+        return [dict(entry, form=f['form'], tag=f['tag']) for f in forms for entry in f[key]]
+    calls = tuple(calls)
+    coverage = dict(forms[0]['coverage'], rows=[r for f in forms for r in f['coverage']['rows']]) if forms else {}
+    return dict(
+        lemma=lemma, slice=slice_name, url=meta['url'], edition=meta['edition'], retrieved=meta['retrieved'],
+        forms=[dict(form=f['form'], tag=f['tag'], meanings=f['meanings']) for f in forms],
+        produced=[name for f in forms for name in f['produced']],
+        admitted=tagged('admitted'), exhausted=tagged('exhausted'), remaining=tagged('remaining'),
+        unfinished=tagged('unfinished'), setAside=tagged('setAside'),
+        deferred=bool(deferred), renderDeferred=bool(render_deferred),
+        requests=agents.ledger(calls),
+        requestSeconds=dict(codex=longest(calls, 'codex'), claude=longest(calls, 'claude')),
+        coverage=coverage)

@@ -1,0 +1,42 @@
+"""`vocab author-slice`: every form of a slice of a word, with one request budget and one combined report.
+
+Each form is authored as `author-form` authors it (author_form.author_unit); the records stay per form
+under STORE/authoring/<lemma>/<spelling>/, so frozen records and caches behave alike. The forms share one
+deadline, counted from the clock's first reading.
+"""
+import time
+from functools import reduce
+
+import author_form
+import author_report
+import slices
+from author_form import Stop
+
+
+def selected(lexical, name):
+    """The slice's (unit, tag) pairs; Stop for an unknown slice or a paradigm without its forms."""
+    forms = slices.slice_forms(lexical.paradigm, name)
+    if isinstance(forms, slices.UnknownSlice):
+        raise Stop('unknown slice %s; known: %s' % (forms.name, ', '.join(slices.SLICES)))
+    if isinstance(forms, slices.NoForms):
+        raise Stop('the morphology has no present-tense forms of %s' % forms.lemma)
+    return forms
+
+
+def run(a, state, home, clock=time.monotonic):
+    """The combined report of the slice, saved with each form's report under STORE/reports; Stop for a stop."""
+    start = clock()
+    lexical = author_form.lexical_inputs(a)
+    forms = selected(lexical, a.slice)
+    sentences = author_form.sentence_inputs(a, state, lexical)
+    agent_budget, _ = author_form.budgets(a, start, clock)
+    results = reduce(lambda earlier, form: earlier + (author_form.author_unit(
+        lexical, sentences, form[0], form[1], home, agent_budget, tuple(r.calls for r in earlier)),), forms, ())
+    reports = tuple(author_form.form_report(lexical, r, False) for r in results)
+    for report in reports:
+        author_form.save_report(home, report)
+    combined = author_report.slice_report(a.lemma, a.slice, lexical.meta, reports,
+                                          tuple(c for r in results for c in r.calls),
+                                          any(r.deferred for r in results), False)
+    author_form.write_json(home / 'reports' / ('%s-%s.json' % (a.lemma, a.slice)), combined)
+    return combined

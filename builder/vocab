@@ -66,6 +66,12 @@ def parser():
     c.add_argument('--deadline-seconds',type=float);c.add_argument('--request-timeout',type=int)
     c.add_argument('--replay-only',action='store_true')
     c.add_argument('--publish',type=Path);c.add_argument('--piper-python');c.add_argument('--lili')
+    c=command('author-slice','Draft, review and report learning material for a slice of a word\'s forms','lemma slice')
+    c.add_argument('--sense',action='append',default=[],help='a meaning number of the senses file; repeatable')
+    c.add_argument('--senses',type=Path);c.add_argument('--morphology',type=Path)
+    c.add_argument('--treebank',type=Path,action='append',default=[])
+    c.add_argument('--deadline-seconds',type=float);c.add_argument('--request-timeout',type=int)
+    c.add_argument('--replay-only',action='store_true')
     command('sequence-refresh','Rebuild a deck\'s bundle.js and player.js from its own files','deck')
     return p
 
@@ -89,6 +95,9 @@ def handle(a,s,home):
     if cmd=='author-form':
         import author_form
         return author_form.run(a,s,home)
+    if cmd=='author-slice':
+        import author_slice
+        return author_slice.run(a,s,home)
     if cmd=='sequence-build':
         from scaffold.package import build
         result=build(a)
