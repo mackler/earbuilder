@@ -226,6 +226,31 @@ console.log('Tag descriptions passed for '+verbs.length+' verbal and '+nominal.l
   console.log('Review admission of saved states passed.');
 }
 
+// Authored material is playable only once review admits a group (requirements Q1); hand-made plans always are.
+{
+  const {authored,playable,admits,admittedResumption}=require('../scaffold/player.js');
+  const plan=(basis,reviewed)=>({source:{text:'x',...(basis?{basis}:{})},steps:[{text:'a'},{text:'b'}],
+    groups:reviewed.map(r=>({reviewed:r,items:[]}))});
+  const basis={kind:'verbatim',category:'dictionary'};
+  assert.equal(authored(plan(basis,[])),true);
+  assert.equal(authored(plan(null,[])),false);
+  assert.equal(authored({groups:[]}),false);
+  const waiting=plan(basis,[false,false]);
+  assert.equal(playable(waiting),false);
+  assert.equal(playable(plan(basis,[])),false);
+  assert.equal(playable(plan(basis,[false,true])),true);
+  assert.equal(playable(plan(null,[false,false])),true);
+  assert.equal(playable(plan(null,[])),true);
+  for(const mode of ['study','matching','assessment','decision'])
+    assert.equal(admits([waiting],{pi:0,mode,step:0,gi:0}),false,mode);
+  assert.equal(admits([waiting],{mode:'overview',lemma:'písať'}),true);
+  assert.equal(admittedResumption([waiting],{pi:0,mode:'study',step:1}).kind,'waiting');
+  const partly=plan(basis,[true,false]);
+  assert.equal(admittedResumption([partly],{pi:0,gi:1,mode:'assessment',round:1,item:'a'}).kind,'refused');
+  assert.notEqual(admittedResumption([partly],{pi:0,mode:'study',step:1}).kind,'waiting');
+  console.log('Authored material playable only once review admits a group passed.');
+}
+
 // Continue learning checks a saved decision's own group, and the group it recommends, before following it.
 {
   const {admittedResumption,resumption}=require('../scaffold/player.js');

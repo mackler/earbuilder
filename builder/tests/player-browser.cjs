@@ -106,8 +106,9 @@ const clonePlan=(data,name,vocabulary)=>{
 const options=p=>descendants(p.view).find(el=>el.tagName==='SELECT').children;
 const optionText=(p,form,tag)=>options(p).find(o=>o.value===JSON.stringify([form,tag]))?.textContent||'';
 const headings=p=>descendants(p.view).filter(el=>el.tagName==='H3').map(el=>el.textContent);
+const LEVEL_LABELS=['Practice with short sentences','Practice the published sentence'];
 // PLAYER_BROWSER_ONLY: a comma-separated list of the named scenarios below to run alone; every case runs without it.
-const SCENARIOS={presentCoverage,sharedAnalysisUnits,sharedAnalyses,manySharedAnalyses,publishedMaterial,publishedCoverage,sharedCoverage};
+const SCENARIOS={presentCoverage,sharedAnalysisUnits,sharedAnalyses,manySharedAnalyses,publishedMaterial,publishedCoverage,sharedCoverage,waitingMaterial};
 const ONLY=process.env.PLAYER_BROWSER_ONLY;
 if(ONLY){
   (async()=>{for(const name of ONLY.split(',')){
@@ -347,6 +348,7 @@ const lookup=async(p,word)=>{p.input().value=word;await p.click('Look up word');
   await publishedMaterial();
   await publishedCoverage();
   await sharedCoverage();
+  await waitingMaterial();
 })().catch(error=>{console.error(error);process.exitCode=1;});
 
 // The word overview shows the coverage of the selected present-tense form, per meaning, and no other form's.
@@ -449,6 +451,62 @@ async function manySharedAnalyses(){
   console.log('Many shared analyses in the word overview passed.');
 }
 
+// The nodes of a plan's section of the word page: from the H3 whose text is name up to, not including, the next H3.
+function section(p,name){
+  const all=p.view.children,at=all.findIndex(el=>el.tagName==='H3' && el.textContent===name);
+  assert.ok(at>=0,'no heading '+name);
+  const end=all.findIndex((el,i)=>i>at && el.tagName==='H3');
+  return all.slice(at,end<0?all.length:end);
+}
+function sectionButton(p,name,label){return section(p,name).find(el=>el.tagName==='BUTTON' && el.textContent===label);}
+// Authored material offers nothing playable until review admits one of its groups (requirements Q1).
+async function waitingMaterial(){
+  const basis={kind:'verbatim',category:'dictionary'};
+  const authoredPlan=(data,name,vocabulary,reviewed)=>{
+    const plan=clonePlan(data,name,vocabulary);
+    return {...plan,source:{...plan.source,basis},groups:plan.groups.map((g,gi)=>({...g,reviewed:reviewed(gi)}))};
+  };
+  const infinitive={lemma:'písať',form:'písať',tag:'VIe+',sharedTags:[]};
+  const added=data=>[authoredPlan(data,'písať · písať · waiting',infinitive,()=>false),
+    authoredPlan(data,'písať · písať · admitted',infinitive,()=>true),
+    authoredPlan(data,'písať · píše · partly',{lemma:'písať',form:'píše',tag:'VKesc+',sharedTags:[]},gi=>gi===0)];
+  // The clones play the recordings of the plan they copy, in every voice that has that plan's path.
+  const withPaths=(audio,names)=>({...audio,voices:Object.fromEntries(Object.entries(audio.voices||{}).map(([k,v])=>
+    [k,v.paths?{...v,paths:[...v.paths,...names]}:v]))});
+  const lessons=data=>{const extra=added(data);
+    return {...data,plans:[...data.plans,...extra],audio:withPaths(data.audio,extra.map(x=>x.name))};};
+  const w=plans.length,mark={pi:w,mode:'study',step:1};
+  const progress={rounds:{},assisted:[],speed:'normal',pause:3,threshold:2,seenSources:[],events:[{type:'study-play',time:'2026-12-01T00:00:00.000Z',pi:w,mode:'study',step:1}],
+    active:mark,bookmarks:{[w]:mark}};
+  const p=open({lessons,progress});
+  // (a) The vocabulary home, with no Continue learning for písať: only the waiting plan has a bookmark.
+  assert.equal(p.heading(),'Vocabulary');
+  assert.ok(!p.find('Continue learning: písať'),'Continue learning offered for material waiting for review');
+  // (b) The waiting plan's section offers nothing to play; the admitted plan's does.
+  p.click('písať');
+  const waiting=section(p,'písať · písať · waiting');
+  for(const label of ['Start learning','Continue learning',...LEVEL_LABELS])
+    assert.ok(!waiting.some(el=>el.tagName==='BUTTON' && el.textContent===label),'the waiting plan offers '+label);
+  assert.ok(waiting.some(el=>el.textContent==='Waiting for review · nothing can be played until two independent assessments pass.'),
+    waiting.map(el=>el.textContent).join(' | '));
+  assert.ok(sectionButton(p,'písať · písať · admitted','Start learning'),'no Start learning for the admitted plan');
+  for(const label of LEVEL_LABELS)assert.ok(sectionButton(p,'písať · písať · admitted',label),'no '+label+' for the admitted plan');
+  // (c) The admitted plan opens its preparation.
+  sectionButton(p,'písať · písať · admitted','Start learning').onclick();
+  assert.ok(p.text().includes('Preparation · expression 1 of'),p.text().slice(0,200));
+  // (d) A partly admitted plan keeps its preparation and refuses its unreviewed level.
+  {
+    const q=open({lessons});q.click('písať');pick(q,'píše','VKesc+');
+    const name='písať · píše · partly';
+    sectionButton(q,name,'Start learning').onclick();
+    assert.ok(q.text().includes('Preparation · expression 1 of'),q.text().slice(0,200));
+    q.click('Word overview');
+    sectionButton(q,name,LEVEL_LABELS[1]).onclick();
+    assert.equal(q.notice(),'Independent group review is pending. Preparation is available.');
+  }
+  console.log('Authored material waiting for review offers nothing to play passed.');
+}
+
 // Against a deck with published písať material (LISTENING_DECK): the producer's output is accepted by the player.
 async function publishedMaterial(){
   if(!process.env.LISTENING_DECK)return;
@@ -459,11 +517,7 @@ async function publishedMaterial(){
   const admitted=pisat.find(([p])=>p.groups.length && p.groups.every(g=>g.reviewed));
   const pending=pisat.find(([p])=>p.groups.some(g=>!g.reviewed));
   assert.ok(admitted||pending,'no písať plan with assessment groups');
-  const levelButton=(p,name,label)=>{
-    const all=descendants(p.view),at=all.findIndex(el=>el.tagName==='H3' && el.textContent===name);
-    assert.ok(at>=0,'no heading '+name);
-    return all.slice(at).find(el=>el.tagName==='BUTTON' && el.textContent===label);
-  };
+  const levelButton=sectionButton;
   // The word page of písať with the plan's own form and tag selected in the form picker.
   const planPage=plan=>{const p=open();p.click('písať');pick(p,plan.vocabulary.form,plan.vocabulary.tag);return p;};
   for(const [plan] of pisat){
@@ -478,8 +532,14 @@ async function publishedMaterial(){
   if(pending){
     const p=planPage(pending[0]);
     const g=pending[0].groups.findIndex(x=>!x.reviewed);
-    levelButton(p,pending[0].name,'Practice with '+(pending[0].groups[g].level==='short'?'short sentences':'the published sentence')).onclick();
-    assert.match(p.notice(),/Independent group review is pending/);
+    if(!pending[0].groups.some(x=>x.reviewed)){
+      // Authored material no review has admitted offers nothing to play (requirements Q1).
+      for(const label of ['Start learning',...LEVEL_LABELS])
+        assert.ok(!levelButton(p,pending[0].name,label),pending[0].name+' offers '+label);
+    }else{
+      levelButton(p,pending[0].name,'Practice with '+(pending[0].groups[g].level==='short'?'short sentences':'the published sentence')).onclick();
+      assert.match(p.notice(),/Independent group review is pending/);
+    }
   }
   if(admitted){
     const p=planPage(admitted[0]);

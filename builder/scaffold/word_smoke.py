@@ -67,8 +67,9 @@ def pisat_lookup(d,deck,tmp):
 def lessons(d):return d.execute_script('return window.LESSONS')
 
 def after(d,name,label):
-    """The first button labelled label after the plan heading name in the word overview."""
-    return d.find_elements(By.XPATH,f"//h3[normalize-space(.)='{name}']/following-sibling::button[normalize-space(.)='{label}'][1]")
+    """The buttons labelled label in the section of the plan heading name in the word overview: the plan's own."""
+    return d.find_elements(By.XPATH,f"//h3[normalize-space(.)='{name}']/following-sibling::button[normalize-space(.)='{label}']"
+                                    f"[preceding-sibling::h3[1][normalize-space(.)='{name}']]")
 
 def open_assessment(page,d,plan_name,steps=None):
     """After a group's practice button: work through any question preparation into the listening assessment.
@@ -93,6 +94,8 @@ def open_assessment(page,d,plan_name,steps=None):
 # The word overview's label for each coverage status (an exhausted group is still waiting for review).
 STATUS_LABELS={'admitted':'Admitted · ready to practise','awaiting-review':'Waiting for review','exhausted':'Waiting for review',
                'not-admitted':'Not admitted by review','uncovered':'Not covered'}
+
+LEVEL_LABELS={'short':'Practice with short sentences','authentic':'Practice the published sentence'}
 
 def check_infinitive(d,deck,expected=None):
     """písať's infinitive overview: one row per meaning with its status, reason and basis; material opens by status."""
@@ -122,12 +125,19 @@ def check_infinitive(d,deck,expected=None):
             overview();after(d,r['plan'],'Practice with short sentences')[0].click()
             open_assessment(page,d,r['plan'])
         else:
-            overview();after(d,r['plan'],'Start learning')[0].click()
+            groups=next(p for p in lessons(d)['plans'] if p['name']==r['plan'])['groups']
+            overview()
+            if not any(g['reviewed'] for g in groups):
+                # Authored material no review has admitted offers nothing to play (requirements Q1).
+                for label in ('Start learning','Continue learning',*LEVEL_LABELS.values()):
+                    assert after(d,r['plan'],label)==[],(r['plan'],label)
+                assert 'Waiting for review' in page.view(),page.view()
+                continue
+            after(d,r['plan'],'Start learning')[0].click()
             assert 'Preparation' in page.view(),page.view()
             overview()
-            group=next(g for g in next(p for p in lessons(d)['plans'] if p['name']==r['plan'])['groups'] if not g['reviewed'])
-            label={'short':'Practice with short sentences','authentic':'Practice the published sentence'}[group['level']]
-            after(d,r['plan'],label)[0].click()
+            group=next(g for g in groups if not g['reviewed'])
+            after(d,r['plan'],LEVEL_LABELS[group['level']])[0].click()
             assert 'Independent group review is pending' in d.find_element(By.ID,'notice').text
     for width in (1280,375):
         d.set_window_size(width,900);overview()

@@ -139,6 +139,7 @@ function describeTag(tag){
 const coverageLabels={admitted:'Admitted · ready to practise','awaiting-review':'Waiting for review',
   exhausted:'Waiting for review','not-admitted':'Not admitted by review',uncovered:'Not covered','out-of-scope':'Out of scope'};
 const SESSION_LIMIT='assessment session limit reached';
+const WAITING_LINE='Waiting for review · nothing can be played until two independent assessments pass.';
 const basisLabels={verbatim:'published sentence',modified:'modified published sentence'};
 // Whether a plan's target stands for the form under the analysis tag: its own tag, or one its spelling shares.
 function coversAnalysis(target,form,tag){return target.form===form && (target.tag===tag || (target.sharedTags||[]).includes(tag));}
@@ -194,21 +195,29 @@ function migrateHistory(old,from,to){
   return {...old,events:(old.events||[]).map(state).filter(e=>e!==null),rounds:keyed(old.rounds),
     attempts:keyed(old.attempts),bookmarks,active:old.active?state(old.active):null};
 }
+// Authored material (a plan author-form or author-slice published, which records its ADR-008 source basis).
+function authored(plan){return !!(plan && plan.source && plan.source.basis);}
+// Whether anything of the plan may be played: authored material only once review admits one of its groups,
+// because the assessors also judge every sentence of its preparation (requirements Q1).
+function playable(plan){return !authored(plan) || (plan.groups||[]).some(g=>g.reviewed===true);}
 // Whether review lets state be drawn: false for a state bound to the assessment of a group that review has not admitted.
 const GROUP_MODES=['assessment','question-study','task-study','decision'];
 function admits(plans,state){
-  if(!state || typeof state!=='object' || !Number.isInteger(state.pi) || !GROUP_MODES.includes(state.mode))return true;
+  if(!state || typeof state!=='object' || !Number.isInteger(state.pi) || state.mode==='overview')return true;
+  if(!playable(plans[state.pi]))return false;
+  if(!GROUP_MODES.includes(state.mode))return true;
   return plans[state.pi]?.groups?.[state.gi]?.reviewed===true;
 }
 // What Continue learning opens, once review admission is checked: a saved state review no longer admits,
 // or one whose recommendation leads into a group review does not admit, is refused.
 function admittedResumption(plans,saved){
+  if(!playable(plans[saved.pi]))return {kind:'waiting',pi:saved.pi};
   if(!admits(plans,saved))return {kind:'refused',pi:saved.pi};
   const next=resumption(saved);
   if(['group','question','task'].includes(next.kind) && plans[next.pi]?.groups?.[next.gi]?.reviewed!==true)return {kind:'refused',pi:next.pi};
   return next;
 }
-if (typeof module !== 'undefined') module.exports = {assessRound,seenCounterexamples,typedResult,coverage,coverageLine,cueFor,resumption,latestBookmark,describeTag,coversAnalysis,analysisKeys,migrateHistory,admits,admittedResumption};
+if (typeof module !== 'undefined') module.exports = {assessRound,seenCounterexamples,typedResult,coverage,coverageLine,cueFor,resumption,latestBookmark,describeTag,coversAnalysis,analysisKeys,migrateHistory,admits,admittedResumption,authored,playable};
 if (typeof window !== 'undefined') start(window.LESSONS);
 function start(data) {
   const {plans,policy}=data, storage='slovak-paths-'+(data.progressVersion||data.version);
@@ -325,6 +334,7 @@ function start(data) {
   function clear(){stop();replayStudy=null;view.replaceChildren();notice.textContent="";}
   function shuffled(ids){const result=ids.slice();for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}return result;}
   function study(pi,step=0,reason=''){
+    if(!playable(plans[pi])){waiting(pi);return;}
     if(!voiceAvailable(pi))return;
     for(const [id,attempt] of Object.entries(db.attempts||{})){
       if(id.split('/')[0]===String(pi) && attempt.heard && !attempt.locked){
@@ -334,6 +344,7 @@ function start(data) {
     db.active={pi,mode:'study',step};log('navigate',{reason});draw();
   }
   function openGroup(pi,gi,reason='manual',prepared=false){
+    if(!playable(plans[pi])){waiting(pi);return;}
     if(!voiceAvailable(pi))return;
     const g=plans[pi].groups[gi],key=pi+'/'+gi;
     if(!g.reviewed){notice.textContent='Independent group review is pending. Preparation is available.';return;}
@@ -382,6 +393,7 @@ function start(data) {
     if(!saved||!voiceAvailable(i))return;
     const next=admittedResumption(plans,saved);
     switch(next.kind){
+      case 'waiting':waiting(next.pi);return;
       case 'refused':refuse(next.pi);return;
       case 'study':study(next.pi,next.step,'resumed');return;
       case 'group':openGroup(next.pi,next.gi,'resumed');return;
@@ -444,7 +456,7 @@ function start(data) {
         const entry=(db.entries||[]).filter(e=>e.lemma===lemma).at(-1);
         button(lemma,()=>overview(lemma,entry?.form,entry?.tag),list);
         node('span',wordState(lemma),list);
-        for(const i of latestBookmark(sequences(lemma),db.bookmarks||{},db.events))
+        for(const i of latestBookmark(sequences(lemma).filter(i=>playable(plans[i])),db.bookmarks||{},db.events))
           button('Continue learning',()=>resume(i),list,true).setAttribute('aria-label','Continue learning: '+lemma);
         node('br',undefined,list);
       }
@@ -500,7 +512,9 @@ function start(data) {
     }
     for(const i of matching){
       const p=plans[i],saved=db.bookmarks?.[i];
-      node('h3',p.name);node('p',wordState(lemma,[i]));
+      node('h3',p.name);
+      if(!playable(p)){node('p',WAITING_LINE);continue;}
+      node('p',wordState(lemma,[i]));
       if(saved)button('Continue learning',()=>resume(i),view,true);
       button('Start learning',()=>study(i),view,!saved);
       if(!p.groups.length)node('p','Picture practice is available. Reviewed comprehension assessment is awaiting material.');
@@ -607,6 +621,11 @@ function start(data) {
       button('Return to preparation',()=>study(a.pi));button('Word overview',()=>overview(targets[a.pi].lemma,targets[a.pi].form,targets[a.pi].tag));button('Inspect progress',history);return;
     }
 
+  // Authored material no review has admitted: its word overview, with the notice that nothing can be played yet.
+  function waiting(pi){
+    overview(targets[pi].lemma,targets[pi].form,targets[pi].tag);
+    notice.textContent='Waiting for review: nothing from this material can be played until two independent assessments pass.';
+  }
   // A state review does not admit opens its plan's preparation at step 0, with the notice that review is pending.
   function refuse(pi){
     db.active={pi,mode:'study',step:0};save();draw();
@@ -615,8 +634,10 @@ function start(data) {
   function draw(){
     if(!db.active){home();return;}
     if(!admits(plans,db.active)){
-      // Restored bookmarks, migrated histories and saved steps all arrive here: preparation stays available.
-      refuse(db.active.pi);return;
+      // Restored bookmarks, migrated histories and saved steps all arrive here: preparation stays available,
+      // except in authored material that no review has admitted yet.
+      if(!playable(plans[db.active.pi]))waiting(db.active.pi);else refuse(db.active.pi);
+      return;
     }
     clear();
     const a=db.active,p=plans[a.pi];
