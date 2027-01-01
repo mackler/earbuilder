@@ -1,5 +1,5 @@
 """The per-form authoring interface of author_form, through the fake agents. Every sentence is a synthetic test fixture."""
-import argparse,json,os,subprocess,sys,tempfile,unittest
+import argparse,json,os,subprocess,sys,tempfile,unicodedata,unittest
 from pathlib import Path
 from unittest import mock
 HERE=Path(__file__).resolve().parent
@@ -53,5 +53,19 @@ class FormAuthoring(unittest.TestCase):
         done=subprocess.run(argv,capture_output=True,text=True,env=self.env)
         self.assertEqual(done.returncode,1,done.stderr)
         self.assertIn('the morphology has no form písať with the tag VKesc+',json.loads(done.stderr)['problem'])
+
+    def test_form_as_given_in_report(self):
+        nfd=unicodedata.normalize('NFD',sc.FORM)
+        self.assertNotEqual(nfd,sc.FORM)
+        argv=[sys.executable,str(HERE.parent/'vocab'),'--home',str(self.store),'author-form','písať',nfd,'VIe+',
+              '--senses',str(sc.SENSES),'--sense','3','--morphology',str(self.inputs['morphology']),
+              '--treebank',str(self.inputs['treebank']),'--deadline-seconds','0']
+        done=subprocess.run(argv,capture_output=True,text=True,env=self.env)
+        self.assertEqual(done.returncode,0,done.stderr)
+        self.assertEqual(json.loads(done.stdout)['form'],nfd)
+        saved=self.store/'reports'/('písať-%s-VIe+.json'%nfd)
+        self.assertTrue(saved.exists())
+        self.assertEqual(json.loads(saved.read_text(encoding='utf-8'))['form'],nfd)
+        self.assertEqual(self.lines(),[])
 
 if __name__=='__main__':unittest.main()

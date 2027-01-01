@@ -374,9 +374,9 @@ def author_unit(lexical, sentences, unit, tag, home, agent_budget, prior_calls=(
                       tuple(e for sense in chosen for e in set_aside(paradigm, unit, sense, sentences.imported)))
 
 
-def form_report(lexical, result, render_deferred):
-    """The authoring report of one form."""
-    return author_report.report(lexical.paradigm.lemma, result.unit.spelling, result.tag, lexical.meta,
+def form_report(lexical, result, render_deferred, form):
+    """The authoring report of one form; form is the spelling the report carries."""
+    return author_report.report(lexical.paradigm.lemma, form, result.tag, lexical.meta,
                                 result.coverage, result.drafts, {m.sense.number: m.statuses for m in result.done},
                                 result.calls, result.deferred, list(result.unfinished), render_deferred,
                                 set_aside=result.set_aside)
@@ -394,14 +394,14 @@ def run(a, state, home, clock=time.monotonic):
     result = author_unit(lexical, sentences, unit, a.tag, home, agent_budget)
     published = (publish(a, home, result.done, result.coverage, render_budget) if a.publish
                  else dict(renderDeferred=False))
-    report = form_report(lexical, result, published['renderDeferred'])
-    save_report(home, report, a.form)
+    report = form_report(lexical, result, published['renderDeferred'], a.form)
+    save_report(home, report)
     return report
 
 
-def save_report(home, report, form=None):
-    """STORE/reports/<lemma>-<form>-<tag>.json; form defaults to the report's own spelling."""
-    write_json(home / 'reports' / ('%s-%s-%s.json' % (report['lemma'], form or report['form'], report['tag'])), report)
+def save_report(home, report):
+    """STORE/reports/<lemma>-<form>-<tag>.json, named by the report's own lemma, form and tag."""
+    write_json(home / 'reports' / ('%s-%s-%s.json' % (report['lemma'], report['form'], report['tag'])), report)
 
 
 def plans_and_receipts(done):

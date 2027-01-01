@@ -33,7 +33,7 @@ def run(a, state, home, clock=time.monotonic):
     results = reduce(lambda earlier, form: earlier + (author_form.author_unit(
         lexical, sentences, form[0], form[1], home, agent_budget, tuple(r.calls for r in earlier)),), forms, ())
     render_deferred = publish(a, home, results, render_budget) if a.publish else False
-    reports = tuple(author_form.form_report(lexical, r, render_deferred) for r in results)
+    reports = tuple(author_form.form_report(lexical, r, render_deferred, r.unit.spelling) for r in results)
     for report in reports:
         author_form.save_report(home, report)
     combined = author_report.slice_report(a.lemma, a.slice, lexical.meta, reports,
