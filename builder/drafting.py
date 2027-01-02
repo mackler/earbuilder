@@ -65,18 +65,29 @@ def attested_only(unit):
     return unit.negated
 
 
-def closeness(paradigm, unit, sense, sentence):
-    tokens = set(words(sentence.text))
+def sentence_scorer(paradigm, unit, sense):
+    """A function from a sentence to its closeness rank for the unit in the meaning.
+
+    The paradigm and the meaning are read once, here, not once per sentence: 0 for the target, 1 for another
+    form, 2 for a dictionary example of this meaning or a collocate, else 3."""
     target = nfc(unit.spelling)
-    others = {nfc(u.spelling) for u in paradigm.units if not u.negated} - {target}
-    if target in tokens:
-        return 0
-    if tokens & others:
-        return 1
-    if (sentence.category == 'dictionary' and sentence.sense_id == sense.id) or \
-            tokens & {nfc(c) for c in web_sources.collocates(sense, paradigm)}:
-        return 2
-    return 3
+    others = frozenset(nfc(u.spelling) for u in paradigm.units if not u.negated) - {target}
+    near = frozenset(nfc(c) for c in web_sources.collocates(sense, paradigm))
+
+    def score(sentence):
+        tokens = frozenset(words(sentence.text))
+        if target in tokens:
+            return 0
+        if tokens & others:
+            return 1
+        if (sentence.category == 'dictionary' and sentence.sense_id == sense.id) or tokens & near:
+            return 2
+        return 3
+    return score
+
+
+def closeness(paradigm, unit, sense, sentence):
+    return sentence_scorer(paradigm, unit, sense)(sentence)
 
 
 def sourceable(unit, closeness_rank):
@@ -99,7 +110,8 @@ def candidate_pool(paradigm, unit, sense, sentences):
     assessors judge it. An example labelled with another meaning is dropped.
     """
     kept = {s.id: s for s in sentences if s.category != 'dictionary' or s.sense_id in (sense.id, None)}
-    scored = (Candidate(s, closeness(paradigm, unit, sense, s)) for s in kept.values())
+    score = sentence_scorer(paradigm, unit, sense)
+    scored = (Candidate(s, score(s)) for s in kept.values())
     pool = (c for c in scored if sourceable(unit, c.closeness))
     return tuple(sorted(pool, key=lambda c: (c.closeness, CATEGORY_ORDER.get(c.sentence.category, 9), c.sentence.id)))
 

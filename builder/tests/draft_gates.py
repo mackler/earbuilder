@@ -1,5 +1,5 @@
 """Draft reply shape, mechanical gates and plan completion. All sentences are synthetic test fixtures."""
-import copy,json,re,sys,unicodedata,unittest
+import copy,dataclasses,json,re,sys,unicodedata,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import agents
@@ -649,5 +649,37 @@ class DraftForSense(unittest.TestCase):
         got=self.run_draft(sentences=())
         self.assertIsInstance(got,d.NotDrafted)
         self.assertEqual(self.lines(),[])
+
+def counting(paradigm_,reads):
+    """paradigm_ with units and out_of_scope that record each traversal in reads."""
+    class Counted(tuple):
+        def __iter__(self):
+            reads.append(1)
+            return tuple.__iter__(self)
+    return dataclasses.replace(paradigm_,units=Counted(paradigm_.units),out_of_scope=Counted(paradigm_.out_of_scope))
+
+def pool_reads(sense,sentences):
+    reads=[]
+    pool=d.candidate_pool(counting(P,reads),PISE,sense,sentences)
+    return len(reads),pool
+
+class ParadigmReads(unittest.TestCase):
+    def test_pool_reads_paradigm_once_per_call(self):
+        many=tuple(sent('Veta bez slova %d.'%i,locator='syn-%d'%i) for i in range(200))
+        one,_=pool_reads(SENSE,many[:1])
+        count,pool=pool_reads(SENSE,many)
+        self.assertEqual(count,one)
+        self.assertEqual(pool,d.candidate_pool(P,PISE,SENSE,many))
+
+    def test_pool_reads_paradigm_once_with_long_phrases(self):
+        sense=dataclasses.replace(SENSE,phrases=('písať '+' '.join('slovo%d'%(i%1000) for i in range(2000)),))
+        many=tuple(sent('Veta bez slova %d.'%i,locator='syn-%d'%i) for i in range(200))
+        near=sent('Veta slovo1.',locator='syn-near');far=sent('Veta slovo5.',locator='syn-far')
+        one,_=pool_reads(sense,many[:1])
+        count,pool=pool_reads(sense,many+(near,far))
+        rank={c.sentence.id:c.closeness for c in pool}
+        self.assertEqual(rank[near.id],2)
+        self.assertEqual(rank[far.id],3)
+        self.assertEqual(count,one)
 
 if __name__=='__main__':unittest.main()

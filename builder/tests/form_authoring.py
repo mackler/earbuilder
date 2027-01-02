@@ -49,6 +49,27 @@ class AttestedPartition(unittest.TestCase):
         s=source_sentence('Mama píše list.','corpus','automated','synthetic','syn-1','2027-01-02','synthetic terms',None)
         self.assertEqual(author_form.closeness_partition(p,unit,sense,(s,)),((),(s,)))
 
+    def test_partition_reads_paradigm_once_per_call(self):
+        import dataclasses
+        from paradigm import paradigm
+        from web_sources import Sense,source_sentence
+        p=paradigm('písať',(('písať','píše','VKesc+'),('písať','nepíše','VKesc-')),())
+        sense=Sense('manual:písať:1','1','to put words on paper',('písať list',),())
+        many=tuple(source_sentence('Veta bez slova %d.'%i,'corpus','automated','synthetic','syn-%d'%i,'2027-01-02',
+                                   'synthetic terms',None) for i in range(200))
+        def reads(unit,sentences):
+            seen=[]
+            class Counted(tuple):
+                def __iter__(self):
+                    seen.append(1)
+                    return tuple.__iter__(self)
+            counted=dataclasses.replace(p,units=Counted(p.units),out_of_scope=Counted(p.out_of_scope))
+            return len(seen) if author_form.closeness_partition(counted,unit,sense,sentences)==\
+                author_form.closeness_partition(p,unit,sense,sentences) else None
+        for unit in p.units:
+            with self.subTest(unit=unit.spelling):
+                self.assertEqual(reads(unit,many),reads(unit,many[:1]))
+
 NEGATED=Unit('nepísať',('VIe-',),True);AFFIRMATIVE=Unit('písať',('VIe+',))
 ABSTAINED={'result':{'kind':'abstained','reason':'r'}}
 

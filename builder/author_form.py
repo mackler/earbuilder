@@ -112,7 +112,8 @@ def imported_sentences(state):
 
 def closeness_partition(paradigm, unit, sense, sentences):
     """(kept, set aside): the sentences carrying a form of the word or a collocate of the meaning, and the rest."""
-    scored = tuple((s, drafting.kept_import(unit, drafting.closeness(paradigm, unit, sense, s))) for s in sentences)
+    score = drafting.sentence_scorer(paradigm, unit, sense)
+    scored = tuple((s, drafting.kept_import(unit, score(s))) for s in sentences)
     return tuple(s for s, near in scored if near), tuple(s for s, near in scored if not near)
 
 
