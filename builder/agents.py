@@ -98,8 +98,10 @@ def parse_header(line):
     return fields if set(fields) == {'purpose', 'unit', 'level', 'assessor'} else None
 
 
-def cache_key(provider, prompt, resume_key):
-    return sha256(json.dumps([provider, prompt, resume_key], ensure_ascii=False).encode()).hexdigest()
+def cache_key(provider, prompt, resume_key, generation=0):
+    """The reply cache key; a meaning's redraft generation above 0 enters it, so no earlier reply matches."""
+    fields = [provider, prompt, resume_key] + ([generation] if generation else [])
+    return sha256(json.dumps(fields, ensure_ascii=False).encode()).hexdigest()
 
 
 def stderr_tail(value):
@@ -110,6 +112,24 @@ def stderr_tail(value):
     return text[-500:]
 
 
+# Provider errors Codex reports inside a reply it returns with exit status 0. A closed list matched exactly
+# (case-sensitive substrings): such a reply is a provider failure, never drafted content.
+PROVIDER_ERRORS = ('exceeded retry limit, last status: 429 Too Many Requests',)
+
+
+def provider_error(text):
+    """The first entry of PROVIDER_ERRORS that occurs in text exactly, or None."""
+    return next((entry for entry in PROVIDER_ERRORS if entry in text), None)
+
+
+def _reported_failure(outcome):
+    """A Codex outcome whose reply reports a listed provider error becomes that failure's reason."""
+    if not isinstance(outcome, tuple):
+        return outcome
+    entry = provider_error(outcome[0])
+    return outcome if entry is None else 'provider error in reply: ' + entry
+
+
 def usable_session(value):
     """A session id that can be stored and passed to --resume: non-blank, encodable, no control character."""
     return (isinstance(value, str) and bool(value.strip()) and encodable(value)
@@ -117,14 +137,18 @@ def usable_session(value):
 
 
 def _valid_entry(provider, value):
-    """A reply's shape: non-empty encodable text, and a session key: usable for Claude, None for Codex."""
+    """A reply's shape: non-empty encodable text, and a session key: usable for Claude, None for Codex.
+
+    A Codex text that reports a listed provider error is never a usable entry, so it is requested again."""
     if not isinstance(value, dict) or not isinstance(value.get('text'), str) or not value['text'] \
             or not encodable(value['text']):
         return False
     if 'session' not in value:
         return False
     session = value['session']
-    return session is None if provider == 'codex' else usable_session(session)
+    if provider == 'codex':
+        return session is None and provider_error(value['text']) is None
+    return usable_session(session)
 
 
 def _refusal(prompt, resume):
@@ -174,21 +198,21 @@ def _resume_key(resume):
     return resume.key if isinstance(resume, Reply) else resume
 
 
-def lookup(provider, prompt, purpose, unit, cache_dir, resume=None):
+def lookup(provider, prompt, purpose, unit, cache_dir, resume=None, generation=0):
     """The cached reply for this request, or None; never starts a process."""
     if _refusal(prompt, resume):
         return None
-    key = cache_key(provider, prompt, _resume_key(resume))
+    key = cache_key(provider, prompt, _resume_key(resume), generation)
     hit = _cached(provider, cache_dir, key)
     return None if hit is None else Reply(hit['text'], hit['session'], Call(provider, purpose, unit, True, False), key)
 
 
-def _request(provider, prompt, purpose, unit, cache_dir, resume, start):
+def _request(provider, prompt, purpose, unit, cache_dir, resume, start, generation=0):
     """Answer from the reply cache, or run start() -> (text, session) | reason | NotStarted, and cache it."""
     refusal = _refusal(prompt, resume)
     if refusal:
         return Failure(refusal, Call(provider, purpose, unit, False, False))
-    hit = lookup(provider, prompt, purpose, unit, cache_dir, resume)
+    hit = lookup(provider, prompt, purpose, unit, cache_dir, resume, generation)
     if hit is not None:
         return hit
     began = clock()
@@ -200,7 +224,7 @@ def _request(provider, prompt, purpose, unit, cache_dir, resume, start):
     if isinstance(outcome, str):
         return Failure(outcome, call)
     text, session = outcome
-    key = cache_key(provider, prompt, _resume_key(resume))
+    key = cache_key(provider, prompt, _resume_key(resume), generation)
     stored = _store(cache_dir, key, text, session)
     return Failure(stored, call) if stored else Reply(text, session, call, key)
 
@@ -274,14 +298,14 @@ def _run_codex(prompt, root, timeout=None):
     return (text, None) if text.strip() else 'no last message: ' + stderr_tail(stderr)
 
 
-def codex(prompt, purpose, unit, cache_dir, timeout=None):
+def codex(prompt, purpose, unit, cache_dir, timeout=None, generation=0):
     def start():
         root = _make_workdir()
         if isinstance(root, NotStarted):
             return root
         outcome = _run_codex(prompt, root, timeout)
-        return _after_cleanup(outcome, _remove(root))
-    return _request('codex', prompt, purpose, unit, cache_dir, None, start)
+        return _reported_failure(_after_cleanup(outcome, _remove(root)))
+    return _request('codex', prompt, purpose, unit, cache_dir, None, start, generation)
 
 
 def claude(prompt, purpose, unit, cache_dir, workdir, resume=None, timeout=None):

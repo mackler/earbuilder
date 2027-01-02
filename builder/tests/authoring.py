@@ -123,6 +123,106 @@ class AuthorForm(unittest.TestCase):
         self.assertIn('plan',self.record('2'))
         self.assertNotIn('lastFailure',self.record('2'))
 
+    def test_provider_error_reply_is_unfinished_and_retried(self):
+        entry=agents.PROVIDER_ERRORS[0]
+        def codex_lines():return [l for l in self.lines() if l['header'].get('purpose') in ('draft','repair')]
+        self.fix({'draft písať':'ERROR: '+entry})
+        r=self.report('--sense','2')
+        self.assertEqual([u['sense'] for u in r['unfinished']],['2'])
+        self.assertIn(entry,r['unfinished'][0]['reason'])
+        self.assertIn('lastFailure',self.record('2'))
+        self.assertNotIn('result',self.record('2'))
+        m=self.meaning(r,'2')
+        self.assertTrue(m['reason'].startswith('drafting incomplete: provider error in reply: '),m['reason'])
+        self.assertTrue(m['reason'].endswith('; a rerun retries'),m['reason'])
+        self.assertEqual(len(codex_lines()),1)
+        self.fix({'draft písať':sc.draft_reply('2')})
+        recovered=self.report('--sense','2')
+        self.assertEqual(recovered['unfinished'],[])
+        self.assertIn('plan',self.record('2'))
+        self.assertNotIn('lastFailure',self.record('2'))
+
+    def sense_path(self,n='2'):return self.store/'authoring'/'písať'/'písať'/('sense-%s.json'%n)
+
+    def test_generation_in_record_requests_afresh(self):
+        self.fix({'draft písať':sc.ABSTAIN})
+        self.report('--sense','2')
+        count=len(self.lines())
+        self.sense_path().write_text('{"redraftGeneration": 1}',encoding='utf-8')
+        self.report('--sense','2')
+        new=self.lines()[count:]
+        self.assertEqual([l['header']['purpose'] for l in new],['draft'])
+        self.assertEqual(self.record('2')['redraftGeneration'],1)
+        self.assertEqual(self.record('2')['result']['kind'],'abstained')
+
+    def test_unusable_generation_stops(self):
+        for text in ('{"redraftGeneration": "1"}','null','[1]'):
+            with self.subTest(text):
+                self.sense_path().parent.mkdir(parents=True,exist_ok=True)
+                self.sense_path().write_text(text,encoding='utf-8')
+                done=self.run_form('--sense','2')
+                self.assertEqual(done.returncode,1,done.stderr)
+                self.assertIn('unusable authoring record',json.loads(done.stderr)['problem'])
+                self.assertEqual(self.lines(),[])
+
+    def redraft(self,*args):return sc.redraft(self.store,*args,env=self.env)
+
+    def test_redraft_unfreezes_and_requests_afresh(self):
+        self.report()
+        count=len(self.lines())
+        done=self.redraft('písať','písať','2')
+        self.assertEqual(done.returncode,0,done.stderr)
+        self.assertEqual(json.loads(done.stdout)['redraftGeneration'],1)
+        self.assertEqual(self.record('2'),{'redraftGeneration':1})
+        self.fix(dict(sc.replies(),**{'draft písať':sc.ABSTAIN}))
+        again=self.report()
+        self.assertEqual([l['header']['purpose'] for l in self.lines()[count:]],['draft'])
+        self.assertEqual(self.statuses(again),STATUSES)
+        self.assertEqual(self.record('2')['redraftGeneration'],1)
+        self.assertEqual(self.record('2')['result']['kind'],'abstained')
+
+    def test_redraft_twice_raises_the_generation(self):
+        self.report('--sense','2')
+        self.assertEqual(self.redraft('písať','písať','2').returncode,0)
+        done=self.redraft('písať','písať','2')
+        self.assertEqual(json.loads(done.stdout)['redraftGeneration'],2)
+        self.assertEqual(self.record('2'),{'redraftGeneration':2})
+        count=len(self.lines())
+        self.report('--sense','2')
+        self.assertEqual([l['header']['purpose'] for l in self.lines()[count:]],['draft'])
+
+    def test_redraft_refuses_missing_record(self):
+        done=self.redraft('písať','písať','9')
+        self.assertEqual(done.returncode,1,done.stderr)
+        self.assertIn('no authoring record',json.loads(done.stderr)['problem'])
+        self.assertFalse((self.store/'authoring').exists())
+
+    def test_redraft_refuses_path_components(self):
+        for form in ('..','a/b',''):
+            with self.subTest(form=form):
+                done=self.redraft('písať',form,'2')
+                self.assertEqual(done.returncode,1,done.stderr)
+                self.assertIn('problem',json.loads(done.stderr))
+                self.assertFalse((self.store/'authoring').exists())
+
+    def test_redraft_refuses_unusable_record(self):
+        for text in ('null','[1]','{"redraftGeneration": "1"}'):
+            with self.subTest(text):
+                self.sense_path().parent.mkdir(parents=True,exist_ok=True)
+                self.sense_path().write_text(text,encoding='utf-8')
+                done=self.redraft('písať','písať','2')
+                self.assertEqual(done.returncode,1,done.stderr)
+                self.assertIn('unusable authoring record',json.loads(done.stderr)['problem'])
+                self.assertEqual(self.sense_path().read_text(encoding='utf-8'),text)
+
+    def test_redraft_large_record(self):
+        self.sense_path().parent.mkdir(parents=True,exist_ok=True)
+        record={'result':{'kind':'drafted'},'plan':{'name':'x'*10**6},'pool':['id-%d'%i for i in range(10000)]}
+        self.sense_path().write_text(json.dumps(record),encoding='utf-8')
+        done=self.redraft('písať','písať','2')
+        self.assertEqual(done.returncode,0,done.stderr)
+        self.assertEqual(self.record('2'),{'redraftGeneration':1})
+
     def test_assessment_failure_recovers(self):
         self.fix({'draft písať':sc.draft_reply('3')})
         env=dict(self.env,FAKE_AGENT_EXIT='1',FAKE_AGENT_EXIT_PURPOSE='blind')

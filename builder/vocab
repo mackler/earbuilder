@@ -75,6 +75,7 @@ def parser():
     c.add_argument('--publish',type=Path);c.add_argument('--piper-python');c.add_argument('--lili')
     c=command('word-report','Report the learning material of every form of a word from the stored records','lemma')
     c.add_argument('--senses',type=Path);c.add_argument('--morphology',type=Path)
+    command('redraft','Unfreeze one meaning of a form so the next authoring run drafts it afresh','lemma form sense')
     command('sequence-refresh','Rebuild a deck\'s bundle.js and player.js from its own files','deck')
     return p
 
@@ -104,6 +105,9 @@ def handle(a,s,home):
     if cmd=='word-report':
         import word_command
         return word_command.run(a,s,home)
+    if cmd=='redraft':
+        import author_form
+        return author_form.redraft(a,home)
     if cmd=='sequence-build':
         from scaffold.package import build
         result=build(a)

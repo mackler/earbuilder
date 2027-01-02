@@ -129,6 +129,12 @@ def environment(inputs, base=None):
     return env
 
 
+def redraft(store, *args, env):
+    """Run the real builder/vocab redraft; the CompletedProcess."""
+    return subprocess.run([sys.executable, str(BUILDER / 'vocab'), '--home', str(store), 'redraft', *args],
+                          capture_output=True, text=True, env=env)
+
+
 def author_form(store, inputs, *extra, env=None, senses_file=SENSES, prefix=()):
     """Run the real builder/vocab author-form; the CompletedProcess. prefix: argv put before builder/vocab."""
     argv = [sys.executable, *prefix, str(BUILDER / 'vocab'), '--home', str(store), 'author-form', LEMMA, FORM, TAG,

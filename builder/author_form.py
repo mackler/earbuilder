@@ -8,7 +8,7 @@ treebank and sentences imported with `vocab import`.
 
 A meaning's authoring record (STORE/authoring/<lemma>/<form>/sense-<n>.json)
 that holds a plan, an abstention or a final gate failure is frozen: it is never
-drafted again here. Redrafting is the owner's deliberate, separate step.
+drafted again here. Redrafting is the owner's deliberate, separate step: `vocab redraft`.
 """
 import dataclasses
 import datetime
@@ -139,11 +139,31 @@ def select_unit(paradigm, form, tag):
 
 # Authoring records -------------------------------------------------------------
 
+def record_path(home, lemma, spelling, number):
+    """STORE/authoring/<lemma>/<spelling>/sense-<n>.json, a meaning's authoring record."""
+    return home / 'authoring' / lemma / spelling / ('sense-%s.json' % number)
+
+
 def read_record(path):
     try:
         return json.loads(path.read_bytes().decode('utf-8')) if path.is_file() else {}
     except (OSError, ValueError) as error:
         raise Stop('unusable authoring record %s: %s' % (path, error))
+
+
+@dataclasses.dataclass(frozen=True)
+class UnusableRecord:
+    reason: str
+
+
+def redraft_generation(record):
+    """The meaning's redraft generation (0 when the record names none), or UnusableRecord."""
+    if not isinstance(record, dict):
+        return UnusableRecord('the record must be a JSON object')
+    value = record.get('redraftGeneration', 0)
+    if isinstance(value, int) and not isinstance(value, bool) and value >= 0:
+        return value
+    return UnusableRecord('redraftGeneration must be a non-negative integer')
 
 
 def write_json(path, value):
@@ -250,13 +270,16 @@ class Meaning:
 
 def author_meaning(context, sense):
     paradigm, unit, store, budget = context['paradigm'], context['unit'], context['store'], context['budget']
-    path = store / 'authoring' / paradigm.lemma / unit.spelling / ('sense-%s.json' % sense.number)
+    path = record_path(store, paradigm.lemma, unit.spelling, sense.number)
     record = read_record(path)
+    generation = redraft_generation(record)
+    if isinstance(generation, UnusableRecord):
+        raise Stop('unusable authoring record %s: %s' % (path, generation.reason))
     result, calls, deferred = None, (), False
     if 'result' not in record:
         sentences = context['treebank'] + sense.examples + relevant(paradigm, unit, sense, context['imported'])
         result = drafting.draft_for_sense(paradigm, unit, sense, sentences, context['contrast_rows_of'],
-                                          store / 'agent-cache', budget)
+                                          store / 'agent-cache', budget, generation=generation)
         calls = tuple(getattr(result, 'calls', ()))
         if isinstance(result, drafting.ProviderUnavailable):
             raise Stop(result.reason, tuple(c for group in context['calls'] for c in group) + calls)
@@ -470,3 +493,34 @@ def publish(a, home, done, coverage, render_budget):
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         raise Stop('publication failed, the deck is unchanged: %s' % error)
     return dict(renderDeferred=published.render_deferred)
+
+
+# Redrafting --------------------------------------------------------------------
+
+def redrafted_record(record):
+    """The record a redraft leaves: only the raised redraft generation, so the meaning is no longer frozen;
+    or the UnusableRecord of an unusable one."""
+    generation = redraft_generation(record)
+    return generation if isinstance(generation, UnusableRecord) else {'redraftGeneration': generation + 1}
+
+
+def path_component(value):
+    """Whether value names one directory entry: not empty, '.' or '..', and without '/' or NUL."""
+    return value not in ('', '.', '..') and '/' not in value and '\0' not in value
+
+
+def redraft(a, home):
+    """`vocab redraft LEMMA FORM SENSE`: unfreeze one authored meaning. No cache entry is deleted; the raised
+    generation enters every drafting cache key, so no earlier reply is replayed."""
+    lemma, form = unicodedata.normalize('NFC', a.lemma), unicodedata.normalize('NFC', a.form)
+    for name, value in (('lemma', lemma), ('form', form), ('sense', a.sense)):
+        if not path_component(value):
+            raise Stop('the %s must be a single path component: %r' % (name, value))
+    path = record_path(home, lemma, form, a.sense)
+    if not path.is_file():
+        raise Stop('no authoring record for %s %s sense %s: %s' % (lemma, form, a.sense, path))
+    updated = redrafted_record(read_record(path))
+    if isinstance(updated, UnusableRecord):
+        raise Stop('unusable authoring record %s: %s' % (path, updated.reason))
+    write_json(path, updated)
+    return {'record': str(path), 'redraftGeneration': updated['redraftGeneration']}

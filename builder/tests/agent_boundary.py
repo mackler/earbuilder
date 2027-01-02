@@ -1,4 +1,5 @@
 import json,os,sys,tempfile,unittest
+from hashlib import sha256
 from unittest import mock
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -63,6 +64,69 @@ class AgentBoundary(unittest.TestCase):
         again=agents.codex(self.prompt(),'draft','píše',self.cache)
         self.assertIsInstance(again,Reply)
         self.assertFalse(again.call.cached)
+        self.assertEqual(len(self.lines()),2)
+
+    def fix(self,table):
+        fixture=self.root/'fixture.json'
+        fixture.write_text(json.dumps(table,ensure_ascii=False))
+        os.environ['FAKE_AGENT_FIXTURE']=str(fixture)
+
+    def test_provider_error_reply_is_a_failure(self):
+        for n,entry in enumerate(agents.PROVIDER_ERRORS):
+            with self.subTest(entry):
+                cache=self.root/('cache-%d'%n);self.log.unlink(missing_ok=True)
+                self.fix({'draft píše':'ERROR: '+entry})
+                got=agents.codex(self.prompt(),'draft','píše',cache)
+                self.assertIsInstance(got,Failure)
+                self.assertEqual(got.reason,'provider error in reply: '+entry)
+                self.assertTrue(got.call.started)
+                self.assertEqual(list(cache.glob('*.json')) if cache.exists() else [],[])
+                agents.codex(self.prompt(),'draft','píše',cache)
+                self.assertEqual(len(self.lines()),2)
+
+    def test_near_provider_error_is_a_reply(self):
+        for n,text in enumerate(('Exceeded retry limit, last status: 429 Too Many Requests',
+                                 'exceeded retry limit, last status: 429 too many requests',
+                                 'exceeded retry limit','429 Too Many Requests')):
+            with self.subTest(text):
+                cache=self.root/('near-%d'%n)
+                self.fix({'draft píše':text})
+                got=agents.codex(self.prompt(),'draft','píše',cache)
+                self.assertIsInstance(got,Reply)
+                self.assertEqual(got.text,text)
+                self.assertTrue(agents.codex(self.prompt(),'draft','píše',cache).call.cached)
+
+    def test_cached_provider_error_not_reused(self):
+        entry=agents.PROVIDER_ERRORS[0]
+        self.cache.mkdir()
+        path=self.cache/(agents.cache_key('codex',self.prompt(),None)+'.json')
+        path.write_text(json.dumps({'text':'ERROR: '+entry,'session':None}),encoding='utf-8')
+        got=agents.codex(self.prompt(),'draft','píše',self.cache)
+        self.assertIsInstance(got,Reply)
+        self.assertFalse(got.call.cached)
+        self.assertEqual(len(self.lines()),1)
+        self.assertEqual(json.loads(path.read_text(encoding='utf-8'))['text'],got.text)
+        self.assertIn('"purpose": "draft"',got.text)
+
+    def test_provider_error_scan_is_linear(self):
+        self.assertIsNone(agents.provider_error('exceeded retry limit, last status: 42'*30000))
+        self.assertEqual(agents.provider_error('x'*10**6+agents.PROVIDER_ERRORS[0]),agents.PROVIDER_ERRORS[0])
+
+    def test_cache_key_generation(self):
+        old=sha256(json.dumps(['codex','p',None],ensure_ascii=False).encode()).hexdigest()
+        self.assertEqual(agents.cache_key('codex','p',None),old)
+        self.assertEqual(agents.cache_key('codex','p',None,generation=0),old)
+        one=agents.cache_key('codex','p',None,generation=1)
+        self.assertNotEqual(one,old)
+        self.assertNotEqual(one,agents.cache_key('codex','p',None,generation=2))
+
+    def test_codex_generation_separates_cache(self):
+        agents.codex(self.prompt(),'draft','píše',self.cache)
+        second=agents.codex(self.prompt(),'draft','píše',self.cache,generation=1)
+        self.assertEqual(len(self.lines()),2)
+        self.assertFalse(second.call.cached)
+        self.assertTrue(agents.codex(self.prompt(),'draft','píše',self.cache,generation=1).call.cached)
+        self.assertTrue(agents.codex(self.prompt(),'draft','píše',self.cache).call.cached)
         self.assertEqual(len(self.lines()),2)
 
     def test_ledger(self):

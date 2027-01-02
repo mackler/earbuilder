@@ -269,6 +269,28 @@ class DraftGates(unittest.TestCase):
                 self.assertIsInstance(got,d.DraftError)
                 self.assertTrue(got.reason.startswith(prefix),got.reason)
 
+    @staticmethod
+    def recorded_present_tense_faults():
+        """(sequence, recorded fault) for each last-draft fault of the 15 písať meanings that froze in a real
+        present-tense run: 7 lacked a group `level`, 4 gave a group an `image`, 3 gave a control a `context`
+        and 1 gave a step an `image`."""
+        missing=sequence();del missing['groups'][0]['level']
+        group_image=sequence();group_image['groups'][0]['image']=''
+        control_context=sequence();control_context['groups'][0]['control']['context']='0'
+        step_image=sequence();step_image['steps'][0]['image']=''
+        return ((missing,'$.sequence.groups[0].level: missing'),
+                (group_image,'$.sequence.groups[0].image: unexpected key'),
+                (control_context,'$.sequence.groups[0].control.context: unexpected key'),
+                (step_image,'$.sequence.steps[0].image: unexpected key'))
+
+    def test_recorded_present_tense_regressions(self):
+        """The last-draft faults of the 15 písať meanings that froze in a real run (7, 4, 3 and 1 of them)."""
+        for seq,prefix in DraftGates.recorded_present_tense_faults():
+            with self.subTest(prefix):
+                got=d.parse_reply(reply(seq))
+                self.assertIsInstance(got,d.DraftError)
+                self.assertTrue(got.reason.startswith(prefix),got.reason)
+
     def test_unusable_text_in_reply(self):
         S=chr(0xD800)
         def ascii_reply(value):return 'Here is the draft.\n```json\n'+json.dumps(value)+'\n```\n'
@@ -369,6 +391,14 @@ class DraftGates(unittest.TestCase):
                        '"groups":[{"level":"short",…},{"level":"authentic",…}]'):
             self.assertIn(phrase,text)
 
+    def test_prompt_v2_names_recorded_fields(self):
+        text=d.draft_prompt(P,PISE,SENSE,POOL,None,())
+        for phrase in ('(prompt draft-v2)',
+                       'Every group has a `level` key: `"short"` for the first group, `"authentic"` for the second',
+                       'Only pairs and controls carry `image`; steps and groups do not',
+                       'A control has exactly the keys `statement`, `question`, `answer` and `image`, and no `context`'):
+            self.assertIn(phrase,text)
+
     def test_nfd_fixture(self):
         self.assertNotEqual(PISE_NFD.spelling,'píše')
         self.assertTrue(any(o.form==nfd('nepíše')!='nepíše' for o in P_NFD.out_of_scope))
@@ -420,8 +450,8 @@ class DraftForSense(unittest.TestCase):
     def fix(self,table):self.fixture.write_text(json.dumps(table,ensure_ascii=False))
     def lines(self):
         return [json.loads(l) for l in self.log.read_text().splitlines()] if self.log.exists() else []
-    def run_draft(self,sentences=(MAMA,),budget=agents.UNLIMITED):
-        return d.draft_for_sense(P,PISE,SENSE,sentences,lambda lemma:CONTRAST,self.cache,budget)
+    def run_draft(self,sentences=(MAMA,),budget=agents.UNLIMITED,generation=0,sense=SENSE):
+        return d.draft_for_sense(P,PISE,sense,sentences,lambda lemma:CONTRAST,self.cache,budget,generation=generation)
 
     def test_valid_draft(self):
         self.fix({'draft píše':reply()})
@@ -462,6 +492,61 @@ class DraftForSense(unittest.TestCase):
         self.assertIsInstance(got,d.GateFailed,got)
         self.assertEqual(len(self.lines()),3)
         self.assertTrue(any('control' in e for e in got.errors),got.errors)
+
+    def test_recorded_shape_faults_still_freeze(self):
+        """A shape fault in the drafted content still uses up the three drafts and freezes (Q1)."""
+        for seq,prefix in DraftGates.recorded_present_tense_faults():
+            with self.subTest(prefix):
+                import shutil
+                shutil.rmtree(self.cache,ignore_errors=True)
+                for path in (self.log,Path(str(self.log)+'.positions.json')):path.unlink(missing_ok=True)
+                self.fix({'draft píše':reply(seq),'repair píše':reply(seq)})
+                got=self.run_draft()
+                self.assertIsInstance(got,d.GateFailed,got)
+                self.assertTrue(any(e.startswith(prefix) for e in got.errors),got.errors)
+                self.assertEqual(len(got.calls),3)
+                ledger=agents.ledger(got.calls)
+                self.assertEqual((ledger['total'],ledger['reused']),(2,1))
+                self.assertEqual(len(self.lines()),2)
+
+    def test_provider_error_reply_does_not_freeze(self):
+        entry=agents.PROVIDER_ERRORS[0]
+        self.fix({'draft píše':'ERROR: '+entry})
+        got=self.run_draft()
+        self.assertIsInstance(got,d.DraftIncomplete,got)
+        self.assertIn(entry,got.reason)
+        self.assertEqual(len(self.lines()),1)
+        self.fix({'draft píše':reply()})
+        again=self.run_draft()
+        self.assertIsInstance(again,d.Drafted,again)
+        self.assertEqual(len(self.lines()),2)
+
+    def test_generation_requests_afresh(self):
+        self.fix({'draft píše':[reply(),reply()]})
+        self.run_draft()
+        self.assertEqual(len(self.lines()),1)
+        got=self.run_draft(generation=1)
+        self.assertIsInstance(got,d.Drafted,got)
+        self.assertEqual(len(self.lines()),2)
+        self.assertEqual(agents.ledger(got.calls)['total'],1)
+        self.run_draft(generation=2)
+        self.assertEqual(len(self.lines()),3)
+        again=self.run_draft(generation=1)
+        self.assertEqual(agents.ledger(again.calls)['reused'],1)
+        self.assertEqual(len(self.lines()),3)
+
+    def test_generation_leaves_other_meanings_cached(self):
+        other=Sense('manual:písať:2','2','to compose',('písať báseň',),())
+        self.fix({'draft píše':'```json\n{"status":"abstain","reason":"none"}\n```'})
+        def draft_other():return self.run_draft(sentences=(PERO,),sense=other)
+        self.run_draft();draft_other()
+        self.assertEqual(len(self.lines()),2)
+        self.run_draft(generation=1)
+        self.assertEqual(len(self.lines()),3)
+        got=draft_other()
+        self.assertIsInstance(got,d.Abstained,got)
+        self.assertEqual(agents.ledger(got.calls)['reused'],1)
+        self.assertEqual(len(self.lines()),3)
 
     def test_abstention(self):
         self.fix({'draft píše':'```json\n{"status":"abstain","reason":"no sentence carries this meaning"}\n```'})

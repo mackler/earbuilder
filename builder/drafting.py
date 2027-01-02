@@ -112,7 +112,7 @@ def draft_prompt(paradigm, unit, sense, pool, previous, feedback):
     notes = ('' if not feedback else
              '\nRepair the previous draft (in the data block). Faults found in it:\n' +
              ''.join('- ' + ' '.join(f.split()) + '\n' for f in feedback))
-    template = (PROMPTS / 'draft-v1.md').read_text(encoding='utf-8')
+    template = (PROMPTS / 'draft-v2.md').read_text(encoding='utf-8')
     return (template.replace('{{header}}', agents.header(purpose, unit.spelling))
             .replace('{{feedback}}', notes)
             .replace('{{data}}', json.dumps(prompt_data(paradigm, unit, sense, pool, previous), ensure_ascii=False, indent=1)))
@@ -469,8 +469,11 @@ class DraftIncomplete:
     calls: tuple
 
 
-def draft_for_sense(paradigm, unit, sense, sentences, contrast_rows_of, cache_dir, budget=agents.UNLIMITED):
+def draft_for_sense(paradigm, unit, sense, sentences, contrast_rows_of, cache_dir, budget=agents.UNLIMITED,
+                    generation=0):
     """A plan for one meaning of one form, drafted by Codex and repaired from gate and parse errors.
+
+    generation: the meaning's redraft generation, which enters every request's cache key when above 0.
 
     At most MAX_DRAFTS requests; only deterministic gate and parse errors are fed back (ADR-011).
     """
@@ -481,9 +484,11 @@ def draft_for_sense(paradigm, unit, sense, sentences, contrast_rows_of, cache_di
     def attempt(previous, feedback, calls, n):
         prompt = draft_prompt(paradigm, unit, sense, pool, previous, feedback)
         purpose = prompt_purpose(previous, feedback)
-        if agents.deferred(budget, agents.lookup('codex', prompt, purpose, unit.spelling, cache_dir)):
+        if agents.deferred(budget, agents.lookup('codex', prompt, purpose, unit.spelling, cache_dir,
+                                                 generation=generation)):
             return DraftIncomplete(agents.DEFERRED, calls)
-        reply = agents.codex(prompt, purpose, unit.spelling, cache_dir, timeout=budget.request_timeout)
+        reply = agents.codex(prompt, purpose, unit.spelling, cache_dir, timeout=budget.request_timeout,
+                             generation=generation)
         calls = calls + (reply.call,)
         if isinstance(reply, agents.Failure):
             unavailable = not reply.call.started and reply.reason.startswith('could not start')

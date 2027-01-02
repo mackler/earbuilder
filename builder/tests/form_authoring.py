@@ -7,6 +7,7 @@ sys.path.insert(0,str(HERE.parent));sys.path.insert(0,str(HERE/'fixtures'))
 import agents
 import author_form
 import authoring_scenario as sc
+import drafting
 import form_coverage
 import types
 from paradigm import Paradigm,Unit
@@ -37,6 +38,36 @@ class KeptRows(unittest.TestCase):
         self.assertEqual({r['tag'] for r in half},set(even))
         self.assertEqual(half,[r for r in rows if r['tag'] in set(even)])
         for r in half:self.assertEqual(len(r['sharedWith']),299)
+
+class AuthoringRecords(unittest.TestCase):
+    def test_drafted_record_keeps_the_redraft_generation(self):
+        record={'redraftGeneration':2}
+        for result in (drafting.Drafted({'name':'x'},()),drafting.Abstained('r',()),drafting.GateFailed(('e',),()),
+                       drafting.DraftIncomplete('exit 1: x',()),drafting.DraftIncomplete(agents.DEFERRED,()),
+                       drafting.NotDrafted('none')):
+            with self.subTest(result=result):
+                self.assertEqual(author_form.drafted_record(record,result,['id-1'])['redraftGeneration'],2)
+
+    def test_redraft_generation(self):
+        self.assertEqual(author_form.redraft_generation({}),0)
+        self.assertEqual(author_form.redraft_generation({'redraftGeneration':3}),3)
+        for value in ('1',True,-1,1.0,None):
+            with self.subTest(value=value):
+                self.assertIsInstance(author_form.redraft_generation({'redraftGeneration':value}),author_form.UnusableRecord)
+        for record in (None,[],[1],3,'x'):
+            with self.subTest(record=record):
+                self.assertIsInstance(author_form.redraft_generation(record),author_form.UnusableRecord)
+
+    def test_redrafted_record(self):
+        self.assertEqual(author_form.redrafted_record({}),{'redraftGeneration':1})
+        frozen={'result':{'kind':'gate-failed','errors':['e']},'pool':['a'],'lastFailure':{'reason':'r'},
+                'groupFailures':{'g':{}},'redraftGeneration':2}
+        self.assertEqual(author_form.redrafted_record(frozen),{'redraftGeneration':3})
+        large={'result':{'kind':'drafted'},'plan':{'name':'x'*10**6},'pool':['id-%d'%i for i in range(10000)]}
+        self.assertEqual(author_form.redrafted_record(large),{'redraftGeneration':1})
+        for record in ({'redraftGeneration':True},None,[1]):
+            with self.subTest(record=record):
+                self.assertIsInstance(author_form.redrafted_record(record),author_form.UnusableRecord)
 
 class FormAuthoring(unittest.TestCase):
     def setUp(self):
