@@ -32,7 +32,7 @@ Choosing the source sentence (ADR-008):
   List each edit as {"from", "to", "reason"}, applied in order to the original; each `from` occurs exactly once.
   List every change to the original as an edit, punctuation and quotation marks included: the edits applied in
   order must give the final step text exactly.
-- If nothing suitable exists, abstain.
+- If nothing suitable exists, abstain.{{sourcing}}
 
 Reply with exactly one JSON object in a ```json fence, either
 {"status":"draft","sequence":{"name":…,"form":…,"contrast":…,"meaning":…,"contrastMeaning":…,

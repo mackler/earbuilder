@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""`publish_deck.py OUT [--sense N]... [--slice SLICE]`: copy the písať-free baseline of the shipped deck to OUT and
+"""`publish_deck.py OUT [--sense N]... [--slice SLICE] [--negated]`: copy the písať-free baseline of the shipped deck to OUT and
 publish the canned písať scenario into it: the infinitive with author-form, or with --slice present the present-tense
 forms' meaning 1 with author-slice (slice_scenario), or with --slice past-imperative-transgressive meaning 1 of
-písal, píš and píšuc with author-slice (later_slice_scenario, PUBLISH_ROWS).
+písal, píš and píšuc with author-slice (later_slice_scenario, PUBLISH_ROWS). With --negated, the infinitive's
+publication is followed by that of the negated infinitive nepísať, which no scenario sentence carries, so every
+meaning of it is excluded as unattested, as authoring and publication produce it.
 
 EARBUILDER_SHIPPED_DECK, read only here, names the deck that SHIPPED and baseline copy (by default
 demo/listening-paths), so that the tests can be run against a deck that already carries published písať
@@ -105,6 +107,14 @@ def author(inputs, *extra, env=None, publish=True, prefix=()):
     return sc.author_form(inputs['store'], inputs, *extra, *options, env=env or environment(inputs), prefix=prefix)
 
 
+def author_negated(inputs):
+    """author-form písať nepísať VIe- for the scenario, publishing into inputs['out']: argv as sc.author_form's."""
+    argv = [sys.executable, str(sc.BUILDER / 'vocab'), '--home', str(inputs['store']), 'author-form', sc.LEMMA,
+            'nepísať', 'VIe-', '--senses', str(sc.SENSES), '--morphology', str(inputs['morphology']),
+            '--treebank', str(inputs['treebank']), *publish_options(inputs)]
+    return subprocess.run(argv, capture_output=True, text=True, env=environment(inputs))
+
+
 def publish_options(inputs):
     return ('--publish', str(inputs['out']), '--piper-python', str(FIX / 'fake_piper_python.py'),
             '--lili', str(inputs['voice']))
@@ -137,10 +147,11 @@ def main(argv):
     parser.add_argument('out')
     parser.add_argument('--sense', action='append', default=[])
     parser.add_argument('--slice', choices=('present', 'past-imperative-transgressive'))
+    parser.add_argument('--negated', action='store_true')
     a = parser.parse_args(argv)
     if a.slice:
-        if a.sense:
-            parser.error('--sense is not used with --slice')
+        if a.sense or a.negated:
+            parser.error('--sense and --negated are not used with --slice')
         import slice_scenario as ss
         if a.slice == 'present':
             inputs = prepare(a.out, write_inputs=ss.write_inputs)
@@ -168,6 +179,11 @@ def main(argv):
     if report['renderDeferred']:
         print('publish_deck.py: rendering was deferred', file=sys.stderr)
         return 1
+    if a.negated:
+        done = author_negated(inputs)
+        if done.returncode:
+            sys.stderr.write(done.stderr)
+            return done.returncode
     print(inputs['store'])
     return 0
 

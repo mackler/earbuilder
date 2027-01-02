@@ -9,7 +9,7 @@ import request_log as rl
 import word_report as wr
 from agents import Call
 from web_sources import Sense
-from paradigm import Paradigm,Unit,OutOfScope,NEGATION_REASON
+from paradigm import Paradigm,Unit,OutOfScope
 
 UNITS=(Unit('písať',('VIe+',)),Unit('píšu',('VKepc+',)),Unit('píšem',('VKesa+',)),Unit('písal',('VLesai+','VLescm+')),
        Unit('píš',('VMesb+',)),Unit('píšuc',('VHe+',)),Unit('iné',('Dx',)))
@@ -31,6 +31,9 @@ class WordUnits(unittest.TestCase):
         got=named(wr.word_units(paradigm_of(UNITS[1:])))
         self.assertNotIn('infinitive',[s for s,_ in got])
         self.assertEqual(got,EXPECTED[1:])
+    def test_negated_unit_is_other(self):
+        neg=Unit('nepísať',('VIe+',),True)
+        self.assertIn(('other','nepísať'),named(wr.word_units(paradigm_of(UNITS+(neg,)))))
     def test_is_infinitive(self):
         for tag in ('VIe+','VId+','VIj+'):self.assertTrue(wr.is_infinitive(tag),tag)
         for tag in ('VIe-','VIx+','VKesa+','VI+','VIe+x'):self.assertFalse(wr.is_infinitive(tag),tag)
@@ -54,7 +57,7 @@ class WordUnits(unittest.TestCase):
 META=dict(url='https://example.test/synthetic/písať',edition='synthetic',retrieved='2026-12-31')
 SENSES=(Sense('s1','1','to write',(),()),Sense('s2','2','to be a writer',(),()))
 PART='participle filed under the separate headword písaný'
-OUT=(OutOfScope('nepísať','VIe-','písať',NEGATION_REASON),OutOfScope('písaný','GtesmS1+','písaný',PART))
+OUT=(OutOfScope('nepísať','VIe-','písať','negated form; outside the affirmative paradigm'),OutOfScope('písaný','GtesmS1+','písaný',PART))
 LIMIT='assessment session limit reached; '
 
 def form_report(form,tag,groups,calls=(),set_aside=(),unfinished=(),tags=None):

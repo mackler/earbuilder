@@ -21,6 +21,11 @@ def longest(calls, provider):
     return max(started) if started else None
 
 
+def planless_status(row):
+    """A meaning without groups: 'unattested' when its coverage row excludes it, else 'uncovered'."""
+    return 'unattested' if row.get('status') == 'unattested' else 'uncovered'
+
+
 def report(lemma, form, tag, senses_meta, coverage, drafts, statuses, calls, deferred, unfinished, render_deferred, *,
            set_aside=()):
     """senses_meta: {url, edition, retrieved}; coverage: the form's coverage report; drafts: {number: plan};
@@ -31,7 +36,8 @@ def report(lemma, form, tag, senses_meta, coverage, drafts, statuses, calls, def
     def meaning(sense):
         plan = drafts.get(sense['number'])
         groups = statuses.get(sense['number'], ())
-        return dict(number=sense['number'], gloss=sense['gloss'], status=meaning_status(groups),
+        status = meaning_status(groups) if groups else planless_status(rows.get(sense['id'], {}))
+        return dict(number=sense['number'], gloss=sense['gloss'], status=status,
                     basis=plan['source']['basis']['kind'] if plan else None,
                     reason=rows.get(sense['id'], {}).get('reason', ''), groups=[group_row(g) for g in groups])
     meanings = [meaning(s) for s in coverage['senses']]

@@ -51,9 +51,17 @@ def reply(seq=None,basis=None,**extra):
     return 'Here is the draft.\n```json\n'+json.dumps(value,ensure_ascii=False)+'\n```\n'
 POOL=(d.Candidate(MAMA,0),)
 def nfd(text):return unicodedata.normalize('NFD',text)
-P_NFD=Paradigm(P.lemma,tuple(Unit(nfd(u.spelling),u.tags) for u in P.units),
+P_NFD=Paradigm(P.lemma,tuple(Unit(nfd(u.spelling),u.tags,u.negated) for u in P.units),
                tuple(OutOfScope(nfd(o.form),o.tag,o.headword,o.reason) for o in P.out_of_scope),P.notes)
 PISE_NFD=next(u for u in P_NFD.units if unicodedata.normalize('NFC',u.spelling)=='píše')
+
+NEPISE=Unit('nepíše',('VKesc-',),True)
+NEMAMA=sent('Mama nepíše list.','corpus','syn-nemama')
+NECONTRAST=dict(CONTRAST,**{'nečíta':['VKesc-']})
+def negated_sequence():
+    seq=sequence('nepíše','nečíta','Mama nepíše list.')
+    seq['groups'][1]['pairs'][0]['question']='Nepíše mama list?'
+    return seq
 
 def outcome_of(thunk):
     """The result of thunk, or the exception it raised, so an escape fails an assertion."""
@@ -401,7 +409,7 @@ class DraftGates(unittest.TestCase):
 
     def test_nfd_fixture(self):
         self.assertNotEqual(PISE_NFD.spelling,'píše')
-        self.assertTrue(any(o.form==nfd('nepíše')!='nepíše' for o in P_NFD.out_of_scope))
+        self.assertTrue(any(u.spelling==nfd('nepíše')!='nepíše' for u in P_NFD.units))
 
     def test_nfd_unit_exact(self):
         pool=d.candidate_pool(P_NFD,PISE_NFD,SENSE,(MAMA,PISALA))
@@ -433,6 +441,47 @@ class DraftGates(unittest.TestCase):
 
 import os,tempfile
 FIX=Path(__file__).resolve().parent/'fixtures'
+
+class AttestedOnly(unittest.TestCase):
+    def test_fixture(self):
+        self.assertIn(NEPISE,P.units)
+        self.assertTrue(d.attested_only(NEPISE))
+        self.assertFalse(d.attested_only(PISE))
+    def test_attested_pool_keeps_only_exact(self):
+        pool=d.candidate_pool(P,NEPISE,SENSE,(NEMAMA,MAMA))
+        self.assertEqual([c.sentence.id for c in pool],[NEMAMA.id])
+    def test_attested_worst_case_pool(self):
+        many=tuple(sent('Veta %d nepíše niečo.'%i if i%5==0 else 'Veta %d píše niečo.'%i,locator='syn-%d'%i) for i in range(20000))
+        long=sent(' '.join(['slovo']*5000),locator='syn-long')
+        pool=d.candidate_pool(P,NEPISE,SENSE,many+(long,))
+        self.assertEqual([c.sentence.id for c in pool],sorted(s.id for s in many if 'nepíše' in s.text))
+    def test_modified_basis_refused(self):
+        pool=d.candidate_pool(P,NEPISE,SENSE,(NEMAMA,))
+        seq=sequence('nepíše','nečíta','Otec nepíše list.')
+        basis=modified(source=NEMAMA,closeness=0,edits=(('Mama','Otec','a male writer'),))
+        errors=d.gates(d.Draft(seq,'čítať',basis),NEPISE,pool,P,NECONTRAST)
+        self.assertIn('nepíše is a negated form, sourced attested-only: its source must carry it verbatim; '
+                      'ADR-008 modification never applies',errors)
+    def test_verbatim_with_derived_question_passes(self):
+        pool=d.candidate_pool(P,NEPISE,SENSE,(NEMAMA,))
+        self.assertEqual(d.gates(d.Draft(negated_sequence(),'čítať',verbatim(NEMAMA)),NEPISE,pool,P,NECONTRAST),())
+    def test_attested_provenance(self):
+        pool=d.candidate_pool(P,NEPISE,SENSE,(NEMAMA,))
+        plan=d.to_plan(d.Draft(negated_sequence(),'čítať',verbatim(NEMAMA)),P,NEPISE,SENSE,pool)
+        self.assertEqual((plan['source']['basis']['kind'],plan['source']['basis']['edits']),('attested',[]))
+    def test_affirmative_closeness_ignores_negated_spellings(self):
+        self.assertEqual(d.closeness(P,PISE,SENSE,sent('Mama nepíše.')),3)
+        self.assertEqual(d.closeness(P,PISE,SENSE,sent('Mama nepíše list.')),2)
+    def test_attested_prompt(self):
+        pool=d.candidate_pool(P,NEPISE,SENSE,(NEMAMA,))
+        text=d.draft_prompt(P,NEPISE,SENSE,pool,None,())
+        self.assertIn('sourced attested-only',text)
+        self.assertNotIn('{{',text)
+    def test_affirmative_prompt_unchanged(self):
+        text=d.draft_prompt(P,PISE,SENSE,POOL,None,())
+        self.assertIn('- If nothing suitable exists, abstain.\n\nReply with exactly',text)
+        self.assertNotIn('attested-only',text)
+        self.assertNotIn('{{',text)
 
 def broken_sequence(who='Otec'):
     seq=sequence();seq['groups'][0]['control']['statement']=who+' píše obed.'
@@ -590,6 +639,11 @@ class DraftForSense(unittest.TestCase):
         self.assertTrue(all(c.closeness==0 for c in pool[:500]))
         self.assertTrue(all(c.closeness>0 for c in pool[500:]))
         self.assertIn(long.id,{c.sentence.id for c in pool})
+
+    def test_attested_no_pool_is_unattested(self):
+        got=d.draft_for_sense(P,NEPISE,SENSE,(MAMA,),lambda lemma:NECONTRAST,self.cache)
+        self.assertEqual(got,d.Unattested(d.UNATTESTED_REASON,()))
+        self.assertEqual(self.lines(),[])
 
     def test_no_candidates(self):
         got=self.run_draft(sentences=())

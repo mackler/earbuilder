@@ -34,6 +34,11 @@ class SliceForms(unittest.TestCase):
     def test_no_present_forms(self):
         p=Paradigm('písať',units((('písať','VIe+'),('písal','VLesam+'))),(),())
         self.assertEqual(slices.slice_forms(p,'present'),slices.NoForms('písať','present'))
+    def test_negated_unit_not_in_slice(self):
+        neg=Unit('nepíše',('VKesc+',),True);pise=Unit('píše',('VKesc+',))
+        p=Paradigm('písať',(neg,pise),(),())
+        self.assertEqual(slices.slice_forms(p,'present'),((pise,'VKesc+'),))
+        self.assertEqual(slices.slice_tags(neg,'present'),())
     def test_unknown_slice(self):
         self.assertEqual(slices.slice_forms(pisat(),'past'),slices.UnknownSlice('past'))
     def test_malformed_tags_are_skipped(self):

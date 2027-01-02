@@ -8,7 +8,7 @@ its forms are never invented.
 - A slice is a tuple of parts, each a closed set of affirmative SNK verb tag shapes with a sort key. The
   past-imperative-transgressive slice's parts are, in order: the past tense (l-participle, VL + aspect + number +
   person + gender + '+'), the imperative (VM + aspect + number + person + '+') and the transgressive (VH + aspect
-  + '+'). Every other tag, negated ones included, is refused and skipped.
+  + '+'). Every other tag, negated ones included, is refused and skipped, and so is every negated unit.
 - One pair per spelling: authoring records, reply caches and assessments are keyed by spelling, so a spelling
   with several analyses is authored once. Its representative tag is the first of its tags (already sorted) that
   the earliest accepting part accepts; for písať's units that is the unit's first tag, the one the plan carries.
@@ -93,14 +93,17 @@ def part_of(parts, tag):
 def placed(parts, unit):
     """(part index, representative tag) of the earliest part accepting one of the unit's tags, or None.
 
-    The representative is the first of the unit's tags that this part accepts."""
+    The representative is the first of the unit's tags that this part accepts. A negated unit is in no slice:
+    slices are affirmative, and a negated unit under the 'ne' headword may carry '+' tags."""
+    if unit.negated:
+        return None
     accepted = ((part_of(parts, tag), tag) for tag in unit.tags)
     return min(((i, tag) for i, tag in accepted if i is not None), key=lambda it: it[0], default=None)
 
 
 def slice_tags(unit, name):
     """The unit's tags that any part of the slice accepts, in unit order; () for an unknown slice."""
-    parts = PARTS.get(name, ())
+    parts = () if unit.negated else PARTS.get(name, ())
     return tuple(tag for tag in unit.tags if part_of(parts, tag) is not None)
 
 

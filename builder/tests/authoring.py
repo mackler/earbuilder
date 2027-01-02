@@ -376,6 +376,30 @@ def bundle(deck):
 def strays(deck):
     return sorted(p.name for p in deck.parent.iterdir() if p.name.startswith('.publish-'))
 
+class UnattestedNegatedForm(unittest.TestCase):
+    """nepísať, a negated form no sentence of the treebank or the senses carries, through the real author-form."""
+    def test_unattested_negated_form_end_to_end(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);store=root/'store';inputs=sc.write_inputs(root/'inputs')
+            record=store/'authoring'/'písať'/'nepísať'/'sense-1.json'
+            record.parent.mkdir(parents=True)
+            record.write_text(json.dumps({'lastFailure':{'reason':'could not start codex'}}),encoding='utf-8')
+            argv=[sys.executable,str(sc.BUILDER/'vocab'),'--home',str(store),'author-form',sc.LEMMA,'nepísať','VIe-',
+                  '--senses',str(sc.SENSES),'--morphology',str(inputs['morphology']),'--treebank',str(inputs['treebank'])]
+            done=subprocess.run(argv,capture_output=True,text=True,env=sc.environment(inputs))
+            self.assertEqual(done.returncode,0,done.stderr)
+            r=json.loads(done.stdout)
+            self.assertEqual(r,json.loads((store/'reports'/'písať-nepísať-VIe-.json').read_text(encoding='utf-8')))
+            self.assertTrue(r['meanings'])
+            self.assertEqual({m['status'] for m in r['meanings']},{'unattested'})
+            self.assertEqual((r['remaining'],r['unfinished']),([],[]))
+            self.assertEqual({(x['status'],x['reason']) for x in r['coverage']['rows']},
+                             {('unattested','no published sentence found for this meaning')})
+            self.assertNotIn('lastFailure',json.loads(record.read_text(encoding='utf-8')))
+            log=inputs['log']
+            lines=[json.loads(l) for l in log.read_text().splitlines()] if log.exists() else []
+            self.assertFalse([l for l in lines if 'draft' in json.dumps(l)],lines)
+
 class Publish(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.inputs=pd.prepare(Path(self.tmp.name)/'deck')
@@ -445,8 +469,8 @@ class Publish(unittest.TestCase):
         # The deck holds every row of the report, and completes the word's other analyses and meanings.
         deck_coverage=data['coverage']['písať']
         for row in r['coverage']['rows']:self.assertIn(row,deck_coverage['rows'])
-        self.assertEqual([u['form'] for u in deck_coverage['units']],['písať','píše','píšu'])
-        self.assertEqual(len(deck_coverage['rows']),len(deck_coverage['senses'])*3)
+        self.assertEqual([u['form'] for u in deck_coverage['units']],['písať','píše','píšu','nepísať'])
+        self.assertEqual(len(deck_coverage['rows']),len(deck_coverage['senses'])*4)
         before=snapshot(self.deck)
         again=self.published()
         self.assertFalse(again['renderDeferred'])

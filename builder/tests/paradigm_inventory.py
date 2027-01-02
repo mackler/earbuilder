@@ -6,9 +6,9 @@ from paradigm import Unit,OutOfScope,Paradigm,paradigm,read_paradigm,related_hea
 ROWS=(('písať','píše','VKesc+'),('písať','písal','VLesam+'),('písať','písal','VLesai+'),
       ('písať','píšu','VKepc+'),('písať','nepíše','VKesc-'))
 RELATED=(('písaný','písaný','GtmsS1x'),('píšuci','píšuci','GkmsS1x'))
-UNITS=(Unit('píšu',('VKepc+',)),Unit('píše',('VKesc+',)),Unit('písal',('VLesai+','VLesam+')))
-OUT=(OutOfScope('nepíše','VKesc-','písať','negated form; outside the affirmative paradigm'),
-     OutOfScope('písaný','GtmsS1x','písaný','participle filed under the separate headword písaný'),
+UNITS=(Unit('píšu',('VKepc+',)),Unit('píše',('VKesc+',)),Unit('nepíše',('VKesc-',),True),
+       Unit('písal',('VLesai+','VLesam+')))
+OUT=(OutOfScope('písaný','GtmsS1x','písaný','participle filed under the separate headword písaný'),
      OutOfScope('píšuci','GkmsS1x','píšuci','participle filed under the separate headword píšuci'))
 NOTE='Future tense is analytic (budem + infinitive) and has no one-word forms in the database.'
 
@@ -17,8 +17,29 @@ class ParadigmInventory(unittest.TestCase):
         self.p=paradigm('písať',ROWS,RELATED)
     def test_units_in_order(self):
         self.assertEqual(self.p.units,UNITS)
-    def test_negated_form_out_of_scope(self):
-        self.assertIn(OutOfScope('nepíše','VKesc-','písať','negated form; outside the affirmative paradigm'),self.p.out_of_scope)
+    def test_negated_form_is_negated_unit(self):
+        self.assertIn(Unit('nepíše',('VKesc-',),True),self.p.units)
+        self.assertNotIn('nepíše',[o.form for o in self.p.out_of_scope])
+    def test_separate_headword_verb_is_negated_unit(self):
+        p=paradigm('písať',ROWS[:4],(('nepísať','nepíše','VKesc+'),)+RELATED)
+        self.assertIn(Unit('nepíše',('VKesc+',),True),p.units)
+        self.assertFalse([o for o in p.out_of_scope if o.headword=='nepísať'])
+    def test_separate_headword_adjective_from_database_rows(self):
+        # rows copied verbatim from data/morphology/ma-2015-02-05.txt.xz
+        own=(('pekný','pekný','AAms1x'),('pekný','pekného','AAms2x'))
+        neg=(('nepekný','nepekný','AAms1x'),('nepekný','nepekného','AAms2x'))
+        p=paradigm('pekný',own,neg)
+        self.assertEqual({(u.spelling,u.negated) for u in p.units},
+                         {('pekný',False),('pekného',False),('nepekný',True),('nepekného',True)})
+        self.assertEqual(p.out_of_scope,())
+    def test_no_reason_mentions_negation(self):
+        self.assertFalse([o for o in self.p.out_of_scope if 'negated' in o.reason])
+        self.assertEqual(self.p.out_of_scope[0].reason,'participle filed under the separate headword písaný')
+    def test_many_tags_for_one_spelling(self):
+        tags=['T%04d'%i for i in range(3000)]
+        order=[(i*1237)%3000 for i in range(3000)]
+        p=paradigm('x',tuple(('x','x',tags[i]) for i in order),())
+        self.assertEqual(p.units,(Unit('x',tuple(tags)),))
     def test_separate_headwords_exactly(self):
         self.assertEqual(self.p.out_of_scope,OUT)
         self.assertIn('nepísať',related_headwords('písať',ROWS))
@@ -41,7 +62,7 @@ class ParadigmInventory(unittest.TestCase):
         infinitive=[u for u in got.units if u.spelling=='písať']
         self.assertEqual(len(infinitive),1,got.units)
         self.assertIn('VIe+',infinitive[0].tags)
-        self.assertNotIn('nepísať',{u.spelling for u in got.units})
+        self.assertIn(Unit('nepísať',('VIe-',),True),got.units)
     def test_diacritics_preserved(self):
         spellings={u.spelling for u in self.p.units}
         self.assertIn('písal',spellings)

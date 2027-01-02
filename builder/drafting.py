@@ -60,10 +60,15 @@ def lemma_spellings(paradigm):
 
 # Candidates -----------------------------------------------------------------
 
+def attested_only(unit):
+    """A negated form is sourced attested-only: ADR-008's modification never applies to it."""
+    return unit.negated
+
+
 def closeness(paradigm, unit, sense, sentence):
     tokens = set(words(sentence.text))
     target = nfc(unit.spelling)
-    others = {nfc(u.spelling) for u in paradigm.units} - {target}
+    others = {nfc(u.spelling) for u in paradigm.units if not u.negated} - {target}
     if target in tokens:
         return 0
     if tokens & others:
@@ -74,14 +79,28 @@ def closeness(paradigm, unit, sense, sentence):
     return 3
 
 
+def sourceable(unit, closeness_rank):
+    """Whether a candidate of this closeness may source the unit: an attested-only unit needs its exact spelling."""
+    return closeness_rank == 0 or not attested_only(unit)
+
+
+def kept_import(unit, closeness_rank):
+    """Whether an imported sentence of this closeness is sent to Codex: it must be sourceable and carry a form of
+    the word or a collocate of the meaning (closeness below 3)."""
+    return closeness_rank < 3 and sourceable(unit, closeness_rank)
+
+
 def candidate_pool(paradigm, unit, sense, sentences):
     """Dictionary examples of the chosen meaning or of none (an unlabelled import); ordered by closeness, category, id.
+
+    For an attested-only unit only the candidates carrying its exact spelling (closeness 0) are kept.
 
     An unlabelled dictionary sentence is treated as a treebank one: the drafter states the meaning and the
     assessors judge it. An example labelled with another meaning is dropped.
     """
     kept = {s.id: s for s in sentences if s.category != 'dictionary' or s.sense_id in (sense.id, None)}
-    pool = (Candidate(s, closeness(paradigm, unit, sense, s)) for s in kept.values())
+    scored = (Candidate(s, closeness(paradigm, unit, sense, s)) for s in kept.values())
+    pool = (c for c in scored if sourceable(unit, c.closeness))
     return tuple(sorted(pool, key=lambda c: (c.closeness, CATEGORY_ORDER.get(c.sentence.category, 9), c.sentence.id)))
 
 
@@ -106,6 +125,11 @@ def prompt_purpose(previous, feedback):
     return 'draft' if previous is None and not feedback else 'repair'
 
 
+ATTESTED_ONLY_PROMPT = ('\n- The target is a negated form, sourced attested-only: use verbatim a candidate that carries it in the '
+                        'given meaning. Never modify a sentence for it (a "modified" basis is refused); if no candidate '
+                        'carries the meaning, abstain.')
+
+
 def draft_prompt(paradigm, unit, sense, pool, previous, feedback):
     """previous: None, the Draft to repair, or the raw text of a reply that could not be parsed."""
     purpose = prompt_purpose(previous, feedback)
@@ -114,6 +138,7 @@ def draft_prompt(paradigm, unit, sense, pool, previous, feedback):
              ''.join('- ' + ' '.join(f.split()) + '\n' for f in feedback))
     template = (PROMPTS / 'draft-v2.md').read_text(encoding='utf-8')
     return (template.replace('{{header}}', agents.header(purpose, unit.spelling))
+            .replace('{{sourcing}}', ATTESTED_ONLY_PROMPT if attested_only(unit) else '')
             .replace('{{feedback}}', notes)
             .replace('{{data}}', json.dumps(prompt_data(paradigm, unit, sense, pool, previous), ensure_ascii=False, indent=1)))
 
@@ -380,8 +405,16 @@ def gate_control_purpose(draft):
                  if not g['controlPurpose'].strip())
 
 
+def gate_attested(draft, unit):
+    """A negated target is sourced attested-only: a modified basis is refused (ADR-008 never applies to it)."""
+    return (('%s is a negated form, sourced attested-only: its source must carry it verbatim; '
+             'ADR-008 modification never applies' % unit.spelling,)
+            if attested_only(unit) and draft.basis['kind'] == 'modified' else ())
+
+
 def gates(draft, unit, pool, paradigm, contrast_rows):
-    return (gate_known_sources(draft, pool) + gate_exact_spelling(draft, pool) + gate_final_text(draft, unit, pool) +
+    return (gate_attested(draft, unit) +
+            gate_known_sources(draft, pool) + gate_exact_spelling(draft, pool) + gate_final_text(draft, unit, pool) +
             gate_form(draft, unit) + gate_contrast(draft, unit, paradigm, contrast_rows) +
             gate_controls(draft, paradigm) + gate_control_purpose(draft))
 
@@ -402,8 +435,9 @@ def to_plan(draft, paradigm, unit, sense, pool):
     candidate = pool_by_id(pool)[draft.basis['source_id']]
     s = candidate.sentence
     modified = draft.basis['kind'] == 'modified'
+    kind = 'attested' if attested_only(unit) else draft.basis['kind']
     source = dict(edition=s.edition, locator=s.locator, text=seq['steps'][-1]['text'],
-                  basis=dict(kind=draft.basis['kind'], original=s.text,
+                  basis=dict(kind=kind, original=s.text,
                              edits=copy.deepcopy(draft.basis['edits']) if modified else [],
                              closeness=candidate.closeness, category=s.category, acquisition=s.acquisition,
                              retrieved=s.retrieved, terms=s.terms, setAside=resolved_set_aside(draft.basis, pool)))
@@ -469,6 +503,16 @@ class DraftIncomplete:
     calls: tuple
 
 
+UNATTESTED_REASON = 'no published sentence found for this meaning'
+
+
+@dataclass(frozen=True)
+class Unattested:
+    """A negated form with no candidate carrying it verbatim: excluded in this meaning, without a request."""
+    reason: str = UNATTESTED_REASON
+    calls: tuple = ()
+
+
 def draft_for_sense(paradigm, unit, sense, sentences, contrast_rows_of, cache_dir, budget=agents.UNLIMITED,
                     generation=0):
     """A plan for one meaning of one form, drafted by Codex and repaired from gate and parse errors.
@@ -478,6 +522,8 @@ def draft_for_sense(paradigm, unit, sense, sentences, contrast_rows_of, cache_di
     At most MAX_DRAFTS requests; only deterministic gate and parse errors are fed back (ADR-011).
     """
     pool = candidate_pool(paradigm, unit, sense, sentences)
+    if not pool and attested_only(unit):
+        return Unattested()
     if not pool:
         return NotDrafted('no published or modifiable sentence carries %s in this meaning' % unit.spelling)
 

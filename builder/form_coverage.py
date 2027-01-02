@@ -51,8 +51,14 @@ class Uncovered:
     reason: str
 
 
+@dataclass(frozen=True)
+class Unattested:
+    """A negated form with no published sentence found carrying it in this meaning: excluded, not pending work."""
+    reason: str
+
+
 STATUS = {Admitted: 'admitted', AwaitingReview: 'awaiting-review', NotAdmitted: 'not-admitted', Exhausted: 'exhausted',
-          Uncovered: 'uncovered'}
+          Uncovered: 'uncovered', Unattested: 'unattested'}
 NOT_ATTEMPTED = Uncovered('not attempted')
 
 
@@ -69,11 +75,11 @@ def reasons_of(outcome):
 
 
 def material(outcome):
-    """The plan fields of a row: present for every outcome with a plan, null for Uncovered."""
-    if isinstance(outcome, Uncovered):
-        return dict(plan=None, basis=None, category=None, admittedLevels=[])
-    return dict(plan=outcome.plan_name, basis=outcome.basis_kind, category=outcome.category,
-                admittedLevels=list(outcome.admitted_levels))
+    """The plan fields of a row: present for every outcome with a plan, null for Uncovered and Unattested."""
+    if isinstance(outcome, (Admitted, AwaitingReview, NotAdmitted, Exhausted)):
+        return dict(plan=outcome.plan_name, basis=outcome.basis_kind, category=outcome.category,
+                    admittedLevels=list(outcome.admitted_levels))
+    return dict(plan=None, basis=None, category=None, admittedLevels=[])
 
 
 def analysis_row(sense_id, form, tag, tags, outcome):

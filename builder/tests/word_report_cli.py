@@ -51,7 +51,7 @@ class WordReportCommand(unittest.TestCase):
 
     def test_forms_and_outcomes(self):
         r=self.report()
-        self.assertEqual([f['form'] for f in r['forms']],['písať',*ss.SPELLINGS,'písal'])
+        self.assertEqual([f['form'] for f in r['forms']],['písať',*ss.SPELLINGS,'písal','nepísať'])
         m=self.meanings(r)
         self.assertEqual((m[('písať','3')]['status'],m[('písať','4')]['status']),('admitted','admitted'))
         plans={p['plan'] for p in r['produced'] if p['form']=='písať'}
@@ -63,7 +63,7 @@ class WordReportCommand(unittest.TestCase):
             self.assertEqual(m[(f['form'],'1')]['status'],f['meanings'][0]['status'],f['form'])
         for n in ('1','2','3','4','5'):
             self.assertEqual((m[('písal',n)]['status'],m[('písal',n)]['reason']),('uncovered','not attempted'),n)
-        self.assertIn('nepísať',[o['form'] for o in r['outOfScope']])
+        self.assertNotIn('nepísať',[o['form'] for o in r['outOfScope']])
 
     def test_requests(self):
         q=self.report()['requests']

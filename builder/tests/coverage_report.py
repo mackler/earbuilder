@@ -53,19 +53,25 @@ class CoverageReport(unittest.TestCase):
         got=rows(fc.report(P,(S1,),outcomes,EDITION),'píšu')
         self.assertEqual([(x['status'],x['reason']) for x in got],[('uncovered','not attempted')])
 
+    def test_unattested_row(self):
+        self.assertEqual(fc.STATUS.get(fc.Unattested),'unattested')
+        reason='no published sentence found for this meaning'
+        got=rows(fc.report(P,(S1,),self.outcomes({(S1.id,'nepíše'):fc.Unattested(reason)}),EDITION),'nepíše')
+        self.assertEqual([{k:x[k] for k in ('status','reason','plan','basis','category','admittedLevels')} for x in got],
+                         [dict(status='unattested',reason=reason,plan=None,basis=None,category=None,admittedLevels=[])])
+
     def test_two_meanings(self):
         r=fc.report(P,(S1,S2),self.outcomes(),EDITION)
-        self.assertEqual(len(r['rows']),8)
-        self.assertEqual(len(rows(r,sense=S2.id)),4)
+        self.assertEqual(len(r['rows']),10)
+        self.assertEqual(len(rows(r,sense=S2.id)),5)
         self.assertTrue(all(x['status']=='uncovered' for x in rows(r,sense=S2.id)))
         self.assertEqual(r['senses'],[dict(id=S1.id,number='1',gloss=S1.gloss),dict(id=S2.id,number='2',gloss=S2.gloss)])
 
     def test_out_of_scope(self):
         r=fc.report(P,(S1,S2),self.outcomes(),EDITION)
-        self.assertEqual([o['form'] for o in r['outOfScope']],['nepíše','písaný','píšuci'])
-        self.assertEqual(r['outOfScope'][0],dict(form='nepíše',tag='VKesc-',headword='písať',
-                                                 reason='negated form; outside the affirmative paradigm'))
-        self.assertFalse([x for x in r['rows'] if x['form'] in ('nepíše','písaný','píšuci')])
+        self.assertEqual([o['form'] for o in r['outOfScope']],['písaný','píšuci'])
+        self.assertTrue([x for x in r['rows'] if x['form']=='nepíše'])
+        self.assertFalse([x for x in r['rows'] if x['form'] in ('písaný','píšuci')])
 
     def test_notes(self):
         r=fc.report(P,(S1,),self.outcomes(),EDITION)

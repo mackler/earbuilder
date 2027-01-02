@@ -112,7 +112,7 @@ def imported_sentences(state):
 
 def closeness_partition(paradigm, unit, sense, sentences):
     """(kept, set aside): the sentences carrying a form of the word or a collocate of the meaning, and the rest."""
-    scored = tuple((s, drafting.closeness(paradigm, unit, sense, s) < 3) for s in sentences)
+    scored = tuple((s, drafting.kept_import(unit, drafting.closeness(paradigm, unit, sense, s))) for s in sentences)
     return tuple(s for s, near in scored if near), tuple(s for s, near in scored if not near)
 
 
@@ -255,6 +255,18 @@ def uncovered_reason(record, result):
     return 'drafting incomplete: %s; a rerun retries' % (stored or result.reason)
 
 
+def meaning_outcome(unit, record, result):
+    """The coverage outcome of a meaning without a plan.
+
+    A negated form is excluded as Unattested when no candidate carries it verbatim, or when the drafter abstained
+    on it: it is never modified instead. A gate or provider failure, or undone work, stays Uncovered."""
+    if isinstance(result, drafting.Unattested):
+        return form_coverage.Unattested(result.reason)
+    if unit.negated and record.get('result', {}).get('kind') == 'abstained':
+        return form_coverage.Unattested(drafting.UNATTESTED_REASON)
+    return form_coverage.Uncovered(uncovered_reason(record, result))
+
+
 # The command -------------------------------------------------------------------
 
 @dataclasses.dataclass(frozen=True)
@@ -291,7 +303,7 @@ def author_meaning(context, sense):
         record = updated
     plan = record.get('plan')
     if not plan:
-        return Meaning(sense, record, form_coverage.Uncovered(uncovered_reason(record, result)), (), calls,
+        return Meaning(sense, record, meaning_outcome(unit, record, result), (), calls,
                        deferred, ())
     reviews = tuple(assessment.review_group(plan, gi, store / 'assessments', store / 'agent-cache', budget)
                     for gi in range(len(plan['groups'])))

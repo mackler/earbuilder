@@ -107,7 +107,7 @@ const optionText=(p,form,tag)=>options(p).find(o=>o.value===JSON.stringify([form
 const headings=p=>descendants(p.view).filter(el=>el.tagName==='H3').map(el=>el.textContent);
 const LEVEL_LABELS=['Practice with short sentences','Practice the published sentence'];
 // PLAYER_BROWSER_ONLY: a comma-separated list of the named scenarios below to run alone; every case runs without it.
-const SCENARIOS={presentCoverage,sharedAnalysisUnits,sharedAnalyses,manySharedAnalyses,publishedMaterial,publishedCoverage,sharedCoverage,waitingMaterial,wordCoverageShown,receiptCoverage};
+const SCENARIOS={presentCoverage,sharedAnalysisUnits,sharedAnalyses,manySharedAnalyses,publishedMaterial,publishedCoverage,sharedCoverage,waitingMaterial,wordCoverageShown,wordCoverageExcluded,receiptCoverage};
 const ONLY=process.env.PLAYER_BROWSER_ONLY;
 if(ONLY){
   (async()=>{for(const name of ONLY.split(',')){
@@ -350,6 +350,7 @@ const lookup=async(p,word)=>{p.input().value=word;await p.click('Look up word');
   await sharedCoverage();
   await waitingMaterial();
   await wordCoverageShown();
+  await wordCoverageExcluded();
 })().catch(error=>{console.error(error);process.exitCode=1;});
 
 // The word overview shows the coverage of the selected present-tense form, per meaning, and no other form's.
@@ -547,7 +548,66 @@ async function wordCoverageShown(){
   outRows.forEach((el,i)=>{assert.ok(el.textContent.includes('Out of scope'));assert.ok(el.textContent.includes(entry.outOfScope[i].reason));});
   // The per-form rows still show only the selected form's meanings.
   assert.deepEqual(coverageShown(p).map(el=>[el.getAttribute('data-sense'),el.getAttribute('data-status')]).sort(),[['1','admitted'],['2','awaiting-review']]);
+  // A word without excluded forms shows no excluded section, as before the section existed.
+  assert.ok(!descendants(box).some(el=>hasClass(el,'unattested')),'an excluded section without excluded forms');
   console.log('Coverage of every form in the word overview passed.');
+}
+
+// The negated forms for which no published sentence was found, per meaning, in their own collapsed section.
+async function wordCoverageExcluded(){
+  const {wordCoverage,coverageLine}=require('../scaffold/player.js');
+  const REASON='no published sentence found for this meaning';
+  const r=(sense,form,tag,status,reason='')=>({sense,form,tag,status,reason,sharedWith:[],plan:null,basis:null,category:null,admittedLevels:[]});
+  const senses=[{id:'s1',number:'1',gloss:'to write'},{id:'s2',number:'2',gloss:'to be a writer'}];
+  const entry={edition:'synthetic',notes:[],senses,outOfScope:[],
+    units:[{form:'písať',tags:['VIe+'],slice:'infinitive'},{form:'nepísať',tags:['VIe-'],slice:'other'},
+      {form:'nepíše',tags:['VKesc-'],slice:'other'}],
+    rows:[r('s1','písať','VIe+','uncovered','not attempted'),r('s2','písať','VIe+','uncovered','not attempted'),
+      r('s1','nepísať','VIe-','unattested',REASON),r('s2','nepísať','VIe-','uncovered','not attempted'),
+      r('s1','nepíše','VKesc-','unattested',REASON),r('s2','nepíše','VKesc-','unattested',REASON)]};
+  // (a) the excluded entries, in analysis then meaning order, leave the main list.
+  const whole=wordCoverage(entry);
+  assert.deepEqual((whole.unattested||[]).map(x=>[x.form,x.tag,x.sense]),
+    [['nepísať','VIe-','1'],['nepíše','VKesc-','1'],['nepíše','VKesc-','2']]);
+  assert.deepEqual(whole.analyses.map(a=>[a.form,a.rows.map(x=>x.sense)]),[['písať',['1','2']],['nepísať',['2']]]);
+  // (b) the page.
+  const page=entry=>{
+    const p=open({lessons:data=>({...data,coverage:{...data.coverage,'písať':entry}})});
+    p.input().value='písať';p.click('Look up word');
+    return descendants(p.view).find(el=>hasClass(el,'word-coverage'));
+  };
+  const box=page(entry);
+  assert.ok(box,'no coverage of every form');
+  assert.deepEqual(descendants(box).filter(el=>hasClass(el,'form-coverage')).map(el=>[el.getAttribute('data-form'),el.getAttribute('data-tag')]),
+    [['písať','VIe+'],['nepísať','VIe-']]);
+  const excluded=descendants(box).find(el=>hasClass(el,'unattested'));
+  assert.ok(excluded,'no excluded section');
+  const summary=excluded.children.find(el=>el.tagName==='SUMMARY');
+  assert.equal(summary.textContent,'Excluded · no published sentence found · 3 forms');
+  const rows=descendants(excluded).filter(el=>hasClass(el,'word-coverage-row'));
+  assert.deepEqual(rows.map(el=>['data-form','data-tag','data-meaning','data-status'].map(a=>el.getAttribute(a))),
+    [['nepísať','VIe-','1','unattested'],['nepíše','VKesc-','1','unattested'],['nepíše','VKesc-','2','unattested']]);
+  for(const el of rows){assert.ok(el.textContent.includes('Excluded'),el.textContent);assert.ok(el.textContent.includes(REASON),el.textContent);}
+  // (c) the provenance of an attested-only sentence.
+  assert.equal(coverageLine({status:'admitted',basis:'attested',reason:''}).basis,
+    'published sentence carrying the negated form verbatim (attested only)');
+  // (e) the worst input: 300 analyses x 5 meanings, all excluded, one reason 2,000 characters without a space.
+  const many=Array.from({length:5},(_,i)=>({id:'m'+i,number:String(i+1),gloss:'gloss '+i}));
+  const units=Array.from({length:300},(_,i)=>({form:'forma'+String(i).padStart(3,'0'),tags:['VIe-'],slice:'other'}));
+  const big={edition:'synthetic',notes:[],senses:many,outOfScope:[],units,
+    rows:units.flatMap(u=>many.map(s=>r(s.id,u.form,'VIe-','unattested',REASON)))};
+  big.rows[0].reason='x'.repeat(2000);
+  const got=wordCoverage(big);
+  assert.equal((got.unattested||[]).length,1500);
+  assert.deepEqual(got.unattested.slice(0,6).map(x=>[x.form,x.sense]),
+    [['forma000','1'],['forma000','2'],['forma000','3'],['forma000','4'],['forma000','5'],['forma001','1']]);
+  assert.equal(got.analyses.length,0);
+  const bigBox=page(big);
+  const bigExcluded=descendants(bigBox).find(el=>hasClass(el,'unattested'));
+  assert.ok(bigExcluded,'no excluded section');
+  assert.ok(bigExcluded.children.find(el=>el.tagName==='SUMMARY').textContent.endsWith('· 1500 forms'));
+  assert.equal(descendants(bigExcluded).filter(el=>hasClass(el,'word-coverage-row')).length,1500);
+  console.log('Excluded forms of the word overview, with their reasons, passed.');
 }
 
 // Against a deck with published písať material (LISTENING_DECK): the producer's output is accepted by the player.

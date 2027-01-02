@@ -176,6 +176,7 @@ def open_word_coverage(d,deck):
     d.get((deck/'index.html').as_uri());page.enter('písať')
     d.find_element(By.CSS_SELECTOR,'details.word-coverage > summary').click()
     d.find_element(By.CSS_SELECTOR,'details.out-of-scope > summary').click()
+    for summary in d.find_elements(By.CSS_SELECTOR,'details.unattested > summary'):summary.click()
 
 def word_coverage_contained(d,width):
     """Every reason of the coverage of every form lies inside its entry, and the page does not scroll sideways."""
@@ -219,8 +220,6 @@ def pisat_word(d,deck,tmp,given=False):
     outside=d.find_elements(By.CSS_SELECTOR,'.out-of-scope .word-coverage-row')
     assert [(e.get_attribute('data-form'),e.get_attribute('data-tag')) for e in outside]==\
         [(o['form'],o['tag']) for o in coverage['outOfScope']],[e.text for e in outside]
-    negated=next(e for e in outside if e.get_attribute('data-form')=='nepísať')
-    assert 'Out of scope' in negated.text and 'negated form; outside the affirmative paradigm' in negated.text,negated.text
     for width in (1280,375):
         d.set_window_size(width,900);open_word_coverage(d,deck);word_coverage_contained(d,width)
     # The worst case: 300 further out-of-scope forms and a 2,000-character reason without spaces.
@@ -245,6 +244,53 @@ def pisat_shipped(d,deck,tmp):
         print('pisat-shipped: skipped, no published material for písať');return
     rows=check_infinitive(d,deck)
     print('pisat-shipped: the shipped coverage of písať (%s) passed.'%', '.join(r['status'] for r in rows))
+
+def pisat_negated(d,deck,tmp,given=False):
+    """The negated infinitive nepísať is a form of písať with its own coverage, not an out-of-scope form."""
+    if not given:
+        deck=Path(tmp)/'pisat-deck'
+        subprocess.run([sys.executable,str(root/'tests/fixtures/publish_deck.py'),str(deck)],check=True,stdout=subprocess.DEVNULL)
+        print('pisat-negated: fake-published deck')
+    open_word_coverage(d,deck)
+    outside=[e for e in d.find_elements(By.CSS_SELECTOR,'.out-of-scope .word-coverage-row') if e.get_attribute('data-form')=='nepísať']
+    assert outside==[],[e.text for e in outside]
+    sections=d.find_elements(By.CSS_SELECTOR,".word-coverage .form-coverage[data-form='nepísať']")
+    assert len(sections)==1,'no coverage section for nepísať'
+    shown=sections[0].find_elements(By.CSS_SELECTOR,'.word-coverage-row')
+    assert shown,'no coverage rows for nepísať'
+    for e in shown:assert 'Not covered' in e.text and 'not attempted' in e.text,e.text
+    print('pisat-negated: nepísať has its own coverage section, not an out-of-scope entry, passed.')
+
+UNATTESTED_REASON='no published sentence found for this meaning'
+
+def pisat_excluded(d,deck,tmp,given=False,large=None):
+    """nepísať, for which no published sentence was found in any meaning, in the word page's excluded section."""
+    if not given:
+        deck=Path(tmp)/'pisat-excluded-deck';large=Path(tmp)/'pisat-excluded-large'
+        subprocess.run([sys.executable,str(root/'tests/fixtures/publish_deck.py'),'--negated',str(deck)],check=True,stdout=subprocess.DEVNULL)
+        subprocess.run([sys.executable,str(root/'tests/fixtures/excluded_stress.py'),str(deck),str(large)],check=True,stdout=subprocess.DEVNULL)
+        print('pisat-excluded: fake-published deck and its stress variant')
+    open_word_coverage(d,deck)
+    coverage=lessons(d)['coverage']['písať']
+    assert not d.find_elements(By.CSS_SELECTOR,".word-coverage .form-coverage[data-form='nepísať']"),'nepísať is in the main list'
+    rows=d.find_elements(By.CSS_SELECTOR,'.unattested .word-coverage-row')
+    assert len(rows)==len(coverage['senses']),[e.text for e in rows]
+    for e in rows:
+        assert (e.get_attribute('data-form'),e.get_attribute('data-status'))==('nepísať','unattested'),e.text
+        assert UNATTESTED_REASON in e.text,e.text
+    summary=d.find_element(By.CSS_SELECTOR,'details.unattested > summary').text
+    assert summary.startswith('Excluded · no published sentence found · '),summary
+    for width in (1280,375):
+        d.set_window_size(width,900);open_word_coverage(d,deck);word_coverage_contained(d,width)
+    if large is None:
+        print('pisat-excluded: the excluded section passed at 1280 and 375 px; no stress deck given.')
+        return
+    for width in (1280,375):
+        d.set_window_size(width,900);open_word_coverage(d,large)
+        assert len(d.find_elements(By.CSS_SELECTOR,'.unattested .word-coverage-row'))==len(coverage['senses'])+300
+        word_coverage_contained(d,width)
+    print('pisat-excluded: the excluded section passed at 1280 and 375 px, also with 300 further excluded forms'
+          ' and a 2,000-character reason.')
 
 def progress_kept(d,deck,tmp,given=False):
     """History stored under the deck's previous revision resumes after a real --publish (producer to consumer)."""
@@ -358,19 +404,22 @@ def history_unsaved(d,deck,tmp,given=False):
         d.execute_cdp_cmd('Page.removeScriptToEvaluateOnNewDocument',{'identifier':script})
     print('history-unsaved: carried-over history kept for the visit with its save-failure warning, at 1280 and 375 px, passed.')
 
-SCENARIOS={'otvorit':otvorit,'pisat-lookup':pisat_lookup,'pisat-infinitive':pisat_infinitive,'pisat-word':pisat_word,'pisat-shipped':pisat_shipped,
+SCENARIOS={'otvorit':otvorit,'pisat-lookup':pisat_lookup,'pisat-infinitive':pisat_infinitive,'pisat-word':pisat_word,'pisat-negated':pisat_negated,'pisat-excluded':pisat_excluded,'pisat-shipped':pisat_shipped,
            'progress-kept':progress_kept,'legacy-progress-kept':legacy_progress_kept,'history-unsaved':history_unsaved}
 
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--deck',type=Path,help='the built deck to open (default: the shipped deck; pisat-infinitive, pisat-word, progress-kept, legacy-progress-kept and history-unsaved build their own)')
+    parser.add_argument('--deck',type=Path,help='the built deck to open (default: the shipped deck; pisat-infinitive, pisat-word, pisat-negated, pisat-excluded, progress-kept, legacy-progress-kept and history-unsaved build their own)')
+    parser.add_argument('--large-deck',type=Path,help='with --deck, the stress variant of it that pisat-excluded opens (tests/fixtures/excluded_stress.py)')
     parser.add_argument('--only',choices=sorted(SCENARIOS),help='run one scenario; all run without it')
     args=parser.parse_args(argv)
     for name,scenario in SCENARIOS.items():
         if args.only and name!=args.only:continue
         with tempfile.TemporaryDirectory() as tmp, browser(tmp) as d:
             deck=(args.deck or SHIPPED).resolve()
-            if scenario in (pisat_infinitive,pisat_word,progress_kept,legacy_progress_kept,history_unsaved):scenario(d,deck,tmp,given=args.deck is not None)
+            if scenario is pisat_excluded:
+                scenario(d,deck,tmp,given=args.deck is not None,large=args.large_deck.resolve() if args.large_deck else None)
+            elif scenario in (pisat_infinitive,pisat_word,pisat_negated,progress_kept,legacy_progress_kept,history_unsaved):scenario(d,deck,tmp,given=args.deck is not None)
             else:scenario(d,deck,tmp)
 
 if __name__=='__main__':main()

@@ -397,17 +397,15 @@ class SlicePublish(unittest.TestCase):
 
     def test_infinitive_row_kept(self):
         self.assertIn(self.seeded,self.rows())
-        self.assertEqual({r['form'] for r in self.rows()},{'písať','písal'}|set(ss.SPELLINGS))
+        self.assertEqual({r['form'] for r in self.rows()},{'písať','písal','nepísať'}|set(ss.SPELLINGS))
 
     def coverage(self):return self.read('coverage.json')['písať']
 
     def test_units_in_word_order(self):
-        self.assertEqual([u['form'] for u in self.coverage().get('units',[])],['písať',*ss.SPELLINGS,'písal'])
+        self.assertEqual([u['form'] for u in self.coverage().get('units',[])],['písať',*ss.SPELLINGS,'písal','nepísať'])
 
     def test_out_of_scope_published(self):
-        import paradigm
-        self.assertEqual(self.coverage()['outOfScope'],
-                         [dict(form='nepísať',tag='VIe-',headword='písať',reason=paradigm.NEGATION_REASON)])
+        self.assertEqual(self.coverage()['outOfScope'],[])
 
     def test_every_analysis_and_meaning_has_a_row(self):
         keys={(r['sense'],r['form'],r['tag']) for r in self.rows()}

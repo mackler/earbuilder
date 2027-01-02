@@ -137,10 +137,12 @@ function describeTag(tag){
 // One meaning's coverage row of a form, as the word overview shows it.
 // An exhausted group is still waiting for review: its reason says the assessment session limit was reached.
 const coverageLabels={admitted:'Admitted · ready to practise','awaiting-review':'Waiting for review',
-  exhausted:'Waiting for review','not-admitted':'Not admitted by review',uncovered:'Not covered','out-of-scope':'Out of scope'};
+  exhausted:'Waiting for review','not-admitted':'Not admitted by review',uncovered:'Not covered','out-of-scope':'Out of scope',
+  unattested:'Excluded'};
 const SESSION_LIMIT='assessment session limit reached';
 const WAITING_LINE='Waiting for review · nothing can be played until two independent assessments pass.';
-const basisLabels={verbatim:'published sentence',modified:'modified published sentence'};
+const basisLabels={verbatim:'published sentence',modified:'modified published sentence',
+  attested:'published sentence carrying the negated form verbatim (attested only)'};
 // Whether a plan's target stands for the form under the analysis tag: its own tag, or one its spelling shares.
 function coversAnalysis(target,form,tag){return target.form===form && (target.tag===tag || (target.sharedTags||[]).includes(tag));}
 // The [form, tag] keys, as JSON, of every analysis the targets with the given ids stand for.
@@ -151,22 +153,27 @@ function coverageLine(row){
   const reason=row.status==='admitted'?'':row.status==='exhausted'?[SESSION_LIMIT,row.reason].filter(Boolean).join('; '):row.reason||'';
   return {label:coverageLabels[row.status]||row.status,reason,basis:basisLabels[row.basis]||''};
 }
-// The coverage of every analysis of a word, per meaning, and its out-of-scope forms, from its deck entry.
-// analyses: every (form, tag) of entry.units in order, or without units (a deck published before them) the
-// distinct analyses of its rows in row order; each with one line per meaning that has a row, in senses order.
-// O(R + A·S + O) for R rows, A analyses, S meanings and O out-of-scope forms.
+// The coverage of every analysis of a word, per meaning, its out-of-scope forms and its excluded forms, from its
+// deck entry. analyses: every (form, tag) of entry.units in order, or without units (a deck published before them)
+// the distinct analyses of its rows in row order; each with one line per meaning that has a row and is not
+// excluded, in senses order; an analysis all of whose rows are excluded is left out. unattested: one entry per
+// excluded (unattested) row, a negated form in a meaning where no published sentence was found, in analysis then
+// senses order. O(R + A·S + O) for R rows, A analyses, S meanings and O out-of-scope forms.
 function wordCoverage(entry){
   const senses=entry.senses||[],rows=entry.rows||[],key=(sense,form,tag)=>JSON.stringify([sense,form,tag]);
   const byKey=new Map(rows.map(r=>[key(r.sense,r.form,r.tag),r]));
   const cells=entry.units?entry.units.flatMap(u=>u.tags.map(t=>[u.form,t])):
     [...new Map(rows.map(r=>[JSON.stringify([r.form,r.tag]),[r.form,r.tag]])).values()];
-  const analyses=cells.map(([form,tag])=>({form,tag,rows:senses.flatMap(s=>{
+  const lines=cells.map(([form,tag])=>({form,tag,rows:senses.flatMap(s=>{
     const r=byKey.get(key(s.id,form,tag));if(!r)return [];
     const line=coverageLine(r);return [{sense:s.number,gloss:s.gloss,status:r.status,label:line.label,reason:line.reason}];
   })}));
+  const excluded=x=>x.status==='unattested';
+  const analyses=lines.filter(a=>!a.rows.length || !a.rows.every(excluded)).map(a=>({...a,rows:a.rows.filter(x=>!excluded(x))}));
+  const unattested=lines.flatMap(a=>a.rows.filter(excluded).map(x=>({form:a.form,tag:a.tag,...x})));
   const outOfScope=(entry.outOfScope||[]).map(o=>({form:o.form,tag:o.tag,headword:o.headword,status:'out-of-scope',
     label:coverageLabels['out-of-scope'],reason:o.reason}));
-  return {analyses,outOfScope};
+  return {analyses,outOfScope,unattested};
 }
 // Learning history of an earlier deck revision, rewritten to this revision's plan and group indices.
 // from: a lineage entry's plans; to: LESSONS.identity; both lists of {name, preparation, groups}.
@@ -551,10 +558,19 @@ function start(data) {
       }
       const outside=node('details',undefined,box);outside.className='out-of-scope';
       node('summary','Out of scope · '+whole.outOfScope.length+' forms',outside);
-      for(const o of whole.outOfScope){
-        const el=labelled(outside,'p',o.form+' · '+describeTag(o.tag)+' · '+o.label,o.reason,WORD_NAMES);
-        el.className='word-coverage-row';el.setAttribute('data-form',o.form);el.setAttribute('data-tag',o.tag);
-        el.setAttribute('data-status',o.status);
+      // A row of a form listed outside the main list, with its attributes.
+      const formRow=(parent,text,x,attributes)=>{
+        const el=labelled(parent,'p',text,x.reason,WORD_NAMES);el.className='word-coverage-row';
+        for(const [name,value] of Object.entries({'data-form':x.form,'data-tag':x.tag,...attributes,'data-status':x.status}))
+          el.setAttribute(name,value);
+      };
+      for(const o of whole.outOfScope)formRow(outside,o.form+' · '+describeTag(o.tag)+' · '+o.label,o,{});
+      if(whole.unattested.length){
+        // The negated forms for which no published sentence was found, per meaning: excluded, not pending work.
+        const excluded=node('details',undefined,box);excluded.className='unattested';
+        node('summary','Excluded · no published sentence found · '+whole.unattested.length+' forms',excluded);
+        for(const x of whole.unattested)
+          formRow(excluded,x.form+' · '+describeTag(x.tag)+' · '+x.sense+'. '+x.gloss+' · '+x.label,x,{'data-meaning':x.sense});
       }
     }
     for(const i of matching){

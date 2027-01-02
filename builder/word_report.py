@@ -38,7 +38,7 @@ def word_units(p):
 
     The first occurrence of a unit decides its place and its slice; the removal of repeats is one linear pass.
     O(n·k + m log m) for n units with k tags, as slices.slice_forms."""
-    infinitive = tuple(('infinitive', u) for u in p.units if any(is_infinitive(t) for t in u.tags))
+    infinitive = tuple(('infinitive', u) for u in p.units if not u.negated and any(is_infinitive(t) for t in u.tags))
     sliced = tuple((name, u) for name in slices.SLICES for u in slice_units(p, name))
     entries = infinitive + sliced + tuple(('other', u) for u in p.units)
     first = dict(reversed([(u, name) for name, u in entries]))

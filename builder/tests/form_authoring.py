@@ -39,6 +39,51 @@ class KeptRows(unittest.TestCase):
         self.assertEqual(half,[r for r in rows if r['tag'] in set(even)])
         for r in half:self.assertEqual(len(r['sharedWith']),299)
 
+class AttestedPartition(unittest.TestCase):
+    def test_attested_partition_sets_aside_other_forms(self):
+        from paradigm import paradigm
+        from web_sources import Sense,source_sentence
+        p=paradigm('písať',(('písať','píše','VKesc+'),('písať','nepíše','VKesc-')),())
+        unit=next(u for u in p.units if u.negated)
+        sense=Sense('manual:písať:1','1','to put words on paper',('písať list',),())
+        s=source_sentence('Mama píše list.','corpus','automated','synthetic','syn-1','2027-01-02','synthetic terms',None)
+        self.assertEqual(author_form.closeness_partition(p,unit,sense,(s,)),((),(s,)))
+
+NEGATED=Unit('nepísať',('VIe-',),True);AFFIRMATIVE=Unit('písať',('VIe+',))
+ABSTAINED={'result':{'kind':'abstained','reason':'r'}}
+
+class MeaningOutcome(unittest.TestCase):
+    def test_meaning_outcome_unattested_result(self):
+        self.assertEqual(author_form.meaning_outcome(NEGATED,{},drafting.Unattested()),
+                         form_coverage.Unattested(drafting.UNATTESTED_REASON))
+    def test_meaning_outcome_negated_abstention_is_unattested(self):
+        self.assertEqual(author_form.meaning_outcome(NEGATED,ABSTAINED,None),
+                         form_coverage.Unattested(drafting.UNATTESTED_REASON))
+    def test_meaning_outcome_guards(self):
+        self.assertEqual(author_form.meaning_outcome(AFFIRMATIVE,ABSTAINED,None),form_coverage.Uncovered('abstained: r'))
+        self.assertEqual(author_form.meaning_outcome(NEGATED,{'result':{'kind':'gate-failed','errors':['e']}},None),
+                         form_coverage.Uncovered('drafts failed the gates: e'))
+    def test_drafted_record_unattested_drops_stale_failure(self):
+        self.assertEqual(author_form.drafted_record({'redraftGeneration':2,'lastFailure':{'reason':'could not start codex'}},
+                                                    drafting.Unattested(),[]),{'redraftGeneration':2})
+
+def unattested_report(numbers):
+    import author_report
+    coverage=dict(senses=[dict(id='s'+n,number=n,gloss='g') for n in numbers],
+                  rows=[dict(sense='s'+n,status='unattested',reason=drafting.UNATTESTED_REASON) for n in numbers])
+    return author_report.report('písať','nepísať','VIe-',dict(url='u',edition='e',retrieved='2027-01-02'),coverage,{},{},
+                                (),False,[],False)
+
+class UnattestedReport(unittest.TestCase):
+    def test_unattested_meaning_not_remaining(self):
+        r=unattested_report(['1'])
+        self.assertEqual(r['meanings'][0]['status'],'unattested')
+        self.assertEqual(r['remaining'],[])
+    def test_many_unattested_meanings(self):
+        r=unattested_report([str(i) for i in range(1,501)])
+        self.assertEqual([m['status'] for m in r['meanings']],['unattested']*500)
+        self.assertEqual(r['remaining'],[])
+
 class AuthoringRecords(unittest.TestCase):
     def test_drafted_record_keeps_the_redraft_generation(self):
         record={'redraftGeneration':2}
