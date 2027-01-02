@@ -249,6 +249,26 @@ class DraftGates(unittest.TestCase):
             self.assertIsInstance(got,d.DraftError,path)
             self.assertIn(path,got.reason)
 
+    def test_group_key_regressions(self):
+        """The group shapes recorded from a real písať drafting run: no `level`, `name` instead, an extra `image`."""
+        def without_level(seq,i,**first):
+            rest={k:v for k,v in seq['groups'][i].items() if k!='level'}
+            seq['groups'][i]={**first,**rest}
+            return seq
+        missing=sequence();del missing['groups'][0]['level']
+        renamed=without_level(sequence(),0,name='short')
+        image=sequence();image['groups'][1]['image']=''
+        combined=without_level(sequence(),1,name='authentic',image='')
+        cases=((missing,'$.sequence.groups[0].level: missing'),
+               (renamed,'$.sequence.groups[0].name: unexpected key'),
+               (image,'$.sequence.groups[1].image: unexpected key'),
+               (combined,'$.sequence.groups[1].name: unexpected key'))
+        for seq,prefix in cases:
+            with self.subTest(prefix):
+                got=d.parse_reply(reply(seq))
+                self.assertIsInstance(got,d.DraftError)
+                self.assertTrue(got.reason.startswith(prefix),got.reason)
+
     def test_unusable_text_in_reply(self):
         S=chr(0xD800)
         def ascii_reply(value):return 'Here is the draft.\n```json\n'+json.dumps(value)+'\n```\n'
@@ -339,6 +359,15 @@ class DraftGates(unittest.TestCase):
     def test_prompt_requires_exact_edits(self):
         text=d.draft_prompt(P,PISE,SENSE,POOL,None,())
         self.assertIn('punctuation and quotation marks',text)
+
+    def test_prompt_names_group_keys(self):
+        text=d.draft_prompt(P,PISE,SENSE,POOL,None,())
+        for phrase in ('{"level":"short", …}','{"level":"authentic", …}',
+                       'exactly the keys `level`, `derivation`, `controlPurpose`, `pairs` and `control`',
+                       'a group has no `name` and no `image`',
+                       'Every pair and every control has `"image":""`',
+                       '"groups":[{"level":"short",…},{"level":"authentic",…}]'):
+            self.assertIn(phrase,text)
 
     def test_nfd_fixture(self):
         self.assertNotEqual(PISE_NFD.spelling,'píše')

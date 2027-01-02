@@ -11,9 +11,11 @@ Rules of the sequence:
   Where a step needs a different contrast word, give `alternative` and `contrastChange`.
 - The contrast form is a form of another word (`contrastLemma`) with the same morphological tag as the target.
 - The final step's text is the source sentence: the published sentence verbatim, or its minimal modification.
-- Exactly two groups, `short` then `authentic`. Each has a `derivation`, a `controlPurpose` stating the role of
-  its control, at least two `pairs` in two different `context` values, and exactly one `control`.
-  Do not write `otherControls`. Every `image` is "".
+- Exactly two groups, in this order: {"level":"short", …} then {"level":"authentic", …}.
+  Each group object has exactly the keys `level`, `derivation`, `controlPurpose`, `pairs` and `control`, and no other key:
+  a group has no `name` and no `image`. `controlPurpose` states the role of its control; `pairs` holds at least two
+  pairs in two different `context` values; `control` is exactly one control. Do not write `otherControls`.
+  Every pair and every control has `"image":""`.
 - A pair's `statement` holds the target form and its `variant` the contrast form; `answers` are the two answers
   to `question`, for the statement and for the variant. The authentic group's statements are the final sentence.
 - The control's statement, question and answer contain no form of the word at all (none of `forms` below):
@@ -32,7 +34,7 @@ Choosing the source sentence (ADR-008):
 
 Reply with exactly one JSON object in a ```json fence, either
 {"status":"draft","sequence":{"name":…,"form":…,"contrast":…,"meaning":…,"contrastMeaning":…,
- "statementMeanings":{…optional…},"steps":[…],"groups":[…]},"contrastLemma":…,
+ "statementMeanings":{…optional…},"steps":[…],"groups":[{"level":"short",…},{"level":"authentic",…}]},"contrastLemma":…,
  "basis":{"kind":"verbatim","source_id":…,"setAside":[{"source_id":…,"reason":…}]}
        or {"kind":"modified","source_id":…,"closeness":…,"edits":[…],"setAside":[…]}}
 or {"status":"abstain","reason":…}.
