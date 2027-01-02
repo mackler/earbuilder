@@ -27,10 +27,10 @@ class ParadigmInventory(unittest.TestCase):
     def test_separate_headword_adjective_from_database_rows(self):
         # rows copied verbatim from data/morphology/ma-2015-02-05.txt.xz
         own=(('pekný','pekný','AAms1x'),('pekný','pekného','AAms2x'))
-        neg=(('nepekný','nepekný','AAms1x'),('nepekný','nepekného','AAms2x'))
+        neg=(('nepekný','nepekný','AAms1x'),('nepekný','nepekného','AAms2x'),('nepekný','najnepeknejší','AAms1z'))
         p=paradigm('pekný',own,neg)
         self.assertEqual({(u.spelling,u.negated) for u in p.units},
-                         {('pekný',False),('pekného',False),('nepekný',True),('nepekného',True)})
+                         {('pekný',False),('pekného',False),('nepekný',True),('nepekného',True),('najnepeknejší',True)})
         self.assertEqual(p.out_of_scope,())
     def test_no_reason_mentions_negation(self):
         self.assertFalse([o for o in self.p.out_of_scope if 'negated' in o.reason])
