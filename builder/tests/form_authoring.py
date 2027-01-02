@@ -64,8 +64,10 @@ class AttestedPartition(unittest.TestCase):
                     seen.append(1)
                     return tuple.__iter__(self)
             counted=dataclasses.replace(p,units=Counted(p.units),out_of_scope=Counted(p.out_of_scope))
-            return len(seen) if author_form.closeness_partition(counted,unit,sense,sentences)==\
-                author_form.closeness_partition(p,unit,sense,sentences) else None
+            got=author_form.closeness_partition(counted,unit,sense,sentences)
+            count=len(seen)
+            self.assertEqual(got,author_form.closeness_partition(p,unit,sense,sentences))
+            return count
         for unit in p.units:
             with self.subTest(unit=unit.spelling):
                 self.assertEqual(reads(unit,many),reads(unit,many[:1]))
