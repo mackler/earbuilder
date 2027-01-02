@@ -1,5 +1,6 @@
 {
   "suiteCommand": "make -C builder test",
+  "suiteTimeoutMinutes": 80,
   "ignorePaths": [
     "scratch/"
   ],
